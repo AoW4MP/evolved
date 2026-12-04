@@ -460,7 +460,7 @@
     "passives": [
      {
       "name": "Ember Dust Residue",
-      "text": "Units attacks:<bulletlist><bullet>Deal +1 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>"
+      "text": "Units attacks:<bulletlist><bullet>Deal +2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>"
      }
     ],
     "attacks": [
@@ -476,7 +476,7 @@
        ],
        "all": []
       },
-      "damage": "1<damagefire></damagefire> "
+      "damage": "2<damagefire></damagefire> "
      },
      {
       "filter": {
@@ -509,7 +509,7 @@
         "Single Shot"
        ]
       },
-      "damage": "2<damagefire></damagefire> ",
+      "damage": "4<damagefire></damagefire> ",
       "notes": [
        {
         "name": "Ember Dust",
@@ -1125,7 +1125,6 @@
     "filter": {
      "any": [
       "Battle Mage Unit - Requisite",
-      "Magic Fighter Unit - Requisite",
       "Support Unit - Requisite"
      ],
      "none": [],
@@ -12984,31 +12983,31 @@
    "Missile (Base)",
    "Missile Weapon"
   ],
+  "0000049700003B52": [],
+  "0000049700000587": [
+   "Support Ability"
+  ],
   "0000041B00001C65": [
    "Support Ability"
   ],
-  "0000041B0000148D": [],
-  "000003E300006BAB": [
-   "Magic Weapon"
-  ],
-  "0000049700000955": [],
-  "0000048B000001F5": [],
-  "000003E3000071C6": [
+  "000004970000137B": [
    "Support Ability"
   ],
-  "0000049700000587": [
+  "0000041B0000148D": [],
+  "000003E3000071C6": [
    "Support Ability"
   ],
   "0000048D00001C02": [
    "Magic Weapon",
    "Single Shot"
   ],
+  "0000048B000001F5": [],
+  "0000049700000955": [],
   "000004970000447A": [
    "Magic Weapon"
   ],
-  "0000049700003B52": [],
-  "000004970000137B": [
-   "Support Ability"
+  "000003E300006BAB": [
+   "Magic Weapon"
   ]
  },
  "multipliers": {

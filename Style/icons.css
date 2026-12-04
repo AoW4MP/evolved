@@ -477,8 +477,10 @@ unitUndead {
 
 /* a unit class's or type's icon is the game's white text icon, every one (2026-12-04, the maintainer's call): some were
    the Units menu's bronze (Plant, Fey, Animal...) among white ones. All bronze for a day, they read worse: their dark
-   outline blurred them and they blended with the purple. Umbral Demon has none in the game (Cosmic Overdrive's
-   tag): Icons/Text/umbral_demon.png is the menu's, made white as these */
+   outline blurred them and they blended with the purple. Each is cropped to its art (Icons/Text), as the classes' were:
+   the types' were the game's 128px squares (Icons/TML), whose empty edges made them smaller than the classes' beside
+   them. Umbral Demon has none in the game (Cosmic Overdrive's tag): Icons/Text/umbral_demon.png is the menu's, made
+   white as these */
 unitSupport {
     content: url(/evolved/Icons/Text/support_unit.png);
 }
@@ -539,67 +541,67 @@ unitCivilian {
     content: url(/evolved/Icons/Text/civilian.png);
 }
 unitAccursed {
-    content: url(/evolved/Icons/TML/unitaccursed.png);
+    content: url(/evolved/Icons/Text/accursed.png);
 }
 
 unitAnimal {
-    content: url(/evolved/Icons/TML/unitanimal.png);
+    content: url(/evolved/Icons/Text/animal.png);
 }
 
 unitCavalry {
-    content: url(/evolved/Icons/TML/unitcavalry.png);
+    content: url(/evolved/Icons/Text/cavalry.png);
 }
 
 unitCelestial {
-    content: url(/evolved/Icons/TML/unitcelestial.png);
+    content: url(/evolved/Icons/Text/celestial.png);
 }
 
 unitConstruct {
-    content: url(/evolved/Icons/TML/unitconstruct.png);
+    content: url(/evolved/Icons/Text/construct.png);
 }
 
 unitDragon {
-    content: url(/evolved/Icons/TML/unitdragon.png);
+    content: url(/evolved/Icons/Text/dragon.png);
 }
 
 unitElemental {
-    content: url(/evolved/Icons/TML/unitelemental.png);
+    content: url(/evolved/Icons/Text/elemental.png);
 }
 
 unitEthereal {
-    content: url(/evolved/Icons/TML/unitethereal.png);
+    content: url(/evolved/Icons/Text/ethereal.png);
 }
 
 unitFey {
-    content: url(/evolved/Icons/TML/unitfey.png);
+    content: url(/evolved/Icons/Text/fey.png);
 }
 
 unitFiend {
-    content: url(/evolved/Icons/TML/unitfiend.png);
+    content: url(/evolved/Icons/Text/fiend.png);
 }
 
 unitMerfolk {
-    content: url(/evolved/Icons/TML/unitmerfolk.png);
+    content: url(/evolved/Icons/Text/merfolk.png);
 }
 
 unitPlant {
-    content: url(/evolved/Icons/TML/unitplant.png);
+    content: url(/evolved/Icons/Text/plant.png);
 }
 
 unitSpider {
-    content: url(/evolved/Icons/TML/unitspider.png);
+    content: url(/evolved/Icons/Text/spider.png);
 }
 
 unitUndead {
-    content: url(/evolved/Icons/TML/unitundead.png);
+    content: url(/evolved/Icons/Text/undead.png);
 }
 
 unitUmbral {
     content: url(/evolved/Icons/Text/umbral_demon.png);
 }
 
-/* nor for a unit type it writes without a tag (Cosmic Overdrive's Magic Origin): its passive's (RequisiteIcon), at the
-   size and place of a type's */
+/* nor for a unit type it writes without a tag (Cosmic Overdrive's Magic Origin): its passive's made white as these
+   (RequisiteIcon, Icons/Text/magic_origin.png), at the size and place of a type's */
 img.requisite-icon {
     width: 20px;
     height: 20px;

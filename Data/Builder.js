@@ -157,11 +157,16 @@ function processSpellRefs(text) {
 // the same name.
 let conceptKeysByName = null;
 // the icon of a unit type an enchantment affects that the game writes without one but names a passive with one: the
-// passive's, as a unit's card shows it (Cosmic Overdrive's Magic Origin; "" for Tier I, Units that Evolve). The site's,
-// not the game's, as Umbral Demon's: beside the other types' icons its words stood bare and higher
+// passive's made white as the types' (Icons/Text, named after its words: Cosmic Overdrive's magic_origin.png; "" for
+// Tier I, Units that Evolve), its bronze one, as a unit's card shows it, until it has one. The site's, not the game's,
+// as Umbral Demon's: beside the other types' icons its words stood bare and higher. Only an enchantment's Affected Unit
+// Types show it (SbRequisite, showSpell): the passive keeps its own icon wherever else it stands
 function RequisiteIcon(words) {
     const passive = jsonUnitAbilities.find((a) => a.name === words && a.icon);
-    return passive ? '<img class="requisite-icon" src="/evolved/Icons/UnitIcons/' + passive.icon + '.png" alt="" /> ' : "";
+    if (!passive) return "";
+    const bronze = "/evolved/Icons/UnitIcons/" + passive.icon + ".png";
+    const white = "/evolved/Icons/Text/" + words.replaceAll(" ", "_").toLowerCase() + ".png";
+    return `<img class="requisite-icon" src="${white}" onerror="this.onerror=null;this.src='${bronze}'" alt="" /> `;
 }
 
 function ConceptKeyByName(words) {

@@ -108,13 +108,13 @@ function SbSpellCard(s) {
         card.append(part);
     }
     // what an enchantment does only on some terrains, which its text gives only as "based on the terrain" (Resonant
-    // Weapons), folded as a summon's spawn chances: under each terrain's names a line per kind of attack
+    // Weapons), folded as a summon's spawn chances: under each terrain's names its base effects, a bullet each
     const terrains = EnchantTerrainEffects(s.id);
     if (terrains.length) {
         const details = WmElement("details", "wm-story sb-chances", "<summary>Effects by terrain</summary>");
         for (const t of terrains) {
-            const rows = t.rows.map((r) => "<bullet>" + r.attacks + ": " + r.text + "</bullet>").join("");
-            details.append(WmElement("div", "", WmMarkup('<bulletList><span class="Test">' + t.terrain + "</span>" + rows + "</bulletList>")));
+            const effects = t.effects.map((e) => "<bullet>" + e + "</bullet>").join("");
+            details.append(WmElement("div", "", WmMarkup('<bulletList><span class="Test">' + t.terrain + "</span>" + effects + "</bulletList>")));
         }
         card.append(details);
     }

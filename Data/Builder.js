@@ -4391,43 +4391,35 @@ function DamageParts(damage) {
     return out;
 }
 
-// what an enchantment does to an attack on some terrains, in words: its extra damage as the game words it, then the
-// game's lines (Resonant Weapons on Sub-Tropical, Temperate and Tropical: "+2 <damageblight></damageblight> Blight
-// Damage. Base 90% chance of inflicting Poisoned for 3 Turns.", the game's links in it). "": it only multiplies
-// (Sailor's +10% in water), which its passive says
-function TerrainEffectText(attack) {
+// what an enchantment does to an attack on some terrains, in words, an effect each: its extra damage as the game words
+// it, then the game's lines (Resonant Weapons on Sub-Tropical, Temperate and Tropical: "+2 <damageblight></damageblight>
+// Blight Damage.", "Base 90% chance of inflicting Poisoned for 3 Turns.", the game's links in them). []: it only
+// multiplies (Sailor's +10% in water), which its passive says
+function TerrainEffects(attack) {
     return [
         ...Object.entries(DamageParts(attack.damage)).map(([tag, n]) => {
             const type = tag.replace(/^damage/, "").replace(/^\w/, (c) => c.toUpperCase());
             return `+${n} <${tag}></${tag}> [hyperlink,GLOBAL.${type}DamageConcept]${type} Damage[/hyperlink].`;
         }),
         ...(attack.notes || []).map((note) => note.text)
-    ].join(" ");
+    ];
 }
 
 // what an enchantment (a spell's id) does only on some terrains (UnitEnchantments.json's attacks' terrain), for its
-// card: [{terrain: "Dungeon, Sunless, Underground", rows: [{attacks: "Other attacks", text}, {attacks: "Single Shot
-// attacks", text}]}], the game's order; [] for one without (all but Resonant Weapons)
+// card: [{terrain: "Dungeon, Sunless, Underground", effects: [...]}], the game's order; [] for one without (all but
+// Resonant Weapons). Its base effects only, as an enchantment's text has them: its text says "Effects are increased for
+// Single Shot attacks", and a unit's card shows a Single Shot's
 function EnchantTerrainEffects(id) {
     const ups = (typeof jsonUnitEnchantments != "undefined" && jsonUnitEnchantments.enchantments[id]) || [];
-    const out = new Map();
+    const out = [];
     for (const up of ups) {
         for (const attack of up.attacks || []) {
-            const text = attack.terrain ? TerrainEffectText(attack) : "";
-            if (!text) continue;
-            const terrain = attack.terrain.join(", ");
-            if (!out.has(terrain)) out.set(terrain, { terrain: terrain, rows: [] });
-            const single = attack.filter.all.includes("Single Shot");
-            out.get(terrain).rows.push({
-                attacks: single ? "Single Shot attacks" : attack.filter.none.includes("Single Shot") ? "Other attacks" : "Attacks",
-                text: text,
-                single: single
-            });
+            if (!attack.terrain || attack.filter.all.includes("Single Shot")) continue;
+            const effects = TerrainEffects(attack);
+            if (effects.length) out.push({ terrain: attack.terrain.join(", "), effects: effects });
         }
     }
-    // the others first, then Single Shots ("Effects are increased for Single Shot attacks")
-    for (const t of out.values()) t.rows.sort((a, b) => a.single - b.single);
-    return [...out.values()];
+    return out;
 }
 
 // an ability's damage, range and accuracy with those changes, as the game works them out: damage bonuses add up
@@ -4461,7 +4453,7 @@ function ApplyEnchantAttacks(ability, attacks) {
         // what applies only on some terrains (Resonant Weapons, whose text says only "based on the terrain"): no
         // number changes, as the card has no terrain, but a line of its own named for them
         if (attack.terrain) {
-            const text = TerrainEffectText(attack);
+            const text = TerrainEffects(attack).join(" ");
             if (text) notes.push({ name: attack.terrain.join(", "), description: text, enchant: true });
             continue;
         }

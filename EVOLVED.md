@@ -729,9 +729,12 @@ Electrified on Gloom (the game's name for the Shadowlands), Ocean and Water; +2 
 Underground and Highlands. A Single Shot gets +4, the status for sure (Chilled 90%). One that only multiplies has no
 line (Raiders of the Sea's Sailor, +10% in water): its passive says it. The enchantment's own card (`SbSpellCard`: a
 tome's tooltip, the Enchantments page, Search, its page) has them too, in an "Effects by terrain" fold under its
-Affected Unit Types, as a summon's Spawn chances: under each set of terrains a line for "Other attacks" and one for
-"Single Shot attacks" (`EnchantTerrainEffects`, the wording `TerrainEffectText`, the unit card's too). Not "Repeating":
-162 weapon attacks are neither Single Shot nor repeating (breaths, Ballista, Acid Spray) and get the base effect. Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
+Affected Unit Types, as a summon's Spawn chances: under each set of terrains its base effects, a bullet each, as an
+enchantment's text has them ("+2 Physical Damage.", "Base 90% chance of inflicting Bleeding for 3 Turns."); its text
+says they are increased for Single Shot attacks, and a unit's card shows those (`EnchantTerrainEffects`, the wording
+`TerrainEffects`, the unit card's too). For a few hours on 2026-12-04 each set had a line for "Other attacks" and one
+for "Single Shot attacks" (the maintainer: drop them). A fold's group headings are gold (`.sb-chances .Test`, a
+summon's lands too: in white the fold was a wall of text). Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
 game's numbers before the mod) and the commented-out code that read it are gone; the card hadn't used them.
 
 ### Old lists

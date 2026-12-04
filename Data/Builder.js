@@ -248,9 +248,9 @@ const UNIT_ROLE_NAMES = [
     "Civilian",
     "Settler Unit"
 ];
-// a class's icon: its white text icon in the Units menu's bronze, as its tag's (Style/icons.css)
+// a class's icon: the game's white text icon
 function RoleIcon(name) {
-    return "/evolved/Icons/Text/Bronze/" + name.replaceAll(" ", "_").toLowerCase() + ".png";
+    return "/evolved/Icons/Text/" + name.replaceAll(" ", "_").toLowerCase() + ".png";
 }
 // what a unit moves as, most telling first: a flyer also has Land Movement
 const UNIT_MOVEMENT_NAMES = ["Flying", "Floating", "Amphibious", "Water Movement", "Land Movement"];

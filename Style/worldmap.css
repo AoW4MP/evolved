@@ -272,18 +272,27 @@
     margin-top: 10px;
     font-size: 14px;
 }
-/* GetUnitTierAndName lays a name out for a fixed-width table: here the tier follows the name */
+/* GetUnitTierAndName lays a name out for a fixed-width table: here the tier follows the name, on its baseline (centred,
+   the name stood lower, the class icon making its line taller). Its paragraphs lose their offsets, not its icons: the
+   class icon stood 3px high */
 .wm-unit {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 4px;
     color: #bbcdf6;
 }
 .wm-unit * {
-    position: static !important;
     float: none !important;
     width: auto !important;
     margin: 0 !important;
+}
+.wm-unit > p {
+    position: static !important;
+}
+/* and 2px lower than in text, as in an enchantment's chips (.sb-chips): 20px beside 15px underlined words */
+.wm-unit
+    :is(unitSupport, unitBattleMage, unitShield, unitPolearm, unitRanged, unitFighter, unitMagicFighter, unitScout, unitMythic, unitSkirmisher, unitShock, unitTower, unitSiegecraft, unitCivilian, unitSettler) {
+    top: 5px;
 }
 a.wm-unit:hover {
     color: white;

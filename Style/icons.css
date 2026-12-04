@@ -40,9 +40,8 @@ awakened,
 hastened,
 steadfast,
 grace,
-hyperawareness,
-constricted,
-watchful {
+hyper-awareness,
+constricted {
     max-width: 30px;
     top: 7px;
     position: relative;
@@ -204,8 +203,10 @@ steadfast {
     content: url(/evolved/Icons/StatusEffects/steadfast.png);
 }
 
-hyperawareness {
-    content: url(/evolved/Icons/StatusEffects/hyperAwareness.png);
+/* the tag Builder.js makes of its name (Hyper-Awareness), its icon as a status (Distracted's counter, a badge as theirs),
+   not the passive's bare eye (000003E10000139A) */
+hyper-awareness {
+    content: url(/evolved/Icons/UnitIcons/0000049700002A38.png);
 }
 
 grace {
@@ -214,10 +215,6 @@ grace {
 
 constricted {
     content: url(/evolved/Icons/StatusEffects/constricted.png);
-}
-
-watchful {
-    content: url(/evolved/Icons/UnitIcons/watchful.png);
 }
 
 /* ///////////////////////////////////// status effect tags */
@@ -748,10 +745,11 @@ order {
     position: relative;
 }
 
+/* a general empire skill's requirement (EmpireTree.html): the game's general text icon, <empiregeneral> */
 general {
     max-height: 20px;
     top: 3px;
-    content: url(/evolved/Icons/EmpireProgressionIcons/general.png);
+    content: url(/evolved/Icons/TML/empiregeneral.png);
     position: relative;
 }
 

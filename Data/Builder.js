@@ -388,8 +388,20 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
 
     text = RebuildBulletLists(text);
     text = text.replaceAll("<br></br>", "<br>");
+    text = LinkIconGaps(text);
 
     return text;
+}
+
+// A link that starts with an icon (the game's "<flank></flank> Flanking", 2,500 of them) had the space after it
+// underlined: the icon gets a gap of its own instead (.link-icon), as one the game wrote with none does
+// ("<crit></crit>Critical Hit Chance" stood against its word). An ability's link, its icon before its tooltip's span,
+// has its gap already
+function LinkIconGaps(text) {
+    return text.replace(
+        /(<span style="color:white; ?text-decoration:underline">)<(\w+)><\/\2>(?:\s+|(?=[^<\s]))/g,
+        '$1<$2 class="link-icon"></$2>'
+    );
 }
 
 // A link never opens the text it stands in. An ability's name is linked wherever it stands, so Strengthened's own

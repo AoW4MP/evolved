@@ -210,6 +210,10 @@ its status badge (`UnitIcons/0000049700002A38.png`, as Distracted's, which it co
 Its `watchful` rule went: no ability is named Watchful (a form trait is), so nothing made that tag.
 An ability's or status's tooltip has its icon centred on its name, a space after it, as a concept's
 (`createStatusEffectTooltip`, 2026-12-04): on the name's baseline it stood high.
+A link that starts with an icon (the game's "<flank></flank> Flanking", about 2,500 of them: Hit Points, Experience,
+Accuracy...) had the space after it underlined: the icon has a gap of its own instead (`LinkIconGaps`, the last step
+of `AddTagIconsForStatusEffects`, and `.link-icon`, 0.25em), as one the game wrote with none has ("<crit></crit>Critical
+Hit Chance", Range and Allegiance stood against their words; 2026-12-04). An ability's link keeps its own gap.
 A concept tooltip with an `image` (a property, structure, special operation... the link names) shows that icon by its
 title. A link to a Province Improvement or City Structure (`GLOBAL.STRUCTURE_UPGRADES.…`) opens the structure's own card
 (`StructureTooltip`); in a tooltip the card's build cost sits below its description.

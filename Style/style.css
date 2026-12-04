@@ -1919,6 +1919,11 @@ hyperlink {
     color: beige;
 }
 
+/* the icon a link starts with: its gap to the link's words, not underlined as the space after it was (LinkIconGaps) */
+.link-icon {
+    margin-right: 0.25em;
+}
+
 /* a link to a unit: its tooltip, as the game's */
 .unit-tip {
     display: grid;

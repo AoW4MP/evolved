@@ -288,11 +288,23 @@
 }
 .wm-unit > p {
     position: static !important;
+    overflow: visible !important;
+}
+/* the name's icons and words as flex items, which drops the spaces between them: the link's underline ran under the
+   space before the name and before an exotic mount's tag after it. A margin takes each space's place, none before a
+   subculture's tag, which had none (most draw nothing) */
+.wm-unit > p:first-child {
+    display: flex;
+    align-items: baseline;
+}
+.wm-unit mountSpecial {
+    margin-left: 4px !important;
 }
 /* and 2px lower than in text, as in an enchantment's chips (.sb-chips): 20px beside 15px underlined words */
 .wm-unit
     :is(unitSupport, unitBattleMage, unitShield, unitPolearm, unitRanged, unitFighter, unitMagicFighter, unitScout, unitMythic, unitSkirmisher, unitShock, unitTower, unitSiegecraft, unitCivilian, unitSettler) {
     top: 5px;
+    margin-right: 4px !important;
 }
 a.wm-unit:hover {
     color: white;

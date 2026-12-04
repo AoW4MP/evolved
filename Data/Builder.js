@@ -4391,6 +4391,45 @@ function DamageParts(damage) {
     return out;
 }
 
+// what an enchantment does to an attack on some terrains, in words: its extra damage as the game words it, then the
+// game's lines (Resonant Weapons on Sub-Tropical, Temperate and Tropical: "+2 <damageblight></damageblight> Blight
+// Damage. Base 90% chance of inflicting Poisoned for 3 Turns.", the game's links in it). "": it only multiplies
+// (Sailor's +10% in water), which its passive says
+function TerrainEffectText(attack) {
+    return [
+        ...Object.entries(DamageParts(attack.damage)).map(([tag, n]) => {
+            const type = tag.replace(/^damage/, "").replace(/^\w/, (c) => c.toUpperCase());
+            return `+${n} <${tag}></${tag}> [hyperlink,GLOBAL.${type}DamageConcept]${type} Damage[/hyperlink].`;
+        }),
+        ...(attack.notes || []).map((note) => note.text)
+    ].join(" ");
+}
+
+// what an enchantment (a spell's id) does only on some terrains (UnitEnchantments.json's attacks' terrain), for its
+// card: [{terrain: "Dungeon, Sunless, Underground", rows: [{attacks: "Other attacks", text}, {attacks: "Single Shot
+// attacks", text}]}], the game's order; [] for one without (all but Resonant Weapons)
+function EnchantTerrainEffects(id) {
+    const ups = (typeof jsonUnitEnchantments != "undefined" && jsonUnitEnchantments.enchantments[id]) || [];
+    const out = new Map();
+    for (const up of ups) {
+        for (const attack of up.attacks || []) {
+            const text = attack.terrain ? TerrainEffectText(attack) : "";
+            if (!text) continue;
+            const terrain = attack.terrain.join(", ");
+            if (!out.has(terrain)) out.set(terrain, { terrain: terrain, rows: [] });
+            const single = attack.filter.all.includes("Single Shot");
+            out.get(terrain).rows.push({
+                attacks: single ? "Single Shot attacks" : attack.filter.none.includes("Single Shot") ? "Other attacks" : "Attacks",
+                text: text,
+                single: single
+            });
+        }
+    }
+    // the others first, then Single Shots ("Effects are increased for Single Shot attacks")
+    for (const t of out.values()) t.rows.sort((a, b) => a.single - b.single);
+    return [...out.values()];
+}
+
 // an ability's damage, range and accuracy with those changes, as the game works them out: damage bonuses add up
 // (a Mythic unit's +10%, Empowered Beasts' +20%: x1.3) on the damage before any, the enchantments' extra damage
 // included, and the result is rounded up. The dump's damage has the unit's own bonuses: the number before them is
@@ -4420,17 +4459,9 @@ function ApplyEnchantAttacks(ability, attacks) {
     for (const { enchant, attack, own: isOwn } of attacks) {
         if (isOwn) continue;
         // what applies only on some terrains (Resonant Weapons, whose text says only "based on the terrain"): no
-        // number changes, as the card has no terrain, but a line of its own named for them, with its extra damage as
-        // the game words it and the game's lines ("Temperate, ...: +2 Blight Damage. Base 90% chance of inflicting
-        // Poisoned"). One that only multiplies (Sailor's +10% in water) has no line: its passive says it
+        // number changes, as the card has no terrain, but a line of its own named for them
         if (attack.terrain) {
-            const text = [
-                ...Object.entries(DamageParts(attack.damage)).map(([tag, n]) => {
-                    const type = tag.replace(/^damage/, "").replace(/^\w/, (c) => c.toUpperCase());
-                    return `+${n} <${tag}></${tag}> [hyperlink,GLOBAL.${type}DamageConcept]${type} Damage[/hyperlink].`;
-                }),
-                ...(attack.notes || []).map((note) => note.text)
-            ].join(" ");
+            const text = TerrainEffectText(attack);
             if (text) notes.push({ name: attack.terrain.join(", "), description: text, enchant: true });
             continue;
         }

@@ -727,7 +727,11 @@ that the hex's terrain alone decides): Resonant Weapons' text says only "based o
 Temperate and Tropical; +2 Fire and 90% Burning on Desert, Desolate, Desolate Underground and Lava; +2 Lightning and 90%
 Electrified on Gloom (the game's name for the Shadowlands), Ocean and Water; +2 Frost and 60% Chilled on Arctic, Arctic
 Underground and Highlands. A Single Shot gets +4, the status for sure (Chilled 90%). One that only multiplies has no
-line (Raiders of the Sea's Sailor, +10% in water): its passive says it. Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
+line (Raiders of the Sea's Sailor, +10% in water): its passive says it. The enchantment's own card (`SbSpellCard`: a
+tome's tooltip, the Enchantments page, Search, its page) has them too, in an "Effects by terrain" fold under its
+Affected Unit Types, as a summon's Spawn chances: under each set of terrains a line for "Other attacks" and one for
+"Single Shot attacks" (`EnchantTerrainEffects`, the wording `TerrainEffectText`, the unit card's too). Not "Repeating":
+162 weapon attacks are neither Single Shot nor repeating (breaths, Ballista, Acid Spray) and get the base effect. Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
 game's numbers before the mod) and the commented-out code that read it are gone; the card hadn't used them.
 
 ### Old lists

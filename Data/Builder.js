@@ -156,6 +156,14 @@ function processSpellRefs(text) {
 // plural ("Provinces", "Cities"). A concept of its own (GLOBAL.ProvinceConcept) wins over a property or unit of
 // the same name.
 let conceptKeysByName = null;
+// the icon of a unit type an enchantment affects that the game writes without one but names a passive with one: the
+// passive's, as a unit's card shows it (Cosmic Overdrive's Magic Origin; "" for Tier I, Units that Evolve). The site's,
+// not the game's, as Umbral Demon's: beside the other types' icons its words stood bare and higher
+function RequisiteIcon(words) {
+    const passive = jsonUnitAbilities.find((a) => a.name === words && a.icon);
+    return passive ? '<img class="requisite-icon" src="/evolved/Icons/UnitIcons/' + passive.icon + '.png" alt="" /> ' : "";
+}
+
 function ConceptKeyByName(words) {
     if (!conceptKeysByName) {
         conceptKeysByName = new Map();
@@ -5168,7 +5176,8 @@ function showSpell(a, showOrigin, divOrigin) {
             for (let l = 0; l < spellFound.enchantment_requisites.length; l++) {
                 let div = document.createElement("DIV");
                 div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML = "<bullet>" + spellFound.enchantment_requisites[l].requisite + "</bullet>";
+                const requisite = spellFound.enchantment_requisites[l].requisite;
+                div.innerHTML = "<bullet>" + RequisiteIcon(requisite) + requisite + "</bullet>";
                 unitTypesDiv.appendChild(div);
             }
         }

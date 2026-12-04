@@ -69,9 +69,11 @@
     margin-left: 0 !important;
     flex: none;
 }
+/* by their words' baseline: one without an icon stood higher than those with (an icon makes its line taller) */
 .sb-chips {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 2px 14px;
 }
 .sb-chances > div {

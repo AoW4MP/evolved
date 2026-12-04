@@ -558,6 +558,16 @@ unitUmbral {
     content: url(/evolved/Icons/Interface/DropdownIcons/umbral_demon.png);
 }
 
+/* nor for a unit type it writes without a tag (Cosmic Overdrive's Magic Origin): its passive's (RequisiteIcon), at the
+   size and place of a type's */
+img.requisite-icon {
+    width: 20px;
+    height: 20px;
+    top: 3px;
+    position: relative;
+    object-fit: contain;
+}
+
 knowledge {
     max-height: 15px;
     top: 3px;

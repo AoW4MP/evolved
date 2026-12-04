@@ -97,7 +97,8 @@ function SbFoot(e, facts) {
 // is the tier's upkeep
 function SbRequisite(r) {
     const type = r.match(/^(<(unit\w+)><\/\2>\s*)(.+)$/);
-    return WmMarkup(type && ConceptKeyByName(type[3]) ? type[1] + "<hyperlink>" + type[3] + "</hyperlink>" : r);
+    if (!type) return RequisiteIcon(r) + WmMarkup(r);
+    return WmMarkup(ConceptKeyByName(type[3]) ? type[1] + "<hyperlink>" + type[3] + "</hyperlink>" : r);
 }
 
 function SbSpellCard(s) {

@@ -462,7 +462,15 @@ unitFey,
 unitAnimal,
 unitSettler,
 unitUmbral,
-unitDragon {
+unitDragon,
+unitAccursed,
+unitCelestial,
+unitElemental,
+unitEthereal,
+unitFiend,
+unitMerfolk,
+unitSpider,
+unitUndead {
     width: 20px;
     height: 20px;
     top: 3px;
@@ -530,8 +538,35 @@ unitCivilian {
     content: url(/evolved/Icons/Text/civilian.png);
 }
 
+/* a unit type's icon is the Units menu's bronze one, as Plant's, Fey's or Animal's (the game's own text icons, white,
+   stood among them: Force of Nature's Cavalry and Spider beside Dragon, Plant and Animal). Cavalry, Merfolk and Spider
+   aren't in the menu: theirs are the game's white ones made bronze (as the Enchantments page's buttons) */
 unitCavalry {
-    content: url(/evolved/Icons/TML/unitcavalry.png);
+    content: url(/evolved/Icons/Interface/DropdownIcons/cavalry.png);
+}
+unitAccursed {
+    content: url(/evolved/Icons/Interface/DropdownIcons/accursed_fiend.png);
+}
+unitCelestial {
+    content: url(/evolved/Icons/Interface/DropdownIcons/celestial.png);
+}
+unitElemental {
+    content: url(/evolved/Icons/Interface/DropdownIcons/elemental.png);
+}
+unitEthereal {
+    content: url(/evolved/Icons/Interface/DropdownIcons/ethereal.png);
+}
+unitFiend {
+    content: url(/evolved/Icons/Interface/DropdownIcons/infernal_fiend.png);
+}
+unitMerfolk {
+    content: url(/evolved/Icons/Interface/DropdownIcons/merfolk.png);
+}
+unitSpider {
+    content: url(/evolved/Icons/Interface/DropdownIcons/spider.png);
+}
+unitUndead {
+    content: url(/evolved/Icons/Interface/DropdownIcons/undead.png);
 }
 
 unitPlant {

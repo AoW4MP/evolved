@@ -4960,44 +4960,6 @@ function processStoryEventText(text) {
     return text;
 }
 
-function FindCombatEnchantment(combatID) {
-    let info = document.createElement("DIV");
-    info.style.width = "400px";
-
-    let collapsibleC = document.createElement("DIV");
-    //collapsibleC.className = "combatEnchantment";
-    let name;
-    let description;
-
-    const valueLookup = findBy(jsonAllFromPOLocalized, "id", combatID);
-    // console.log(combatID);
-    if ("description" in valueLookup) {
-        description = AddTagIconsForStatusEffects(valueLookup.description);
-    }
-    if ("name" in valueLookup) {
-        name = valueLookup.name;
-    }
-
-    const combatsplit = combatID.split("@");
-    // console.log(combatsplit);
-    const imagelink = combatsplit[combatsplit.length - 1];
-
-    let div = document.createElement("DIV");
-    div.innerHTML =
-        '<img style="float:left; height:80px; padding:10px" src="/evolved/Icons/CombatEnchantments/' +
-        imagelink.toLowerCase() +
-        '.png"><p style="color: #aa84f6;>' +
-        '<span style="font-size=20px;">' +
-        name +
-        "</p>" +
-        "</br>" +
-        description;
-
-    collapsibleC.append(div);
-    info.appendChild(collapsibleC);
-    return info;
-}
-
 function showEmpireTree(a, divOrigin) {
     let modName,
         description,

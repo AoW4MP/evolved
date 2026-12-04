@@ -418,7 +418,6 @@ function selectOrigin(origin, type) {
                     }
                 }
 
-                console.log(newBit.name);
                 currentSubSociety1 = newBit;
             }
             selectOrigin(currentSubSociety1, "SubSociety1");
@@ -440,7 +439,6 @@ function selectOrigin(origin, type) {
                     }
                 }
 
-                console.log(newBit.name);
                 currentSubSociety2 = newBit;
             }
             selectOrigin(currentSubSociety2, "SubSociety2");
@@ -1202,7 +1200,6 @@ function createImage(type, origin) {
 }
 
 function getFactionIconPath(id) {
-    console.log(id);
     const cleanId = id.startsWith("_") ? id.split("_").slice(1).join("_") : id;
     return `/evolved/Icons/FactionCreation/${cleanId}.png`;
 }
@@ -1615,7 +1612,6 @@ function SetTomePreview(span, origin) {
                 if (origin.skills[index].name == "Call young Dragon") {
                     origin.skills[index].spell_slug = "call_young_dragon";
                 }
-                console.log(origin.skills[index].name);
                 const spellEN = findBy(jsonSpells, "id", origin.skills[index].spell_slug);
                 const spell = findBy(jsonSpellsLocalized, "resid", spellEN.resid);
                 let iconLink = undefined;
@@ -2634,7 +2630,6 @@ function GetAllSubCultureSetups() {
     }
 
     listOfAllSubCultTypes.sort((a, b) => a.id - b.id);
-    console.log(listOfAllSubCultTypes);
     return listOfAllSubCultTypes;
 }
 

@@ -127,7 +127,6 @@ function ResetAll() {
 
 function SetStartingSkillsSelection() {
     // set base skills
-    console.log(currentSelectedSkillsArray[0]);
     if (currentSelectedSkillsArray[0] == undefined) {
         return;
     }
@@ -187,7 +186,6 @@ function LookupCode(code) {
 
     // 0 = currentOrigin
     var origin = splitcode[0];
-    console.log(origin);
     // check for dragon type
     var originSplitForDragon = origin.split(":");
     if (originSplitForDragon[0] != undefined) {
@@ -1070,7 +1068,6 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
                     exclusionListElementalistFinalSkills.includes(currentSkill.resid)
                 ) {
                     targetNode = null;
-                    console.log("here");
                     return;
                 }
                 let connectionLine = document.createElement("DIV");
@@ -1105,8 +1102,6 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
                     treespace.appendChild(connectionLine);
                 }
                 return;
-            } else {
-                console.log("missing Node here for: " + currentSkill.name + " node missing for : " + link.name);
             }
         });
     }
@@ -1201,7 +1196,6 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
                                 exclusionListElementalistDisplines.includes(nodeData.resid) &&
                                 exclusionListElementalistFinalSkills.includes(otherNode.resid)
                             ) {
-                                console.log("found special");
                                 return;
                             }
                             // check if final skills have the right node 5222680234186 = elemental mastery
@@ -1210,7 +1204,6 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
                                 nodeData.resid == elemental_Mastery &&
                                 exclusionListElementalistFinalSkills.includes(otherNode.resid)
                             ) {
-                                console.log("found special");
                                 // get the required node data
 
                                 const secondRelatedNode = document.getElementById(otherNode.required_skills[1].resid);

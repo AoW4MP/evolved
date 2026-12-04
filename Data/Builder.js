@@ -140,7 +140,6 @@ function processSpellRefs(text) {
             // Reuse the same statusEffectHandler pattern — gets a free tooltip
             return `<span class="statusEffectHandler">${name}</span>`;
         }
- console.log("name here " + name + " " + globalKey);
         // No match found yet — render as styled italic with the key stored
         // for future programmatic lookup (data-key is the full GLOBAL.X.Y path)
         return (
@@ -767,7 +766,6 @@ function GetTomeTierAndNameTome(id) {
 
         return allAffinity + " " + romanize(tome.tier) + " - " + tomeLoc.name;
     } else {
-        console.log("couldn't find tome " + id);
         return null;
     }
 }
@@ -878,15 +876,8 @@ function AddListView(list, parent) {
     // add list view first
     if (parent != undefined) {
         // but only if its a non-tiered one, if tiered only do the first one
-        if (parent.indexOf("Tier") != -1) {
-            // tiered
-            if (parent.indexOf("Tier I ") != -1) {
-                // do nothing;
-                console.log("parent has tier1");
-            } else {
-                console.log("parent has no tier1");
-                return;
-            }
+        if (parent.indexOf("Tier") != -1 && parent.indexOf("Tier I ") == -1) {
+            return;
         }
     }
     let buttonHolder;
@@ -1189,7 +1180,6 @@ async function openDiv(evt, cityName, search) {
         evt.currentTarget.className += " w3-red";
     }
     if (cityName.indexOf(",") != -1) {
-        console.log("is array");
         // the cards beside the clicked ☰ (a subculture page has a dataHolder0, 1, ... per subculture)
         let parentDiv = evt?.currentTarget?.closest(".w3-container")?.querySelector("[id^='dataHolder']");
         if (parentDiv == undefined) {
@@ -1348,7 +1338,6 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
 
     abilityIcon = abilityLoc.icon;
     if (abilityIcon == undefined) {
-        console.log("missing icon link for : " + abilityEn.name);
         abilityIcon = "";
     }
 
@@ -1795,7 +1784,6 @@ function addPassiveslot(a, div, enchant) {
 
     const ability = jsonUnitAbilitiesLocalized.find((e) => e.slug === a);
     if (ability == undefined) {
-        console.log(" couldn't find ability " + a);
         return;
     }
 
@@ -1909,7 +1897,6 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
 
     const ability = findBy(jsonUnitAbilities, "slug", a);
     if (ability == undefined) {
-        console.log(" couldnt find ability " + a);
         return;
     }
 
@@ -2476,13 +2463,11 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
     }
 
     if (!unitEN) {
-        console.warn(`Couldn't find unit: ${unitID}`);
         return;
     }
 
     // Exit if subcultureCheck is provided and doesn't match
     if (subcultureCheck && unitEN.sub_culture_name !== subcultureCheck) {
-        console.log("subcult check but wrong");
         return;
     }
 
@@ -3742,7 +3727,6 @@ function lookupSlugFull(slug) {
 function showSiegeProject(id, showOrigin, divOrigin) {
     const siegeProject = findBy(jsonSiegeProjects, "name", id) || findBy(jsonSiegeProjects, "id", id);
     if (!siegeProject) {
-        console.log("couldn't find siege project " + id);
         return;
     }
     const siegeLoc = findBy(jsonSiegeProjectsLocalized, "resid", siegeProject.resid);
@@ -3791,7 +3775,6 @@ function showTome(a, divOrigin) {
 
     let tomeEN = jsonTomes.find((entry) => entry.id === a);
     if (tomeEN === undefined) {
-        console.log("Couldn't find tome: " + a);
         return;
     }
     let tomeLoc = jsonTomesLocalized.find((entry) => entry.resid === tomeEN.resid);
@@ -3965,7 +3948,6 @@ function ShowPossibleEnchantments(evt) {
         activeEnchantList = evt.currentTarget.activeEnchantList;
         holder.activeEnchantList = activeEnchantList;
     } else {
-        console.log("already has list");
         activeEnchantList = evt.currentTarget.originDiv.activeEnchantList;
     }
 
@@ -4499,7 +4481,6 @@ function AsBulletList(text) {
 function showStructure(a, showOrigin, divOrigin) {
     const structureEN = jsonStructureUpgrades.find((entry) => (typeof a === "number" ? entry.resid : entry.id) == a);
     if (structureEN === undefined) {
-        console.log("Couldn't find structure: " + a);
         return;
     }
     a = structureEN.id;
@@ -4645,12 +4626,10 @@ function showEmpireTree(a, divOrigin) {
     const treeEntry = findBy(jsonEmpire, "id", a);
 
     if (treeEntry == undefined) {
-        console.log("couldnt find empire tree " + a);
         return;
     }
     let treeEntryLoc = findBy(jsonEmpire, "icon", treeEntry.icon);
     if (treeEntryLoc == undefined) {
-        console.log("couldnt find empire tree loc " + a);
         treeEntryLoc = treeEntry;
     }
     modName = divOrigin.querySelector("#modname");
@@ -4846,8 +4825,6 @@ function showSpell(a, showOrigin, divOrigin) {
             modName.innerHTML += '<span class="spell_tier" style="color:white;font-size:15px"> Tier - </span>';
         }
         return modCard;
-    } else {
-        console.log("couldn't find spell " + a);
     }
 }
 
@@ -4927,7 +4904,6 @@ function GetAllTomesWithAffinity(affinity, dualOnly) {
         // General Research first, then by name, which keeps a culture's tomes ("Dark - ...") together
         arrayResultPlain.sort((a, b) => (b.id == "general_research") - (a.id == "general_research") || a.name.localeCompare(b.name));
     }
-    console.log(arrayResultPlain);
 
     const merged = arrayResultPlain
         .concat(arrayResultDual) // put them together
@@ -5081,9 +5057,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     const originalTrait = currentTrait;
     if (loc == "loc") {
         const traitLoc = findBy(jsonFactionCreation2Localized, "icon", currentTrait.icon);
-        if (traitLoc == undefined) {
-            console.log(currentTrait);
-        }
         currentTrait = traitLoc;
     }
 
@@ -5319,7 +5292,6 @@ function showFreeCityUpgrade(a, divOrigin) {
     // lookup name and description from lookup
 
     const valueLookup = findBy(jsonAllFromPOLocalized, "id", thisFreeCity.lookup);
-    console.log(valueLookup, thisFreeCity);
     let description = valueLookup.description;
 
     modName.innerHTML = valueLookup.name.toUpperCase();
@@ -5436,7 +5408,6 @@ function showHeroTrait(a, divOrigin) {
     let i = "";
 
     let thisAmbition = jsonHeroAmbitions.find((entry) => entry.id === a);
-    console.log(thisAmbition + " " + a);
     let thisAmbitionLoc = jsonHeroAmbitionsLocalized.find((entry) => entry.icon === thisAmbition.icon);
 
     modName = divOrigin.querySelector("#modname");

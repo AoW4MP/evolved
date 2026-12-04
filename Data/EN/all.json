@@ -26272,7 +26272,7 @@
   },
   {
     "id": "DLC@DRAGONLORDS@TOME_DRAGONS@ABILITY01",
-    "description": "In a 3-hex cone:<bulletlist><bullet>Enemy units sustain damage.</bullet><bullet>Friendly units heal 20 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].</bullet><bullet>Friendly units have up to 2 of their [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] removed.</bullet></bulletlist>",
+    "description": "In a 3-hex cone:<bulletlist><bullet>Enemy units sustain damage.</bullet><bullet>Friendly units heal 30 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].</bullet><bullet>Friendly units have up to 2 of their [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] removed.</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "Purifying Breath"
   },
@@ -70905,7 +70905,7 @@
   },
   {
     "id": "DLC@WAYSOFWAR@TOME_PROSPERITY@SKILL2",
-    "description": "Friendly units in a <eventColor>{GRAND_PROTECTION_TARGETER>AREA>Radius}</eventColor>-hex radius gain:<bulletlist><bullet>2 [hyperlink,GLOBAL.PROPERTIES.GRACE]Grace[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.REGENERATION]Regeneration[/hyperlink] for <eventColor>{REGENERATION_EFFECT_DESCRIPTION>NumTurns}</eventColor> <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink]</bullet><bullet>3 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered defense[/hyperlink] for <eventColor>{BOLSTERED_RESISTANCE_EFFECT_DESCRIPTION>NumTurns}</eventColor> <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink]</bullet><bullet>3 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Bolstered Resistance[/hyperlink] for <eventColor>{SUNDERED_RESISTANCE_EFFECT_DESCRIPTION>NumTurns}</eventColor> <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink]</bullet></bulletlist>",
+    "description": "Friendly units in a 2-hex radius gain:<bulletlist><bullet>2 [hyperlink,GLOBAL.PROPERTIES.GRACE]Grace[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.REGENERATION]Regeneration[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Bolstered Resistance[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "Grand Protection"
   },
@@ -83851,7 +83851,7 @@
     "invert_x_axis_tooltip": "When enabled, the camera will rotate left when the given input is right.",
     "invert_y_axis": "Invert Vertical Camera",
     "invert_y_axis_tooltip": "When enabled, the Camera will move up when the given input is down.",
-    "language": "Language",
+    "language": "Text Language",
     "language_tooltip": "Set your preferred language. This changes the language of Text and Subtitles.",
     "lock_mouse": "Lock Mouse",
     "lock_mouse_tooltip": "When enabled, the mouse will be locked to the game window.",
@@ -83877,7 +83877,10 @@
     "tutorial_setting": "Help Message Settings",
     "tutorial_setting_tooltip": "Set the amount of help messages the game will provide you:<br><br>Full Tutorial - All help messages will appear to help you learn how to play Age of Wonders 4. The tutorial explains the basics and will include beginner's help messages. <br><br>Off - No help messages will appear.",
     "world_animation_speed": "Movement Animation Speed",
-    "world_animation_speed_tooltip": "Set the speed of movement animations on the world map.<br><br>Default - Movement animations run at the standard speed<br>Faster - Movement animations run at twice the standard speed<br>Very Fast - Movement animations run at four times the standard speed"
+    "world_animation_speed_tooltip": "Set the speed of movement animations on the world map.<br><br>Default - Movement animations run at the standard speed<br>Faster - Movement animations run at twice the standard speed<br>Very Fast - Movement animations run at four times the standard speed",
+    "audio_language": "Voice Language",
+    "audio_language_default": "Auto Detect",
+    "audio_language_tooltip": "Set your preferred language. This changes the language of voice-overs such as the Introduction, Tutorials and Tome Lore."
   },
   {
     "id": "INTERFACE@SETTINGS_GRAPHICS",
@@ -118707,10 +118710,10 @@
     "id": "FORM_TRAITS@32",
     "bio": "They are deadly in water, which conceals them and propels them at great speeds in battle.",
     "effect01": "[hyperlink,GLOBAL.PROPERTIES.WATER_CAMOUFLAGE]Water Camouflage[/hyperlink].",
-    "effect02": "Has 5 <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]Combat Speed[/hyperlink] when on Water.",
+    "effect02": "Has 6 <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]Combat Speed[/hyperlink] when on Water.",
     "lore": "<helpcolor>Cannot be easily detected and has increased combat movement speed when in Water.</helpcolor>",
     "name": "Water Hunters",
-    "property": "<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WATER_CAMOUFLAGE]Water Camouflage[/hyperlink].</bullet><bullet>Has 5 <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]Combat Speed[/hyperlink] when on Water.</bullet></bulletlist>"
+    "property": "<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WATER_CAMOUFLAGE]Water Camouflage[/hyperlink].</bullet><bullet>Has 6 <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]Combat Speed[/hyperlink] when on Water.</bullet></bulletlist>"
   },
   {
     "id": "FORM_TRAITS@33",
@@ -128046,10 +128049,10 @@
   {
     "id": "DLC@SILVERSEAS@TOME_PIRACY@TOME@SKILL3",
     "DLC": "SILVERSEAS",
-    "description": "Enchanted units attacks:<bulletlist><bullet>Deal +1 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflictiing [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>",
+    "description": "Enchanted units attacks:<bulletlist><bullet>Deal +2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflictiing [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>",
     "extra_effect_description": "Third strike has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].",
     "name": "Ember Dust Residue",
-    "property_description": "Units attacks:<bulletlist><bullet>Deal +1 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>"
+    "property_description": "Units attacks:<bulletlist><bullet>Deal +2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.EMBER_DUST]Ember Dust[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "DLC@SILVERSEAS@TOME_PIRACY@TOME@SKILL4",

@@ -747,7 +747,7 @@
   "id": "ember_dust_residue",
   "DLC": "SILVERSEAS ",
   "tactical": false,
-  "description": "Enchanted units attacks:<bulletlist><bullet>Deal +1 <damageFire></damageFire> <hyperlink>Fire Damage</hyperlink>. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting Ember Dust.</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflictiing Ember Dust.</bullet></bulletlist>",
+  "description": "Enchanted units attacks:<bulletlist><bullet>Deal +2 <damageFire></damageFire> <hyperlink>Fire Damage</hyperlink>. Increased for Single Shots.</bullet><bullet>The third strike from a base attack has a base 90% chance of inflicting Ember Dust.</bullet><bullet>Single Shot base attacks instead get a base 60% chance of inflictiing Ember Dust.</bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "<unitRanged></unitRanged> Ranged Unit"
@@ -770,7 +770,7 @@
   "icon": "000004970000430E"
  },
  {
-  "casting_cost": "45<mana></mana> ",
+  "casting_cost": "30<mana></mana> ",
   "resid": 5046586590023,
   "spellType": "<casttactical></casttactical> <hyperlink>Debuff Spell</hyperlink>",
   "id": "ember_cloud",
@@ -778,7 +778,7 @@
   "tactical": true,
   "description": "Units in a 1-hex radius:<bulletlist><bullet>Have a base 90% chance of becoming Blind for 1 <turn></turn> Turn.</bullet><bullet>Become inflicted with Ember Dust.</bullet></bulletlist>",
   "name": "Ember Cloud",
-  "operation_point_cost": 30,
+  "operation_point_cost": 25,
   "icon": "000004970000430A"
  },
  {
@@ -848,7 +848,7 @@
   ]
  },
  {
-  "casting_cost": "30<mana></mana> ",
+  "casting_cost": "15<mana></mana> ",
   "resid": 5046586589752,
   "spellType": "<casttactical></casttactical> <hyperlink>Damage Spell</hyperlink>",
   "id": "riptide",
@@ -856,7 +856,7 @@
   "tactical": true,
   "description": "Units in a 1-hex radius:<bulletlist><bullet>Sustain 12 <damagePhysical></damagePhysical> <hyperlink>Physical Damage</hyperlink>.</bullet><bullet>Become Wet for 3 <turn></turn> Turns.</bullet><bullet>If on the outer radius, they are pushed 1-hex away from the center.</bullet><bullet>Targets that were already Wet have the above effects doubled.</bullet></bulletlist>",
   "name": "Riptide",
-  "operation_point_cost": 25,
+  "operation_point_cost": 20,
   "icon": "00000497000041F9"
  },
  {
@@ -1578,9 +1578,6 @@
    },
    {
     "requisite": "<unitBattleMage></unitBattleMage> Battle Mage Unit"
-   },
-   {
-    "requisite": "<unitMagicFighter></unitMagicFighter> Magic Fighter Unit"
    }
   ],
   "name": "Flamer Focus",
@@ -2853,7 +2850,7 @@
   "id": "grand_protection",
   "DLC": "WAYSOFWAR ",
   "tactical": true,
-  "description": "Friendly units in a 2-hex radius gain:<bulletlist><bullet>2 Grace</bullet><bullet>2 Bolstered Defense for 3 <turn></turn> Turns</bullet><bullet>2 Bolstered Resistance for 3 <turn></turn> Turns</bullet></bulletlist>",
+  "description": "Friendly units in a 2-hex radius gain:<bulletlist><bullet>2 Grace</bullet><bullet>2 Regeneration for 3 <turn></turn> Turns</bullet><bullet>2 Bolstered Defense for 3 <turn></turn> Turns</bullet><bullet>2 Bolstered Resistance for 3 <turn></turn> Turns</bullet></bulletlist>",
   "name": "Grand Protection",
   "operation_point_cost": 40,
   "icon": "0000049700001351"

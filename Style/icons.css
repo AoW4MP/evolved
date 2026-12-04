@@ -478,118 +478,129 @@ unitUndead {
     object-fit: contain;
 }
 
+/* a unit class's or type's icon is bronze, as the Units menu's: the game's white text icon (Icons/Text for a class,
+   Icons/TML for a type) cropped to its art and coloured with the menu's bronze (Icons/Text/Bronze). The menu's own
+   pictures have wide empty edges and a dark outline: at a text icon's size they stood smaller and higher than the
+   text. Umbral Demon has no white icon (the game has none for this tag: Cosmic Overdrive's): it is the menu's, its
+   outline taken off */
 unitSupport {
-    content: url(/evolved/Icons/Interface/DropdownIcons/support_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/support_unit.png);
 }
 
 unitBattleMage {
-    content: url(/evolved/Icons/Interface/DropdownIcons/battle_mage_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/battle_mage_unit.png);
 }
 
 unitShield {
-    content: url(/evolved/Icons/Interface/DropdownIcons/shield_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/shield_unit.png);
 }
 
 unitPolearm {
-    content: url(/evolved/Icons/Interface/DropdownIcons/polearm_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/polearm_unit.png);
 }
 
 unitRanged {
-    content: url(/evolved/Icons/Interface/DropdownIcons/ranged_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/ranged_unit.png);
 }
 
 unitFighter {
-    content: url(/evolved/Icons/Interface/DropdownIcons/fighter_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/fighter_unit.png);
 }
 
 unitMagicFighter {
-    content: url(/evolved/Icons/Interface/DropdownIcons/magic_fighter.png);
+    content: url(/evolved/Icons/Text/Bronze/magic_fighter_unit.png);
 }
 
 unitScout {
-    content: url(/evolved/Icons/Interface/DropdownIcons/scout_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/scout_unit.png);
 }
 
 unitMythic {
-    content: url(/evolved/Icons/Interface/DropdownIcons/mythic_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/mythic_unit.png);
 }
 
 unitSkirmisher {
-    content: url(/evolved/Icons/Interface/DropdownIcons/skirmisher_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/skirmisher_unit.png);
 }
 
 unitShock {
-    content: url(/evolved/Icons/Interface/DropdownIcons/shock_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/shock_unit.png);
 }
 
 unitTower {
-    content: url(/evolved/Icons/Interface/DropdownIcons/tower.png);
+    content: url(/evolved/Icons/Text/Bronze/tower.png);
 }
+
 unitSettler {
-    content: url(/evolved/Icons/Interface/DropdownIcons/settler_unit.png);
+    content: url(/evolved/Icons/Text/Bronze/settler_unit.png);
 }
 
 unitSiegecraft {
-    content: url(/evolved/Icons/Interface/DropdownIcons/siegecraft.png);
+    content: url(/evolved/Icons/Text/Bronze/siegecraft.png);
 }
 
 unitCivilian {
-    content: url(/evolved/Icons/Interface/DropdownIcons/civilian.png);
+    content: url(/evolved/Icons/Text/Bronze/civilian.png);
 }
 
-/* a unit type's icon is the Units menu's bronze one, as Plant's, Fey's or Animal's (the game's own text icons, white,
-   stood among them: Force of Nature's Cavalry and Spider beside Dragon, Plant and Animal). Cavalry, Merfolk and Spider
-   aren't in the menu: theirs are the game's white ones made bronze (as the Enchantments page's buttons) */
-unitCavalry {
-    content: url(/evolved/Icons/Interface/DropdownIcons/cavalry.png);
-}
 unitAccursed {
-    content: url(/evolved/Icons/Interface/DropdownIcons/accursed_fiend.png);
-}
-unitCelestial {
-    content: url(/evolved/Icons/Interface/DropdownIcons/celestial.png);
-}
-unitElemental {
-    content: url(/evolved/Icons/Interface/DropdownIcons/elemental.png);
-}
-unitEthereal {
-    content: url(/evolved/Icons/Interface/DropdownIcons/ethereal.png);
-}
-unitFiend {
-    content: url(/evolved/Icons/Interface/DropdownIcons/infernal_fiend.png);
-}
-unitMerfolk {
-    content: url(/evolved/Icons/Interface/DropdownIcons/merfolk.png);
-}
-unitSpider {
-    content: url(/evolved/Icons/Interface/DropdownIcons/spider.png);
-}
-unitUndead {
-    content: url(/evolved/Icons/Interface/DropdownIcons/undead.png);
-}
-
-unitPlant {
-    content: url(/evolved/Icons/Interface/Header/plant.png);
-}
-
-unitConstruct {
-    content: url(/evolved/Icons/Interface/Header/construct.png);
-}
-
-unitFey {
-    content: url(/evolved/Icons/Interface/Header/fey.png);
-}
-unitDragon {
-    content: url(/evolved/Icons/Interface/Header/dragon.png);
+    content: url(/evolved/Icons/Text/Bronze/accursed.png);
 }
 
 unitAnimal {
-    content: url(/evolved/Icons/Interface/Header/animal.png);
+    content: url(/evolved/Icons/Text/Bronze/animal.png);
 }
 
-/* the game has no icon for this tag (Cosmic Overdrive's Umbral Demon): the header's */
+unitCavalry {
+    content: url(/evolved/Icons/Text/Bronze/cavalry.png);
+}
+
+unitCelestial {
+    content: url(/evolved/Icons/Text/Bronze/celestial.png);
+}
+
+unitConstruct {
+    content: url(/evolved/Icons/Text/Bronze/construct.png);
+}
+
+unitDragon {
+    content: url(/evolved/Icons/Text/Bronze/dragon.png);
+}
+
+unitElemental {
+    content: url(/evolved/Icons/Text/Bronze/elemental.png);
+}
+
+unitEthereal {
+    content: url(/evolved/Icons/Text/Bronze/ethereal.png);
+}
+
+unitFey {
+    content: url(/evolved/Icons/Text/Bronze/fey.png);
+}
+
+unitFiend {
+    content: url(/evolved/Icons/Text/Bronze/fiend.png);
+}
+
+unitMerfolk {
+    content: url(/evolved/Icons/Text/Bronze/merfolk.png);
+}
+
+unitPlant {
+    content: url(/evolved/Icons/Text/Bronze/plant.png);
+}
+
+unitSpider {
+    content: url(/evolved/Icons/Text/Bronze/spider.png);
+}
+
 unitUmbral {
-    content: url(/evolved/Icons/Interface/DropdownIcons/umbral_demon.png);
+    content: url(/evolved/Icons/Text/Bronze/umbral.png);
+}
+
+unitUndead {
+    content: url(/evolved/Icons/Text/Bronze/undead.png);
 }
 
 /* nor for a unit type it writes without a tag (Cosmic Overdrive's Magic Origin): its passive's (RequisiteIcon), at the

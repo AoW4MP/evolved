@@ -248,11 +248,9 @@ const UNIT_ROLE_NAMES = [
     "Civilian",
     "Settler Unit"
 ];
-// a class's bronze icon, as the Units menu shows it (Icons/Interface/DropdownIcons); Settler's and Civilian's, which the
-// menu hasn't, are the game's white ones in that bronze
+// a class's icon: its white text icon in the Units menu's bronze, as its tag's (Style/icons.css)
 function RoleIcon(name) {
-    const file = name.replaceAll(" ", "_").toLowerCase().replace("magic_fighter_unit", "magic_fighter");
-    return "/evolved/Icons/Interface/DropdownIcons/" + file + ".png";
+    return "/evolved/Icons/Text/Bronze/" + name.replaceAll(" ", "_").toLowerCase() + ".png";
 }
 // what a unit moves as, most telling first: a flyer also has Land Movement
 const UNIT_MOVEMENT_NAMES = ["Flying", "Floating", "Amphibious", "Water Movement", "Land Movement"];

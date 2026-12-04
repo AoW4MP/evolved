@@ -76,6 +76,11 @@
     align-items: baseline;
     gap: 2px 14px;
 }
+/* a chip's icon (a unit class's or type's tag, Magic Origin's img) 2px lower than in text: 20px beside 15px words
+   with an underline, it stood above their middle */
+.sb-chips > span > :first-child:not(span) {
+    top: 5px;
+}
 .sb-chances > div {
     margin-top: 6px;
 }

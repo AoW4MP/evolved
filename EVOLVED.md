@@ -719,7 +719,15 @@ ability an enchantment gives that deals more per tier of the unit has it for the
 +4 for each tier past the first: a Tier II Warlock's is 20). The Enchant list keeps a name on two lines left-aligned
 beside its icon (a button centred it). Single Shot attacks have their own modifiers in the game (Frost Infusion: +4 Frost to them, +2 to the others), not
 upstream's doubling. What applies only to some hits or targets (Savage Strike on a critical hit, +10% against the Frozen)
-changes no number: the passive says it. Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
+changes no number: the passive says it. What applies only on some terrains changes no number either (the card has no
+terrain), but has a line of its own in the attack's tooltip, named for them, with its extra damage as the game words
+it and the game's lines (2026-12-04; `UnitEnchantments.json`'s attacks' `terrain`, from the dynamic group's versions
+that the hex's terrain alone decides): Resonant Weapons' text says only "based on the terrain". A repeating attack gets
++2 Physical and a 90% chance of Bleeding on Dungeon, Sunless and Underground; +2 Blight and 90% Poisoned on Sub-Tropical,
+Temperate and Tropical; +2 Fire and 90% Burning on Desert, Desolate, Desolate Underground and Lava; +2 Lightning and 90%
+Electrified on Gloom (the game's name for the Shadowlands), Ocean and Water; +2 Frost and 60% Chilled on Arctic, Arctic
+Underground and Highlands. A Single Shot gets +4, the status for sure (Chilled 90%). One that only multiplies has no
+line (Raiders of the Sea's Sailor, +10% in water): its passive says it. Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
 game's numbers before the mod) and the commented-out code that read it are gone; the card hadn't used them.
 
 ### Old lists

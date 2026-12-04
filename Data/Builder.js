@@ -4377,7 +4377,7 @@ function CritChanceOf(slug, attacks) {
     let total = ((typeof jsonUnitEnchantments != "undefined" && jsonUnitEnchantments.ability_crit) || {})[slug] || 0;
     let enchanted = false;
     for (const { own, attack } of attacks || []) {
-        if (!attack.crit) continue;
+        if (!attack.crit || attack.terrain) continue;
         total += attack.crit;
         if (!own) enchanted = true;
     }
@@ -4419,6 +4419,21 @@ function ApplyEnchantAttacks(ability, attacks) {
     const ownTypes = Object.keys(raw);
     for (const { enchant, attack, own: isOwn } of attacks) {
         if (isOwn) continue;
+        // what applies only on some terrains (Resonant Weapons, whose text says only "based on the terrain"): no
+        // number changes, as the card has no terrain, but a line of its own named for them, with its extra damage as
+        // the game words it and the game's lines ("Temperate, ...: +2 Blight Damage. Base 90% chance of inflicting
+        // Poisoned"). One that only multiplies (Sailor's +10% in water) has no line: its passive says it
+        if (attack.terrain) {
+            const text = [
+                ...Object.entries(DamageParts(attack.damage)).map(([tag, n]) => {
+                    const type = tag.replace(/^damage/, "").replace(/^\w/, (c) => c.toUpperCase());
+                    return `+${n} <${tag}></${tag}> [hyperlink,GLOBAL.${type}DamageConcept]${type} Damage[/hyperlink].`;
+                }),
+                ...(attack.notes || []).map((note) => note.text)
+            ].join(" ");
+            if (text) notes.push({ name: attack.terrain.join(", "), description: text, enchant: true });
+            continue;
+        }
         for (const note of attack.notes || []) {
             if (!notes.some((n) => n.name == note.name && n.description == note.text)) {
                 notes.push({ name: note.name, description: note.text || "", enchant: true });

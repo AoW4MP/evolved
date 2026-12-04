@@ -362,6 +362,23 @@
       "name": "Raiders of the Sea",
       "text": "Unit has:<bulletlist><bullet>Increase resources gained from [hyperlink,GLOBAL.PillagingConcept]Pillaging[/hyperlink] a [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink] by 100%. Does not stack.</bullet><bullet>Gain [hyperlink,GLOBAL.PROPERTIES.SAILOR]Sailor[/hyperlink].</bullet></bulletlist>"
      }
+    ],
+    "attacks": [
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": []
+      },
+      "terrain": [
+       "Water"
+      ],
+      "multiplier": 1.1
+     }
     ]
    }
   ],
@@ -1646,6 +1663,260 @@
      {
       "name": "Resonant Weapons",
       "text": "This unit's attacks:<bulletlist><bullet>Apply extra damage and [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] based on the terrain.</bullet></bulletlist>Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks."
+     }
+    ],
+    "attacks": [
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [
+        "Single Shot"
+       ],
+       "all": []
+      },
+      "terrain": [
+       "Dungeon",
+       "Sunless",
+       "Underground"
+      ],
+      "damage": "2<damagephysical></damagephysical> ",
+      "notes": [
+       {
+        "name": "Bleeding",
+        "text": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": [
+        "Single Shot"
+       ]
+      },
+      "terrain": [
+       "Dungeon",
+       "Sunless",
+       "Underground"
+      ],
+      "damage": "4<damagephysical></damagephysical> ",
+      "notes": [
+       {
+        "name": "Bleeding",
+        "text": "Inflicts [hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [
+        "Single Shot"
+       ],
+       "all": []
+      },
+      "terrain": [
+       "Sub-Tropical",
+       "Temperate",
+       "Tropical"
+      ],
+      "damage": "2<damageblight></damageblight> ",
+      "notes": [
+       {
+        "name": "Poisoned",
+        "text": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.POISONED]Poisoned[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": [
+        "Single Shot"
+       ]
+      },
+      "terrain": [
+       "Sub-Tropical",
+       "Temperate",
+       "Tropical"
+      ],
+      "damage": "4<damageblight></damageblight> ",
+      "notes": [
+       {
+        "name": "Poisoned",
+        "text": "Inflicts [hyperlink,GLOBAL.PROPERTIES.POISONED]Poisoned[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [
+        "Single Shot"
+       ],
+       "all": []
+      },
+      "terrain": [
+       "Desert",
+       "Desolate",
+       "Desolate Underground",
+       "Lava"
+      ],
+      "damage": "2<damagefire></damagefire> ",
+      "notes": [
+       {
+        "name": "Burning",
+        "text": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.BURNING]Burning[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": [
+        "Single Shot"
+       ]
+      },
+      "terrain": [
+       "Desert",
+       "Desolate",
+       "Desolate Underground",
+       "Lava"
+      ],
+      "damage": "4<damagefire></damagefire> ",
+      "notes": [
+       {
+        "name": "Burning",
+        "text": "Inflicts [hyperlink,GLOBAL.PROPERTIES.BURNING]Burning[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [
+        "Single Shot"
+       ],
+       "all": []
+      },
+      "terrain": [
+       "Gloom",
+       "Ocean",
+       "Water"
+      ],
+      "damage": "2<damagelightning></damagelightning> ",
+      "notes": [
+       {
+        "name": "Electrified",
+        "text": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Electrified[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": [
+        "Single Shot"
+       ]
+      },
+      "terrain": [
+       "Gloom",
+       "Ocean",
+       "Water"
+      ],
+      "damage": "4<damagelightning></damagelightning> ",
+      "notes": [
+       {
+        "name": "Electrified",
+        "text": "Inflicts [hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Electrified[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [
+        "Single Shot"
+       ],
+       "all": []
+      },
+      "terrain": [
+       "Arctic",
+       "Arctic Underground",
+       "Highlands"
+      ],
+      "damage": "2<damagefrost></damagefrost> ",
+      "notes": [
+       {
+        "name": "Chilled",
+        "text": "Base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
+     },
+     {
+      "filter": {
+       "any": [
+        "Magic Weapon",
+        "Melee Weapon",
+        "Missile Weapon"
+       ],
+       "none": [],
+       "all": [
+        "Single Shot"
+       ]
+      },
+      "terrain": [
+       "Arctic",
+       "Arctic Underground",
+       "Highlands"
+      ],
+      "damage": "4<damagefrost></damagefrost> ",
+      "notes": [
+       {
+        "name": "Chilled",
+        "text": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+       }
+      ]
      }
     ]
    }

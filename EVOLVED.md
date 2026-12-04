@@ -82,6 +82,10 @@ game's world-map HUD (its sheet is `Icons/Interface/TopBar.png`), in three bands
   to 93px and centred in 128px, as the originals' art fills 72-100% of theirs. Solid ones (a tome's disc: over 72% of
   their box opaque) are 85px, 22px on screen, as they look bigger than a glyph; those with a ring like the buttons'
   (`CultureUnitsIcon`, `TomeUnitsIcon`, `WildlifeUnitsIcon`, `ItemForge`) 104px. A new menu icon needs such a copy.
+  The home page's cards show the same pictures, all 32px (2026-12-04): the affinity discs, the DLC logos, Siege
+  Projects' and Province Impr.'s were 23-24px by a rule from before these copies (when they filled their squares),
+  so the discs, already made smaller here, stood smallest of all. The cultures' medallions (and Tome Form's) are 38px
+  there, as their dark rims fade into the card and their figures are dark: at 32px they stood smaller than the rest.
   `ItemForge.png` is the HUD's own button, `TopBar_ItemForge_DEFAULT`. The rest of the Heroes menu is the game's own
   art for each kind of page, not one item's or skill's icon (were the TML item chest, Ascended Artificer, Challenger,
   Eldritch Governor and Piercing Shot):
@@ -204,6 +208,8 @@ An ability's icon tag is its name in lower case, spaces as underscores (`buildAb
 `<hyper-awareness>`, which `icons.css` styled as `hyperawareness`, with a file that wasn't there; since 2026-12-04 it has
 its status badge (`UnitIcons/0000049700002A38.png`, as Distracted's, which it counters), not the passive's bare eye.
 Its `watchful` rule went: no ability is named Watchful (a form trait is), so nothing made that tag.
+An ability's or status's tooltip has its icon centred on its name, a space after it, as a concept's
+(`createStatusEffectTooltip`, 2026-12-04): on the name's baseline it stood high.
 A concept tooltip with an `image` (a property, structure, special operation... the link names) shows that icon by its
 title. A link to a Province Improvement or City Structure (`GLOBAL.STRUCTURE_UPGRADES.…`) opens the structure's own card
 (`StructureTooltip`); in a tooltip the card's build cost sits below its description.

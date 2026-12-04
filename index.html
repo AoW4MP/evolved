@@ -167,38 +167,32 @@
                 font-size: 16px;
             }
 
-            /* most icons have transparent padding; the affinity icons, DLC logos and a few others fill theirs */
+            /* every menu picture has about the same empty edges (its art 66-80% of its square): one size for all. The
+               affinity icons, DLC logos, Siege Projects' and Province Impr.'s were 23-24px, as if they filled theirs,
+               and stood smallest */
             .list img {
                 width: 32px;
                 margin-right: 4px;
                 vertical-align: middle;
             }
 
-            .list img[src$="/astral.png"],
-            .list img[src$="/nature.png"],
-            .list img[src$="/shadow.png"],
-            .list img[src$="/order.png"],
-            .list img[src$="/chaos.png"],
-            .list img[src$="/materium.png"],
-            .list img[src$="/dual.png"],
-            .list img[src$="/DragonDawn.png"],
-            .list img[src$="/empireAshes.png"],
-            .list img[src$="/PrimalFury.png"],
-            .list img[src$="/EldritchRealms.png"],
-            .list img[src$="/waysofwar.png"],
-            .list img[src$="/GKLogo.png"],
-            .list img[src$="/ArchonProphecy.png"],
-            .list img[src$="/ThronesOfBlood.png"],
-            .list img[src$="/RiseFromRuin.png"],
-            .list img[src$="/siegehealth.png"] {
-                width: 24px;
-                margin: 4px 8px 4px 4px; /* keeps the 32px footprint so rows stay evenly spaced */
-            }
-
-            /* taller than wide */
-            .list img[src$="/mine.png"] {
-                width: 23px;
-                margin: 4px 8px 5px 5px;
+            /* a culture's medallion (and Tome Form's, a race's): its dark rim fades into the card and its figure is dark and detailed, so at the
+               others' size it stood smaller. 38px, its rows as tall as the others' */
+            .list img[src$="/feudal.png"],
+            .list img[src$="/high.png"],
+            .list img[src$="/barbarian.png"],
+            .list img[src$="/industrious.png"],
+            .list img[src$="/dark.png"],
+            .list img[src$="/mystic.png"],
+            .list img[src$="/reaver.png"],
+            .list img[src$="/primal.png"],
+            .list img[src$="/oathsworn.png"],
+            .list img[src$="/architect.png"],
+            .list img[src$="/nomad.png"],
+            .list img[src$="/mercantile.png"],
+            .list img[src$="/elfkin.png"] {
+                width: 38px;
+                margin: -3px 1px -3px -3px;
             }
 
             .card {

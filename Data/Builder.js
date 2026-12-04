@@ -565,7 +565,9 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
         img.setAttribute("src", "/evolved/Icons/UnitIcons/" + effectData.icon + ".png");
         img.setAttribute("width", "30");
         img.setAttribute("height", "30");
-        image = img.outerHTML;
+        // centred on its name, a space before it, as a concept tooltip's: on its baseline it stood high (Hyper-Awareness)
+        img.setAttribute("style", "vertical-align:middle");
+        image = img.outerHTML + " ";
     }
 
     tag.replaceAll("<br><br>", "<br>");

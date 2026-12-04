@@ -248,6 +248,12 @@ const UNIT_ROLE_NAMES = [
     "Civilian",
     "Settler Unit"
 ];
+// a class's bronze icon, as the Units menu shows it (Icons/Interface/DropdownIcons); Settler's and Civilian's, which the
+// menu hasn't, are the game's white ones in that bronze
+function RoleIcon(name) {
+    const file = name.replaceAll(" ", "_").toLowerCase().replace("magic_fighter_unit", "magic_fighter");
+    return "/evolved/Icons/Interface/DropdownIcons/" + file + ".png";
+}
 // what a unit moves as, most telling first: a flyer also has Land Movement
 const UNIT_MOVEMENT_NAMES = ["Flying", "Floating", "Amphibious", "Water Movement", "Land Movement"];
 
@@ -300,7 +306,7 @@ function UnitTooltip(resid) {
     tip.innerHTML =
         `<div class="unit-tip"><div class="unit-tip-row"><span class="unit-tip-name">${loc.name.toUpperCase()}</span><span>${unit.hp}<hp></hp></span></div>` +
         (role
-            ? `<div><img src="/evolved/Icons/Text/${role.name.replaceAll(" ", "_").toLowerCase()}.png" height="20" alt="" style="vertical-align:middle" /> ${AddTagIconsForStatusEffects(`<hyperlink>${role.name}</hyperlink>`)}</div>`
+            ? `<div><img src="${RoleIcon(role.name)}" height="20" alt="" style="vertical-align:middle" /> ${AddTagIconsForStatusEffects(`<hyperlink>${role.name}</hyperlink>`)}</div>`
             : "") +
         (about ? `<div>${AddTagIconsForStatusEffects(about)}</div>` : "") +
         `<div class="unit-tip-stats"><span>Tier ${romanize(unit.tier || 1)}</span><span>${unit.armor}<defense></defense></span><span>${unit.resistance}<resistance></resistance></span></div>` +
@@ -1342,8 +1348,7 @@ function addUnitTypeIcon(a, holder, origin) {
             const unitRole = origin.querySelector("img#unit_role"); // no need for [0]
             const unitType = iconsrc;
 
-            const clearname = unitAbilityEN.name.replaceAll(" ", "_").toLowerCase();
-            unitRole.setAttribute("src", `/evolved/Icons/Text/${clearname}.png`);
+            unitRole.setAttribute("src", RoleIcon(unitAbilityEN.name));
         }
     }
     addTooltipListeners(btn, spa);

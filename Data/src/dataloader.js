@@ -174,15 +174,8 @@ const dlcMap = {
 };
 
 async function GetAllData(selectedLang) {
-    let basePathEN = `/evolved/Data/EN/`;
-
-    if (selectedLang == "BETA") {
-        basePathEN = `/evolved/Data/BETA/`;
-    }
-
+    const basePathEN = `/evolved/Data/EN/`;
     const basePathGen = `/evolved/Data/GEN/`;
-    // }
-    //  const basePathEN = `/evolved/Data/EN/`;
     const basePathLocal = `/evolved/Data/${selectedLang}/`;
 
     const fileNamesGeneric = [
@@ -535,11 +528,8 @@ async function CheckData() {
             });
             storedSettings = getUserSettings();
         }
-        //checkboxTooltip = document.getElementById("tooltipCheckbox");
         checkboxTooltip.checked = storedSettings.tooltipselectable;
 
-        //checkboxNumbers = document.getElementById("numbersCheckbox");
-        //checkboxNumbers = document.getElementById("numbersCheckbox");
         checkboxNumbers.checked = storedSettings.isolateNumber;
 
         let hoverDiv = document.getElementById("hoverDiv");
@@ -602,5 +592,3 @@ function buildLookupMap(array, key) {
     }
     return lookupMaps.get(mapKey);
 }
-
-

@@ -35,12 +35,6 @@ var signature2 = "";
 var signature3 = "";
 var signature4 = "";
 
-var listOfWarriorWeaponTypes = ["Great Weapon", "One Handed Weapon", "Shield", "Fist Weapon", "Polearm Weapon"];
-var listOfDefenderWeaponTypes = ["One Handed Weapon", "Shield", "Fist Weapon", "Polearm Weapon"];
-var listOfMageWeaponTypes = ["Magic Orb Weapon", "Magic Staff Weapon", "Eldritch Relic Weapon"];
-var listOfRitualistWeaponTypes = ["Magic Orb Weapon", "Magic Staff Weapon", "Eldritch Relic Weapon"];
-var listOfRangerWeaponTypes = ["Ranged Weapon", "Skirmisher Weapon"];
-
 var astralDragon = 4995046967543;
 var chaosDragon = 4995046967544;
 var materiumDragon = 4995046967545;
@@ -49,15 +43,7 @@ var orderDragon = 4995046967547;
 var shadowDragon = 4995046967548;
 
 // Function to convert a number to hexadecimal
-function decimalToHex(decimal) {
-    return decimal.toString(16);
-}
-
 // Function to convert a hexadecimal string to a number
-function hexToDecimal(hex) {
-    return parseInt(hex, 16);
-}
-
 function TestLoad(code) {
     LookupCode(code);
 }
@@ -88,7 +74,6 @@ function GetQuickLinkHero() {
     const chosenSkills = [...new Set(currentSelectedSkillsArray.map(String))].map(Number);
     for (let index = 0; index < chosenSkills.length; index++) {
         var number = decimalToHex(LookUpHeroTableData(chosenSkills[index]));
-        //console.log(number);
         if (index == 0) {
             code += number;
         } else {
@@ -106,7 +91,6 @@ function GetQuickLinkHero() {
     //4 sigskills
     for (let index = 0; index < currentsignatureSelectionsArray.length; index++) {
         let number = decimalToHex(LookUpHeroTableData(currentsignatureSelectionsArray[index]));
-        // console.log(currentsignatureSelectionsArray);
         if (index == 0) {
             code += number;
         } else {
@@ -120,19 +104,12 @@ function GetQuickLinkHero() {
     Bname = Bname.replaceAll(" ", "%20");
     code += Bname + ",";
 
-    // console.log("hex code: " + code);
-
     var linkField = document.getElementById("shareLink");
 
     var currenturl = window.location.href.split("?")[0];
 
-    // window.history.replaceState({}, 'foo', currenturl + "?u=" + code);
     code = code.replaceAll(" ", "%20");
     linkField.value = currenturl + "?u=" + code;
-    // var splitCodes = code.split(":");
-    // for (let index = 0; index < splitCodes.length; index++) {
-    //     console.log("number code: " + hexToDecimal(splitCodes[index]));
-    // }
 
     LookupCode(code);
 }
@@ -207,7 +184,6 @@ function LookupCode(code) {
     currentSkillPoints = HERO_SKILL_POINTS;
     code = code.replaceAll("%20", " ");
     var splitcode = code.split(",");
-    // console.log("Splitcode" + splitcode);
 
     // 0 = currentOrigin
     var origin = splitcode[0];
@@ -265,7 +241,6 @@ function LookupCode(code) {
             let number = skilllist[index];
 
             var numbernew = jsonBuilderHeroLookUp[hexToDecimal(number)].resid;
-            // console.log(numbernew);
             newArray.push(numbernew);
         }
     }
@@ -276,7 +251,6 @@ function LookupCode(code) {
     var sigs = splitcode[3];
     // 4 sigs or less
     var signatures = sigs.split(":");
-    //  console.log(signatures);
 
     {
         for (let index = 0; index < signatures.length; index++) {
@@ -300,7 +274,6 @@ function LookupCode(code) {
     var sigchoises = splitcode[4];
     var skilllistSig = sigchoises.split(":");
     var siggyarray = [];
-    //  console.log(skilllistSig);
     if (skilllistSig[0] != "") {
         for (let index = 0; index < skilllistSig.length; index++) {
             let number = skilllistSig[index];
@@ -330,7 +303,6 @@ function LookupCode(code) {
         let findSkill = ReturnHeroSkillItself(null, newArray[i]);
 
         toggleNodeSelection(findSkill, nodeWithId, false);
-        // console.log(newArray[0]);
     }
 
     currentSelectedSkillsArray = newArray;
@@ -350,128 +322,11 @@ function UpdatePage() {
     SetUpTreeNodes(rulerClass, null, 0, "white", holder2, treespace2);
     SetUpSignatures(0);
     UpdateSkillPoints();
-    // console.log(currentSelectedSkillsArray);
 
     resizeParentToFitChildren(holder);
     resizeParentToFitChildren(holder2);
-    // add a summary
-    // CreateSummary();
 }
 
-function CreateSummary() {
-    var summaryHolder = document.getElementById("summaryHolder");
-    summaryHolder.innerHTML = "";
-
-    var activeAbilitiesList = [];
-    var passiveAbilitiesList = [];
-    var baseStatsList = [];
-    // selected skills
-    for (let i = 0; i < currentSelectedSkillsArray.length; i++) {
-        let listEntry = document.createElement("DIV");
-        let thisSkill = ReturnHeroSkillItself(null, currentSelectedSkillsArray[i]);
-
-        if ("abilities" in thisSkill) {
-            let ability = ReturnSkillItself(thisSkill.abilities[0].slug);
-
-            if ("range" in ability) {
-                // active ability
-                // img.setAttribute("height", "65px");
-                activeAbilitiesList.push(thisSkill);
-            } else {
-                // passive
-                passiveAbilitiesList.push(thisSkill);
-                // img.setAttribute("height", "50px");
-            }
-        } else {
-            baseStatsList.push(thisSkill);
-        }
-        listEntry.innerHTML = thisSkill.name + "\n" + thisSkill.description;
-
-        // find passives
-
-        //Holder.appendChild(listEntry);
-    }
-
-    // signatures
-    for (let i = 0; i < currentsignatureSelectionsArray.length; i++) {
-        let listEntry = document.createElement("DIV");
-        listEntry.innerHTML = ReturnHeroSkillItself(null, currentsignatureSelectionsArray[i]).name;
-        //summaryHolder.appendChild(listEntry);
-    }
-    //  summaryHolder.innerHTML += "Actives: \n";
-    SetSummaryAbilities(activeAbilitiesList, summaryHolder);
-    //summaryHolder.innerHTML += "Passives: \n";
-    SetSummaryAbilities(passiveAbilitiesList, summaryHolder);
-    // summaryHolder.innerHTML += "Base Stats: \n";
-    SetSummaryBaseStats(baseStatsList, summaryHolder);
-    // console.log(activeAbilitiesList);
-}
-
-function SetSummaryAbilities(list, holder) {
-    for (let i = 0; i < list.length; i++) {
-        // let span = document.createElement("div");
-
-        addAbilityslot(list[i].abilities[0].slug, holder, []);
-        // console.log(GetSkillData(list[i]));
-        //span.innerHTML += GetSkillData(list[i]).innerHTML;
-        //holder.appendChild(span);
-    }
-}
-
-function SetSummaryBaseStats(list, holder) {
-    var baseStats = document.createElement("DIV");
-    for (let i = 0; i < list.length; i++) {
-        baseStats.innerHTML += list[i].description + "<br>";
-    }
-    // console.log(baseStats.innerHTML);
-    baseStats.innerHTML = cleanUpMergeStatsText(baseStats.innerHTML);
-    holder.appendChild(baseStats);
-}
-
-function cleanUpMergeStatsText(text) {
-    // A function to extract the numeric value and base text (removing unnecessary tags)
-    function extractNumberAndText(line) {
-        // Match the number and the rest of the text, ignoring tags
-        const regex = /([+-]?\d+(?:\.\d+)?)(.*?)(<\/.*?>|\n|$)/;
-        const match = line.trim().match(regex);
-
-        if (match) {
-            // Extract number and remove any unnecessary inner HTML tags for comparison
-            const cleanText = match[2].replace(/<\/?[^>]+(>|$)/g, "").trim();
-            return { number: parseFloat(match[1]), text: cleanText, originalLine: line };
-        }
-        return { number: 0, text: line.trim(), originalLine: line };
-    }
-
-    // Process the lines
-    let lines = text.split("<br>");
-    const statsMap = new Map();
-
-    for (let line of lines) {
-        const { number, text, originalLine } = extractNumberAndText(line);
-
-        if (statsMap.has(text)) {
-            // If the text exists, add the numbers
-            statsMap.set(text, { number: statsMap.get(text).number + number, originalLine });
-        } else {
-            // Otherwise, store the line
-            statsMap.set(text, { number, originalLine });
-        }
-    }
-
-    // Now rebuild the text with summed numbers and preserved structure
-    let mergedText = "";
-    statsMap.forEach(({ number, originalLine }, key) => {
-        if (number !== 0) {
-            // Replace the original number in the text with the summed number
-            const updatedLine = originalLine.replace(/([+-]?\d+(?:\.\d+)?)/, number);
-            mergedText += updatedLine + "<br>";
-        } else {
-            mergedText += originalLine + "<br>";
-        }
-    });
-    return mergedText;
-}
 function SetUpSignatures(row) {
     // clear existing
 
@@ -502,7 +357,6 @@ function SetBaseSignatureChoices(leftPos, topPost, row, sig, slot) {
     treespace.innerHTML = "";
 
     let skill = ReturnHeroSkillItself(null, sig);
-    // console.log("skill " + skill);
     let newNode = document.createElement("DIV");
 
     // Convert the x and y coordinates to pixel positions
@@ -518,10 +372,6 @@ function SetBaseSignatureChoices(leftPos, topPost, row, sig, slot) {
     newNode.setAttribute("id", "Test");
 
     newNode.addEventListener("click", (event) => ChooseSignatures(slot, newNode, event));
-    // add function to choose signature
-    //newNode.addEventListener("click", function () {
-    //  ChooseSignatures(slot, newNode);
-    //});
     // first slot doesnt get a line
 
     // Set the button functionality
@@ -597,13 +447,11 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
         spa.innerHTML += description + "<br>";
     }
 
-    // newNode.appendChild(spa);
     addTooltipListeners(img, spa);
 }
 
 function ChooseSignatures(slot, nodeElement, evt) {
     var listOfSkills = GetAllAvailableSignatureSkills(slot);
-    //console.log("skills " + listOfSkills);
     BuildChoicesPanel(listOfSkills, nodeElement, slot, evt);
 }
 
@@ -854,7 +702,6 @@ function GetAllAvailableSignatureSkills(slot) {
                         } else if (slot == 4) {
                             if ("required_skills" in jsonHeroSkills[s]) {
                                 for (let j = 0; j < jsonHeroSkills[s].required_skills.length; j++) {
-                                    //     console.log(type);
                                     if (
                                         jsonHeroSkills[s].required_skills[j].resid == signature3 &&
                                         jsonHeroSkills[s].type == "signature"
@@ -896,7 +743,6 @@ function lookupDragonAffinity(type) {
 }
 
 function BuildChoicesPanel(choiceslist, originButton, slot, evt) {
-   // const selectionsHolder = document.getElementById("selectionsHolder");
    document.getElementById("selectionsHolder").classList.add("open");
       document.body.style.overflow = 'hidden'; // stop background scroll while menu is open
     document.getElementById("selections").textContent = "Select Signature Skill";
@@ -927,7 +773,6 @@ function BuildChoicesPanel(choiceslist, originButton, slot, evt) {
         panel.appendChild(choiceNode);
     });
 
-   
 }
 
 // a slot's signature skill picked (or none: removed). The skills chosen behind the one it replaces go with it, and their
@@ -953,9 +798,6 @@ function closePanel() {
       document.body.style.overflow = ''; 
     var selectionsHolder = document.getElementById("selectionsHolder");
     selectionsHolder.classList.remove("open");
-    //  var originWrapper = document.getElementById("originWrapperOptions");
-    //originWrapper.innerHTML = "";
-    // originWrapper.setAttribute("style", "display:none");
     var selectionsText = document.getElementById("selections");
     selectionsText.textContent = "";
 }
@@ -977,7 +819,6 @@ function setSignatureSelection(chosenSkill, origin, slot, holder, treespace) {
         signature3 = chosenSkill.resid;
     } else if (slot == 4) {
         signature4 = chosenSkill.resid;
-        //  console.log("signature4 " + signature4 + " " + chosenSkill.resid + " " + slot);
     }
     // rebuild the 2 choices in there
     var skills = GetSignatureSkillUnlocks(chosenSkill);
@@ -1006,37 +847,6 @@ function setSignatureSelection(chosenSkill, origin, slot, holder, treespace) {
 function GetSignatureSkillUnlocks(currentSig) {
     var unlockedSigs = [];
     for (let i = 0; i < jsonHeroSkills.length; i++) {
-      /*  // hardcode some of these because theyre not hooked up properly
-        // mind devourer - ancient one not exported
-        // ev ancient one not exported
-        // mind devourer || roseblood noble || bloodsomething
-        if (
-            currentSig.resid == 5046586575333 ||
-            currentSig.resid == 5046586586510 ||
-            currentSig.resid == 5046586586483
-        ) {
-            // ancient one : +30% damage +20 hp, same as ancient of earth but different name
-
-            if (jsonHeroSkills[i].resid == 4514010632504) {
-                // modify ancient of earth
-                let skill = jsonHeroSkills[i];
-                console.log(skill);
-                 const dropdownOrigin = document.getElementById("actionDropdownOrigin");
-                // change name to Ancient One
-                if (dropdownOrigin.value == "Eldritch" || dropdownOrigin.value == "Vampire") {
-                    // console.log("here");
-                    skill.name = "Ancient One";
-                }
-
-                unlockedSigs.push(skill);
-            }
-        }
-        // grand brawn rune - ancient of earth
-        if (currentSig.resid == 5046586579058) {
-            if (jsonHeroSkills[i].resid == 4514010632504) {
-                unlockedSigs.push(jsonHeroSkills[i]);
-            }
-        } */
         if ("required_skills" in jsonHeroSkills[i]) {
             for (let j = 0; j < jsonHeroSkills[i].required_skills.length; j++) {
                 if (
@@ -1153,7 +963,6 @@ function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
 }
 
 function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, rulerSubType) {
-    // var currentSkillLoc = json;
     var nodeHeight = 50;
 
     var left = 1;
@@ -1178,14 +987,12 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
 
     if ("abilities" in currentSkill) {
         let skill = ReturnSkillItself(currentSkill.abilities[0].slug, rulerSubType);
-        // console.log(skill.damage);
 
         if ("range" in skill) {
             form = "diamond";
 
             overwriteIcon = skill.icon;
             abilityIconType = "";
-            //  abilityIconType = GetAbilityBackground(skill.damage);
         } else {
             form = "square";
         }
@@ -1354,11 +1161,8 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
     //
     //
 
-    //console.log("toggling" + nodeData.id);
-
     // Check if the node is already active
     const isActive = nodeElement.classList.contains("activated");
-    // console.log(nodeData);
     // If the node is not active, activate it
     if (!isActive) {
         // Check if its blue or if its got no skills required and theres enough points left
@@ -1373,7 +1177,6 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
                 for (let i = 0; i < nodeData.excluded_skills.length; i++) {
                     const requiredNodeElement = document.getElementById(nodeData.excluded_skills[i].resid);
                     if (requiredNodeElement.classList.contains("activated")) {
-                        // console.log("excluded");
                         return;
                     }
                 }
@@ -1442,7 +1245,6 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
 
                     if (relatedNode) {
                         if (relatedNode.classList.contains("activated")) {
-                            // console.log("found existing activated node " + otherNode.id);
                             allowedToDisable = false;
                             return;
                         }
@@ -1458,7 +1260,6 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
             deactivateNode(nodeElement, nodeData, isSig);
         }
     }
-    // CreateSummary();
 }
 
 // the signature skills picked, their slots' in order
@@ -1480,8 +1281,6 @@ function UpdateSkillPoints() {
     var skillPointDiv = document.getElementById("currentSkillPoints");
     skillPointDiv.innerHTML = currentSkillPoints.toString();
 
-    // var selectedSkillsDiv = document.getElementById("selectedSkills");
-    //selectedSkillsDiv.innerHTML = currentSelectedSkillsArray.toString();
 }
 
 function activateNode(newNode3, nodeData, isSig) {
@@ -1497,7 +1296,6 @@ function activateNode(newNode3, nodeData, isSig) {
             line.style.backgroundColor = "white"; // Revert line color
         } else if (line.dataset.target === nodeData.resid.toString()) {
             let targetS = document.getElementById(line.dataset.source);
-            //console.log(line.dataset.target);
             if (targetS != undefined) {
                 if (targetS.classList.contains("activated")) {
                     line.style.backgroundColor = "green"; // Revert line color
@@ -1508,14 +1306,12 @@ function activateNode(newNode3, nodeData, isSig) {
     let idNumber = nodeData.resid;
     currentSkillPoints--;
     if (isSig == true) {
-        // console.log("here sig");
         currentsignatureSelectionsArray.push(idNumber);
     } else {
         currentSelectedSkillsArray.push(idNumber);
     }
 
     UpdateSkillPoints();
-    //  console.log("Activated this: " + newNode3.id);
 
     // block the excluded skill visually
     if ("excluded_skills" in nodeData) {
@@ -1621,12 +1417,10 @@ function ReturnSkillItself(lookup, subTypeOverride) {
             };
             const eldritchAncientOne = ["0000041b0000113a"];
             const dropdownOrigin = document.getElementById("actionDropdownOrigin");
-            //console.log(dropdownOrigin.value);
             if (
                 eldritchAncientOne.includes(skill.slug) &&
                 (dropdownOrigin.value == "Eldritch" || dropdownOrigin.value == "Vampire")
             ) {
-                // console.log("here");
                 skill.name = "Ancient One";
                 skill.description =
                     skill.description.split("</bullet>")[1] + "</bullet>" + skill.description.split("</bullet>")[2];
@@ -1642,7 +1436,6 @@ function ReturnSkillItself(lookup, subTypeOverride) {
 
             if (subTypeOverride !== undefined) {
                 // Shallow clone of skill — safe for top-level edits
-                //let skill = { ...originalSkill };
 
                 // A Dragon Lord's breath (Lesser, Cone, Line, Comet) by its dragon type: the dump has the Materium one alone
                 // (Physical, Bleeding). The game's plugins for each type ("Cone Breath - Order Plugin"...: aow4_diff_tools,
@@ -1678,16 +1471,6 @@ function ReturnSkillItself(lookup, subTypeOverride) {
     }
 }
 
-function TestSignatureUnlocksRandom(id) {
-    var list = [];
-    for (let j = 0; j < jsonHeroSkills.length; j++) {
-        if (jsonHeroSkills[j].group_name == "Affinity Hero Skill Group") {
-            list.push(jsonHeroSkills[j]);
-        }
-    }
-    return list[id];
-}
-
 function ReturnHeroSkillItself(lookup, resid) {
     for (let j = 0; j < jsonHeroSkills.length; j++) {
         if (lookup != null) {
@@ -1714,7 +1497,6 @@ function GetSkillData(a, subtype) {
             let thisSkill = ReturnSkillItself(lookup, subtype);
             let abilityName = thisSkill.name;
 
-            //   description = jsonUnit[j].description;
             spa += GetAbilityInfo(thisSkill).innerHTML + "<br>";
         }
     }

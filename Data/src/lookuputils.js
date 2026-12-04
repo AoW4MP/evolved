@@ -1,5 +1,4 @@
 
-
 function findBy(array, key, value, options) {
     // fast path: try the lookup map first
     if (!options?.all) {
@@ -13,27 +12,6 @@ function findBy(array, key, value, options) {
         return array.filter(entry => entry[key] === value);
     }
     return array.find(entry => entry[key] === value);
-}
-
-function findByFuzzy(array, key, value, { all = false } = {}) {
-  return all
-    ? array.filter(item => item[key].includes(value))  // all matches
-    : array.find(item => item[key].includes(value));   // first match
-}
-
-function maybeHighlight(text) {
-  return getUserSettings().isolateNumber ? highlightNumbersInDiv(text) : text;
-}
-
-function tagReplace(text, keyword, tagHTML) {
-  const pattern = new RegExp(`\\b${keyword}\\b`, "g");
-  return text.replace(pattern, tagHTML);
-}
-
-function Unblur(element, clickerelement, event){
-    
-    element.classList.remove("blurred");
-    clickerelement.setAttribute("style", "display:none");
 }
 
 /**
@@ -81,7 +59,6 @@ function sortDivs(sortType, savedOrder) {
     }
 
     // 3 - Choose the wanted order
-    //  ascendingOrder = !ascendingOrder;
     const isNumeric = true;
 
     // 4 - Select all elements
@@ -124,7 +101,6 @@ function sortDivs(sortType, savedOrder) {
                 textOfFirstElement = deromanize(fields[1]);
                 let fields2 = textOfSecondElement.split("Tier ");
                 textOfSecondElement = deromanize(fields2[1]);
-                //console.log("first: " + fields2[1]);
             }
 
             return collator.compare(textOfFirstElement, textOfSecondElement);
@@ -167,7 +143,6 @@ async function SetCollapsibleStuff() {
     }
 }
 
-
 function expandTags(input) {
     // Regular expression to match patterns like "2<empirearcana></empirearcana>"
     const tagPattern = /(\d+)(<.*?>.*?<\/.*?>)/g;
@@ -180,7 +155,6 @@ function expandTags(input) {
 
     return expanded;
 }
-
 
 function HideAll(cardClassName) {
     let divs = document.getElementsByClassName(cardClassName);
@@ -221,7 +195,6 @@ function transformString(inputString) {
 
 function ShowAllDivsWithFilters(cardClassName, displaystyle = "table") {
     let listOfDivs = HideAll(cardClassName);
-    //   var list = new Array();
     let filter = document.getElementById("filterInput");
 
     let filterText = filter.value.toUpperCase();
@@ -239,7 +212,6 @@ async function SetLevelUpStuff() {
 
     for (let i = 0; i < coll.length; i++) {
         coll[i].addEventListener("click", function () {
-            //this.classList.toggle("active");
 
             let content = this.nextElementSibling;
             if (content.style.display === "block") {
@@ -282,8 +254,6 @@ async function SetLevelUpStuff() {
 function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-
-
 
 function romanize(num) {
     if (isNaN(num)) return NaN;
@@ -356,22 +326,6 @@ function deromanize(str) {
 
     return num;
 }
-
-function doubleNumbers(inputString) {
-    // Regular expression to match numbers
-    let regex = /\b\d+\b/g;
-
-    // Replace each matched number with its double
-    let result = inputString.replace(regex, function (match) {
-        // Convert the matched number to an integer and double it
-        let doubledNumber = parseInt(match) * 2;
-        // Return the doubled number as a string
-        return doubledNumber.toString();
-    });
-
-    return result;
-}
-
 
 // A unit set by its units' names, as all_spawnsets.json gives them (aow4_diff_tools/spawnsets.py): "Ice Spider
 // Matriarch", not ICE_SPIDER_MATRIARCH; a set the file names no units for keeps its own name, spaced
@@ -473,12 +427,3 @@ function OfferedChances(weights, n) {
                     presetPoint.append(div);
                 });
             }
-
-
-function addSpoiler(text) {
-    const span = document.createElement("span");
-    span.className = "spoiler";
-    span.innerHTML = text;
-    span.addEventListener("click", () => span.classList.toggle("revealed"));
-    return span;
-}

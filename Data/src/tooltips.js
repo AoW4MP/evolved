@@ -1,5 +1,4 @@
 
-
 // ---- stacked tooltips (Selectable Tooltips on) --------------------------------------------------------------------
 // As in the game: a link inside a tooltip opens a new tooltip on top, the one under it stays, and so on. A tooltip
 // closes once the mouse is on neither it, a tooltip above it, nor the link that opened it.
@@ -84,7 +83,6 @@ function addTooltipListeners(tooltip, span, secondary) {
             if (event.cancelBubble) return; // opened on top instead
             if (tooltip != hoverDiv2) hoverDiv2.origin = tooltip;
             TurnOnTooltip(span, secondary);
-            //  FillToolTip(span, secondary);
 
             hoverDiv2.style.visibility = "hidden"; // make it invisible
             hoverDiv2.inert = true;
@@ -92,7 +90,6 @@ function addTooltipListeners(tooltip, span, secondary) {
             hoverDiv2.inert = false;
             if (tooltip != hoverDiv2) {
                  try { updateHoverDivPosition(event, secondary); } catch(e) {}
-                //updateHoverDivPosition(event, secondary);
             }
             hoverDiv2.close(); // close and reset visiblity
             hoverDiv2.style.visibility = "";
@@ -102,24 +99,19 @@ function addTooltipListeners(tooltip, span, secondary) {
         });
 
         tooltip.addEventListener("mouseleave", function () {
-            // if (altHeld == false) {
-            // Only hide if ALT is NOT active
             TurnOffTooltip(secondary, tooltip);
-            //}
         });
     } else {
         tooltip.addEventListener("mouseenter", function (event) {
             if (event.cancelBubble) return; // opened on top instead
             if (tooltip != hoverDiv) hoverDiv.origin = tooltip;
             TurnOnTooltip(span, secondary);
-            // hoverDiv.show();
             hoverDiv.style.visibility = "hidden";
             hoverDiv.inert = true;
             hoverDiv.show();
             hoverDiv.inert = false;
             if (tooltip != hoverDiv) {
                     try { updateHoverDivPosition(event, secondary); } catch(e) {}
-              //  updateHoverDivPosition(event, secondary);
             }
             hoverDiv.close();
             hoverDiv.style.visibility = "";
@@ -129,9 +121,7 @@ function addTooltipListeners(tooltip, span, secondary) {
         });
 
         tooltip.addEventListener("mouseleave", function () {
-            //  if (altHeld == false) {
             TurnOffTooltip(secondary);
-            //  }
         });
     }
 }
@@ -159,7 +149,6 @@ function TurnOnTooltip(spa, secondary) {
     }
 }
 
-
 function TurnOffTooltip(secondary, origin) {
     let hoverDiv2 = document.getElementById("hoverDiv2");
     let hoverDiv = document.getElementById("hoverDiv");
@@ -180,53 +169,7 @@ function TurnOffTooltip(secondary, origin) {
         if (hoverDiv.open) hoverDiv.close();
     }
 }
-/*function TurnOffTooltip(secondary, origin) {
-    hoverDiv2 = document.getElementById("hoverDiv2");
-    hoverDiv = document.getElementById("hoverDiv");
-    
-    // console.log("dialog 2 is open? " + hoverDiv2.open);
-    if (secondary != undefined) {
-        if (checkboxTooltip.checked) {
-            if (origin == hoverDiv2) {
-                 hoverDiv2.innerHTML = "";
-                hoverDiv2.close();
-            }
-        } else {
-              hoverDiv2.innerHTML = "";
-            hoverDiv2.close();
-        }
 
-        // console.log("closed dialog 2");
-    } else {
-        if (hoverDiv2.open) {
-            //   console.log("dialog is open ");
-        } else {
-              hoverDiv.innerHTML = "";
-          
-            hoverDiv.close();
-            
-            //  console.log("closed dialog 1");
-        }
-    }
-}*/
-
-function getNormalizedPosition(event) {
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
-
-    // event.clientX and event.clientY give the position of the mouse
-    const xPosition = event.clientX;
-    const yPosition = event.clientY;
-
-    // Normalize to a range of 0 to 1
-    const normalizedX = xPosition / screenWidth;
-    const normalizedY = yPosition / screenHeight;
-
-    return {
-        x: normalizedX,
-        y: normalizedY
-    };
-}
 function updateHoverDivPosition(event, secondary) {
     const settings = getUserSettings();
     const isTouch = window.matchMedia('(max-width: 800px), (hover: none)').matches;
@@ -262,7 +205,6 @@ function updateHoverDivPosition(event, secondary) {
         return;
     }
 
-
     // a tooltip to move the mouse into: below the word, so it never covers it
     if (settings.tooltipselectable && event.currentTarget && event.currentTarget.getBoundingClientRect) {
         PlaceBelow(hoverDiv, event.currentTarget);
@@ -271,18 +213,6 @@ function updateHoverDivPosition(event, secondary) {
     var offset = secondary != undefined ? -5 : 10;
     clampToViewport(hoverDiv, event.clientX + offset, event.clientY + offset);
 }
-/*
-function getNormalizedHeight(element) {
-    const elementWidth = element.getBoundingClientRect().height;
-    const viewportWidth = window.innerHeight;
-    return elementWidth / viewportWidth;
-}
-
-function getNormalizedWidth(element) {
-    const elementWidth = element.getBoundingClientRect().width;
-    const viewportWidth = window.innerWidth;
-    return elementWidth / viewportWidth;
-}*/
 
 // a tooltip just below the element it is for, starting at its left edge; above it where there is no room below. It
 // overlaps the element's edge (gap -2): a gap shows what lies beyond it, and moving the mouse to the tooltip across a

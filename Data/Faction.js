@@ -111,12 +111,9 @@ function SetRandomStart(overwriteParameter) {
         theorycraftTomesAdded = true;
     }
     if (searchKeyword != undefined && !overwriteParameter) {
-        // console.log("Found" + searchKeyword);
         RebuildFromParam(searchKeyword);
-        //  selectSkillPath();
         RecalculateStats(true);
         selectTomePath(undefined, true);
-        // SetHighLightToggle();
 
         updateSelectedOptions();
     } else {
@@ -234,14 +231,9 @@ function SetRandomStart(overwriteParameter) {
         extraMaterium = 0;
         extraNature = 0;
         extraShadow = 0;
-        //ClearSkillPath("t");
         ClearAscensionSkill();
 
-        // SetHighLightToggle();
-        //ResetHighlights();
-
         selectTomePath(undefined, false);
-        // SetHighLightToggle();
 
         updateSelectedOptions();
         RecalculateStats(false);
@@ -320,7 +312,6 @@ function selectOrigin(origin, type) {
             currentTome = origin;
             currentTomeList[0] = origin;
             // update tome path without clearing — invalid tomes will be flagged by GetInvalidTomeIndices
-            // ClearTomePath();
             selectTomePath(undefined, false);
 
             break;
@@ -346,8 +337,6 @@ function selectOrigin(origin, type) {
                         }
                     }
                 }
-                //
-                //  console.log(newBit.name);
                 currentSubType = newBit;
             }
             selectOrigin(currentSubType, "SubType");
@@ -378,13 +367,7 @@ function selectOrigin(origin, type) {
                 currentClass = newBit;
             }
             selectOrigin(currentClass, "Class");
-            // ClearSkillPath("o");
-            // if (incompatibleCheck("SubType", currentLoadout)) {
-            // add message about it being incompatible
 
-            //  var loadoutButton = document.getElementById("originButtonLoadout");
-            //  loadoutButton.innerHTML += '<span style="color:red"> Incompatible </span>';
-            // }
             break;
 
         case "FormTrait":
@@ -408,7 +391,6 @@ function selectOrigin(origin, type) {
                     }
                 }
 
-                // console.log(newBit.name);
                 currentSubCulture = newBit;
             }
 
@@ -477,8 +459,6 @@ function selectOrigin(origin, type) {
             currentClass = origin;
             // only if its the first
 
-            //  ClearSkillPath();
-            // selectSkillPath(origin);
             break;
         case "SubCulture":
             currentSubCulture = origin;
@@ -495,34 +475,13 @@ function selectOrigin(origin, type) {
             break;
     }
 
-    //  SetupButtons(type)
     // set affinity  stats
     RecalculateStats(false);
-
-    //ResetHighlights();
 
     // swap current known origin
 
     toggleOriginButtons();
     document.getElementById("shareLink").value = "";
-}
-
-// Function to handle the selection of an origin
-function SelectSymbol(origin) {
-    var symbolElement = document.getElementById("symbol");
-
-    if (origin < 10 && origin > 0) {
-        origin = "0" + origin.toString();
-    }
-    if (origin === 0) {
-        origin = 138;
-    }
-
-    symbolElement.setAttribute("src", "/evolved/Icons/Symbols/SigilIcons_" + origin + ".gif");
-
-    tintImage(symbolElement, getRandomColor(), "myCanvas2");
-
-    toggleOriginButtons();
 }
 
 function ClearAscensionSkill() {
@@ -539,66 +498,6 @@ function ClearAmbition() {
         "<img class='padded-image' src='/evolved/Icons/Interface/addsymbol.png' height='20px' />";
     currentAmbition = "";
 }
-
-/*
-function SetSkillPathOptions(evt) {
-    // if there are 4 already selected, return;
-
-    const rect = evt.target.getBoundingClientRect();
-    var selectionsHolder = document.getElementById("selectionsHolder");
-
-    var normalizedPos = getNormalizedPosition(evt);
-
-    const mouseX = evt.clientX;
-    const mouseY = evt.clientY;
-
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-
-    if (normalizedPos.x + getNormalizedWidth(selectionsHolder) > 0.95) {
-        selectionsHolder.style.left = mouseX - selectionsHolder.getBoundingClientRect().width + scrollLeft + "px";
-    } else {
-        selectionsHolder.style.left = mouseX + scrollLeft + "px";
-    }
-
-    if (normalizedPos.y + getNormalizedHeight(selectionsHolder) > 0.95) {
-        selectionsHolder.style.top = mouseY - selectionsHolder.getBoundingClientRect().height + scrollTop + "px";
-    } else {
-        selectionsHolder.style.top = mouseY + scrollTop + "px";
-    }
-
-    //selectionsHolder.setAttribute("style", "display:block; left:" + (mouseX + 10) + "px; top:" + (mouseY + scrollTop + -200) + "px;");
-
-    var originWrapper = document.getElementById("originWrapperOptions");
-    originWrapper.setAttribute("style", "grid-template-columns: repeat(7, 2fr);");
-    originWrapper.innerHTML = "";
-    var list = [];
-    if (currentSignatureSkills.length == 4) {
-        return;
-    }
-
-    // assign current selection
-
-    list = GetAllSignatureSkills();
-
-    // console.log("Clicked");
-    // List of origin options
-
-    // Create origin buttons dynamically from the list
-    var selectionsText = document.getElementById("selections");
-    selectionsText.textContent = "Select Signature Skills";
-
-    for (const origin of list) {
-        const originButtonNew = document.createElement("button");
-        originButtonNew.className = "list-button";
-
-        originButtonNew.addEventListener("click", () => selectSkillPath(origin));
-
-        originWrapper.appendChild(originButtonNew);
-
-        SetSkillPathInfo(originButtonNew, origin);
-    }
-}*/
 
 function SetTomePathOptions(evt) {
     const rect = evt.target.getBoundingClientRect();
@@ -621,14 +520,11 @@ function SetTomePathOptions(evt) {
         const originButtonNew = document.createElement("button");
         originButtonNew.className = "list-button";
         // set icon and button seperately
-        // originButtonNew.addEventListener("click", () => selectTomePath(origin, false));
 
         originWrapper.appendChild(originButtonNew);
 
         SetTomePathInfo(originButtonNew, origin);
     }
-    // console.log(normalizedPos.x + getNormalizedWidth(selectionsHolder));
-    //  selectionsHolder.style.display = "block";
 
     document.getElementById("selectionsHolder").classList.add("open");
     document.body.style.overflow = "hidden"; // stop background scroll while menu is open
@@ -672,54 +568,6 @@ function selectTomePath(origin, fromLoad) {
     toggleOriginButtons();
 }
 
-function SetSkillPathInfoSmall(buttonHolder, origin) {
-    const image = document.createElement("img");
-    image.setAttribute("width", "60");
-    image.setAttribute("height", "60");
-    image.style = "position: relative; top: 10px;";
-
-    image.src = "/evolved/Icons/UnitIcons/" + origin.icon + ".png"; // Set the image source to your image file
-
-    // Create a span element to hold the button text
-    const buttonText = document.createElement("span");
-    const newDivButton = document.createElement("div");
-    buttonText.innerHTML = " " + origin.name;
-    buttonText.style = "display: block;font-size: 12px;position: relative;text-align: center;";
-    // buttonText.innerHTML += origin.name;
-    var affinity = "";
-    const affinityText = document.createElement("div");
-    affinityText.style = "position: absolute;left: 14px;top: 6px;";
-
-    //console.log(origin);
-    if ("hero_property" in origin) {
-        affinity = transformString(origin.hero_property);
-        affinity = affinity.replaceAll(",", "");
-        affinityText.innerHTML += affinity;
-    }
-    // Append the image and button text to the button element
-    newDivButton.appendChild(image);
-    newDivButton.appendChild(buttonText);
-    newDivButton.appendChild(affinityText);
-
-    buttonHolder.append(newDivButton);
-
-    // create mouseover
-    spa = document.createElement("SPAN");
-    spa.setAttribute("style", "margin-left:113px");
-
-    spa.innerHTML =
-        '<p style="color: #d7c297;>' + '<span style="font-size:20px;">' + origin.name.toUpperCase() + "</span></p>";
-
-    SetSkillPreview(spa, origin);
-
-    newDivButton.className = "skill-button-small";
-
-    newDivButton.addEventListener("click", (event) => SetSkillPathOptions(event));
-
-    // newDivButton.append(spa);
-
-    addTooltipListeners(image, spa);
-}
 function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
     const image = document.createElement("img");
     image.setAttribute("width", "60");
@@ -733,12 +581,10 @@ function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
     const newDivButton = document.createElement("div");
     buttonText.innerHTML = romanize(origin.tier);
     buttonText.style = "display: block;font-size: 15px;position: relative;text-align: right; top: -10px;";
-    // buttonText.innerHTML += origin.name;
     var affinity = "";
     let affinityText = document.createElement("div");
     affinityText.style = "position: relative;left: -3px;top: -80px;";
 
-    //console.log(origin);
     if ("affinities" in origin) {
         affinity = ClearAffinityExtraTags(duplicateTags(origin.affinities));
         affinity = affinity.replaceAll(",", "");
@@ -831,22 +677,7 @@ function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
         SetTomePathOptions(event);
     });
 
-    // newDivButton.append(spa);
-
     addTooltipListeners(newDivButton, spa);
-}
-
-function RemoveLastSkill() {
-    currentSignatureSkills.pop();
-
-    //currentTomeList.push(currentTome);
-    //  selectSkillPath();
-
-    RecalculateStats(false);
-    // swap current known origin
-    // draw all tomes
-
-    toggleOriginButtons();
 }
 
 // Removes a path tome by index and re-renders the tome path. Index 0 (starting tome) is protected.
@@ -935,78 +766,15 @@ function SetTomePathInfo(button, origin) {
     addButton.addEventListener("click", (event) => selectTomePath(origin, false));
     newDivButton.append(addButton);
 
-    // newDivButton.addEventListener("click", (event) => SetTomePathOptions(event));
-
-    //  newDivButton.append(spa);
-}
-
-function SetSkillPathInfo(button, origin) {
-    const image = document.createElement("img");
-    image.setAttribute("width", "50");
-    image.setAttribute("height", "50");
-
-    image.src = "/evolved/Icons/UnitIcons/" + origin.icon + ".png"; // Set the image source to your image file
-
-    // Create a span element to hold the button text
-    const buttonText = document.createElement("span");
-    const newDivButton = document.createElement("div");
-    buttonText.innerHTML = romanize(origin.tier) + ": ";
-    var clearname = origin.name.replace("Tome of the", "");
-    buttonText.innerHTML += clearname.replace("Tome of", "");
-    buttonText.style = "display: block;font-size: 15px;position: relative;text-align: center; top: -40px;";
-
-    var affinity = "";
-    const affinityText = document.createElement("div");
-    affinityText.style = "position: relative;left: -20px;top: -50px;";
-
-    if ("hero_property" in origin) {
-        affinity = transformString(origin.hero_property);
-        affinity = affinity.replaceAll(",", "");
-        affinityText.innerHTML += affinity;
-    }
-    // if ('affinities' in origin) {
-
-    //     affinity = ClearAffinityExtraTags(duplicateTags(origin.affinities));
-    //     affinity = affinity.replaceAll(",", "");
-    //     affinityText.innerHTML += " " + affinity;
-
-    // }
-    // Append the image and button text to the button element
-    newDivButton.appendChild(image);
-    newDivButton.appendChild(affinityText);
-    newDivButton.appendChild(buttonText);
-
-    button.append(newDivButton);
-
-    // create mouseover
-    spa = document.createElement("SPAN");
-
-    spa.setAttribute("style", "margin-left:113px");
-
-    spa.innerHTML =
-        '<p style="color: #d7c297;>' + '<span style="font-size:20px;">' + origin.name.toUpperCase() + "</span></p>";
-
-    SetSkillPreview(spa, origin);
-
-    newDivButton.className = "list-button-long";
-
-    newDivButton.addEventListener("click", () => SetSkillPathOptions(event));
-
-    //  newDivButton.append(spa);
-
-    addTooltipListeners(image, spa);
 }
 
 function SetupButtons(evt, type) {
-    // const rect = evt.target.getBoundingClientRect();
     var selectionsHolder = document.getElementById("selectionsHolder");
 
     var originWrapper = document.getElementById("originWrapperOptions");
     originWrapper.innerHTML = "";
     originWrapper.setAttribute("style", " grid-template-columns: repeat(2, 2fr);");
 
-    // var originButton = document.getElementById("originButton" + type);
-    //console.log(type);
     var list = [];
 
     // assign current selection
@@ -1070,26 +838,9 @@ function SetupButtons(evt, type) {
 
             break;
 
-        case "Symbol":
-            list = Array.from(
-                {
-                    length: 138
-                },
-                (_, index) => index
-            );
-            // list = new Array(138);
-
-            break;
         case "TomePath":
             list = GetNextSetOfTomes();
             break;
-        /*  case "Signature":
-            list = GetAllSignatureSkills();
-            if (currentSignatureSkills.length == 4) {
-               
-                return;
-            }
-            break;*/
     }
 
     // List of origin options
@@ -1100,11 +851,6 @@ function SetupButtons(evt, type) {
     for (const origin of list) {
         var originButtonNew = document.createElement("button");
 
-        //  if (type === "Symbol") {
-        //    originButtonNew.addEventListener("click", () => SelectSymbol(origin));
-        //    originButtonNew.className = "list-button-small";
-        //   originWrapper.appendChild(originButtonNew);
-        //   SetButtonInfo(originButtonNew, origin, type);
         if (type === "FormTrait") {
             // hook into options thingie
             originButtonNew.className = "list-button";
@@ -1123,8 +869,6 @@ function SetupButtons(evt, type) {
 
             // new button script
 
-            //    originButtonNew.addEventListener("click", (event) => toggleSelection(origin, originButtonNew, type, event));
-
             originWrapper.appendChild(originButtonNew);
 
             SetButtonInfo(originButtonNew, origin, type, true);
@@ -1135,7 +879,6 @@ function SetupButtons(evt, type) {
                 originWrapper.appendChild(originButtonNew);
 
                 SetButtonInfo(originButtonNew, origin, type, true);
-                // originButtonNew.innerHTML += "<span style=\"color:red\"> Incompatible </span>";
             }
             // show option but with compatible thingie
             else {
@@ -1144,8 +887,6 @@ function SetupButtons(evt, type) {
                     // check if its not just already equipped instead
 
                     originButtonNew.className = "list-button-disabled";
-
-                    // originButtonNew.addEventListener("click", (event) => selectOrigin(origin, type));
 
                     originWrapper.appendChild(originButtonNew);
 
@@ -1156,7 +897,6 @@ function SetupButtons(evt, type) {
                     } else if (currentSociety2.name === origin.name) {
                         originButtonNew.className = "list-button-currentequipped";
                     } else {
-                        //originButtonNew.className = "list-button-incompatible";
                     }
                 }
             }
@@ -1170,16 +910,9 @@ function GetCurrentChoiceList() {
     // whatever is getting affinity?
     var listOfAllChoices = [];
 
-    //listOfAllChoices.push(currentOrigin);
-    //  listOfAllChoices.push(currentTome);
-
-    //   listOfAllChoices.push(currentForm);
-    // listOfAllChoices.push(currentFormTraitList);
     listOfAllChoices.push(currentCulture);
     listOfAllChoices.push(currentSociety1);
     listOfAllChoices.push(currentSociety2);
-    // listOfAllChoices.push(currentSubType);
-    //listOfAllChoices.push(currentClass);
     return listOfAllChoices;
 }
 
@@ -1463,12 +1196,6 @@ function createImage(type, origin) {
         case "Ambition":
             setImage(`/evolved/Icons/AmbitionIcons/${origin.icon}.png`);
             break;
-        /* case "Symbol":
-            let symbolId = parseInt(origin, 10);
-            if (symbolId < 10 && symbolId > 0) symbolId = "0" + symbolId;
-            if (symbolId === 0) symbolId = 138;
-            setImage(`/evolved/Icons/Symbols/SigilIcons_${symbolId}.gif`);
-            break;*/
     }
 
     return image;
@@ -1512,7 +1239,6 @@ function findOriginLocName(origin, type) {
             } else {
                 newOrigin = tomeNameLoc.name;
             }
-            //newOrigin = jsonTomes.find((entry) => entry.resid === origin.resid);
             break;
 
         case "FormTrait":
@@ -1592,32 +1318,6 @@ function createTooltip(origin, type) {
 
     var originLoc = origin; //findOriginLoc(origin, type);
     switch (type) {
-        /* case "Society1":
-        case "Society2":
-            
-           origin =  findBy(jsonFactionCreation2Localized, "icon", origin.icon);
-            if (origin.effect_descriptions) {
-                tooltip.innerHTML += `<br><br><span class="mod_name">EFFECTS: </span><bulletlist>`;
-                for (const e of originLoc.effect_descriptions) {
-                    tooltip.innerHTML += `<bullet>${e.name}</bullet>`;
-                }
-                tooltip.innerHTML += "</bulletlist>";
-            }
-
-            if (origin.description) tooltip.innerHTML += originLoc.description;
-
-            if (originLoc.starting_bonuses) {
-                tooltip.innerHTML += `<br><br><span class="mod_name">STARTING BONUS: </span><bulletlist>`;
-                for (const b of originLoc.starting_bonuses) {
-                    if (b.structure_upgrade_slug) tooltip.innerHTML += `<bullet>${b.structure_upgrade_slug}</bullet>`;
-                    if (b.empire_progression_slug) tooltip.innerHTML += `<bullet>${b.empire_progression_slug}</bullet>`;
-                    if (b.description) tooltip.innerHTML += `<bullet>${b.description}</bullet>`;
-                }
-                tooltip.innerHTML += "</bulletlist>";
-            }
-
-           
-            break;*/
         case "Society1":
         case "Society2":
         case "Origin":
@@ -1644,10 +1344,6 @@ function createTooltip(origin, type) {
         case "Tome":
             SetTomePreview(tooltip, originLoc);
             break;
-
-        /* case "FormTrait":
-            SetFullPreview(tooltip, originLoc);
-            break;*/
 
         case "Ambition":
             const el2 = spell_card_template.content.firstElementChild.cloneNode(true);
@@ -1687,33 +1383,7 @@ function SetSkillPreview(span, origin) {
             }
         }
 
-        // span.innerHTML += GetAbilityToolTip()
     }
-}
-
-function labelAndTransformString(input) {
-    if (input == undefined) {
-        return;
-    }
-    // Split the input string by comma to separate "Origin" and "Culture"
-    const parts = input.split(",");
-
-    // Initialize labeled output
-    let labeledString = "";
-
-    // Handle the "Origin" part (first part before the comma)
-    if (parts[0]) {
-        labeledString += "Origin:<br>";
-        labeledString += parts[0].split(":").join("<br>") + "<br>";
-    }
-
-    // Handle the "Culture" part (second part after the comma)
-    if (parts[1]) {
-        labeledString += "Culture:<br>";
-        labeledString += parts[1].split(":").join("<br>");
-    }
-
-    return labeledString;
 }
 
 var RangerClassList = [
@@ -1816,13 +1486,7 @@ function SetTomePreview(span, origin) {
     span.innerHTML =
         '<p style="color: #d7c297;>' + '<span style="font-size:20px;">' + locOrigin.name.toUpperCase() + "</span></p>";
     span.innerHTML += locOrigin.gameplay_description + "<br>";
-    // if ("hero_skills" in origin) {
-    //   span.innerHTML += '<p style="color: #97d7a2;>' + '<span style="font-size:20px;">Hero Skills:<br></p>';
 
-    // for (let index = 0; index < origin.hero_skills.length; index++) {
-    //   span.innerHTML += "<bullet> " + GetHeroSkillName(origin.hero_skills[index].slug) + "</bullet>";
-    //}
-    //}
     if ("passives" in locOrigin) {
         span.innerHTML += '<p style="color: #97d7a2;>' + '<span style="font-size:20px;">Passives:<br></p>';
         for (let index = 0; index < locOrigin.passives.length; index++) {
@@ -1981,34 +1645,6 @@ function SetTomePreview(span, origin) {
     }
 }
 
-function SetFullPreview(span, origin) {
-    span.innerHTML =
-        '<p style="color: #d7c297;>' + '<span style="font-size:20px;">' + origin.name.toUpperCase() + "</span></p>";
-
-    // if("biography_description" in origin){
-
-    //     span.innerHTML += "<br>" + origin.biography_description + "<br>";
-
-    // }
-    if ("lore_description" in origin) {
-        span.innerHTML += "" + origin.lore_description + "<br>";
-    }
-
-    span.innerHTML +=
-        '<br><p style="color: #d7c297;>' + '<span style="font-size:20px;">' + "<bulletlist>EFFECTS: " + "</span></p>";
-    for (let i = 0; i < origin.effect_descriptions.length; i++) {
-        span.innerHTML += "<bullet>" + origin.effect_descriptions[i].name + "</bullet>";
-    }
-
-    if ("incompatible_society_traits" in origin) {
-        span.innerHTML += "<br>Incompatible with:";
-        for (let i = 0; i < origin.incompatible_society_traits.length; i++) {
-            span.innerHTML += "<bullet>" + origin.incompatible_society_traits[i].name + "</bullet>";
-        }
-    }
-    span.innerHTML += "</bulletlist>";
-}
-
 function GetAllStartingTomes() {
     var listOfAllTier1Tomes = [];
 
@@ -2018,7 +1654,6 @@ function GetAllStartingTomes() {
         }
     }
 
-    // alert(listOfAllTier1Tomes);
     return listOfAllTier1Tomes;
 }
 
@@ -2105,13 +1740,6 @@ function CollectAllPartsForOverview(fromload) {
                 }
             }
         }
-        /*if ("hero_skills" in ExtraTomelist[index]) {
-            for (let l = 0; l < ExtraTomelist[index].hero_skills.length; l++) {
-                if (!isInArray(listOfAllCurrentHeroSkillsSlugs, ExtraTomelist[index].hero_skills[l])) {
-                    listOfAllCurrentHeroSkillsSlugs.push(ExtraTomelist[index].hero_skills[l], ExtraTomelist[index]);
-                }
-            }
-        }*/
         if ("passives" in ExtraTomelist[index]) {
             for (let q = 0; q < ExtraTomelist[index].passives.length; q++) {
                 listOfAllCurrentPassivesSlugs.push(ExtraTomelist[index].passives[q], ExtraTomelist[index]);
@@ -2124,7 +1752,6 @@ function CollectAllPartsForOverview(fromload) {
 
     ShowUpgradesOverview(listOfAllCurrentUpgradeSlugs);
     ShowSPIOverview(listOfAllCurrentSPISlugs);
-    // ShowHeroSkillsOverview(listOfAllCurrentHeroSkillsSlugs);
 
     ShowSiegeProjectsOverview(listOfAllCurrentSiegeProjectsSlugs);
     var parentDiv = document.getElementById("mainoverview");
@@ -2164,8 +1791,6 @@ if (parentDiv != undefined) {
     var elements = parentDiv.getElementsByClassName("overview_list_entry");
 }
 const activeIndices = [];
-const activeIndicesDisplay = document.getElementById("highlighted-indices");
-
 function updateActiveIndices() {
     activeIndices.length = 0; // Clear the array
     for (let i = 0; i < elements.length; i++) {
@@ -2175,7 +1800,6 @@ function updateActiveIndices() {
     }
     currentHighlights = activeIndices.join(", ");
     currentHighlights = currentHighlights.replaceAll(", ", ":");
-    //activeIndicesDisplay.textContent = activeIndices.join(', ');
 }
 
 function SetHighlights() {
@@ -2195,12 +1819,6 @@ function SetHighlights() {
     }
 }
 
-function CreateHolders(string) {
-    var subtHolder = document.createElement("div");
-    subtHolder.className = "column";
-    subtHolder.innerHTML = string;
-    return subtHolder;
-}
 function ShowCombatSpellsOverview(list) {
     const container = document.getElementById("mainoverview");
     //==container.innerHTML = ""; // clear existing content
@@ -2257,7 +1875,6 @@ function applyTextColor(element, colors) {
 }
 
 function CreateSpellIcon(listEntry, colorEntry) {
-    // var Color = ["green", "blue"];
     var spell = document.createElement("button");
     if ("affinities" in colorEntry) {
         var Color = GetColors(colorEntry.affinities);
@@ -2269,7 +1886,6 @@ function CreateSpellIcon(listEntry, colorEntry) {
     var tier = document.createElement("div");
     text.innerHTML = " " + listEntry.name;
     tier.innerHTML = romanize(listEntry.tier) + " ";
-    //tier.setAttribute("style", " top: 50%;left: 50%;");
 
     // get spell already
 
@@ -2351,7 +1967,6 @@ function CreateUnitIcon(listEntry, colorEntry) {
     text.innerHTML =
         romanize(listEntry.tier) + " " + getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
 
-    // document.getElementById("hiddentooltips").appendChild(iDiv);
     var allAbilities = document.createElement("span");
 
     var emptyList = [];
@@ -2415,7 +2030,6 @@ function ShowUnitsOverview(list) {
                 section.append(CreateUnitIcon(jsonUnits[i], null));
             }
         }
-        //     CreateUnitIcon()
         for (let index = 0; index < list.length; index += 2) {
             if (jsonUnits[i].id == list[index].unit_slug) {
                 section.append(CreateUnitIcon(jsonUnits[i], list[index + 1]));
@@ -2425,9 +2039,7 @@ function ShowUnitsOverview(list) {
 
     container.appendChild(section);
     // clear the div
-    //  unitsoverviewHolder.innerHTML = "";
 
-    //   unitsoverviewHolder.innerHTML += "Units:<br>";
 }
 
 function ShowUpgradesOverview(list) {
@@ -2478,74 +2090,6 @@ function ShowUpgradesOverview(list) {
     container.appendChild(section);
 }
 
-function ShowHeroSkillsOverview(list) {
-    var upradesoverviewHolder = document.getElementById("overviewHeroSkillsHolder");
-    // clear the div
-
-    upradesoverviewHolder.innerHTML = "";
-    if (list.length > 0) {
-        upradesoverviewHolder.innerHTML = "Hero Skills:<br>";
-    }
-
-    for (let index = 0; index < list.length; index += 2) {
-        for (let i = 0; i < jsonHeroSkills.length; i++) {
-            if (jsonHeroSkills[i].id === list[index].slug) {
-                var spell = document.createElement("button");
-                var Color = GetColors(list[index + 1].affinities);
-                applyTextColor(spell, Color);
-                spell.className = "overview_list_entry";
-                var text = document.createElement("div");
-                text.innerHTML = jsonHeroSkills[i].name;
-                var smallIcon = document.createElement("img");
-                smallIcon.setAttribute("src", "/evolved/Icons/UnitIcons/" + jsonHeroSkills[i].icon + ".png");
-                smallIcon.setAttribute("width", "20px");
-                spell.appendChild(smallIcon);
-                spell.appendChild(text);
-                upradesoverviewHolder.append(spell);
-
-                var heroSkillIconAndDesc = GetHeroSkillDescription(list[index].slug);
-
-                if (heroSkillIconAndDesc != undefined) {
-                    var spa2;
-                    // its a ability
-                    if (heroSkillIconAndDesc[0] != "") {
-                        spa2 = GetAbilityInfo(heroSkillIconAndDesc[0]);
-                    } else {
-                        // its a passive
-                        spa2 = CreatePassiveSlotToolTip(
-                            heroSkillIconAndDesc[1].icon,
-                            heroSkillIconAndDesc[1].name,
-                            heroSkillIconAndDesc[1].description
-                        );
-                    }
-                    var title = document.createElement("SPAN");
-                    title.innerHTML = heroSkillIconAndDesc[1].name.toUpperCase();
-                    title.setAttribute("style", "color:#deb887 ");
-
-                    title.innerHTML +=
-                        "<br>" +
-                        heroSkillIconAndDesc[1].category_name +
-                        " - " +
-                        heroSkillIconAndDesc[1].level_name +
-                        "<br><br>";
-
-                    spa2.prepend(title);
-                    //div.appendChild(spa2);
-
-                    var newSpan = document.createElement("div");
-                    if (list[index + 1] != null) {
-                        newSpan.innerHTML = "<br>From: " + list[index + 1].name;
-                        spa2.append(newSpan);
-                    }
-
-                    addTooltipListeners(spell, spa2);
-                }
-                break;
-            }
-        }
-    }
-}
-
 function ShowPassivesOverview(list) {
     var container = document.getElementById("mainoverview");
 
@@ -2566,10 +2110,6 @@ function ShowPassivesOverview(list) {
         spell.className = "overview_list_entry";
         var text = document.createElement("div");
         text.innerHTML = list[index].name;
-        // var smallIcon = document.createElement("img");
-        // smallIcon.setAttribute("src", "/evolved/Icons/UnitIcons/" + jsonHeroSkills[index].icon + ".png");
-        // smallIcon.setAttribute("width", "20px");
-        //    spell.appendChild(smallIcon);
         spell.appendChild(text);
         section.append(spell);
         var spa = document.createElement("SPAN");
@@ -2706,8 +2246,6 @@ function ShowSiegeProjectsOverview(list) {
                     "</span>" +
                     loc.description;
 
-                //  div.appendChild(spa);
-
                 var newSpan = document.createElement("div");
                 if (list[index + 1] != null) {
                     newSpan.innerHTML = "<br>From: " + list[index + 1].name;
@@ -2728,17 +2266,6 @@ function checkIfT5(jsonEntries) {
 
     // If not, add the new entry
     return entryExists;
-}
-
-function addUniqueEntry(jsonEntries, jsonEntriesToAdd, newEntry) {
-    // Check if an entry with the same id already exists
-    const entryExists = jsonEntries.some((entry) => entry.id === newEntry.id);
-    const entryExists2 = jsonEntriesToAdd.some((entry) => entry.id === newEntry.id);
-
-    // If not, add the new entry
-    if (!entryExists && !entryExists2) {
-        jsonEntriesToAdd.push(newEntry);
-    }
 }
 
 // Source of truth for tier unlock requirements.
@@ -3209,9 +2736,6 @@ function GetRandomEntry(type) {
                 randomOrigin = "";
             }
 
-            // while (incompatibleCheck("Loadout", randomOrigin) === true) {
-            //   randomOrigin = list[Math.floor(Math.random() * list.length)];
-            //}
             break;
 
         case "SubSociety1":
@@ -3221,9 +2745,6 @@ function GetRandomEntry(type) {
             if (!ListOfSubsocietyHolders.includes(currentSociety1.name)) {
                 randomOrigin = "";
             }
-            // while (incompatibleCheck("Loadout", randomOrigin) === true) {
-            //   randomOrigin = list[Math.floor(Math.random() * list.length)];
-            //}
             break;
         case "SubSociety2":
             var list = GetAllSubProphecySetups(2);
@@ -3232,9 +2753,6 @@ function GetRandomEntry(type) {
             if (!ListOfSubsocietyHolders.includes(currentSociety2.name)) {
                 randomOrigin = "";
             }
-            // while (incompatibleCheck("Loadout", randomOrigin) === true) {
-            //   randomOrigin = list[Math.floor(Math.random() * list.length)];
-            //}
             break;
         case "Class":
             var list = GetAllClasses();
@@ -3244,23 +2762,8 @@ function GetRandomEntry(type) {
                 randomOrigin = list[Math.floor(Math.random() * list.length)];
             }
             break;
-        // case "Signature":
-        //     currentSignatureSkills = [];
-        //     var list = GetAllSignatureSkills();
-        //     randomOrigin = list[Math.floor(Math.random() * list.length)];
-        //     currentSignatureSkills[0] = randomOrigin;
-        //     break;
     }
-    // console.log(randomOrigin);
     return randomOrigin;
-}
-
-function GetCultureFromID(id) {
-    for (let index = 0; index < jsonFactionCreation.length; index++) {
-        if (jsonFactionCreation[index].id == id) {
-            return jsonFactionCreation[index];
-        }
-    }
 }
 
 function incompatibleCheck(type, origin) {
@@ -3290,7 +2793,6 @@ function incompatibleCheck(type, origin) {
     if (currentCulture != "") {
         if ("incompatible" in currentCulture) {
             for (let index = 0; index < currentCulture.incompatible.length; index++) {
-                //  console.log(currentCulture.incompatible[index].name + " " + origin.name );
                 if (origin.name == currentCulture.incompatible[index].name) {
                     {
                         incompatibleWithSetup = true;
@@ -3304,7 +2806,6 @@ function incompatibleCheck(type, origin) {
         if (type === "Society1") {
             let i = "";
             // also check from culture here
-            //  currentCul = GetCultureFromID(currentCulture);
 
             for (let i in origin.incompatible_society_traits) {
                 if (currentSociety2 != "") {
@@ -3378,7 +2879,6 @@ function incompatibleCheck(type, origin) {
 }
 
 function toggleSelection(origin, button, type, event) {
-    // console.log("test" + origin);
 
     // dont let turn off the starting skills
 
@@ -3387,8 +2887,6 @@ function toggleSelection(origin, button, type, event) {
         selectedButtons[index].classList.remove("selected");
     }
 
-    // Uncomment the line below if you want to limit the selection to a specific number (e.g., 2)
-    // updateSelectionLimit(origin);
     var exclusionList = [];
     exclusionList = updateSelectedOptions(origin);
 
@@ -3411,14 +2909,9 @@ function updateSelectedOptions(origin) {
     if (origin != undefined) {
         toggleArrayEntry(currentFormTraitList, origin);
 
-        //     if (getPoints() > 5) {
-        //         currentFormTraitList.pop();
-        //     }
-        // } else {
         if (getPoints() > 10) {
             currentFormTraitList.pop();
         }
-        // }
     }
 
     // Clear the selected options container
@@ -3428,21 +2921,9 @@ function updateSelectedOptions(origin) {
         const selectedOption = document.createElement("button");
         selectedOption.className = "button-inset";
         SetButtonInfo(selectedOption, currentFormTraitList[index], "FormTrait");
-        //selectedOption.textContent = currentFormTraitList[index].name;
         selectedOptionsContainer.appendChild(selectedOption);
     }
 }
-
-// // Uncomment the function below if you want to limit the selection to a specific number (e.g., 2)
-// function updateSelectionLimit(origin) {
-
-//     const maxPoints = 5;
-//     if (getPoints() > maxPoints) {
-
-//         currentFormTraitList.pop();
-//     }
-
-// }
 
 function checkCompatibilityTraits(entry) {
     const exclusiveGroups = ["Adaptations", "Mounts", "DAMAGE_RETALIATION", "TACTICS", "Flaws"];
@@ -3571,7 +3052,6 @@ function GenerateQuickLink() {
     //7
     for (let index = 0; index < currentTomeList.length; index++) {
         var number = decimalToHex(LookUpTableData(currentTomeList[index].id));
-        //console.log(number);
         if (index == 0) {
             code += "," + number;
         } else {
@@ -3632,8 +3112,6 @@ function GenerateQuickLink() {
         code += "," + number;
     }
 
-    // console.log("hex code: " + code);
-
     return code;
 }
 
@@ -3644,12 +3122,7 @@ function GetQuickLink() {
 
     var currenturl = window.location.href.split("?")[0];
 
-    // window.history.replaceState({}, 'foo', currenturl + "?u=" + code);
     linkField.value = currenturl + "?u=" + code;
-    // var splitCodes = code.split(":");
-    // for (let index = 0; index < splitCodes.length; index++) {
-    //     console.log("number code: " + hexToDecimal(splitCodes[index]));
-    // }
 
     reversLookUp(code);
 }
@@ -3657,7 +3130,6 @@ function GetQuickLink() {
 function reversLookUp(code) {
     // load classes
     var splitcode = code.split(",");
-    // console.log("Splitcode" + splitcode);
     var newList = [];
 
     // 0 = currentformtraits
@@ -3789,7 +3261,6 @@ function reversLookUp(code) {
     // subculture
     if (currentCultureSplit[1] != undefined) {
         // subculture here
-        //  console.log("here");
         var subcultureNo = jsonBuilderLookUp[hexToDecimal(currentCultureSplit[1])].id;
 
         for (let index = 0; index < jsonFactionCreation.length; index++) {
@@ -3834,7 +3305,6 @@ function reversLookUp(code) {
             SetButtonInfo(originButton, currentSubType, "SubType");
         }
         // ctry to find equivalent for class later one
-        // console.log("found an old loadout : " + GetClassFromWeaponId(newBit.id));
         TempReplacementForClass = GetClassFromWeaponId(newBit.id);
     }
     // 7 = tomes

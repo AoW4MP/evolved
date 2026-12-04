@@ -187,10 +187,6 @@ function matches(text, keyword) {
     return normalizeText(text).includes(keyword);
 }
 
-function pushUnique(set, value) {
-    if (value) set.add(value);
-}
-
 function isInArray(array, search) {
     return array.indexOf(search) >= 0;
 }
@@ -223,8 +219,6 @@ function getActiveFilters() {
     return active.join(",");
 }
 
-function restoreFiltersFromURL() {}
-
 function searchData(keywords) {
     if (!searchBooks) {
         searchWaiting = keywords ?? input.value;
@@ -254,8 +248,6 @@ function searchData(keywords) {
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState({}, "", newUrl);
 
-    // window.history.replaceState({}, "foo", currenturl + "?search=" + keywords + ":" + filterState);
-
     // extra tooltip after search is done
     setTimeout(function () {
         HandleExtraTooltips();
@@ -277,8 +269,6 @@ function depCheckResID(resid) {
     }
     return false;
 }
-
-
 
 function DLCCheck(fieldToSearch) {
     return fieldToSearch.toUpperCase() in dlcMap;
@@ -307,7 +297,6 @@ function DLCAdd(jsonLookup, DLC, type, toArray, depCheck = false) {
             }
         }
     }
-    //  console.log(results);
     if (toArray) {
         return Array.from(results);
     } else {
@@ -387,9 +376,6 @@ function returnEmpireTreeList(fieldToSearch) {
     return Array.from(results);
 }
 
-
-
-
 function Sanitize(string) {
     // and a link with its target: '<hyperlink data-global="…">'
     string = string.replace(/<\/?hyperlink\b[^>]*>/g, "");
@@ -433,14 +419,12 @@ function searchAll(keyword) {
     // return all DLC stuff
 
     const listMatchingUnitAbilities = GetAllMatchingAbilities(fields[0]);
-  //  console.log(listMatchingUnitAbilities);
 
     if (unitsChecked.checked) {
         listSet = returnUnitList(fields[0]);
         listSet = returnAbilitiesUnits(fields[0], listSet, listMatchingUnitAbilities);
     }
     let list = Array.from(listSet);
-
 
     let listStructures = worldMapChecked.checked ? returnStructure(fields[0]) : "";
     let listEmpireTree = empireChecked.checked ? returnEmpireTreeList(fields[0]) : "";
@@ -459,7 +443,6 @@ function searchAll(keyword) {
     if (list.length > 0) {
         SetCollapsibleButtonsAndDivs("Units", list, "unit");
         SetButtonsAndDivs(list, "Units" + "-button", "searchUnit", undefined, undefined, undefined);
-        //   SetButtonsAndDivs(list, "buttonHolder", "searchUnit", undefined, undefined, undefined);
     }
     if (tomesChecked.checked) ShowFromBook("Tomes", returnFromBook("tomes", fields[0]), SbTomeCard, true);
     if (spellsChecked.checked) {
@@ -542,31 +525,6 @@ function returnAbilitiesUnits(fieldToSearch, unitSetToCheckTo, allMatchedAbiliti
     }
 
     return unitSetToCheckTo;
-}
-
-function searchArray(keyword, arraytosearch, listToPushTo, index) {
-    var j = 0;
-    for (j in arraytosearch) {
-        if ("slug" in arraytosearch[j]) {
-            textvalue = arraytosearch[j].slug;
-            if (textvalue.toUpperCase().indexOf(keyword) > -1) {
-                // if (listToPushTo.length >= 1) {
-
-                if ("sub_culture_name" in jsonUnitsLocalized[index]) {
-                    // not architects
-                    if (jsonUnitsLocalized[index].culture_name == "Architect") {
-                        // skip
-                        newEntry = jsonUnitsLocalized[index].id;
-                    } else {
-                        newEntry = jsonUnitsLocalized[index].id + "," + jsonUnitsLocalized[index].sub_culture_name;
-                    }
-                } else {
-                    newEntry = jsonUnitsLocalized[index].id;
-                }
-                listToPushTo.push(newEntry);
-            }
-        }
-    }
 }
 
 function findUnitWithAbility(ability, results) {

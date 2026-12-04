@@ -9,7 +9,6 @@ const errorImage = "/evolved/Icons/Text/exclamationpoint.png";
 const checkboxTooltip = document.getElementById("tooltipCheckbox");
 const checkboxNumbers = document.getElementById("numbersCheckbox");
 
-
 // the text's numbers, not those in its tags and entities (a unit link's data-unit="1234", "&#9776;")
 function highlightNumbersInDiv(text) {
     if (!text) return text;
@@ -343,14 +342,6 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
     if (!onlyGameLinks) text = text.replace(abilityNamesRegex, (name) => abilityTagCache.get(name).replacement);
     text = text.replace(/__CONCEPTLINK_(\d+)__/g, (_, i) => conceptLinks[i]);
 
-    /* for (const link of extracted.links) {
-        let restored = `<hyperlink>${link.inner}</hyperlink>`;
-        if (abilityTagCache.has(link.inner)) {
-            restored = abilityTagCache.get(link.inner).replacement; // updated to get just the replacement
-        }
-        text = text.replace(link.token, restored);
-    }*/
-
     for (const link of extracted.links) {
         let restored;
 
@@ -378,7 +369,6 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
                     `<span class="conceptTooltipHandler" data-global="${key}" style="display:none"></span>`;
             } else {
                 // Fallback: plain underlined text, no tooltip
-                // restored = `<span style="color:grey;">${link.inner}</span>`;
                 restored = AbilityLinkInOtherWords(link.inner.trim()) ?? `<hyperlink>${link.inner}</hyperlink>`;
             }
         }
@@ -567,11 +557,9 @@ function lookupStatusEffect(name, slug) {
 function createStatusEffectTooltip(effectData, handlerType = "status") {
     const span = document.createElement("span");
     span.className = "statusEffectHandler";
-    // span.innerHTML = maybeHighlight(effectData.description);
 
     let effect = effectData.name;
 
-    // let tag = jsonUnitAbilitiesLocalized[i].description;
     // its text with live links, so a stacked tooltip can open from it (AddTagIconsForStatusEffects highlights too)
     let tag = AddTagIconsForStatusEffects(effectData.description);
 
@@ -595,23 +583,6 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
     addTooltipListeners(span, name.description, handlerType);
     return span.outerHTML;
 }
-
-/*function HandleExtraTooltips(specificDiv) {
-    // Add event listeners after elements exist in the DOM
-    if (specificDiv != undefined) {
-        specificDiv.querySelectorAll(".statusEffectHandler").forEach((el) => {
-            let spantest = document.createElement("span");
-            spantest.innerHTML = lookupStatusEffect(el.innerText);
-            addTooltipListeners(el, spantest, "something");
-        });
-    } else {
-        document.querySelectorAll(".statusEffectHandler").forEach((el) => {
-            let spantest = document.createElement("span");
-            spantest.innerHTML = lookupStatusEffect(el.innerText);
-            addTooltipListeners(el, spantest, "something");
-        });
-    }
-}*/
 
 // A link to a Province Improvement or City Structure ("Cities may build the <conduit></conduit> Altar of Marching
 // Gloom") opens the structure's own card, as the game opens the structure's tooltip; null for any other link
@@ -689,25 +660,6 @@ function HandleExtraTooltips(specificDiv) {
         }
     });
 
-    //// ← new: concept tooltips
-    //root.querySelectorAll(".conceptTooltipHandler").forEach((el) => {
-    //    const key = el.getAttribute("data-concept");
-    //    const concept = jsonConceptTooltips[key];
-    //    if (!concept) return;
-    //
-    //    const iconHtml = concept.icon
-    //        ? `<${concept.icon}></${concept.icon}> ` : "";
-    //    const tooltipEl = document.createElement("span");
-    //    tooltipEl.innerHTML =
-    //        `<p style="color:#d7c297"><span style="font-size:20px">${iconHtml}${key.toUpperCase()}</span></p>`
-    //        + concept.description;
-    //
-    //    // Attach listener to the visible sibling span (the one with underline), not the hidden handler
-    //    const visibleSibling = el.previousElementSibling;
-    //    if (visibleSibling) {
-    //        addTooltipListeners(visibleSibling, tooltipEl, "concept");
-    //    }
-    //});
 }
 
 function GetUnitTierAndName(id, subcultureCheck) {
@@ -732,15 +684,10 @@ function GetUnitTierAndName(id, subcultureCheck) {
         // Prepare the unit's name
         let name = unitLoc.name;
 
-
         // Add mount special tags if applicable
         if (MountedSpecialList.includes(id) || CheckIfOptionalCavalry(id)) {
             name += " <mountSpecial></mountSpecial>";
         }
-
-        /* if('DLC' in unit){
-              name += " <" + unit.DLC + "></" + unit.DLC + ">";
-        }*/
 
         // Add subculture tags if available
         if ("sub_culture_name" in unit) {
@@ -777,7 +724,6 @@ function GetStructureTierAndName(spell) {
             continue;
         }
 
-        // let spellLoc = jsonStructureUpgradesLocalized.find((entry) => entry.resid === unit.resid);
         // Prepare the unit's name
         let name = unit.name;
 
@@ -787,10 +733,6 @@ function GetStructureTierAndName(spell) {
                 ${name}
             </p>`;
     }
-}
-
-function makeTooltipTitle(name) {
-    return `<p style="color:#d7c297;"><span style="font-size:20px;">${name.toUpperCase()}</span></p>`;
 }
 
 function CheckIfFormUnit(unit) {
@@ -966,7 +908,6 @@ function AddListView(list, parent) {
 
 function SetButtonsAndDivs(list, parent, cardType, otherParent, subcultureCheck) {
     AddListView(list, parent);
-    //console.log(list);
     let buttonHolder;
     let subcultureCheck2;
 
@@ -1046,14 +987,12 @@ function SetButtonsAndDivs(list, parent, cardType, otherParent, subcultureCheck)
                 break;
             case "searchUnit":
                 if (subcultureCheck2 != undefined) {
-                    // div.setAttribute("id", list[i] + subcultureCheck);
                     //ignore if architect cause its not true subcultures
 
                     showUnitFromString(list[i], list[i] + subcultureCheck2, subcultureCheck2);
                     btn.innerHTML = GetUnitTierAndName(list[i], subcultureCheck2);
                     btn.setAttribute("onclick", "openDiv(event,'" + list[i] + subcultureCheck2 + "',true)");
                 } else {
-                    //  div.setAttribute("id", list[i]);
                     showUnitFromString(list[i], list[i]);
                     btn.innerHTML = GetUnitTierAndName(list[i]);
                     btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "',true)");
@@ -1142,7 +1081,6 @@ function OpenFirstEntry(holder) {
 
 function AddTriangleForDLCUnits(type, string, div) {
     let DLCCheck = CheckForDLCContent(type, string);
-    //console.log(DLCCheck);
     if (DLCCheck != null) {
         let triangle = document.createElement("DIV");
         triangle.className = DLCCheck.replace(" ", "") + "triangle";
@@ -1291,7 +1229,6 @@ async function openDiv(evt, cityName, search) {
             setTimeout(function () {
                 sortDivs(splits[0], splits[1]);
             }, 50);
-            // console.log(cityName);
         }
     }
 }
@@ -1389,8 +1326,6 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
     const abilityEn = jsonUnitAbilities.find((entry) => entry.slug === a);
     const abilityLoc = jsonUnitAbilitiesLocalized.find((entry) => entry.slug === abilityEn.slug);
 
-    // console.log(abilityEn);
-    //  console.log(abilityLoc);
     abilityDam = "";
     if ("damage" in abilityLoc) {
         abilityDam = abilityLoc.damage;
@@ -1426,11 +1361,6 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
         for (let l = 0; l < abilityLoc.modifiers.length; l++) {
             // a diamond doesn't raise the line (a row with them was 49px, one without 40: .unit_abilityslot)
             abilityName += '<span style="color:#addd9e;font-size: 20px;line-height: 1">&#11049</span>';
-            /* let modName = abilityLoc.modifiers[l].name.split("^")[0];
-
-            let modDesc = abilityLoc.modifiers[l].description;
-            abilityMod += "<bullet>" + AddTagIconsForStatusEffects(modName) + "<br>";
-            abilityMod += AddTagIconsForStatusEffects(modDesc) + "</bullet><br>";*/
         }
     }
 
@@ -1467,7 +1397,6 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
 
     // add notes
 
-    //  abilityNote = "";
     let Cooldown = "";
     let Once = "";
     // jsonUnitAbilities english;
@@ -1481,9 +1410,7 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
                 }
                 if (abilityEn.notes[l].note.indexOf("once per") != -1) {
                     Once = abilityLoc.notes[l].note;
-                } /* else {
-                    abilityNote += "<br>" + abilityLoc.notes[l].note;
-                }*/
+                }
             }
         }
     }
@@ -1506,26 +1433,19 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
         }
     }
 
-    //  abilityDam = jsonUnitAbilities[j].damage;
     abilityRange = abilityRange + "<range></range>";
     abilityAcc = abilityLoc.accuracy + "<accuracy></accuracy>";
 
     let tooltipName = document.createElement("SPAN");
     let btn = document.createElement("DIV");
-    /// tooltipName.style.fontSize = "20px";
     tooltipName.innerHTML = "test";
     btn.className = "unit_abilityslot";
-    // if (n === true) {
-    //   btn.style.backgroundColor = "rgb(73, 0, 80)";
-    //}
     let imag = document.createElement("IMG");
     imag.className = "unit_ability_icon";
-    //  let spa = document.createElement("SPAN");
     let tex = document.createElement("DIV");
     tex.className = "tooltip";
     tex.innerHTML = abilityName;
     tex.setAttribute("style", "color:white");
-    // tex.setAttribute('onclick', '');
     let dam = document.createElement("DIV");
     dam.className = "ability_damage";
     dam.innerHTML = abilityDamShown;
@@ -1670,40 +1590,6 @@ function GetAbilityBackground(abilityDam) {
     return "ability_icon"; // fallback
 }
 
-function IncreaseDamageValue(input, percentage) {
-    // Extract the number value and tag
-    // Split the input string into individual entries
-    const entries = input.split(/\s+/);
-
-    // Initialize an array to store the updated entries
-    const updatedEntries = [];
-
-    // Process each entry
-    entries.forEach((entry) => {
-        // Extract the number value and tag
-        const match = entry.match(/(\d+)<(\w+)><\/\2>/);
-        if (match && match.length === 3) {
-            const originalValue = parseInt(match[1], 10);
-            const tag = match[2];
-
-            // Increase the value by 20%
-            const increasedValue = originalValue * percentage;
-
-            // Construct the updated entry
-            const updatedEntry = `${increasedValue.toFixed(0)}<${tag}></${tag}>`;
-
-            updatedEntries.push(updatedEntry);
-        } else {
-            // If the entry doesn't match the expected format, add it as is
-            updatedEntries.push(entry);
-        }
-    });
-
-    // Join the updated entries back together
-    const newString = updatedEntries.join(" ");
-    return newString;
-}
-
 // The champion medal's text for this ability, or null. A medal named after the ability ("Champion Heal") applies whole;
 // one for several abilities ("Champion Seals") has a "Name:" section per ability, split by <br></br>, each maybe
 // after a subculture icon tag
@@ -1794,7 +1680,6 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     if (abilityMod != "") {
         modifierSpan.innerHTML += '<span style="color:#addd9e;font-size: 14px">' + abilityMod + "</span>";
     }
-
 
     // notes
 
@@ -1947,8 +1832,6 @@ function addPassiveslot(a, div, enchant) {
 
     btn.appendChild(imag);
 
-    //tex.appendChild(spa);
-
     btn.append(tex);
     addTooltipListeners(tex, spa);
 }
@@ -1970,8 +1853,6 @@ function CreatePassiveSlotToolTip(abilityIcon, abilityName, abilityDescr) {
         "</div>" +
         "<hr>" +
         AddTagIconsForStatusEffects(abilityDescr);
-
-    // abilityHighlighter.appendChild(spa);
 
     return spa;
 }
@@ -2153,8 +2034,6 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
 
     btn.appendChild(imag);
 
-    // btn.append(spa);
-
     addTooltipListeners(btn, spa);
 
     return;
@@ -2193,14 +2072,7 @@ function addstatusResistanceSlot(a, holder, enchanted) {
 
     btn.appendChild(imag);
 
-    // btn.append(spa);
-
     addTooltipListeners(btn, spa);
-}
-
-async function showUnitsFromList(list, overwritetext) {
-    SetCollapsibleButtonsAndDivs(overwritetext, list, "unit");
-    SetButtonsAndDivs(list, overwritetext + "-button", "unit");
 }
 
 async function showUnitsWithIcon(list) {
@@ -2251,41 +2123,12 @@ function SetUpSpawnTable() {
 
     for (let j = 0; j < content.length; j++) {
         coll[j].classList.toggle("active");
-        //  let content = this.nextElementSibling;
         if (content[j].style.display === "grid") {
             content[j].style.display = "none";
         } else {
             content[j].style.display = "grid";
         }
     }
-}
-
-function SetUpCombatEnc(event) {
-    console.log("click");
-    this.classList.toggle("active");
-
-    // Get the next sibling element (which should be the content)
-    let contentElement = this.nextElementSibling;
-
-    // Toggle the display style of the content element
-    if (contentElement.style.display === "grid") {
-        contentElement.style.display = "none";
-    } else {
-        contentElement.style.display = "grid";
-    }
-    /*
-    // Get all collapsible elements
-    let collapsibles = document.getElementsByClassName("collapsible");
-
-    // Iterate over each collapsible element
-    for (const collapsible of collapsibles) {
-        // Attach event listener to each collapsible
-        collapsible.addEventListener("click", function () {
-            // Toggle the "active" class on the current collapsible
-          
-        });
-    }
-    */
 }
 
 async function showSiegeProjects(list) {
@@ -2334,10 +2177,6 @@ async function showTomeFromList2(string, divID) {
 
     showTome(string, card);
     LazyImages(card);
-}
-
-async function showTomeFromList(list, divID, overwritetext) {
-    SetButtonsAndDivs(list, undefined, "tome");
 }
 
 async function spawnSpellCards(list, divID = "spell") {
@@ -2391,23 +2230,6 @@ async function spawnStructureCardSingle(list, divID) {
     return element;
 }
 
-async function spawnStructureCards(list, divID) {
-    if (divID === undefined) {
-        divID = "spell";
-    }
-
-    let listOfNewDivs = [];
-    let doc = document.getElementById(divID);
-    for (let i = 0; i < list.length; i++) {
-        const iDiv = structure_card_template.content.cloneNode(true);
-        const element = iDiv.firstElementChild;
-        doc.appendChild(element);
-
-        listOfNewDivs.push(element);
-    }
-    return listOfNewDivs;
-}
-
 async function showSpellFromList(list, divID) {
     let listOfNewDivs = await spawnSpellCards(list, divID);
 
@@ -2423,17 +2245,6 @@ async function showFreeCityUpgradeSetFromList(list, divID) {
     }
 }
 
-async function showStructuresWithArgument(argument, divID, argumentType, includeProvince) {
-    let list = [];
-    list = findStructuresWithArgument(argument, argumentType, includeProvince);
-
-    let newDivs = await spawnStructureCards(list, divID);
-
-    for (let i = 0; i < list.length; i++) {
-        showStructure(list[i], true, newDivs[i]);
-    }
-}
-
 async function showFreeCityUpgradeSets() {
     let list = [];
     list = findFreeCitySets();
@@ -2444,11 +2255,6 @@ async function showFreeCityUpgradeSets() {
 async function showSpellsWithArgument(argument, argumentType, overwritetext) {
     let list = [];
     list = findSpellsWithArgument(argument, argumentType);
-
-    /* if (overwritetext.indexOf(">") != -1) {
-        overwritetext = overwritetext.split("/")[1];
-        overwritetext = overwritetext.split(">")[1];
-    }*/
 
     SetCollapsibleButtonsAndDivs(overwritetext, list, "spell");
 }
@@ -2620,36 +2426,6 @@ function ClearAffinityExtraTags(input) {
     return input;
 }
 
-// the resids of the structures found: an id can belong to more than one
-function findStructuresWithArgument(income, argumentType, includeprovince) {
-    let output,
-        affinity,
-        textvalue,
-        result = "";
-
-    let finalCheckedList = [];
-    if (argumentType != "") {
-        for (let j = 0; j < jsonStructureUpgrades.length; j++) {
-            if (jsonStructureUpgrades[j].name.toUpperCase().indexOf(argumentType.toUpperCase()) !== -1) {
-                if (includeprovince === jsonStructureUpgrades[j].is_sector_upgrade) {
-                    finalCheckedList.push(jsonStructureUpgrades[j].resid);
-                }
-            }
-        }
-    }
-    if (income != "") {
-        for (let k = 0; k < jsonStructureUpgrades.length; k++) {
-            if (jsonStructureUpgrades[k].id.toUpperCase().indexOf(income.toUpperCase()) !== -1) {
-                if (includeprovince === jsonStructureUpgrades[k].is_sector_upgrade) {
-                    finalCheckedList.push(jsonStructureUpgrades[k].resid);
-                }
-            }
-        }
-    }
-
-    return finalCheckedList;
-}
-
 function showSubDiv(event, id) {
     // Get all divs with the class 'my-div'
 
@@ -2716,7 +2492,6 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
     }
 
     let unitLoc = jsonUnitsLocalized.find((entry) => entry.resid === unitEN.resid);
-    // console.log(unitLoc.name);
 
     let unitCard = document.getElementById("unitCard");
     if (unitCard == undefined) {
@@ -2726,13 +2501,11 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         unitCard = document.getElementById("unitCard" + unitEN.id + unitEN.sub_culture_name);
     }
 
-
     imagelink = unitCard.querySelector("img#vid");
     imagelink.setAttribute("src", "/evolved/PreviewsAvif/" + unitEN.id + ".avif");
     if (imagelink.getAttribute("src") === "/evolved/PreviewsAvif/undefined") {
         imagelink.setAttribute("src", "/evolved/PreviewsAvif/abductor.avif");
     }
-    // }
     if (subcultureCheck == undefined) {
         unitCard.setAttribute("id", "unitCard" + unitID);
     } else {
@@ -2886,14 +2659,6 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         if (unitTypeTest != "") {
             unitType = unitTypeTest;
         }
-        /*if (unitEN.secondary_passives[j].slug.indexOf("floating") != -1) {
-            movementDiv.innerHTML =
-                'Movement Abilities :  <span style="color:white;"> <bullet>Floating</bullet></span><br>';
-        }
-        if (unitEN.secondary_passives[j].slug.indexOf("flying") != -1) {
-            movementDiv.innerHTML =
-                'Movement Abilities :  <span style="color:white;"> <bullet>Flying</bullet></span><br>';
-        }*/
     }
     let mpspan = document.createElement("span");
     mpspan.innerHTML =
@@ -3168,7 +2933,6 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         // Handle immunity special case
         if (additionalValue === "immune") {
             return `${label} : <span style="color:gold;">IMMUNE</span><br>`;
-            //return `${label}: Immune<br>`;
         }
 
         let totalReduction = GetDamageReductionPercentage(baseResistance, additionalValue);
@@ -3284,16 +3048,6 @@ function createFoundUnitInHereIcon(parent, imgSrc, imgFallbackSrc, link, tooltip
 
     btn.appendChild(imag);
 
-    /* if(overIcon != undefined){
-        // add icon type
-         let imagOver = document.createElement("IMG");
-          imagOver.setAttribute("src", overIcon);
-          imagOver.setAttribute("width", "60");
-    imagOver.setAttribute("height", "60");
-        btn.appendChild(imagOver);
-        
-        
-    }*/
     let wrap = btn.innerHTML;
     btn.innerHTML = `<a href="${link}" target="_blank">${wrap}</a>`;
 
@@ -3336,7 +3090,6 @@ function backtrackUnitOrigins(unitData, name, holder) {
         const tooltipText = `Subculture Unit from <hyperlink>${capitalized}</hyperlink>`;
         const imgSrc = `/evolved/Icons/Text/${subculture}.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
-        //  const link = `/evolved/HTML/${capitalized}Units.html`;
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, null, tooltipText);
     }
 
@@ -3595,12 +3348,10 @@ function CheckIfMatchingAbility(unitName) {
         }
 
         if (regex.test(description)) {
-            //   if (jsonUnitAbilities[i].description.indexOf(unitName) != -1) {
             ability.add(jsonUnitAbilities[i].slug);
         }
     }
 
-    // console.log(unitslugLookup);
     return ability;
 }
 
@@ -3648,8 +3399,6 @@ function CheckIfFromHeroSkill(unitName, matchingList) {
             resultslist.add(skill);
         }
     }
-    //  console.log(resultslist);
-    //  console.log(Array.from(resultslist));
     return Array.from(resultslist);
 }
 
@@ -3684,7 +3433,6 @@ function CheckIfInFreeCitySets(unitName) {
                 const entries = entriesNoSpace.split(",");
 
                 for (const unit of entries) {
-                    //  console.log(unit + " " + unitName);
                     if (unit == unitName) {
                         freecity.add(jsonFreeCities[i]);
                     }
@@ -3697,7 +3445,6 @@ function CheckIfInFreeCitySets(unitName) {
                 const entries = entriesNoSpace.split(",");
 
                 for (const unit of entries) {
-                    //  console.log(unit + " " + unitName);
                     if (unit == unitName) {
                         freecity.add(jsonFreeCities[i]);
                     }
@@ -4030,56 +3777,6 @@ function showSiegeProject(id, showOrigin, divOrigin) {
     }
 }
 
-function showExtraTomeSkill(skill, showOrigin, divOrigin) {
-    let upkeep = divOrigin.querySelector("#modupkeep");
-
-    upkeep.innerHTML = "";
-
-    let modName = divOrigin.querySelector("#modname");
-    modName.innerHTML = skill.name.toUpperCase();
-    let descriptionDiv = divOrigin.querySelector("#moddescription");
-    let description = "<hr>" + skill.description;
-
-    let imagelink = divOrigin.querySelector("#modicon");
-
-    let imageLinkName = skill.name.replaceAll(" ", "_").toLowerCase();
-    imagelink.setAttribute("src", "/evolved/Icons/SpellIcons/" + imageLinkName + ".png");
-
-    descriptionDiv.innerHTML = description;
-
-    let tier = divOrigin.querySelector("#modtier");
-
-    tier.innerHTML = "Missing Skill Data";
-
-    let cost = divOrigin.querySelector("#modcost");
-    cost.innerHTML = "";
-}
-
-function showEmpireUpgrade(skill, showOrigin, divOrigin) {
-    let upkeep = divOrigin.querySelector("#modupkeep");
-
-    upkeep.innerHTML = "";
-
-    let modName = divOrigin.querySelector("#modname");
-    modName.innerHTML = skill.name.toUpperCase();
-    let descriptionDiv = divOrigin.querySelector("#moddescription");
-    let description = "<hr>" + skill.description;
-
-    let imagelink = divOrigin.querySelector("#modicon");
-
-    let imageLinkName = skill.name.replaceAll(" ", "_").toLowerCase();
-    imagelink.setAttribute("src", "/evolved/Icons/ExtraIcons/" + imageLinkName + ".png");
-
-    descriptionDiv.innerHTML = description;
-
-    let tier = divOrigin.querySelector("#modtier");
-
-    tier.innerHTML = "<empire></empire> Empire Upgrade";
-
-    let cost = divOrigin.querySelector("#modcost");
-    cost.innerHTML = "";
-}
-
 function showTome(a, divOrigin) {
     let modName,
         description,
@@ -4191,7 +3888,6 @@ function showTome(a, divOrigin) {
                 "</span><br>" +
                 StructureDescription(structureEntryLoc);
 
-            //  div.appendChild(spa);
             unitTypesDiv.appendChild(div);
 
             addTooltipListeners(div, spa);
@@ -4231,7 +3927,6 @@ function showTome(a, divOrigin) {
                 title.innerHTML += "<br>" + "Ascension Skill" + "<br><br>";
 
                 spa2.prepend(title);
-                //div.appendChild(spa2);
                 addTooltipListeners(div, spa2);
                 unitTypesDiv.appendChild(div);
             }
@@ -4260,7 +3955,6 @@ function showTome(a, divOrigin) {
     imagelink.setAttribute("src", "/evolved/Icons/TomeIcons/" + tomeEN.icon + ".png");
     imagelink.setAttribute("id", "tomeicon" + a);
 
-    // backtraceTomeOriginAndTier(jsonSpells[j].id);
 }
 
 function ShowPossibleEnchantments(evt) {
@@ -4582,7 +4276,6 @@ function createTooltipForEnchant(item) {
 
     addTooltipListeners(enchantEntry, span);
 
-    //   unitTypesDiv.appendChild(div);
     enchantEntry.appendChild(image);
     enchantEntry.appendChild(text);
 
@@ -4813,8 +4506,6 @@ function showStructure(a, showOrigin, divOrigin) {
 
     const structureLoc = jsonStructureUpgradesLocalized.find((entry) => entry.resid == structureEN.resid);
 
-    //populateGenericCard(divOrigin, {})
-
     let modcard = divOrigin;
     let modName = divOrigin.querySelector("#modname");
     let nameString = "";
@@ -4884,8 +4575,6 @@ function showStructure(a, showOrigin, divOrigin) {
     cost.classList.add("spell_cost"); // beside structure_cost, which places it
     cost.innerHTML = "Build Cost: " + structureLoc.cost;
 
-    //let name = backtraceTomeOriginAndTier(structureEN, showOrigin);
-
     if ("DLC" in structureEN) {
         let newDivForMount = AddDLCTag(structureEN.DLC);
         modName.append(newDivForMount);
@@ -4944,22 +4633,6 @@ function SpellList(ids, label = "Spells") {
     return part;
 }
 
-function getEventStructureNameByPrefix(obj, prefix) {
-    return Object.entries(obj)
-        .filter(([key]) => key.startsWith(prefix + "_"))
-        .map(([_, value]) => value);
-}
-
-function getStoryParts(obj, prefix, lookup) {
-    return Object.entries(obj)
-        .filter(([key]) => key.startsWith(prefix + "_story"))
-        .map(([_, value]) => value);
-}
-
-function processStoryEventText(text) {
-    return text;
-}
-
 function showEmpireTree(a, divOrigin) {
     let modName,
         description,
@@ -5015,68 +4688,6 @@ function showEmpireTree(a, divOrigin) {
 function GetCostUnit(id) {
     return findBy(jsonUnits, "id", id)?.cost;
 }
-
-function showUnitUnlock(a, divOrigin) {
-    const unitEN = findBy(jsonUnits, "id", a.unit_slug);
-    const unitLoc = findBy(jsonUnitsLocalized, "resid", unitEN.resid);
-    let modName = divOrigin.querySelector("#modname");
-    modName.innerHTML = unitLoc.name.toUpperCase();
-    let descriptionDiv = divOrigin.querySelector("#moddescription");
-
-    let description = "<hr>" + a.description;
-
-    let imagelink = divOrigin.querySelector("#modicon");
-
-    let unitTypesDiv = divOrigin.querySelector("#affectUnitTypes");
-
-    if (a.name === "Young Dragon") {
-        let alldragons = ["young_fire_dragon", "young_frost_dragon", "young_obsidian_dragon", "young_golden_dragon"];
-
-        for (let i = 0; i < alldragons.length; i++) {
-            let div = document.createElement("DIV");
-            div.innerHTML =
-                "<bullet>" +
-                '<a href="/evolved/HTML/Units.html?unit=' +
-                alldragons[i] +
-                '" target="_blank">' +
-                GetUnitTierAndName(alldragons[i]) +
-                "</a>" +
-                "</bullet>";
-            unitTypesDiv.appendChild(div);
-        }
-    }
-
-    imagelink.setAttribute("src", "/evolved/Icons/UnitUnlockIcons/" + a.unit_slug + ".png");
-
-    descriptionDiv.innerHTML = description;
-
-    // a single unit: its link on the line under the description, instead of in the card's grid below
-    if (a.name !== "Young Dragon") {
-        let div = document.createElement("DIV");
-        div.style.marginTop = "8px";
-        div.innerHTML =
-            '<a href ="/evolved/HTML/Units.html?unit=' +
-            a.unit_slug +
-            '" target="_blank">' +
-            GetUnitTierAndName(a.unit_slug) +
-            "</a>";
-        descriptionDiv.appendChild(div);
-    }
-
-    let tier = divOrigin.querySelector("#modtier");
-
-    tier.innerHTML = "<unit></unit> " + a.type;
-
-    modName.innerHTML += '<span style="color:white;font-size:15px">  Tier ' + romanize(a.tier) + "</span>";
-
-    let cost = divOrigin.querySelector("#modcost");
-    cost.innerHTML = "Recruit Cost: " + GetCostUnit(a.unit_slug);
-
-    let upkeep = divOrigin.querySelector("#modupkeep");
-    upkeep.innerHTML = "";
-}
-
-const SpellDuplicateExclusionList = []; // [4514010629343, 4514010628856];
 
 // The chances of a spell that summons a unit at random, a list per land or tier; null for the others. Which spells and
 // which lists is the game's (SpellBook.json's spawns, aow4_diff_tools/spells.py): the categories its summons draw from,
@@ -5148,8 +4759,6 @@ function showSpell(a, showOrigin, divOrigin) {
 
         description += spellFound.description.replaceAll("<bulletlist></bullet>", "<bulletlist>");
         description = AddTagIconsForStatusEffects(description);
-        // description = description.replaceAll("</bullet></bulletlist>", "</bullet></bullet></bulletlist>");
-        //  description = description.replaceAll("<br></br>", "<br>");
 
         let unitTypesDiv = modCard.querySelector("#affectUnitTypes");
 
@@ -5403,10 +5012,8 @@ function FindUnitsWithSecondaryPassive(trait) {
     for (let i = 0; i < jsonUnits.length; i++) {
         for (let j = 0; j < jsonUnits[i].secondary_passives.length; j++) {
             if (jsonUnits[i].secondary_passives[j].slug === ability.slug && !depCheckResID(jsonUnits[i].resid)) {
-                //  if (!isInArray(unitsList, jsonUnits[i])) {
 
                 unitsList.push(jsonUnits[i]);
-                //  }
             }
         }
     }
@@ -5529,7 +5136,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         }
         if ("extraLookup" in currentTrait) {
             const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup);
-            // console.log(currentTrait.extraLookup);
             if ("hyperlink" in valueLookup) {
                 modName.innerHTML = RemoveHyperLinks(valueLookup.hyperlink).toUpperCase();
             } else if ("name" in valueLookup) {
@@ -5552,7 +5158,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
 
             if ("extraLookup2" in currentTrait) {
                 const valueLookup2 = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2);
-                // console.log(valueLookup2);
                 if ("hyperlink" in valueLookup2) {
                     modName.innerHTML = RemoveHyperLinks(valueLookup2.hyperlink).toUpperCase();
                 } else if ("name" in valueLookup2) {
@@ -5618,7 +5223,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     if ("rewards" in currentTrait) {
         descriptionDiv.innerHTML += "<br><hr><span style='color:beige'>Rewards: </span><br>";
         for (let i = 0; i < currentTrait.rewards.length; i++) {
-            //console.log(currentTrait.rewards[i]);
             const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.rewards[i]);
             if (valueLookup) {
                 descriptionDiv.innerHTML += valueLookup.city_cap_buff
@@ -5644,8 +5248,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     if ("unit_unlocks" in currentTrait) {
         descriptionDiv.append(UnitUnlocksMenu(currentTrait.unit_unlocks.map((u) => u.slug), "Rally Units"));
     }
-
-    // descriptionDiv.innerHTML =  AddTagIconsForStatusEffects(descriptionDiv.innerHTML);
 
     let tier = divOrigin.querySelector("#modtier");
     tier.innerHTML = "";
@@ -5683,7 +5285,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     const traitUnits = jsonStructurePredictions?.traits?.[originalTrait.id];
     if (traitUnits) descriptionDiv.append(UnitUnlocksMenu(traitUnits));
 
-    // imagelink.setAttribute("src", "/evolved/Icons/TraitIcons/" + iconLink + ".png");
     imagelink.setAttribute("style", "background-image:none");
     imagelink.setAttribute("onerror", "this.setAttribute('src','" + errorImage + "')");
 }
@@ -5984,7 +5585,6 @@ function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
             const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
             const tomeOriginName = modCard.querySelector("#originTomeName");
             const originTomeTier = modCard.querySelector("#originTomeTier");
-            //  tomeOriginAff.innerHTML = "";
 
             let ascendedSpellsName = findBy(jsonHeroSkills, "id", ascendedSpells.id);
             tomeOriginName.innerHTML += ascendedSpellsName.name;
@@ -6005,13 +5605,11 @@ function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
             const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
             const tomeOriginName = modCard.querySelector("#originTomeName");
             const originTomeTier = modCard.querySelector("#originTomeTier");
-            //  tomeOriginAff.innerHTML = "";
 
             tomeOriginName.innerHTML += ExtraSpellsLookup.name;
 
             const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
             tomeOriginIcon.setAttribute("src", "/evolved/Icons/" + ExtraSpellsLookup.icon + ".png");
-            // const wrap = tomeOriginName.innerHTML;
             // tomeOriginName.innerHTML =
             //     '<a href="/evolved/HTML/Landmarks.html">' + wrap + "</a>";
 
@@ -6042,8 +5640,4 @@ function backtraceStructureToTomeNameAndTier(structure) {
     } else {
         return "";
     }
-}
-
-function backtraceTomeNameAndTier(spell) {
-    return findParentByNested(jsonTomesLocalized, "skills", "spell_slug", spell) || "";
 }

@@ -1367,24 +1367,6 @@ function clearSocietyAffinities(input) {
     return input;
 }
 
-function ClearAffinityExtraTags(input) {
-    input = input.replace("<reputation4></reputation4>", "");
-    input = input.replace(" Empire Astral Affinity", "");
-    input = input.replace(" Empire Nature Affinity", "");
-    input = input.replace(" Empire Order Affinity", "");
-    input = input.replace(" Empire Materium Affinity", "");
-    input = input.replace(" Empire Chaos Affinity", "");
-    input = input.replace(" Empire Shadow Affinity", "");
-
-    input = input.replace(" Astral Affinity", "");
-    input = input.replace(" Nature Affinity", "");
-    input = input.replace(" Order Affinity", "");
-    input = input.replace(" Materium Affinity", "");
-    input = input.replace(" Chaos Affinity", "");
-    input = input.replace(" Shadow Affinity", "");
-    return input;
-}
-
 function duplicateTags(inputString) {
     const tagPattern = /(\d+)\s+<([^>]+)>/g;
 

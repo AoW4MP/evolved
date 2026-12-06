@@ -3500,7 +3500,7 @@
    ]
   },
   "resid": 5111011083048,
-  "point_cost": 2,
+  "point_cost": 3,
   "id": "equipment_upgrade_passive_support_strengthened",
   "description": "<hyperlink>Support</hyperlink> abilities also provide +1 Strengthened.",
   "name": "Support - Strengthened",
@@ -3536,7 +3536,7 @@
    ]
   },
   "resid": 5111011083047,
-  "point_cost": 1,
+  "point_cost": 2,
   "id": "equipment_upgrade_passive_support_status_protection",
   "description": "<hyperlink>Support</hyperlink> abilities also provide +1 Status Protection.",
   "name": "Support - Status Protection",
@@ -3572,7 +3572,7 @@
    ]
   },
   "resid": 5111011083046,
-  "point_cost": 2,
+  "point_cost": 3,
   "id": "equipment_upgrade_passive_support_bolstered_resistance",
   "description": "<hyperlink>Support</hyperlink> abilities also provide +1 Bolstered Resistance.",
   "name": "Support - Bolstered Resistance",
@@ -3608,7 +3608,7 @@
    ]
   },
   "resid": 5111011083045,
-  "point_cost": 2,
+  "point_cost": 3,
   "id": "equipment_upgrade_passive_support_bolstered_defense",
   "description": "<hyperlink>Support</hyperlink> abilities also provide +1 Bolstered Defense.",
   "name": "Support - Bolstered Defense",
@@ -3637,11 +3637,14 @@
    "children": [
     {
      "condition": "Contains ItemTypeWeapon.Magic.Staff "
+    },
+    {
+     "condition": "Contains inherited ItemTypeWeapon.Magic.Grimoire "
     }
    ]
   },
   "resid": 5111011083044,
-  "point_cost": 2,
+  "point_cost": 3,
   "id": "equipment_upgrade_passive_support_regeneration",
   "description": "<hyperlink>Support</hyperlink> abilities also provide +1 Regeneration.",
   "name": "Support - Regeneration",
@@ -3651,6 +3654,9 @@
    },
    {
     "tag": "ItemPassive.Support.SupportRegeneration"
+   },
+   {
+    "tag": "ItemTypeWeapon.Magic.Grimoire"
    }
   ],
   "icon": "0000045E00001092",

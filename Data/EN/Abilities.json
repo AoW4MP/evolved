@@ -30859,19 +30859,19 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Destroy target corpse and create a <hyperlink>Flora Obstacle</hyperlink> on the target hex.<br></br><br></br>Friendly units in 2-hex radius:<bulletlist><bullet>Gain 10<temphp></temphp> Temporary Hit Points.</bullet><bullet>Gain Regeneration for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
+  "description": "Destroy target corpse and create a <hyperlink>Flora Obstacle</hyperlink> on the target hex.<br></br><br></br>Enemy units in a 2-hex radius:<bulletlist><bullet>Take 10 <damageBlight></damageBlight> <hyperlink>Blight Damage</hyperlink>.</bullet><bullet>Suffer Decaying for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
   "name": "Decompose",
   "slug": "hs_ritualist_decompose_ability_hs_ritualist_decompose",
-  "damage": "",
+  "damage": "10<damageblight></damageblight> ",
   "requisites": [
    {
-    "requisite": "<hyperlink>Support</hyperlink>"
+    "requisite": "<hyperlink>Debuff</hyperlink>"
    }
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<freeaction></freeaction>",
   "range": "4",
-  "icon": "000004C000000AD1"
+  "icon": "8D1FD0C9000006CA"
  },
  {
   "notes": [

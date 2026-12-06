@@ -412,28 +412,34 @@
             </div>
 
             <!-- the hero: ruler type (and dragon type or clan) and class as buttons (HbbPickers), which set the selects
-                 Hero.js reads and sets; its skill points and build name -->
+                 Hero.js reads and sets; the build's skill points left, the level it needs, and its name. A row each, its
+                 name in a column before it, so that the rows start at one edge -->
             <div class="hbb-picks">
-                <div class="hbb-pick"><span class="wm-label">Ruler Type or Hero</span><div id="hbbRulers" class="wm-choices"></div></div>
-                <div class="hbb-break"></div>
-                <div class="hbb-pick" id="hbbDragonPick"><span class="wm-label">Dragon Type</span><div id="hbbDragons" class="wm-choices"></div></div>
+                <div class="hbb-pick"><span class="wm-label">Ruler</span><div id="hbbRulers" class="wm-choices"></div></div>
+                <div class="hbb-pick" id="hbbDragonPick"><span class="wm-label">Affinity</span><div id="hbbDragons" class="wm-choices"></div></div>
                 <div class="hbb-pick" id="hbbGiantPick"><span class="wm-label">Clan</span><div id="hbbGiants" class="wm-choices"></div></div>
-                <div class="hbb-break hbb-break-sub"></div>
                 <div class="hbb-pick"><span class="wm-label">Class</span><div id="hbbClasses" class="wm-choices"></div></div>
-                <div class="hbb-facts">
-                    <div class="hbb-points">
-                        <span class="wm-label">Skill Points</span> <span id="currentSkillPoints"></span>
+                <div class="hbb-pick">
+                    <label class="wm-label" for="buildNameInput">Build</label>
+                    <div class="hbb-facts">
+                        <div
+                            class="hbb-stats"
+                            title="Skill points left, and the lowest hero level this build can be had at: a skill point a level from level 2 (from level 1 for a Giant King, Eldritch Sovereign or Elder Vampire, whose starting skill can be refunded), and signature skills at levels 4, 8, 12 and 16, each giving a point"
+                        >
+                            <span><span id="currentSkillPoints" class="hbb-number"></span> Skill Points</span>
+                            <span>Level Required <span id="requiredLevel" class="hbb-number"></span></span>
+                        </div>
+                        <input
+                            type="text"
+                            value="My Build"
+                            class="wm-search hbb-name"
+                            id="buildNameInput"
+                            maxlength="60"
+                            name="fname"
+                            placeholder="Build name"
+                            title="The build's name, which its share link carries"
+                        />
                     </div>
-                    <div
-                        class="hbb-points"
-                        title="The lowest hero level this build can be had at: a skill point a level from level 2 (from level 1 for a Giant King, Eldritch Sovereign or Elder Vampire, whose starting skill can be refunded), and signature skills at levels 4, 8, 12 and 16, each giving a point"
-                    >
-                        <span class="wm-label">Level Required</span> <span id="requiredLevel"></span>
-                    </div>
-                    <label class="hbb-name"
-                        ><span class="wm-label">Build Name</span>
-                        <input type="text" value="My Build" class="wm-search" id="buildNameInput" maxlength="60" name="fname"
-                    /></label>
                 </div>
             </div>
 

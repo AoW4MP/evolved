@@ -568,14 +568,19 @@ Builder" is "Faction Creator", as its page.
   point too, from level 1: 20 (`STARTING_SKILL_POINT`, 2026-12-06, the maintainer's word on the game; they had 19, the
   Elder Vampire's starting skill taken off them). The points are counted from
   what is chosen (`RecountSkillPoints`), each skill once: the old count by steps took the starting skill twice, and a
-  share link named it twice. Level Required, beside Skill Points (2026-12-06, `RequiredLevel`): the lowest level the
+  share link named it twice. Level Required, beside the skill points (2026-12-06, `RequiredLevel`): the lowest level the
   build can be had at, a level for each point it spends from level 2, less the starting skill's point and the signature
   skills' points, and no lower than the level of the last signature slot it uses. A Champion, Wizard King, Dragon Lord
   or hero takes its first skill at level 2, a Giant King, Eldritch Sovereign or Elder Vampire its first (the starting
   skill, when the builder presets it) at level 1. The buttons: each sets
   its select, which stays hidden as `Hero.js` reads and sets it, and tells it as choosing did; `HbbSync` shows what `Hero.js` holds (a Dragon Lord's Ranger is a Warrior, which the old select didn't show) and greys
-  the classes a ruler type can't be, for a hero opened from a link too (only a change of ruler type did). Skill Points,
-  Level Required and Build Name beside them. The trees are headed by what they are ("Chaos Dragon Skills", "Warrior Skills", "Signature
+  the classes a ruler type can't be, for a hero opened from a link too (only a change of ruler type did). Under them the
+  build: one box of its skill points left and the level it requires, its name beside it. The rows' names are short, near one
+  length: Ruler (Hero is at the end of its row), Affinity (a
+  Dragon Lord's) or Clan (a Giant King's), Class, Build. Each row's name is in a column before it,
+  right-aligned and level with its buttons' words, so the rows start at one edge, the whole centred (2026-12-06; each
+  row was centred by itself, its name over it, so the names and rows started at different places, and the skill
+  points, level and name were three boxes under names of their own); on a phone the names are over their rows. The trees are headed by what they are ("Chaos Dragon Skills", "Warrior Skills", "Signature
   Skills": upstream's "Affinity Skills"), centred in a frame on the game's skill tree background (the old pickers were
   placed at fixed spots up to 1,400px, and the page overflowed even at 1920). A ruler's or class's tree starts 10-155px
   into its column, by the skills' places in the data: `HbbTrim` pulls each column in by that, less 10px, after every

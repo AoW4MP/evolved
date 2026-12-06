@@ -9,7 +9,7 @@ var currentsignatureSelectionsArray = [];
 // A hero's skill points, as the game gives them (Global Hero Settings, read with aow4_diff_tools; 2026-11-19): 1 a level
 // from level 2 to 20 (the default most; none at level 1), 19. A signature skill (levels 4, 8, 12, 16) costs none, and
 // each one picked gives a point, for one of the two skills behind it (the maintainer's word on the game): 23 with all
-// four (RecountSkillPoints)
+// four (RecountSkillPoints); a ruler whose starting skill can be refunded has a point more (STARTING_SKILL_POINT)
 const HERO_SKILL_POINTS = 19;
 // the starting skills a ruler is made with, which cost no point and can't be refunded ("Can Be Respecced" false): the
 // Champion's, Wizard King's and Dragon Lord's are on their ruler's unit, Enthralling Presence is in every Eldritch
@@ -20,6 +20,12 @@ const HERO_SKILL_POINTS = 19;
 // Eldritch Phase I or Desperate Anguish): the builder doesn't know the loadout, so these are left to be chosen. A hero
 // has none
 const FREE_STARTING_SKILLS = { Champion: 4273492481388, Wizard: 5111011084976, Dragon: 4273492487240, Eldritch: 5046586576674 };
+// the rulers made with a starting skill that can be refunded, by their loadout (above), have its point from level 1: 20,
+// and each skill a level earlier than a ruler whose starting skill is free or a hero (the maintainer's word on the game,
+// 2026-12-06; the skills' "Can Be Respecced", read with aow4_diff_tools)
+const STARTING_SKILL_POINT = { Giant: 1, Eldritch: 1, Vampire: 1 };
+// the levels the signature skills come at, slot by slot (every Signature Hero Skill Path's, read with aow4_diff_tools)
+const SIGNATURE_LEVELS = [4, 8, 12, 16];
 // the classes the game tags HeroClassRange.MeleeClass (their Archetypes): an Elder Vampire of these starts with Draining
 // Bite, of the others (RangedClass) with Siphon Blood
 const VAMPIRE_MELEE_CLASSES = ["Warrior", "Defender", "Death Knight", "Spellblade"];
@@ -1260,20 +1266,34 @@ function SignaturesPicked() {
     return [signature1, signature2, signature3, signature4].filter((x) => x !== "" && x !== undefined && x !== null);
 }
 
-// the points left: the 19 and a point for each signature skill picked, less a point for each skill chosen (in the trees or
-// under a signature skill), each once, the ruler's free starting skill not. Counted from the lists, as the old count by
-// steps took the starting skill twice
-function RecountSkillPoints() {
+// the skills that cost a point: those chosen in the trees or under a signature skill, each once, the ruler's free starting
+// skill not. Counted from the lists, as the old count by steps took the starting skill twice
+function PointSkills() {
     const chosen = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray].map(String));
     chosen.delete(String(FREE_STARTING_SKILLS[rulerOrigin]));
-    currentSkillPoints = HERO_SKILL_POINTS + SignaturesPicked().length - chosen.size;
+    return chosen;
+}
+
+// the points left: the 19, the starting skill's point of a ruler that has one, and a point for each signature skill
+// picked, less a point for each skill that costs one
+function RecountSkillPoints() {
+    currentSkillPoints = HERO_SKILL_POINTS + (STARTING_SKILL_POINT[rulerOrigin] || 0) + SignaturesPicked().length - PointSkills().size;
+}
+
+// the lowest level the build can be had at: a level for each point it spends from level 2, less the points it has
+// otherwise (the starting skill's from level 1, and the signature skills'), and no lower than the level of the last
+// signature slot it uses, which by then has given all their points
+function RequiredLevel() {
+    const slots = [signature1, signature2, signature3, signature4];
+    const signatureLevel = Math.max(1, ...slots.map((s, i) => (s !== "" && s !== undefined && s !== null ? SIGNATURE_LEVELS[i] : 1)));
+    const levelPoints = PointSkills().size - (STARTING_SKILL_POINT[rulerOrigin] || 0) - SignaturesPicked().length;
+    return Math.max(signatureLevel, levelPoints + 1);
 }
 
 function UpdateSkillPoints() {
     RecountSkillPoints();
-    var skillPointDiv = document.getElementById("currentSkillPoints");
-    skillPointDiv.innerHTML = currentSkillPoints.toString();
-
+    document.getElementById("currentSkillPoints").innerHTML = currentSkillPoints.toString();
+    document.getElementById("requiredLevel").innerHTML = RequiredLevel().toString();
 }
 
 function activateNode(newNode3, nodeData, isSig) {

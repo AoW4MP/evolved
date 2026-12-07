@@ -20,8 +20,14 @@
        
         <script>
         function HandlePage() {
- let unitarray = GetCultureUnitsOf("Architect");
-               SetButtonsAndDivs(unitarray, undefined, "unit");
+            // the starting affinities, as the dump names each unit's versions ("Architects of Order"): the affinity
+            // decides the attacks' damage types. Their buttons say the affinity alone, under the culture's title
+            const affinities = [...new Set(jsonUnits.filter((u) => u.culture_name == "Architect").map((u) => u.sub_culture_name))];
+            CreateParts(affinities, [], (affinity) => affinity.replace("Architects of ", ""));
+            affinities.forEach((affinity, i) => {
+                const unitarray = GetCultureUnitsOf("Architect", affinity);
+                SetButtonsAndDivs(unitarray, "buttonHolder" + i, "unit", "dataHolder" + i, affinity);
+            });
             SetLevelUpStuff();
         }
 
@@ -34,12 +40,10 @@
 <body>
     <div id="header"></div>
 
-   <div class="w3-container sidebarPage">
+   <div id="presetPoint" class="w3-container sidebarPage">
        <div class="textblocktitle">
            <img src="/evolved/Icons/Text/architect.png" height="44px"> Architect Culture Units <img src="/evolved/Icons/Text/architect.png" height="44px">
        </div>
-            <div id="buttonHolder" class="w3-bar w3-black"></div>
-            <div id="dataHolder"></div>
         </div>
 
 

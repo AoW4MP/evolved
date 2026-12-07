@@ -223,7 +223,13 @@ async function SetLevelUpStuff() {
     }
 
    searchParams = new URLSearchParams(window.location.search);
-    const product = searchParams.get("type");
+    let product = searchParams.get("type");
+    // a unit without its subculture, from before the page had them (the Architect's "?type=surveyor&"): its first
+    // subculture's
+    const firstSub = document.querySelector(".subDiv")?.id;
+    if (product && firstSub && !document.getElementById(product + "-button") && document.getElementById(product + firstSub + "-button")) {
+        product += firstSub;
+    }
 
     if (product != undefined) {
         let splits = product.split("&");
@@ -381,6 +387,8 @@ function OfferedChances(weights, n) {
     return chance;
 }
 
+  // names: what goes before each subculture's name in its button ("School of "), or a function that gives the button's
+  // name
   function CreateParts(subcultures, icons, names) {
                 const presetPoint = document.getElementById("presetPoint");
 
@@ -401,7 +409,7 @@ function OfferedChances(weights, n) {
                     const span = document.createElement("span");
                     span.className = "subCultureName";
                     span.id = `subCultureName${sub}`;
-                    span.textContent = `${names}${sub}`;
+                    span.textContent = typeof names == "function" ? names(sub) : `${names}${sub}`;
 
                     button.appendChild(img);
                     button.appendChild(span);

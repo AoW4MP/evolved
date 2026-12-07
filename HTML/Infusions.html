@@ -25,7 +25,8 @@
         <script src="/evolved/Data/heroes.js"></script>
         <script>
             // Evolved's own Item Forge page: a tab per kind of infusion, a card each with the items it fits and what unlocks it.
-            // Everything comes from the dump's ItemForgeUpgrades.json and ItemForgeTypes.json (Data/heroes.js). ?material=<name> picks a material.
+            // Everything comes from the dump's ItemForgeUpgrades.json and ItemForgeTypes.json (Data/heroes.js), what the Pantheon unlocks from
+            // Data/GEN/HeroItemSources.json (aow4_diff_tools' heroitems.py). ?material=<name> picks a material.
 
             async function HandlePage() {
                 await HbInfusionsPage();

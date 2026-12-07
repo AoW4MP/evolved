@@ -69,6 +69,12 @@
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid #555;
 }
+/* the blueprint an infusion comes on: its item's picture and name */
+.hb-blueprint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 /* a slot's tab: its picture has wide empty sides, so it is drawn larger, without making the tab taller */
 .wm-tab > img.hb-tab-pic {
     width: 36px;

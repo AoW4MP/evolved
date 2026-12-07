@@ -211,6 +211,7 @@ const HB_ITEM_SOURCES = {
     Event: ["Event", "An event's reward"],
     "World Crisis": ["World Crisis", "A World Crisis' reward"],
     "Starting Loadout": ["Starting loadout", "A ruler's or hero's starting equipment: a loadout of the Faction Creator, or of a culture's heroes"],
+    Blueprint: ["Item Forge blueprint", "A Pantheon hero origin unlocks it as a blueprint in the Item Forge, its own upgrades locked on it"],
     "Culture Default": ["Default gear", "The default equipment of a culture's heroes"],
     "Ruler Default": ["Default gear", "The default equipment of a kind of ruler"],
     "Faction Mount": ["Faction mount", "The mount a faction's heroes ride: its form's, a form trait's (the Faction Creator's Mounts), or a Pantheon unlock's"]
@@ -226,6 +227,7 @@ function HbItemSourceLines(item) {
         if (kind === "Loot" || kind === "Event") text = label;
         else if (kind === "Quest") text = names.includes("Hero quest") && names.length === 1 ? "Hero quest" : "Quest";
         else if (kind === "Starting Loadout") text = names.includes("Starting loadout") ? label : label + " (Pantheon unlock)";
+        else if (kind === "Blueprint") text = label + " (Pantheon: " + names.join(", ") + ")";
         else if (kind === "Ancient Wonder") text = label + ": " + names.map((n) => '<a href="/evolved/HTML/AncientWonders.html" target="_blank">' + n + "</a>").join(", ");
         else if (kind === "Culture Default") text = label + ": " + names.join(", ") + " culture";
         else text = label + ": " + names.join(", ");
@@ -236,19 +238,26 @@ function HbItemSourceLines(item) {
 
 // ------------------------------------------------------------------------------------------------------------- Item Forge
 
-// the Item Forge's item types, by their tags; an infusion fits a kind when its tag filter lets one of the kind's types in.
-// Their pictures are the old Infusions page's, or the item a type forges
+// the Item Forge's item types, by their tags: a type is the first kind one of its tags matches. A kind holds only types the
+// forge offers the same infusions (a Sword and Crossbow is tagged a crossbow, but isn't a Crossbow's; a blueprint's locked
+// ones don't count, so a Lance is a Two-Handed Weapon though the Greathammer's Earthshaker's Hammer has Quake); an infusion
+// fits a kind when its tag filter lets one of the kind's types in. Their pictures are the old Infusions page's, or the item
+// the type named last forges
 const HB_FORGE_KINDS = [
-    ["onehanded", "One-Handed Weapon", /^ItemTypeWeapon\.OneHanded\.(?!Cestus)/],
+    ["onehanded", "One-Handed Weapon", /^ItemTypeWeapon\.OneHanded($|\.(?!Cestus))/],
     ["cestus", "Cestus", /^ItemTypeWeapon\.OneHanded\.Cestus/],
     ["twohandedheavy", "Two-Handed Weapon", /^ItemTypeWeapon\.TwoHandedHeavy\./],
     ["polearm", "Polearm", /^ItemTypeWeapon\.Polearm\./],
-    ["bow", "Ranged Weapon", /^ItemTypeWeapon\.RangedPhysical\./],
-    ["meleeranged", "Melee and Ranged Weapon", /^ItemTypeWeapon\.MeleeRanged\./],
+    // before the Crossbow: these are tagged crossbows too
+    ["meleeranged", "Sword and Crossbow, Pistol or Whip", /^ItemTypeWeapon\.MeleeRanged\.(SwordCrossbow|SwordPistol)/],
+    ["thrown", "Melee and Thrown Weapon", /^ItemTypeWeapon\.MeleeRanged$/, "equipment_item_javelin_type"],
+    ["bow", "Bow or Blowpipe", /^ItemTypeWeapon\.RangedPhysical\.Bow/],
+    ["crossbow", "Crossbow, Carbine, Magelock or Floating Daggers", /^ItemTypeWeapon\.RangedPhysical\.(Crossbow|Magelock)/],
+    ["greatbow", "Greatbow", /^ItemTypeWeapon\.RangedPhysical\.Greatbow/, "equipment_item_titan_greatbow_type"],
     ["staff", "Staff", /^ItemTypeWeapon\.Magic\.Staff/],
     ["magicalorb", "Orb", /^ItemTypeWeapon\.Magic\.MagicalOrb/],
-    ["grimoire", "Grimoire", /^ItemTypeWeapon\.Magic\.Grimoire/],
-    ["magicstrike", "Magic Strike Weapon", /^ItemTypeWeapon\.MagicMeleeRanged\./],
+    ["grimoire", "Grimoire", /^ItemTypeWeapon\.Magic\.Grimoire/, "equipment_item_pantheon_merlins_grimoire_type"],
+    ["magicstrike", "Magic Strike Weapon", /^ItemTypeWeapon\.MagicMeleeRanged\./, "equipment_item_sword_staff_combo_type"],
     ["dragonclaw", "Dragon Claw", /^ItemTypeWeapon\.DragonClaw$/],
     ["warclaw", "Warclaw", /^ItemTypeWeapon\.DragonClaw\.Warclaw/],
     ["armoredclaw", "Armored Claw", /^ItemTypeWeapon\.DragonClaw\.ArmoredClaw/],
@@ -263,38 +272,6 @@ const HB_FORGE_KINDS = [
     ["ring", "Ring", /^ItemTypeJewelry\.Ring/],
     ["wand", "Wand", /^ItemTypeMisc\.Wand/],
     ["amulet", "Trinket", /^ItemType(Jewelry\.Amulet|Misc\.)/]
-];
-const HB_FORGE_PICTURES = new Set(HB_FORGE_KINDS.map(([id]) => id).filter((id) => id !== "grimoire" && id !== "magicstrike"));
-// the infusions the Pantheon unlocks (upstream's list, by hand: the game's data doesn't say)
-const HB_PANTHEON_INFUSIONS = [
-    "umbral_staff_equipment_upgrade",
-    "umbral_greataxe_equipment_upgrade_(umbral_wake)",
-    "umbral_greataxe_equipment_upgrade_(umbral_immunity)",
-    "lashers_sword_equipment_upgrade",
-    "crowmasters_bow_equipment_upgrade",
-    "captains_shield_equipment_upgrade",
-    "earthshaker_hammer_equipment_upgrade",
-    "staff_of_necromancy_equipment_upgrade",
-    "cryomancers_staff_equipment_upgrade",
-    "druids_staff_equipment_upgrade",
-    "berserkers_greataxe_equipment_upgrade",
-    "tyrants_shield_equipment_upgrade",
-    "innate_spell_jammer_infusion_equipment_upgrade",
-    "inner_grace_infusion_equipment_upgrade",
-    "mirror_veil_infusion_equipment_upgrade",
-    "overcharge_cast_infusion_equipment_upgrade",
-    "greater_farsight_infusion_equipment_upgrade",
-    "pierce_shot_infusion_equipment_upgrade",
-    "pull_shot_infusion_euipment_upgrade",
-    "inspiring_presence_infusion_equipment_upgrade",
-    "wail_of_the_banshee_infusion_equipment_upgrade",
-    "summon_spirit_hawk_infusion_equipment_upgrade",
-    "defense_mode_nullify_infusion_equipment_upgrade",
-    "subdue_infusion_equipment_upgrade",
-    "equipment_upgrade_defense_mode_protective_wall",
-    "bless_infusion_equipment_upgrade",
-    "fearless_infusion_equipment_upgrade",
-    "magic_shield_infusion_equipment_upgrade"
 ];
 // the materials, in the Magic Materials page's order
 const HB_MATERIALS = [
@@ -322,8 +299,9 @@ function HbForgeTypes() {
 }
 
 function HbKindPicture(kind) {
-    if (HB_FORGE_PICTURES.has(kind)) return "/evolved/Icons/ItemForge/" + kind + ".png";
-    const type = HbForgeTypes().find((t) => t.kind === kind);
+    const [, , , pictureType] = HB_FORGE_KINDS.find(([id]) => id === kind);
+    if (!pictureType) return "/evolved/Icons/ItemForge/" + kind + ".png";
+    const type = HbForgeTypes().find((t) => t.type.id === pictureType);
     const item = type && jsonHeroItems.find((i) => String(i.resid) === String(type.type.base_hero_item_resid));
     return item ? "/evolved/Icons/UnitIcons/" + item.icon + ".png" : "";
 }
@@ -346,21 +324,44 @@ function HbInfusionKind(infusion) {
     return (infusion.abilities || []).some((a) => "accuracy" in (HbAbilityOf(a.slug) || {})) ? "Ability" : "Passive";
 }
 
-// the infusions, each once, with the kinds of item they fit and what unlocks them
+// what unlocks an upgrade the Item Forge doesn't offer by itself (heroitems.py, from the game): Pantheon, an infusion a
+// Pantheon unlock adds; Blueprint, one locked on the blueprints of the items Pantheon hero origins unlock (Umbral Demon Slayer
+// on the Umbral Bow), which no other item takes; None, one the forge never offers
+function HbInfusionUnlock(id) {
+    return hbItemSources?.infusions?.[id];
+}
+
+// the infusions, each once, with the kinds of item they fit and what unlocks them; not the ones the forge never offers.
+// Needs HbLoadItemSources()
 function HbInfusions() {
     const types = HbForgeTypes();
-    const list = HbOnce(jsonItemForgeUpgradesLocalized, (u) =>
-        JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug)), u.tag_filter])
+    const unlock = (u) => HbInfusionUnlock(u.id)?.kind || "";
+    const list = HbOnce(
+        jsonItemForgeUpgradesLocalized.filter((u) => unlock(u) !== "None"),
+        (u) => JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug)), u.tag_filter, unlock(u)])
     );
-    // copies with other item types are one card too: a Death Damage for each weapon its words fit
+    // copies with other item types are one card too: a Death Damage for each weapon its words fit. A blueprint's upgrade fits its
+    // blueprint's item, whatever its tag filter says (the Umbral Greataxe's Umbral Wake says any weapon)
     const byWords = new Map();
     for (const u of list) {
-        const key = JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug))]);
-        const fits = types.filter((t) => t.kind && HbTagFilter(u.tag_filter, t.tags)).map((t) => t.kind);
+        const key = JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug)), unlock(u)]);
+        const blueprints = HbInfusionUnlock(u.id)?.on || [];
+        const fits = blueprints.length
+            ? blueprints.map((b) => types.find((t) => t.type.id === b.type)?.kind).filter(Boolean)
+            : types.filter((t) => t.kind && HbTagFilter(u.tag_filter, t.tags)).map((t) => t.kind);
         if (byWords.has(key)) {
-            fits.forEach((k) => byWords.get(key).fits.add(k));
-            HbSameDlc(byWords.get(key), u);
-        } else byWords.set(key, { ...u, kind: HbInfusionKind(u), fits: new Set(fits), pantheon: HB_PANTHEON_INFUSIONS.includes(u.id) });
+            const kept = byWords.get(key);
+            fits.forEach((k) => kept.fits.add(k));
+            if (kept.blueprints) kept.blueprints.push(...blueprints.filter((b) => !kept.blueprints.some((k) => k.name === b.name)));
+            HbSameDlc(kept, u);
+        } else
+            byWords.set(key, {
+                ...u,
+                kind: HbInfusionKind(u),
+                fits: new Set(fits),
+                pantheon: unlock(u) === "Pantheon",
+                blueprints: blueprints.length ? [...blueprints] : null
+            });
     }
     return [...byWords.values()];
 }
@@ -377,7 +378,26 @@ function HbInfusionCard(u) {
         if (block) card.append(block);
     }
     const fits = HB_FORGE_KINDS.filter(([id]) => u.fits.has(id));
-    if (fits.length) {
+    if (u.blueprints) {
+        // only on a blueprint: the item, by its picture and name
+        const picture = (b) => jsonHeroItems.find((i) => i.id === b.item)?.icon;
+        card.append(
+            HbPart(
+                u.blueprints.length > 1 ? "Blueprints" : "Blueprint",
+                u.blueprints
+                    .map(
+                        (b) =>
+                            '<span class="hb-blueprint">' +
+                            (picture(b) ? '<span class="hb-fit"><img src="/evolved/Icons/UnitIcons/' + picture(b) + '.png" alt="" /></span>' : "") +
+                            b.name +
+                            "</span>"
+                    )
+                    .join(""),
+                "hb-fits"
+            )
+        );
+        card.dataset.search = u.blueprints.map((b) => b.name + " " + b.origin).join(" ") + " " + fits.map(([, label]) => label).join(" ");
+    } else if (fits.length) {
         card.append(
             HbPart(
                 "Fits",
@@ -389,6 +409,7 @@ function HbInfusionCard(u) {
     }
     const unlock = (u.unlock_requirements || []).map((r) => "<b>Requires</b> " + r.num_required + " " + HbMaterialIcon(r.token_name) + " " + r.token_name);
     if (u.pantheon) unlock.push("<pantheon></pantheon> Pantheon unlock");
+    if (u.blueprints) unlock.push("<pantheon></pantheon> Pantheon unlock: " + [...new Set(u.blueprints.map((b) => b.origin))].join(", "));
     card.append(HbFoot(WmMarkup(unlock.join("<br>")), ["<b>Cost</b> " + u.point_cost + " <infusionpoint></infusionpoint>"]));
     return card;
 }
@@ -622,11 +643,12 @@ async function HbEquipmentPage() {
     );
 }
 
-function HbInfusionsPage() {
+async function HbInfusionsPage() {
+    await HbLoadItemSources();
     const infusions = HbInfusions();
     const points = (n) => n + (n === 1 ? " Point" : " Points");
     const materials = [
-        { label: "<pantheon></pantheon>", title: "Pantheon unlock", test: (u) => u.pantheon },
+        { label: "<pantheon></pantheon>", title: "Pantheon unlock", test: (u) => u.pantheon || !!u.blueprints },
         ...HB_MATERIALS.filter((m) => infusions.some((u) => (u.unlock_requirements || []).some((r) => r.token_name === m))).map((m) => ({
             label: HbMaterialIcon(m),
             title: m,

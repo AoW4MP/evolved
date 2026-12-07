@@ -241,8 +241,8 @@ function HbItemSourceLines(item) {
 // the Item Forge's item types, by their tags: a type is the first kind one of its tags matches. A kind holds only types the
 // forge offers the same infusions (a Sword and Crossbow is tagged a crossbow, but isn't a Crossbow's; a blueprint's locked
 // ones don't count, so a Lance is a Two-Handed Weapon though the Greathammer's Earthshaker's Hammer has Quake); an infusion
-// fits a kind when its tag filter lets one of the kind's types in. Their pictures are the old Infusions page's, or the item
-// the type named last forges
+// fits a kind when the forge offers it on one of the kind's types (HbForgeFits). Their pictures are the old Infusions page's,
+// or the item the type named last forges
 const HB_FORGE_KINDS = [
     ["onehanded", "One-Handed Weapon", /^ItemTypeWeapon\.OneHanded($|\.(?!Cestus))/],
     ["cestus", "Cestus", /^ItemTypeWeapon\.OneHanded\.Cestus/],
@@ -317,6 +317,13 @@ function HbTagFilter(node, tags) {
     return m[1] === "Contains" ? has : !has;
 }
 
+// whether the forge offers an upgrade on a type: the upgrade's filter must let the type's tags in, and the type's own filter
+// ("Item Forge Tag Filter - Bow") the upgrade's tags. Whirlwind's ("Physical Melee") lets bows in, but its tags are melee
+// weapons', so a Bow's ability infusions are its Pantheon ones, Pierce Shot and Pull Shot
+function HbForgeFits(type, upgrade) {
+    return HbTagFilter(upgrade.tag_filter, type.tags) && HbTagFilter(type.type.upgrade_tag_filter, (upgrade.tags || []).map((g) => g.tag));
+}
+
 // a Damage infusion changes the damage an item deals (the game's "damage channel"), as named; True Damage and "+10% Magic
 // Damage" are passives
 function HbInfusionKind(infusion) {
@@ -338,7 +345,7 @@ function HbInfusions() {
     const unlock = (u) => HbInfusionUnlock(u.id)?.kind || "";
     const list = HbOnce(
         jsonItemForgeUpgradesLocalized.filter((u) => unlock(u) !== "None"),
-        (u) => JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug)), u.tag_filter, unlock(u)])
+        (u) => JSON.stringify([u.name, u.description, u.point_cost, u.unlock_requirements, (u.abilities || []).map((a) => HbAbilityKey(a.slug)), u.tag_filter, u.tags, unlock(u)])
     );
     // copies with other item types are one card too: a Death Damage for each weapon its words fit. A blueprint's upgrade fits its
     // blueprint's item, whatever its tag filter says (the Umbral Greataxe's Umbral Wake says any weapon)
@@ -348,7 +355,7 @@ function HbInfusions() {
         const blueprints = HbInfusionUnlock(u.id)?.on || [];
         const fits = blueprints.length
             ? blueprints.map((b) => types.find((t) => t.type.id === b.type)?.kind).filter(Boolean)
-            : types.filter((t) => t.kind && HbTagFilter(u.tag_filter, t.tags)).map((t) => t.kind);
+            : types.filter((t) => t.kind && HbForgeFits(t, u)).map((t) => t.kind);
         if (byWords.has(key)) {
             const kept = byWords.get(key);
             fits.forEach((k) => kept.fits.add(k));

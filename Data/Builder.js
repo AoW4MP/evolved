@@ -1177,7 +1177,7 @@ async function openDiv(evt, cityName, search) {
     closeTabLinks(cityName);
 
     if (evt != null) {
-        evt.currentTarget.className += " w3-red";
+        evt.currentTarget.classList.add("w3-red");
     }
     if (cityName.indexOf(",") != -1) {
         // the cards beside the clicked ☰ (a subculture page has a dataHolder0, 1, ... per subculture)
@@ -2427,6 +2427,10 @@ function showSubDiv(event, id) {
     }
     thisName.style.color = "white";
 
+    // what shows now: a unit's button or the ☰, lit in the subculture it is in
+    const shown = document.querySelector(".subDiv .tablink.w3-red");
+    const from = shown?.closest(".subDiv");
+
     let divs = document.querySelectorAll(".subDiv");
 
     // Hide all divs
@@ -2440,8 +2444,22 @@ function showSubDiv(event, id) {
         // the stylesheet's display (its sidebar and cards take their places in the page's grid)
         specificDiv.style.display = "";
 
-        // the subculture's first unit
-        OpenFirstEntry(specificDiv);
+        // the subculture showing already: as it is
+        if (from === specificDiv) return;
+
+        // the same unit in this subculture, if it has it (the Architect's units are in every affinity, Feudal's Knight
+        // in both subcultures), or its ☰ if the list was showing; else the subculture's first unit
+        let same = null;
+        if (shown?.classList.contains("listViewButton")) {
+            same = specificDiv.querySelector(".listViewButton");
+        } else if (from && shown.id.endsWith(from.id + "-button")) {
+            same = document.getElementById(shown.id.slice(0, -(from.id + "-button").length) + id + "-button");
+        }
+        if (same && !same.classList.contains("tier-hidden")) {
+            same.click();
+        } else {
+            OpenFirstEntry(specificDiv);
+        }
     }
 }
 

@@ -644,7 +644,10 @@ units, whose attacks' damage types differ (`AffinityAttacks.json`, see [Game dat
 subcultures, "Architects of Order"..., built by `CreateParts`, whose buttons give the affinity alone (its `names` can be a
 function). Upstream's page has one list, which shows each unit's first version, Order's. An address that names a unit
 without its subculture, from before a page had them (`?type=surveyor&`), opens it in the first subculture
-(`SetLevelUpStuff`).
+(`SetLevelUpStuff`). Picking another subculture on any culture's page keeps the unit showing if that subculture has it
+too (every Architect unit, Feudal's Knight), or the ☰ list, else opens its first unit (`showSubDiv`; it always opened
+the first, so a picked affinity showed the Surveyor); picking the one showing changes nothing. A sidebar button clicked
+twice is lit once (`openDiv`): it took the class twice, and kept one beside the next button lit.
 
 A unit's origins read the new data: `CheckIfInSpells` and `CheckIfInSiege` the spell book, so a spell no one can get is no origin and the Fey Invasion's are; `CheckIfInAncientWonder` the book's `sites`, made from `AncientWonders.json` and `Landmarks.json`, whose links go to those pages. Upstream's list was wrong on some (Haunted Battlefield's skeletons).
 

@@ -243,7 +243,7 @@ async function SetLevelUpStuff() {
         }
         // open div with type (lit after the subculture, whose ☰ unlights the rest)
         await openDiv(event, splits[0]);
-        document.getElementById(splits[0] + "-button").className += " w3-red";
+        document.getElementById(splits[0] + "-button").classList.add("w3-red");
     } else if (document.querySelector(".subDiv") != null) {
         // no unit asked for: the first subculture's first unit
         showSubDiv(null, document.querySelector(".subDiv").id);

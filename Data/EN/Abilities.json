@@ -30859,13 +30859,16 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Destroy target corpse and create a <hyperlink>Flora Obstacle</hyperlink> on the target hex.<br></br><br></br>Enemy units in a 2-hex radius:<bulletlist><bullet>Take 10 <damageBlight></damageBlight> <hyperlink>Blight Damage</hyperlink>.</bullet><bullet>Suffer Decaying for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
+  "description": "Destroy target corpse and create a <hyperlink>Flora Obstacle</hyperlink> on the target hex.<br></br><br></br>Enemy units in a 2-hex radius:<bulletlist><bullet>Sustain damage.</bullet><bullet>Suffer Decaying for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
   "name": "Decompose",
   "slug": "hs_ritualist_decompose_ability_hs_ritualist_decompose",
   "damage": "10<damageblight></damageblight> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Debuff</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Magic</hyperlink>"
    }
   ],
   "accuracy": "Always Hits",
@@ -31004,13 +31007,16 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Create <hyperlink>Sharp</hyperlink> flora in a 1-hex radius.<br></br>Enemy units in the area of effect:<bulletlist><bullet>Suffer 15<damagePhysical></damagePhysical> <hyperlink>Physical Damage</hyperlink>.</bullet><bullet>Have a base 90% chance of gaining Bleeding.</bullet></bulletlist>",
+  "description": "Create <hyperlink>Sharp</hyperlink> flora in a 1-hex radius.<br></br>Enemy units in the area of effect:<bulletlist><bullet>Sustain damage.</bullet><bullet>Have a base 90% chance of gaining Bleeding.</bullet></bulletlist>",
   "name": "Hostile Wildgrowth",
   "slug": "hs_ritualist_hostile_wildgrowth_ability_hs_ritualist_hostile_wildgrowth",
-  "damage": "",
+  "damage": "15<damagephysical></damagephysical> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Debuff</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Magic</hyperlink>"
    }
   ],
   "accuracy": "Always Hits",

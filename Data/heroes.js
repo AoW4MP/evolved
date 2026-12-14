@@ -89,8 +89,10 @@ function HbAbilityKey(slug) {
 }
 
 // an ability a skill, item or infusion gives: an active one as on a unit's card (damage, accuracy, range, actions); a
-// passive one's text, under its name when it isn't the card's
-function HbAbility(slug, cardName) {
+// passive one's text, under its name when it isn't the card's. Not a passive whose text is the card's own, word for word:
+// 33 infusions (Caretaker, Army Trainer, Blood Sigil...) say what their passive says, which showed twice. One whose text
+// says more stays (Aura of Disease's passive gives the 60% its card leaves out)
+function HbAbility(slug, cardName, cardText) {
     const ability = HbAbilityOf(slug);
     if (!ability) return null;
     if ("accuracy" in ability) {
@@ -98,6 +100,7 @@ function HbAbility(slug, cardName) {
         block.append(GetAbilityToolTip(ability));
         return block;
     }
+    if (cardText && TextWords(ability.description) === TextWords(cardText)) return null;
     const block = WmElement("div", "hb-passive");
     if (ability.name && ability.name.toLowerCase() !== (cardName || "").toLowerCase()) {
         block.append(WmElement("div", "hb-passive-name", '<img src="/evolved/Icons/UnitIcons/' + ability.icon + '.png" alt="" onerror="this.remove()" />' + ability.name));
@@ -179,7 +182,7 @@ function HbItemCard(item) {
         description: item.description
     });
     for (const a of item.ability_slugs) {
-        const block = HbAbility(a.slug, item.name);
+        const block = HbAbility(a.slug, item.name, item.description);
         if (block) card.append(block);
     }
     if (item.disabled_slots.length) {
@@ -381,7 +384,7 @@ function HbMaterialIcon(name) {
 function HbInfusionCard(u) {
     const card = HbCard(u.name, u.kind + " Infusion", "/evolved/Icons/UnitIcons/" + u.icon + ".png", { dlc: u.DLC, description: u.description });
     for (const a of u.abilities || []) {
-        const block = HbAbility(a.slug, u.name);
+        const block = HbAbility(a.slug, u.name, u.description);
         if (block) card.append(block);
     }
     const fits = HB_FORGE_KINDS.filter(([id]) => u.fits.has(id));
@@ -526,7 +529,7 @@ function HbAscensionAffinities(id) {
 function HbSkillCard(s) {
     const card = HbCard(s.name, HbSkillType(s), "/evolved/Icons/UnitIcons/" + s.icon + ".png", { dlc: s.DLC, description: s.description });
     for (const a of s.abilities || []) {
-        const block = HbAbility(a.slug, s.name);
+        const block = HbAbility(a.slug, s.name, s.description);
         if (block) card.append(block);
     }
     const required = (s.required_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);

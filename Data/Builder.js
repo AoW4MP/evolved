@@ -795,12 +795,22 @@ function GetTomeTierAndNameTome(id) {
     }
 }
 
+// Units.html?unit=<id>. With no unit, or an id no unit has (a link from before an update took the unit out), it says
+// so and where units are found: it stopped on the missing unit, the page left empty under the menu
 function ShowUnitFromLink() {
-    let unitID = searchParams.get("unit");
-    let unitName = findBy(jsonUnits, "id", unitID);
-    let unitNameLoc = findBy(jsonUnitsLocalized, "resid", unitName.resid);
+    const unitID = searchParams.get("unit");
+    const unit = unitID ? findBy(jsonUnits, "id", unitID) : null;
+    if (!unit) {
+        document.getElementById("dataHolder").innerHTML =
+            '<div class="textblocktitle">' + (unitID ? "No such unit" : "No unit picked") + "</div>" +
+            '<p class="no-unit">' +
+            (unitID ? "No unit has the id <b>" + unitID.replace(/[<>&"]/g, "") + "</b>. " : "") +
+            'Find a unit with <a href="/evolved/HTML/Search.html">Search</a>, or on its page in the Units menu.</p>';
+        return;
+    }
+    const unitLoc = findBy(jsonUnitsLocalized, "resid", unit.resid);
 
-    document.title = "Age of Wonders 4 Evolved - " + unitNameLoc.name;
+    document.title = "Age of Wonders 4 Evolved - " + (unitLoc ?? unit).name;
     showUnitFromString(unitID, "dataHolder");
 }
 

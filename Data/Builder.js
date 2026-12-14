@@ -39,8 +39,9 @@ function buildAbilityTagCache() {
         const tooltipspan = `<span class="statusEffectHandler">${abilityName}</span>`;
         const replacement = `${underline}<${tag}></${tag}>${tooltipspan}${endtag}`;
 
-        abilityTagCache.set(abilityName, { replacement, linkedOnly: ability.linkedOnly });
+        abilityTagCache.set(abilityName, { replacement, tag, linkedOnly: ability.linkedOnly });
     }
+    StatusIconRules();
 
     // the names linked wherever they stand, in one pass and the longest first: "Mana Drained" is one link, with no
     // "Drained" link inside it
@@ -49,6 +50,30 @@ function buildAbilityTagCache() {
         .sort((a, b) => b.length - a.length)
         .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     abilityNamesRegex = new RegExp(`\\b(?:${names.join("|")})\\b`, "g");
+}
+
+// A status effect named in a text has its icon, the game's (its ability's, Icons/UnitIcons/<icon>.png), wherever its
+// name opens it: icons.css had rules for 40 names by hand, so Remorse stood bare beside Weakened in Willbreaker's list,
+// as 237 others did. A name that opens something else (the Fire Hex a hero casts) has none, as abilities and passives
+// have none in text. Put before icons.css, whose rules win (Dominated's mindcontrolled.png, Hyper-Awareness's badge)
+function StatusIconRules() {
+    if (typeof jsonStatusEffects === "undefined" || document.getElementById("status-icons")) return;
+    const statuses = new Set(jsonStatusEffects.effects.map((e) => e.slug));
+    const icons = new Map();
+    for (const slug of statuses) {
+        const name = findBy(jsonUnitAbilitiesLocalized, "slug", slug)?.name.split("^")[0];
+        const entry = abilityTagCache.get(name);
+        if (!entry || icons.has(entry.tag)) continue;
+        const opened = findBy(jsonUnitAbilitiesLocalized, "name", name);
+        if (opened?.icon && statuses.has(opened.slug)) icons.set(entry.tag, opened.icon);
+    }
+    const style = document.createElement("style");
+    style.id = "status-icons";
+    style.textContent =
+        [...icons.keys()].map((tag) => CSS.escape(tag)).join(",\n") +
+        " {\n    max-width: 30px;\n    top: 7px;\n    position: relative;\n    margin-top: -10px;\n}\n" +
+        [...icons].map(([tag, icon]) => `${CSS.escape(tag)} { content: url(/evolved/Icons/UnitIcons/${icon}.png); }`).join("\n");
+    document.head.prepend(style);
 }
 
 function extractHyperlinks(text) {

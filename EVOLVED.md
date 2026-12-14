@@ -232,6 +232,14 @@ tooltip still repeats its text: none on 2026-11-04 (121 before).
 A status effect's icon by its name in a text is its tag's rule in `Style/icons.css` (`<bleeding></bleeding>`). Chilled
 had none, so it stood bare wherever it's named, as in Afflicted's list among five with icons:
 `Icons/StatusEffects/chilled.png` is its ability icon (`0000049700004447`), as upstream's there are (2026-11-09).
+Since 2026-12-14 every status effect has its icon by its name, the game's (its ability's, `Icons/UnitIcons/<icon>.png`):
+`StatusIconRules` (`Builder.js`, with `buildAbilityTagCache`) writes a rule for each tag from `Data/GEN/StatusEffects.json`,
+277 of them, in a `<style id="status-icons">` before `icons.css`, whose rules by hand still win for the 40 names they
+cover (Dominated's `mindcontrolled.png`, Hyper-Awareness's badge, Rally's white text icon). The other 237 stood bare: Remorse
+beside Weakened in Willbreaker's list ("When this unit kills..."), Soulbound, Life Steal... A name gets the icon of what it opens:
+one that opens an ability or passive of the same name (the Fire Hex a hero casts) has none, as abilities and passives have
+none in text; Life Steal and Sniper's Focus, two statuses each with other icons, have the icon of the one their tooltip shows.
+Static Charge's rule was `staticcharge`, a tag nothing makes: it is `static_charge`, so its icon shows again.
 Highlight Numbers (Settings) changes what is shown when it's switched: `AddTagIconsForStatusEffects` puts a text's
 numbers in `span.number-highlight` whether it's on or not, and `CheckBoxTooltips` puts the class `highlight-numbers` on
 the page, which colours them gold in brackets (`style.css`). Upstream wrapped them only with it on, brackets in the

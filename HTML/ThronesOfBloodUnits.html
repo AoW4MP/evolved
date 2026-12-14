@@ -17,14 +17,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "blood_cultist:tome_of_the_blood_rite",
-                "blood_maggot:tome_of_the_crimson_reign",
-                "pain_bringer:tome_of_torment",  "blood_exarch:tome_of_the_crimson_reign"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("THRONESOFBLOOD", ["thorned_skeleton_archer", "thorned_skeleton_mage", "thorned_skeleton_militia", "thorned_skeleton_warrior", "blood_cultist", "pain_bringer", "blood_maggot", "blood_exarch"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

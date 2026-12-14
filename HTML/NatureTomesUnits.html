@@ -16,21 +16,9 @@
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "living_vine:tome_of_roots",
-                "entwined_thrall:tome_of_roots",
-                "wildspeaker:tome_of_beasts",
-                "floral_stinger:tome_of_fertility",
-                "nymph:tome_of_fertility",
-                "glade_runner:tome_of_glades",
-                "entwined_protector:tome_of_glades",
-                "totem_of_the_wild:tome_of_vigor",
-                "druid_of_the_cycle:tome_of_cycles",
-                "horned_god:tome_of_natures_wrath"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("nature", ["living_vine", "entwined_thrall", "wildspeaker", "floral_stinger", "nymph", "glade_runner", "entwined_protector", "totem_of_the_wild", "druid_of_the_cycle", "horned_god"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

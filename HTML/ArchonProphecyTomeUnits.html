@@ -18,18 +18,9 @@
         <script src="/evolved/Data/Init.js"></script>
      
         <script>
-            var unitarray = [
-                "vigil:tome_of_virtue",
-                "paladin:tome_of_virtue",
-                "oracle:tome_of_prophecies",
-                    "titan:tome_of_the_archon",
-                "astra:tome_of_the_archon",
-               "undead_titan:tome_of_the_revenant",
-                 "fallen_angel:tome_of_the_revenant"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("ARCHONPROPHECY", ["vigil", "paladin", "oracle", "titan", "astra", "undead_titan", "fallen_angel"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

@@ -18,14 +18,8 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [ "lieutenant:tome_of_the_warband",
-                             "sand_scorpion:tome_of_the_sand_stalkers",
-                "war_golem:tome_of_the_warlord",
-                "warlord:tome_of_the_warlord",
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                showUnitsWithIcon(TomeUnitsOf("RISEFROMRUIN"));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

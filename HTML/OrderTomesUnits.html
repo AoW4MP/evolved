@@ -17,22 +17,9 @@
 
       <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "lesser_light_spirit:tome_of_faith",
-                "zealot:tome_of_zeal",
-                "chaplain:tome_of_the_beacon",
-                  "blessed_soul:tome_of_the_beacon",
-                "divine_beacon:tome_of_the_beacon",
-                 "lightbringer:tome_of_the_inquisition",
-                "inquisitor:tome_of_the_inquisition",
-                  "light_spirit:tome_of_sanctuary",
-                "subjugator:tome_of_subjugation",
-                "exemplar:tome_of_supremacy",
-                "shrine_of_smiting:tome_of_exaltation"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("order", ["lesser_light_spirit", "zealot", "chaplain", "blessed_soul", "divine_beacon", "lightbringer", "inquisitor", "light_spirit", "subjugator", "exemplar", "shrine_of_smiting"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

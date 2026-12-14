@@ -17,15 +17,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "monk:tome_of_discipline",
-                "shade:tome_of_shades",  "blessed_dragon:tome_of_prosperity",  "radiant_guardian:tome_of_prosperity",  "righteous_judge:tome_of_prosperity","accursed_ogre:tome_of_calamity","accursed_blade:tome_of_calamity","accursed_trickster:tome_of_calamity",
-                "prosperity_dragon:tome_of_prosperity",
-                "calamity_dragon:tome_of_calamity"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("WAYSOFWAR", ["monk", "shade", "blessed_dragon", "radiant_guardian", "righteous_judge", "accursed_ogre", "accursed_blade", "accursed_trickster", "prosperity_dragon", "calamity_dragon"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

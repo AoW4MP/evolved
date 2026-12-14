@@ -17,16 +17,8 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "afflictor:tome_of_alchemy",
-                "bronze_golem:tome_of_the_construct",
-                "great_bombard:tome_of_the_dreadnought",
-                "ironclad:tome_of_the_dreadnought",
-                "severing_golem:tome_of_severing"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                showUnitsWithIcon(TomeUnitsOf("EMPIRESANDASHES"));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

@@ -16,17 +16,9 @@
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
        <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "wyvern_fledgling:tome_of_evolution",
-                "slither_hatchling:tome_of_evolution",
-                "young_fire_dragon:tome_of_dragons",
-                "young_frost_dragon:tome_of_dragons",
-                "young_obsidian_dragon:tome_of_dragons",
-                "young_golden_dragon:tome_of_dragons"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("DRAGONLORDS", ["wyvern_fledgling", "slither_hatchling", "obsidian_wyvern", "gold_wyvern", "young_fire_dragon", "young_frost_dragon", "young_obsidian_dragon", "young_golden_dragon"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

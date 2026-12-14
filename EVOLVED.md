@@ -347,7 +347,7 @@ scripts), and `all.json`'s size.
 
 - `worldmap.py` in aow4_diff_tools generates `Data/GEN/Infestations.json`, `Landmarks.json` and `Happenings.json` from the live game plus the mod. Pictures aren't in the icon libraries it can read: it finds the site's own through upstream's `WorldStructures.json` and `CosmicHappenings.json`, by text id or name, and keeps icons it can read.
 - Infestations: a tab per tier, with defenders (a Mistwalker Camp's per season), size, growth and reward. A story realm's, tome's or happening's copy under the same name is left out.
-- Landmarks: a tab per DLC, with no All tab, as the other World Map pages have none (an old `?type=All` opens the first). The units a landmark unlocks are those its threshold property allows; the Leviathan parts have no picture on the site.
+- Landmarks: a tab per DLC, with no All tab, as the other World Map pages have none (an old `?type=All` opens the first). The units a landmark unlocks are those its threshold property allows. A landmark a story realm's script places is left out (2026-12-14, the maintainer's call): the Leviathan's Eyes, Tail and Tentacles, which only Secrets of the Archmages' first story realm wakes, through its Leviathan Happening; so the Landmarks page has 16 and the Astral Wisp's, Serpent's and Siphoner's cards no longer name them (`unit_sites` in `spells.py` takes the landmarks from `Landmarks.json`). They had no picture on the site.
 - Cosmic Happenings: Minor, Major, Intrigue (with their opening event) and Special (Visions of Ruin, Blood Moon, Warped Seasons). Story realm happenings are left out. A Minor, Major or Special one has its events as the Oceanic ones do (Foreshadowing, Beginning, End), each a fold with its choices; an intrigue keeps its opening event alone, its others being one random war event over and over. Their pictures are the game's, as the Oceanic ones' (below): every Minor and Major one, Blood Moon, and Warped Seasons' own (`UNLINKED_PICTURES`: the game has it but links it nowhere); upstream's copies of the same art are gone. Toll of Seasons keeps upstream's (no picture linked to it in the game); the intrigues and the Visions of Ruin's two ages have none in the game, their events showing where they happen, so their cards show their icon.
 - Oceanic Happenings (`HTML/OceanicHappenings.html`, Evolved's own; upstream has none): the Silver Seas' 20, a tab for the Minor ones and one for the two Major ones (The Nevermoor, The Cursed Gold; the game's type and icon for them are the Minor ones', only their tags tell). They are `Happenings.json`'s group `Oceanic`. A card has the picture the game shows behind the happening's events (`Icons/CosmicHappenings/image_<key>.png`, exported by `worldmap.py` from `InterfaceAssets_SilverSeas.clb` at 512px), the units its choices unlock, then each event as a fold (Beginning, End, a contest's two prizes) with its choices: what each costs and gives, in the Ancient Wonders' words (`AncientWondersPage.Resource`, so the page loads `ancientwonders.js` too), and the units it lets cities draft (Mating Season's Feed the Spawning Shoals: Nimu, Seamare...). The menu and title icons are made from the game's 72px icon (`category_icon_oceanic.png`).
 - A card's list of units folds away past 4 of them (`UNIT_LIST_FOLD` in `Builder.js`, `WmUnitList` in `worldmap.js`): what a spell summons, a structure, landmark, trait, artifact, skill or happening unlocks. A wonder's Rally of the Lieges doesn't (five units at most, on one wonder), nor do defenders. A unit in it (`WmUnit`, `.wm-unit`) has its tier numeral on its name's baseline (2026-12-04): centred, the name stood lower, its class icon making its line taller; and that icon keeps its offset (it lost it with the name's paragraph's, standing 3px high), 2px lower than in text as in a chip. The link's underline doesn't run under the space before the name, nor before an exotic mount's tag after it: the name's icons and words are flex items, which drops the spaces between them, and a 4px margin takes each one's place (none before a subculture's tag, which had none).
@@ -650,6 +650,47 @@ from before an update took the unit out) says so under the menu, "No unit picked
 the unit's page in the Units menu has it (`ShowUnitFromLink`, `.no-unit`, 2026-12-14). It stopped on the missing unit,
 the page empty under the menu, with nothing said.
 
+The 17 Tome Units pages (Astral Tome Units..., one per affinity for the base game's tomes and one per DLC for its tomes)
+list the units from the game with the mod (2026-12-14): `Data/GEN/TomeUnits.json`, which `tomeunits.py` in
+aow4_diff_tools writes, read by `TomeUnitsOf(<affinity or DLC key>, <order>)` in place of each page's hand-kept
+`unitarray` (127 units then, 139 now). By the maintainer's rule, the units that can be summoned, drafted or are summoned
+during combat: those a tome lets cities recruit; those its combat spells, siege projects (Unleash the War Hounds),
+empire bonuses and reanimation summon, raise or bring back (a random summon counts when it draws from 5 units or fewer all told:
+Explosive Manifestation's Astral Serpent or Astral Siphoner); and those its World Map spells summon one a cast: a unit,
+the player's pick (Summon Young Dragon) or one at random (Summon Flame Incarnate's Fire Dragon or Herald of War), as
+Summon Phase Beast or Abyssal Flames' Magma Spirit (as Earth Shatter's Stone Spirit). Not on the pages, but on the
+spell's card (its Spawn chances or its text): a World Map spell's army (Awaken the Forest's and Raise Undead Army's six
+summons a cast), its summon by the land (Summon Elemental's spirits), and what it summons in combat through a status or
+bonus (Celestial Guardians, Fortress of Vines, Gremlin Ambushers). What a unit summons in turn is not its tome's (Totem
+of the Wild's animals, the Balor's Inferno Puppies and Hounds, the Titan's light spirits), nor is an evolution, nor
+is a city's tower (the maintainer's call: what a city structure's defense places, `TStructureTacticalDefenseProperty`:
+Healing Spire, Necrotic Spire, Artisan Fortification's Bolt Repeater Tower). A siege project's siegecraft, which the same
+property places, is listed: the Bolt Repeater and Earthshatter Engine on Materium's page, the Devastator Sphere on
+Chaos', the Great Bombard on Empires & Ashes' (leaving siegecraft out too was tried and dropped, 2026-12-15). A
+DLC's tome gives its special province improvement's units of its own DLC, those it recruits and those it summons, as
+the hand lists had it: Wyvern Eyrie the Gold and Obsidian Wyverns (not the base game's Fire and Frost ones), the
+Spider's Nest the Weaver Spider Matriarch, the Necropolis the Undead Titan (not the skeletons), Archon Gate the Titan,
+the Clay Forge the Clay units, the Shrine of Prosperity its Blessed Dragon, Radiant Guardian and Righteous Judge,
+Accursed Grave the Accursed Lamenter it summons into a fight (not the Accursed Wisp the Lamenter summons). All of them,
+base units too, was tried (2026-12-14) and dropped: it put the base spiders on Secrets of the Archmages' page and the
+skeletons and Corrupt Soul on Archon Prophecy's. The base game's (Demon Gate, Frostspire, Wildlife Sanctuary,
+Ritual Pyre, Great Foundry) give none: their cards show their units, and they recruit the same in the base game as
+with the mod; so a DLC's unit only a base SPI recruits (Frostspire's Polar Bear, Mammoth, Hoarfrost Manta) is on no
+page. A DLC's unit is on its DLC's page only, whichever tome gives it: the thorned skeletons of Necromancy's
+reanimation (one in four) are on Thrones of Blood's, Chaos Channeling's Herald of War on Empires & Ashes'. A unit two
+tomes give is listed once (a page has a card per unit), under the page's own tome if one gives it, else the lower
+tier. The order of
+the cards is no game data, so it stays the maintainer's: each page gives `TomeUnitsOf` its order of units (its former
+list's, with the maintainer's changes of 2026-12-14: the thorned skeletons before the Blood Cultist, the Wyverns before
+the Young Dragons, the Abjurer Pylon, Tier II, after the Tier I sprites), which decides the order of a tier's tomes and
+of a tome's units of a tier; a unit it leaves out (a new one) comes after those of its tome and tier, and a page whose
+order the game's lists already give passes none (Empires & Ashes, Primal Fury, Rise from Ruin, Silver Seas), its tomes
+of a tier then in the Tomes pages' order, the dump's (`GetAllTomesWithAffinity`). It only orders: a unit it names that
+the game's lists don't have is not shown. New on the pages: the Decaying Zombie in the Zombie's place (Necromancy's
+Necrotize and the rest raise the Decaying Zombie; the Zombie comes from The Collector, Undead Servant, Melenis' Kiss
+and hero skills), Abyssal Flames' Magma Spirit, Explosive Manifestation's Astral Siphoner, the thorned skeletons, and
+the Gold and Obsidian Wyverns and the Weaver Spider Matriarch.
+
 A Units or Tomes page whose address names no entry opens on its list's first (`OpenFirstEntry`, from `SetLevelUpStuff`), and a subculture on its first unit, as the Tomes menu's links name a tome; upstream's Units menu links named a unit, which Evolved's left out, so those pages opened on all their cards. ☰ still shows them all. A card's images load once it shows (`LazyImages`, set in the same run of code as their `src`), as do a tome medallion's card's: the other cards are still built, but no longer download their pictures (Astral Tomes about 17 MB of them). Highlight Number (`highlightNumbersInDiv`) leaves numbers in tags and entities alone: it wrapped a unit link's `data-unit` id, and the link's tooltip failed (Blessed Soul's medallion).
 
 The Architect page has a subculture picker of the six starting affinities (2026-12-07), each with its versions of the
@@ -708,7 +749,18 @@ stats 4px right (`left` -4px, was -16, and its stats without their 5% offset). T
 panel's ends. "Tier: II" has the Unit Tier concept as tooltip, "Upkeep:" the game's Unit Upkeep text; what changes the upkeep (Low Maintenance,
 summoning) writes into `#upkeepvalue`, each amount through `upkeepAmount`. The Summoned line's upkeep is the unit's
 tier's Upkeep Cost (Summoned) in the game with the mod (`getSummonedUpkeep`, `UnitExtras.json`'s `summoned_upkeep`):
-upstream's table by tier had the game's 3 and 7 Imperium for Tier IV and V, the mod's are 5 and 10 (2026-11-24). The amounts stand 1px below their labels'
+upstream's table by tier had the game's 3 and 7 Imperium for Tier IV and V, the mod's are 5 and 10 (2026-11-24).
+A unit's evolution, on its card's medals list ("Evolves/Promotes into", its links at the list's size: `#levelup a`, as
+a link is 14px elsewhere) and as the "Evolved/Promoted from" icon on
+what it becomes, names every unit it can become (`EvolveTargetsOf`, `UnitExtras.json`'s `evolves_into`, which
+`unitextras.py` reads from the game with the mod; 2026-12-14): the game draws one of its evolve category's units, and
+the dump's `evolve_target` names only the first. So the Wyvern Fledgling evolves into a Fire, Frost, Gold or Obsidian
+Wyvern ("Evolves/Promotes into Fire Wyvern, Frost Wyvern, Gold Wyvern, or Obsidian Wyvern", a comma before the "or" of
+three or more), and each of the four shows it evolved from the Fledgling (only the Fire Wyvern did); the
+Morning Sprite into a Spring or Summer Fairy, the Evening Sprite into an Autumn or Winter Fairy. The "from" icon's
+tooltip closes its link again (`</<hyperlink>` before). The medals list and the Enchant list are 1px larger, as they
+were hard to read (2026-12-15): the list's rewards 14px (`.contentLevelup`, upstream's 13px), an enchantment's name
+14.33px (`#enchantHolder .enchantButton`, a button's own 13.33px), so some names now take two lines. The amounts stand 1px below their labels'
 baseline and the tier's numeral 0.5px (`.unit_tier_value`, 2026-11-24, the maintainer's call; the numeral by
 `transform`, as a relative offset's half pixel is drawn as a whole one, which looked too low): beside lowercase words
 (Tier, Upkeep's descending p's) capitals and figures on the same baseline read as standing higher. An amount's icon
@@ -866,6 +918,11 @@ longer than the offer is offered whole, 100% each (Call Greater Animal's lands b
 draws them is not in the data: the site takes them one by one, a unit not twice, each by share × weight. That a unit is
 not offered twice was tried in the game (2026-11-09): Call Greater Animal on water offers its Kraken and Storm Rune Crab
 once each, two cards for its three options, and no cast of it or Call Wild Animal showed a unit twice.
+Totem of the Wild's card has its Spawn chances (2026-12-14): the spell summons the totem, and the totem summons a random
+Tier I or II animal (its auto spell, a `TUnitAutoSpellProperty`), so `spawn_categories` takes a summoned unit's own random
+summons as the spell's. Its pool, `TOTEM_OF_THE_WILD_CAT`, is its own four animals and its Sub Categories', every land's
+Summon Wild Animal list: `spawnsets.py` adds a category's Sub Categories to its sets (`category_sets`), which only it,
+Conjure Animal's and Reincarnate's categories have, so their lists in `all_spawnsets.json` grew.
 A tooltip's background is scaled to the box (`background-size: cover`, as the cards'): tiled at its 650px, a taller one
 (Call Greater Animal's spawn chances) began the picture's lighter top again near its foot.
 `Data/GEN/LinkedAbilities.json` (`abilities.py`): the abilities texts link to that the dump leaves out (see above).
@@ -877,7 +934,7 @@ The other folders under `Icons/` are made by hand. An icon they lack can be take
 
 When syncing, any data conflict is resolved in favour of the local dump. Non-conflicting upstream data changes are accepted; the next game dump corrects them if the mod overrides them.
 
-After copying a new dump into `Data/EN`, double-click `update_site.bat` in aow4_diff_tools. It runs `abilities.py` (`Data/GEN/LinkedAbilities.json`), `alltexts.py` (`Data/EN/all.json`, `concept_tooltips.json`), `spawnsets.py` (`Data/GEN/all_spawnsets.json`, `all_spawnsets_strategic.json`), `tmlicons.py` (`Icons/TML`, `Style/tmlicons.css`), `realmtraits.py`, `citytree.py` (`Data/GEN/CityTreeLinks.json`, `StructurePredictions.json`), `magicmaterials.py` (`Data/GEN/MagicMaterials.json`), `ancientwonders.py`, `worldmap.py`, `spells.py`, `affinityattacks.py` (`Data/GEN/AffinityAttacks.json`), `unitextras.py` (`Data/GEN/UnitExtras.json`), `enchantments.py` (`Data/GEN/UnitEnchantments.json`), `heroskills.py` (`Data/GEN/HeroSkillSources.json`), `heroitems.py` (`Data/GEN/HeroItemSources.json`), `statuseffects.py` (`Data/GEN/StatusEffects.json`), `inplay.py` (`Data/GEN/AbilitiesInPlay.json`) and `builderlookup.py` (`Data/GEN/BuilderLookup.json`, `BuilderLookupHero.json`), in that order: `alltexts.py` leaves the abilities `abilities.py` writes out of the concept tooltips.
+After copying a new dump into `Data/EN`, double-click `update_site.bat` in aow4_diff_tools. It runs `abilities.py` (`Data/GEN/LinkedAbilities.json`), `alltexts.py` (`Data/EN/all.json`, `concept_tooltips.json`), `spawnsets.py` (`Data/GEN/all_spawnsets.json`, `all_spawnsets_strategic.json`), `tmlicons.py` (`Icons/TML`, `Style/tmlicons.css`), `realmtraits.py`, `citytree.py` (`Data/GEN/CityTreeLinks.json`, `StructurePredictions.json`), `magicmaterials.py` (`Data/GEN/MagicMaterials.json`), `ancientwonders.py`, `worldmap.py`, `spells.py`, `tomeunits.py` (`Data/GEN/TomeUnits.json`), `affinityattacks.py` (`Data/GEN/AffinityAttacks.json`), `unitextras.py` (`Data/GEN/UnitExtras.json`), `enchantments.py` (`Data/GEN/UnitEnchantments.json`), `heroskills.py` (`Data/GEN/HeroSkillSources.json`), `heroitems.py` (`Data/GEN/HeroItemSources.json`), `statuseffects.py` (`Data/GEN/StatusEffects.json`), `inplay.py` (`Data/GEN/AbilitiesInPlay.json`) and `builderlookup.py` (`Data/GEN/BuilderLookup.json`, `BuilderLookupHero.json`), in that order: `alltexts.py` leaves the abilities `abilities.py` writes out of the concept tooltips.
 Then `python checktooltips.py` there lists tooltip links that open the text they are in (see `LinksElsewhere` above).
 A new culture's emblem or a DLC's relic and landmark pictures have to be on the site before `citytree.py`, `spells.py`
 and `worldmap.py` run, as they look for them: run those three again after adding them.

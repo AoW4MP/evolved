@@ -17,26 +17,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "skeleton_archer:tome_of_necromancy",
-                "skeleton_mage:tome_of_necromancy",
-                "skeleton_militia:tome_of_necromancy",
-                "skeleton_warrior:tome_of_necromancy",
-                "white_witch:tome_of_cryomancy",
-                "lesser_snow_spirit:tome_of_cryomancy",
-                "bone_horror:tome_of_souls",
-                "banshee:tome_of_souls",
-                "necromancer:tome_of_necromancy",
-                "corrupt_soul:tome_of_the_doomherald",
-                "zombie:tome_of_necromancy",
-                "frost_giant:tome_of_the_cold_dark",
-                "bone_dragon:tome_of_the_great_transformation",
-                "living_fog:tome_of_oblivion",
-                "reaper:tome_of_the_reaper"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("shadow", ["skeleton_archer", "skeleton_mage", "skeleton_militia", "skeleton_warrior", "white_witch", "lesser_snow_spirit", "bone_horror", "banshee", "necromancer", "corrupt_soul", "decaying_zombie", "frost_giant", "bone_dragon", "living_fog", "reaper"]));
 
                 SetLevelUpStuff();
                 SetCollapsibleStuff();

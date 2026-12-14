@@ -197,7 +197,8 @@ async function GetAllData(selectedLang) {
         "LinkedAbilities.json",
         "SpellBook.json",
         "AffinityAttacks.json",
-        "UnitExtras.json"
+        "UnitExtras.json",
+        "TomeUnits.json"
     ];
     const fileNames = [
         // ingame dump files
@@ -262,7 +263,8 @@ async function GetAllData(selectedLang) {
             "jsonLinkedAbilities",
             "jsonSpellBook",
             "jsonAffinityAttacks",
-            "jsonUnitExtras"
+            "jsonUnitExtras",
+            "jsonTomeUnits"
         ];
         const targets = [
             "jsonHeroItems",

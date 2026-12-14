@@ -17,15 +17,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "clay_charger:tome_of_the_dungeon_depths",
-                "clay_arbalest:tome_of_the_dungeon_depths",
-                "clay_defender:tome_of_the_dungeon_depths",
-                "geomancer:tome_of_geomancy"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("GIANTKINGS", ["clay_charger", "clay_arbalest", "clay_defender", "geomancer"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

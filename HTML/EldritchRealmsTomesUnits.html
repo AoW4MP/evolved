@@ -17,15 +17,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "tentacle:tome_of_the_tentacle",
-                "constrictor:tome_of_the_tentacle",
-                "pyre_templar:tome_of_the_cleansing_flame",
-                "umbral_mistress:tome_of_corruption"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("ELDRITCHREALMS", ["tentacle", "constrictor", "pyre_templar", "umbral_mistress"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

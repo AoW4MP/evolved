@@ -17,22 +17,9 @@
 
        <script src="/evolved/Data/Init.js"></script>
         <script>
-            var unitarray = [
-                "copper_golem:tome_of_enchantment",
-                "gargoyle:tome_of_rock",
-                "lesser_stone_spirit:tome_of_rock",
-                "zephyr_archer:tome_of_winds",
-                "wind_rager:tome_of_winds",
-                "iron_golem:tome_of_artificing",
-                "stone_spirit:tome_of_terramancy",
-                "rock_giant:tome_of_terramancy",
-                "transmuter:tome_of_transmutation",
-                "golden_golem:tome_of_the_golden_realm",
-                "earth_titan:tome_of_the_creator"
-            ];
-
             function HandlePage() {
-                showUnitsWithIcon(unitarray);
+                // the order of the cards (the game has none for them): a unit not named here goes after those of its tome and tier
+                showUnitsWithIcon(TomeUnitsOf("matter", ["copper_golem", "gargoyle", "lesser_stone_spirit", "zephyr_archer", "wind_rager", "iron_golem", "stone_spirit", "rock_giant", "transmuter", "golden_golem", "earth_titan"]));
                 SetLevelUpStuff();
                 SetCollapsibleStuff();
             }

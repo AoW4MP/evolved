@@ -558,7 +558,8 @@ a:hover {
     display: none;
     overflow: visible;
     background-color: rgba(0, 0, 0, 0.5);
-    font-size: 13px;
+    /* the Medals list's rewards; 1px up from upstream's 13px, which was hard to read (2026-12-15) */
+    font-size: 14px;
     color: #bbcdf6;
     text-align: left;
     border-style: solid;
@@ -1777,6 +1778,11 @@ hr {
     text-decoration: underline;
 }
 
+/* the units a unit evolves into, at the medals list's size as the rest of it (a link is 14px elsewhere) */
+#levelup a {
+    font-size: inherit;
+}
+
 .unittype_icon {
     position: relative;
     display: inline-block;
@@ -2024,6 +2030,8 @@ helpcolor {
 /* the Enchant list: a name on two lines stays left-aligned beside its icon, which sits in the middle (a button centres
    its text) */
 #enchantHolder .enchantButton {
+    /* 1px up from a button's own 13.33px, which was hard to read (2026-12-15) */
+    font-size: 14.33px;
     align-items: center;
     text-align: left;
     column-gap: 6px;

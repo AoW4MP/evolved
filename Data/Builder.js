@@ -2114,6 +2114,32 @@ async function showUnitsWithIcon(list) {
     SetButtonsAndDivs(list, "buttonHolder", "unitTomeIcon");
 }
 
+// The "unit:tome" entries of a tome unit page: the units of a DLC's tomes (its key in Tomes.json, "PRIMALFURY") or of the base
+// game's tomes of an affinity ("arcana", as GetAllTomesWithAffinity takes it), from Data/GEN/TomeUnits.json, which
+// tomeunits.py writes from the game with the mod: the units the tome lets cities recruit (a DLC's tome its province
+// improvements' too, of that DLC only), those its combat spells, siege projects and empire bonuses summon, raise or
+// reanimate (a random draw of 5 units or fewer), and those its World Map spells summon one a cast (not an army, nor one by
+// the land: the spell's card lists those); not what those units summon in turn, nor a city's towers. A DLC's unit is on its DLC's page only, whichever tome gives it
+// (the thorned skeletons Necromancy reanimates are on Thrones of Blood's). A unit two tomes give is listed once (a page has a
+// card per unit), under one of the page's own tomes if one gives it, else the lower tier. order, the page's, is the order of
+// the cards, which the game doesn't have: showUnitsWithIcon puts a tier's tomes in the order their first unit comes, and a
+// tome's units of a tier in the order they come. A unit order leaves out comes after those of its tome and tier; without it,
+// tomes of a tier are in the Tomes pages' order, the dump's (GetAllTomesWithAffinity)
+function TomeUnitsOf(page, order = []) {
+    const ofPage = (tome) => (tome.DLC ? tome.DLC.trim() == page : (tome.affinities ?? "").includes("<empire" + page + ">"));
+    const dlcOf = (unit) => (findBy(jsonUnits, "id", unit)?.DLC ?? "").trim();
+    const tomes = jsonTomes.filter((tome) => tome.id in jsonTomeUnits.tomes).sort((a, b) => ofPage(b) - ofPage(a) || a.tier - b.tier);
+    const listed = new Set();
+    const at = (entry) => (order.includes(entry.split(":")[0]) ? order.indexOf(entry.split(":")[0]) : order.length);
+    return tomes
+        .flatMap((tome) =>
+            jsonTomeUnits.tomes[tome.id]
+                .filter((unit) => (dlcOf(unit) ? dlcOf(unit) == page : ofPage(tome)) && !listed.has(unit) && listed.add(unit))
+                .map((unit) => unit + ":" + tome.id)
+        )
+        .sort((a, b) => at(a) - at(b));
+}
+
 async function spawnCard(string, divID) {
     if (divID === undefined) {
         divID = "units";
@@ -3303,7 +3329,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
 
     let evolve = CheckIfEvolveTarget(unitData.id);
     if (evolve != "") {
-        const tooltipText = `Evolved/Promoted from Unit <hyperlink>${evolve.name}</<hyperlink>`;
+        const tooltipText = `Evolved/Promoted from Unit <hyperlink>${evolve.name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/Text/evolve.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
         const link = `/evolved/HTML/Units.html?unit=${evolve.id}`;
@@ -3589,17 +3615,17 @@ function CheckIfInEmpireTree(unitName) {
     return Array.from(tree);
 }
 
-function CheckIfEvolveTarget(unitID) {
-    let evolve = "";
+// the units a unit evolves (or is promoted) into: UnitExtras.json's evolves_into (unitextras.py, from the game with the
+// mod), else the dump's evolve_target, which names only the first of the units the game draws one of: the Wyvern
+// Fledgling becomes a Fire, Frost, Gold or Obsidian Wyvern, the Morning Sprite a Spring or Summer Fairy, the Evening
+// Sprite an Autumn or Winter Fairy
+function EvolveTargetsOf(unit) {
+    return (jsonUnitExtras[unit.resid] || {}).evolves_into || (unit.evolve_target ? [unit.evolve_target] : []);
+}
 
-    for (let i = 0; i < jsonUnits.length; i++) {
-        if ("evolve_target" in jsonUnits[i]) {
-            if (unitID === jsonUnits[i].evolve_target) {
-                evolve = jsonUnits[i];
-            }
-        }
-    }
-    return evolve;
+// the unit that evolves into this one ("" for none)
+function CheckIfEvolveTarget(unitID) {
+    return jsonUnits.findLast((u) => EvolveTargetsOf(u).includes(unitID)) || "";
 }
 
 function CheckIfInTraits(unitID) {
@@ -3707,7 +3733,7 @@ function addLevelUpInfo(units, a, holder) {
     // Add medal sections
     let xpNeeded = xpByTier[units.tier] || 0;
 
-    const evolveTarget = units.evolve_target;
+    const evolveTargets = EvolveTargetsOf(units);
 
     const medals = [
         { name: "Soldier", icon: "medal_soldier", xp: 1, rewards: units.medal_rewards_2 },
@@ -3717,8 +3743,8 @@ function addLevelUpInfo(units, a, holder) {
         {
             name: "Legend",
             icon: "medal_legend",
-            xp: evolveTarget ? 4 : 10,
-            rewards: evolveTarget ? [] : units.medal_rewards_6
+            xp: evolveTargets.length ? 4 : 10,
+            rewards: evolveTargets.length ? [] : units.medal_rewards_6
         }
     ];
 
@@ -3727,10 +3753,12 @@ function addLevelUpInfo(units, a, holder) {
         addRewards(medal.rewards, levelup);
     }
 
-    // If the unit evolves, show evolution link
-    if (evolveTarget) {
-        const levelText = `<bullet> Evolves/Promotes into <hyperlink><a href="/evolved/HTML/Units.html?unit=${evolveTarget}" target="_blank">${lookupUnit(evolveTarget)}</a></hyperlink></bullet>`;
-        levelup.append(NewLevelUpEntry(levelText));
+    // If the unit evolves, show evolution link: to each it can become (the Wyvern Fledgling's four Wyverns)
+    if (evolveTargets.length) {
+        const links = evolveTargets.map((id) => `<hyperlink><a href="/evolved/HTML/Units.html?unit=${id}" target="_blank">${lookupUnit(id)}</a></hyperlink>`);
+        // a comma before the "or" of three or more: "Fire Wyvern, Frost Wyvern, Gold Wyvern, or Obsidian Wyvern"
+        const into = links.length > 1 ? links.slice(0, -1).join(", ") + (links.length > 2 ? ", or " : " or ") + links.at(-1) : links[0];
+        levelup.append(NewLevelUpEntry(`<bullet> Evolves/Promotes into ${into}</bullet>`));
     }
 }
 

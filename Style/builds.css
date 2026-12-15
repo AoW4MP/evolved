@@ -1335,10 +1335,11 @@
     margin-top: 5px;
 }
 /* a signature skill's tooltip: the skills it unlocks, under a line, then what unlocks it, as the game's shows them
-   (SignatureUnlocksText): a list of links, close together and less indented */
+   (SignatureUnlocksText): a list of links, close together and less indented. Room above and under the line as the
+   game's, measured against its letters (Reaper's 21px high there, 15 here), as the site's lines are closer than its */
 .hbb-unlocks {
-    margin-top: 3px;
-    padding-top: 2px;
+    margin-top: 7px;
+    padding-top: 6px;
     border-top: 1px solid rgb(215 194 151 / 35%);
 }
 /* after abilities' blocks, as the game's: its blocks end with room under their text, then the line (Nightsworn, Dreadful) */

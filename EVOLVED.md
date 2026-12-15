@@ -649,8 +649,10 @@ Builder" is "Faction Creator", as its page.
   skill, as a link (Cosmic Caster's Madcaster). A skill's tooltip is spaced as the game's, measured on its screenshots
   (`.hbb-tip` in `builds.css`): the text on the line under the name, where a blank line stood; each bullet after the
   first and the text after a list a third of a line lower (Reaper's "Triggers once per turn."); the Unlocks list close
-  together and less indented, its line further down after abilities' blocks, which end with room under their text in the
-  game (Dreadful's and Nightsworn's Increased Upkeep: it stood cramped against the text, the maintainer said). Profane Body Mastery and Fury Rune gave Athletics, a form trait, for Very Fast Movement
+  together and less indented, with room above and under its line as the game's, measured against the letters, as the
+  site's lines are closer than the game's (it stood cramped against the text, the maintainer said: Initiate of Materium),
+  and further down after abilities' blocks, which end with room under their text in the game (Dreadful's and
+  Nightsworn's Increased Upkeep). Profane Body Mastery and Fury Rune gave Athletics, a form trait, for Very Fast Movement
   (Game data: a tag several resources share).
 
 ### Search

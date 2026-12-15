@@ -452,7 +452,7 @@ function SkillTooltipHtml(skill, rulerSubType) {
     const unlocks = skill.type == "signature" ? SignatureUnlocksText(skill) : "";
 
     if (skillLoc.description == undefined) {
-        html += GetSkillData(skillLoc, rulerSubType);
+        html += '<div class="hbb-tip-abilities">' + GetSkillData(skillLoc, rulerSubType) + "</div>";
     } else {
         var description = skillLoc.description;
         description = description.replaceAll("<bulletlist></bullet>", "<bulletlist>");

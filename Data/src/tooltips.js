@@ -63,6 +63,10 @@ function WireTooltipLinks(dialog, origin) {
         for (const el of dialog.querySelectorAll(".conceptTooltipHandler"))
             if ((el.previousElementSibling?.textContent || "").trim().toLowerCase() === own) el.remove();
     }
+    // a hero skill a Hero Builder tooltip names ("Unlocks:"): its own tooltip on top, as the game's link opens it (Hero.js)
+    if (typeof HeroSkillTooltip === "function")
+        for (const el of dialog.querySelectorAll(".skillTooltipHandler"))
+            if (el.previousElementSibling) LazyTooltip(el.previousElementSibling, () => HeroSkillTooltip(el.dataset.skill), "skill");
     HandleExtraTooltips(dialog);
 }
 

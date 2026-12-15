@@ -6671,7 +6671,7 @@
   },
   {
     "id": "COMBATPROPERTIES_TACTICAL@LOST_PUPPETEER",
-    "description": "Every 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink], one of the attacker's units becomes permanently [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink].",
+    "description": "Every 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink], one of the attacker's units becomes permanently [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink].",
     "name": "Dark Whispers"
   },
   {
@@ -6681,12 +6681,12 @@
   },
   {
     "id": "COMBATPROPERTIES_TACTICAL@LOST_PUPPETEER_REVERSE",
-    "description": "After the first 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink], force one of the defending units to become [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] and fight for you.",
+    "description": "After the first 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink], force one of the defending units to become [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] and fight for you.",
     "name": "Cut Strings"
   },
   {
     "id": "COMBATPROPERTIES_TACTICAL@LOST_PUPPETEER_STUN",
-    "description": "Attacker units that become [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] are [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
+    "description": "Attacker units that become [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] are [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
     "name": "Control Wards"
   },
   {
@@ -6822,7 +6822,7 @@
   },
   {
     "id": "COMBATPROPERTIES_TACTICAL@PRIMA_MATERIA_RETALIATION",
-    "description": "All attacking units gain extra [hyperlink,GLOBAL.PROPERTIES.HS_DEFENSE_DEFENSE]Enhanced Defense[/hyperlink] against Retaliation Attacks.",
+    "description": "All attacking units gain extra [hyperlink,GLOBAL.PROPERTIES.HS_DEFENSE_DEFENSE]Defense[/hyperlink] against Retaliation Attacks.",
     "name": "Retrain Troops"
   },
   {
@@ -14348,9 +14348,9 @@
   },
   {
     "id": "CULTURE_MYTHIC_RESEARCH@SKILL_2",
-    "description": "Grants non-Mystic units:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_EMPOWER]Elemental Attunement[/hyperlink], which increases damage dealt when spells are cast.</bullet></bulletlist>",
+    "description": "Grants non-Mystic units:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_EMPOWER]Attunement: Star Blades[/hyperlink], which increases damage dealt when spells are cast.</bullet></bulletlist>",
     "name": "Scroll of Attunement",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_EMPOWER]Elemental Attunement[/hyperlink]</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_EMPOWER]Attunement: Star Blades[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "CULTURE_MYTHIC_RESEARCH@SKILL_4",
@@ -16640,7 +16640,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@CHARIOT_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY",
     "effect_descritpion_01": "Ruler starts with a Chariot mount.",
     "effect_descritpion_02": "+<eventColor>{CHARIOT_NON_FLANKING>DEF_MOD>Armor}</eventColor> <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink] against non-[hyperlink,GLOBAL.FlankingConcept]<flank></flank> Flanking[/hyperlink] attacks.",
@@ -16648,7 +16648,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@COMBATPROPERTIES_TACTICAL@ARMAMENTS_OF_DECAY",
-    "description": "All applicable units in the attacking army gain [hyperlink,GLOBAL.PROPERTIES.WITHERING_DECAY_PROPERTY_GROUP]Withering Decay[/hyperlink]<br>Works for Skirmisher, Fighter, Shield, Shock, and Polearm units.",
+    "description": "All applicable units in the attacking army gain [hyperlink,GLOBAL.PROPERTIES.WITHERING_DECAY_PROPERTY_GROUP]Blades of Decay[/hyperlink]<br>Works for Skirmisher, Fighter, Shield, Shock, and Polearm units.",
     "DLC": "ARCHONPROPHECY",
     "name": "Armaments of Decay"
   },
@@ -16684,7 +16684,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@COMBATPROPERTIES_TACTICAL@EMBRACE_THE_RAGE",
-    "description": "All attacking units gain [hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Belt of the Berserker[/hyperlink].",
+    "description": "All attacking units gain [hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Berserker's Rage[/hyperlink].",
     "DLC": "ARCHONPROPHECY",
     "name": "Embrace the Rage"
   },
@@ -16727,7 +16727,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@COMBATPROPERTIES_TACTICAL@SOULBINDER",
-    "description": "Your [hyperlink,GLOBAL.PROPERTIES.EXPEDITION_LEADER]Expedition Leader[/hyperlink] gains [hyperlink,GLOBAL.PROPERTIES.SOULBINDERS_GROUP]Souldraining Strikes[/hyperlink] on their attacks during battle.",
+    "description": "Your [hyperlink,GLOBAL.PROPERTIES.EXPEDITION_LEADER]Expedition Leader[/hyperlink] gains [hyperlink,GLOBAL.PROPERTIES.SOULBINDERS_GROUP]Soulbinders[/hyperlink] on their attacks during battle.",
     "DLC": "ARCHONPROPHECY",
     "name": "Soulbinder"
   },
@@ -24974,7 +24974,7 @@
     "ability_description": "Displace all adjacent enemies up to 2 hexes.",
     "DLC": "DRAGONLORDS",
     "ability_name": "Stormcall",
-    "description": "This unit gains:<bulletlist><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]<br>+1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink]<br>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier Aura[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.ASTRAL_ELDER_STORMCALL_ABILITY]Stormcall[/hyperlink] ability</bullet></bulletlist>",
+    "description": "This unit gains:<bulletlist><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]<br>+1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink]<br>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.ASTRAL_ELDER_STORMCALL_ABILITY]Stormcall[/hyperlink] ability</bullet></bulletlist>",
     "name": "Elder of Astral"
   },
   {
@@ -25791,9 +25791,9 @@
     "city_name": "Altar of Destruction",
     "DLC": "DRAGONLORDS",
     "combat_property_description": "Alipavar the Destroyer gains [hyperlink,GLOBAL.PROPERTIES.THE_DESTROYER_PROPERTY]Might of the Destroyer[/hyperlink].<br>Alipavar's [hyperlink,GLOBAL.HeroConcept]Heroes[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.CHOSEN_ALIPAVAR]Chosen of Allipavar[/hyperlink].",
-    "hero_property_description": "This unit gains:<bulletlist><bullet>+20 maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.EXTRA_RETALIATION]+1 [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attack[/hyperlink][/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FRENZY]Frenzy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Belt of the Berserker[/hyperlink]</bullet></bulletlist>",
+    "hero_property_description": "This unit gains:<bulletlist><bullet>+20 maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.EXTRA_RETALIATION]+1 [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attack[/hyperlink][/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FRENZY]Frenzy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Berserker's Rage[/hyperlink]</bullet></bulletlist>",
     "hero_property_name": "Chosen of Allipavar",
-    "leader_property_description": "This unit gains:<bulletlist><bullet>+60 maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.EXTRA_RETALIATION]+1 [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attack[/hyperlink][/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FRENZY]Frenzy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Belt of the Berserker[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.NEW_LIFE_STEAL]Life Steal[/hyperlink]</bullet></bulletlist>",
+    "leader_property_description": "This unit gains:<bulletlist><bullet>+60 maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.EXTRA_RETALIATION]+1 [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attack[/hyperlink][/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FRENZY]Frenzy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERKERS_RAGE_THRESHOLD_EVENT]Berserker's Rage[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.NEW_LIFE_STEAL]Life Steal[/hyperlink]</bullet></bulletlist>",
     "leader_property_name": "Might of the Destroyer"
   },
   {
@@ -27001,7 +27001,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@COSMIC_HAPPENING@UNIT_CHANGE_03@PROPERTY_01",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] in combat.</bullet><bullet>[hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] and [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] attacks against this unit have -20% [hyperlink,GLOBAL.AccuracyConcept]<accuracy></accuracy> Accuracy[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] attacks deal -20% damage.</bullet></bulletlist>",
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] in combat.</bullet><bullet>[hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] and [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] attacks against this unit have -20% [hyperlink,GLOBAL.AccuracyConcept]<accuracy></accuracy> Accuracy[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] attacks deal -20% damage.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "modifier": "-20% damage"
   },
@@ -27172,7 +27172,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@CRISIS@1190_1834",
-    "description": "[hyperlink,GLOBAL.PROPERTIES.SHOCK_UNIT]Shock Units[/hyperlink] have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] in combat.</bullet><bullet>[hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] and [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] attacks against this unit have -20% [hyperlink,GLOBAL.AccuracyConcept]<accuracy></accuracy> Accuracy[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] attacks deal -20% damage.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.PROPERTIES.SHOCK_UNIT]Shock Units[/hyperlink] have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] in combat.</bullet><bullet>[hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] and [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] attacks against this unit have -20% [hyperlink,GLOBAL.AccuracyConcept]<accuracy></accuracy> Accuracy[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] attacks deal -20% damage.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "Sign of the Vanguard",
     "sub_header": "The [hyperlink,GLOBAL.PROPERTIES.SIGN_OF_THE_VANGUARD_PROPERTY_GROUP]Sign Of The Vanguard[/hyperlink] affects [hyperlink,GLOBAL.PROPERTIES.SHOCK_UNIT]Shock Units[/hyperlink]."
@@ -27384,7 +27384,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@ELDRITCHLEADER@ABILTIY03",
-    "description": "Target enemy unit has a base 90% chance of becoming [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].<br><br>If unsuccessful, reduces their action points to 1 for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
+    "description": "Target enemy unit has a base 90% chance of becoming [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].<br><br>If unsuccessful, reduces their action points to 1 for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
     "DLC": "ELDRITCHREALMS",
     "mod_description": "Target enemy unit has a base 120% chance of becoming [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].<br><br>If unsuccessful, reduces their action points to 1 for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
     "name": "Eldritch Mind Control"
@@ -29651,7 +29651,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@HERO_ITEM@GLOOMWATCH",
-    "description": "Units in the army led by a hero with this item equipped gain [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS_IMMUNITY]Umbral Malady Immunity[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Orb of Seeing[/hyperlink] while in [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink] terrain.",
+    "description": "Units in the army led by a hero with this item equipped gain [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS_IMMUNITY]Umbral Malady Immunity[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Farsight[/hyperlink] while in [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink] terrain.",
     "DLC": "ELDRITCHREALMS",
     "name": "Gloomwatch Beacon"
   },
@@ -29762,8 +29762,8 @@
     "description": "<bulletlist><bullet>Gain 20% evasion against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "Quickening Ritual",
-    "prop_description": "Unit has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].",
-    "spell_description": "Units in target friendly army gain [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] for 2 [hyperlink,GLOBAL.WorldMapConcept]World Map[/hyperlink] <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]"
+    "prop_description": "Unit has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].",
+    "spell_description": "Units in target friendly army gain [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] for 2 [hyperlink,GLOBAL.WorldMapConcept]World Map[/hyperlink] <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]"
   },
   {
     "id": "DLC@ELDRITCHREALMS@HERO_SKILL@SKILL15",
@@ -31297,7 +31297,7 @@
     "body_footer": "Will you welcome these stone-faced allies, or shall you bind them within your walls?",
     "DLC": "ELDRITCHREALMS",
     "body_header": "As the Stirring Stone conjunction nears its end, stone and earth are magically stirred from their slumber and begin to move.",
-    "body_lore": "From within city walls, Eventunits are trying to break free. Binding these spirits to your service is easily achieved, but their release will cause the obliteration of the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.STONE_WALLS]Sentry Nests[/hyperlink] that birthed them.",
+    "body_lore": "From within city walls, Eventunits are trying to break free. Binding these spirits to your service is easily achieved, but their release will cause the obliteration of the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.STONE_WALLS]Stone Walls[/hyperlink] that birthed them.",
     "button_0": "\"A simple sleep enchantment <mana></mana> will keep my walls intact.\"",
     "button_1": "\"<<Cm:EventUnit>> <unit></unit> are worth more to me than stone walls.\"",
     "button_2": "\"Stone bends to my will. One <eventColor>{EventUnit}</eventColor> <unit></unit> won't destroy the walls.\"",
@@ -33803,20 +33803,20 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@UPGRADES_TEST_UNITPROPERTIES@WEAPON@EXOTIC_BEETLE_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS"
   },
   {
     "id": "DLC@ELDRITCHREALMS@UPGRADES_TEST_UNITPROPERTIES@WEAPON@UMBRAL_JUGGERNAUT_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>Immunity to [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS]Umbral Malady[/hyperlink].</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>Immunity to [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS]Umbral Malady[/hyperlink].</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS"
   },
   {
     "id": "DLC@ELDRITCHREALMS@VISITSITES_STRATEGIC@EYESTALKROOTS",
-    "description": "All [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] in an [hyperlink,GLOBAL.ArmyConcept]Army[/hyperlink] visiting this site will gain the following for 5 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]:<br>[hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Orb of Seeing[/hyperlink] and +1 <range></range> on [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].<br><br>Upon being visited, the site cannot be visited again for 5 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
+    "description": "All [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] in an [hyperlink,GLOBAL.ArmyConcept]Army[/hyperlink] visiting this site will gain the following for 5 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]:<br>[hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Farsight[/hyperlink] and +1 <range></range> on [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].<br><br>Upon being visited, the site cannot be visited again for 5 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "DLC": "ELDRITCHREALMS",
     "name": "Scrying Sanctum",
-    "property_description": "This unit has visited a Scrying Sanctum and temporarily gained:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Orb of Seeing[/hyperlink]</bullet><bullet>+1 <range></range> on [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink]</bullet></bulletlist>"
+    "property_description": "This unit has visited a Scrying Sanctum and temporarily gained:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Farsight[/hyperlink]</bullet><bullet>+1 <range></range> on [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "DLC@ELDRITCHREALMS@VISITSITES_STRATEGIC@QUICKSILVER",
@@ -35922,7 +35922,7 @@
   },
   {
     "id": "DLC@EMPIRESANDASHES@EQUIPMENT@MOUNT@SEVERING_GOLEM",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DISPELLING_FIELD]Dispelling Field[/hyperlink]</bullet><bullet>+2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>+2 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DISPELLING_FIELD]Dispelling Field[/hyperlink]</bullet><bullet>+2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>+2 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "Severing Golem Mount"
   },
@@ -38929,7 +38929,7 @@
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_AXE_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_AXE]Reaver axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VIGOR_HP]Enhanced Vigor[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_AXE]Reaver axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VIGOR_HP]Vigor[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "<unitShield></unitShield> Defender: Axe and Shield"
   },
@@ -39167,7 +39167,7 @@
   },
   {
     "id": "DLC@EMPIRESANDASHES@UPGRADES_TEST_UNITPROPERTIES@DIRE_BEAR_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.OVERWHELM]Overwhelm[/hyperlink].</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.OVERWHELM]Overwhelm[/hyperlink].</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES"
   },
   {
@@ -41222,9 +41222,9 @@
   },
   {
     "id": "DLC@GIANTKINGS@GIANT_SIGNATURES@CHAOS2",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>Gain a stack of [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] when it uses an attack ability.</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>Gain a stack of [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] when it uses an attack ability.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
-    "modifier_description": "Unit:<bulletlist><bullet>Has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>Gains a stack of [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] when it uses an attack ability.</bullet></bulletlist>",
+    "modifier_description": "Unit:<bulletlist><bullet>Has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>Gains a stack of [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] when it uses an attack ability.</bullet></bulletlist>",
     "name": "Fury Rune"
   },
   {
@@ -47757,7 +47757,7 @@
   },
   {
     "id": "DLC@PRIMALFURY@ELEPHANT_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
@@ -48078,7 +48078,7 @@
   },
   {
     "id": "DLC@PRIMALFURY@MAMMOTH_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>",
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
@@ -53602,11 +53602,11 @@
   },
   {
     "id": "DLC@RISEFROMRUIN@TOME_WARLORD@ABILITY06",
-    "description": "Target friendly Tier I, Tier II, or Tier III unit gains:<bulletlist><bullet>Heals 40 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>All Command abilities on this unit go into cooldown.",
+    "description": "Target friendly Tier I, Tier II, or Tier III unit gains:<bulletlist><bullet>Heals 40 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>All Command abilities on this unit go into cooldown.",
     "DLC": "RISEFROMRUIN",
-    "hero_description": "Target friendly Tier I, Tier II, or Tier III unit gains:<bulletlist><bullet>Heals 40 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>",
+    "hero_description": "Target friendly Tier I, Tier II, or Tier III unit gains:<bulletlist><bullet>Heals 40 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>",
     "name": "Command: Retreat",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "DLC@RISEFROMRUIN@TOME_WARLORD@ABILITY07",
@@ -55832,10 +55832,10 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@SECRET_SPELLS@06",
-    "description": "Infuse target race with feline essence gaining:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
+    "description": "Infuse target race with feline essence gaining:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Yaka's Feline Infusion",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@SECRET_SPELLS@07",
@@ -61424,14 +61424,14 @@
   },
   {
     "id": "DLC@THRONESOFBLOOD@HERO_SKILL@VAMPIRE@SKILL05",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.BloodDrainConcept]Blood Drain[/hyperlink] abilities now have a chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] instead of [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink].</bullet><bullet>Still attempts to inflict [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] against [hyperlink,GLOBAL.PROPERTIES.CONTROL_LOSS_IMMUNITY]Control Loss Immunity[/hyperlink] units.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.BloodDrainConcept]Blood Drain[/hyperlink] abilities now have a chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] instead of [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink].</bullet><bullet>Still attempts to inflict [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] against [hyperlink,GLOBAL.PROPERTIES.CONTROL_LOSS_IMMUNITY]Control Loss Immunity[/hyperlink] units.</bullet></bulletlist>",
     "DLC": "THRONESOFBLOOD",
     "name": "Draining Charm",
-    "mod_description": "Base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]. Against [hyperlink,GLOBAL.PROPERTIES.CONTROL_LOSS_IMMUNITY]Control Loss Immunity[/hyperlink] that chance is to inflict [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] instead."
+    "mod_description": "Base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]. Against [hyperlink,GLOBAL.PROPERTIES.CONTROL_LOSS_IMMUNITY]Control Loss Immunity[/hyperlink] that chance is to inflict [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] instead."
   },
   {
     "id": "DLC@THRONESOFBLOOD@HERO_SKILL@VAMPIRE@SKILL06",
-    "description": "<bulletlist><bullet>Chance of inflicting [hyperlink,GLOBAL.SKILLS.DRAINING_CHARM]Draining Charm[/hyperlink] increases to base 90%.</bullet><bullet>Instead of [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink], it now inflicts [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Chance of inflicting [hyperlink,GLOBAL.SKILLS.DRAINING_CHARM]Draining Charm[/hyperlink] increases to base 90%.</bullet><bullet>Instead of [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink], it now inflicts [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink].</bullet></bulletlist>",
     "DLC": "THRONESOFBLOOD",
     "name": "Mesmerizing Drain",
     "mod_description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink] until end of combat. Against [hyperlink,GLOBAL.PROPERTIES.CONTROL_LOSS_IMMUNITY]Control Loss Immunity[/hyperlink] that chance is to inflict [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] instead."
@@ -62260,10 +62260,10 @@
   },
   {
     "id": "DLC@THRONESOFBLOOD@SIGNATURES@VAMPIRE@BLOOD@SKILL03",
-    "description": "Gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>+15% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink]</bullet><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet></bulletlist>",
+    "description": "Gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+15% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink]</bullet><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet></bulletlist>",
     "DLC": "THRONESOFBLOOD",
     "name": "Profane Body Mastery",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>+15% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink]</bullet><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+15% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink]</bullet><bullet>+20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "DLC@THRONESOFBLOOD@SIGNATURES@VAMPIRE@BLOOD@SKILL04",
@@ -62296,9 +62296,9 @@
     "id": "DLC@THRONESOFBLOOD@SIGNATURES@VAMPIRE@BLOOD@SKILL10",
     "description": "Move to target hex.",
     "DLC": "THRONESOFBLOOD",
-    "hero_passive_description": "This unit has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] when not mounted.",
+    "hero_passive_description": "This unit has [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] when not mounted.",
     "name": "Supernatural Speed",
-    "passive_description": "This unit and all Turned Vampires under it have [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink] when not mounted.<br><br>If the Elder Vampire has [hyperlink,GLOBAL.PROPERTIES.BLOOD_WARRIOR_PROP_GROUP]Profane Body Mastery[/hyperlink], it gains +20% [hyperlink,GLOBAL.CriticalHitConcept]Critical Hit[/hyperlink] chance instead, even when mounted.",
+    "passive_description": "This unit and all Turned Vampires under it have [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink] when not mounted.<br><br>If the Elder Vampire has [hyperlink,GLOBAL.PROPERTIES.BLOOD_WARRIOR_PROP_GROUP]Profane Body Mastery[/hyperlink], it gains +20% [hyperlink,GLOBAL.CriticalHitConcept]Critical Hit[/hyperlink] chance instead, even when mounted.",
     "passive_name": "Exceptional Speed",
     "prop_description": "The next attack this turn deals +<eventColor>{SUPERNATURAL_SPEED_EXTRA_DAMAGE>DAMAGE>Fire}</eventColor> <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. Damage is increased for Single Shot attacks."
   },
@@ -71420,7 +71420,7 @@
   },
   {
     "id": "DLC@WITCHOFTHEWAVES@MOUNT",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.AMPHIBIOUS_MOVEMENT]Amphibious[/hyperlink] Movement</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet><bullet>+2 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>+2 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>",
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.AMPHIBIOUS_MOVEMENT]Amphibious[/hyperlink] Movement</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet><bullet>+2 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>+2 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>",
     "DLC": "WITCHOFTHEWAVES",
     "name": "Storm Seamare Mount"
   },
@@ -71903,7 +71903,7 @@
   },
   {
     "id": "EMPIRE_DEVELOPMENT@GENERAL@ADVANCED_SEAFARING",
-    "description": "The movement cost of embarking is reduced while [hyperlink,GLOBAL.PROPERTIES.EMBARKED_PENALTY]Embarked[/hyperlink] [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].",
+    "description": "The movement cost of embarking is reduced while [hyperlink,GLOBAL.PROPERTIES.EMBARKED_PENALTY]Embarked[/hyperlink] [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].",
     "name": "Advanced Seafaring",
     "requirement": "Requires <abilityblue>Basic Seafaring</abilityblue>."
   },
@@ -75269,7 +75269,7 @@
   },
   {
     "id": "FORM_TRAITS@GENERAL",
-    "more_mounts": "Additional units become [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink]"
+    "more_mounts": "Additional units become [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink]"
   },
   {
     "id": "FORM_TRAITS@GOLD_WYVERN_MASTERS",
@@ -75420,7 +75420,7 @@
   },
   {
     "id": "FORM_TRAITS@SWIFTFOOT_RAPTOR_MASTERS@EFFECT_02",
-    "description": "Units have [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]."
+    "description": "Units have [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]."
   },
   {
     "id": "FORM_TRAITS@SWIFTFOOT_RAPTOR_MASTERS@EFFECT_03",
@@ -76694,7 +76694,7 @@
   },
   {
     "id": "HERO_ITME@RING12",
-    "description": "Grants [hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier Aura[/hyperlink].",
+    "description": "Grants [hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier[/hyperlink].",
     "name": "Wind Barrier Ring"
   },
   {
@@ -76881,12 +76881,12 @@
   {
     "id": "HERO_SKILLS@CHAMPION_COORDINATED_COMMAND",
     "ability_description": "Target friendly non-[hyperlink,GLOBAL.PROPERTIES.HERO]Hero[/hyperlink] unit regains its [hyperlink,GLOBAL.ActionPointConcept]Action Points[/hyperlink].<br>This effect jumps to 1 additional target within 3 hexes.",
-    "description": "Replaces [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Spur to Action[/hyperlink]",
+    "description": "Replaces [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Command[/hyperlink]",
     "name": "Coordinated Command"
   },
   {
     "id": "HERO_SKILLS@CHAMPION_DECISIVE_COMMAND",
-    "description": "Replaces [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Spur to Action[/hyperlink]",
+    "description": "Replaces [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Command[/hyperlink]",
     "name": "Decisive Command"
   },
   {
@@ -76960,7 +76960,7 @@
   },
   {
     "id": "HERO_SKILLS@DEATH_KNIGHT@WYVERN_KEEPER",
-    "description": "Summon a [hyperlink,GLOBAL.UNITS.BONE_WYVERN]Bone Wyvern[/hyperlink] at the start of battle.<br>This skill replaces [hyperlink,GLOBAL.PROPERTIES.HS_ZOMBIE_KEEPER_AUTO_SPELL]Soul Keeper[/hyperlink]"
+    "description": "Summon a [hyperlink,GLOBAL.UNITS.BONE_WYVERN]Bone Wyvern[/hyperlink] at the start of battle.<br>This skill replaces [hyperlink,GLOBAL.PROPERTIES.HS_ZOMBIE_KEEPER_AUTO_SPELL]Undead Retinue[/hyperlink]"
   },
   {
     "id": "HERO_SKILLS@DEFENDER@DEFLECTING_DEFENSE",
@@ -77186,7 +77186,7 @@
   },
   {
     "id": "HERO_SKILLS@MAGE@DEVASTATING_EVOCATION",
-    "description": "Modify and enhance this hero's Evocation:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIRE_EVOCATION]Fire Evocation[/hyperlink] now deals 24 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evoker[/hyperlink] now deals 27 <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "Modify and enhance this hero's Evocation:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIRE_EVOCATION]Fire Evocation[/hyperlink] now deals 24 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evocation[/hyperlink] now deals 27 <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
     "name": "Devastating Evocation"
   },
   {
@@ -77379,7 +77379,7 @@
   },
   {
     "id": "HERO_SKILLS@MAGE@SUNDERING_EVOCATION",
-    "description": "Modify and enhance [hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evoker[/hyperlink]:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evoker[/hyperlink] is now also a debuff ability.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evoker[/hyperlink] inflicts guaranteed [hyperlink,GLOBAL.PROPERTIES.SUNDERED_DEFENSE]Sundered Defense[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evoker[/hyperlink] inflicts guaranteed [hyperlink,GLOBAL.PROPERTIES.SUNDERED_RESISTANCE]Sundered Resistance[/hyperlink].</bullet></bulletlist>",
+    "description": "Modify and enhance [hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evocation[/hyperlink]:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evocation[/hyperlink] is now also a debuff ability.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evocation[/hyperlink] inflicts guaranteed [hyperlink,GLOBAL.PROPERTIES.SUNDERED_DEFENSE]Sundered Defense[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.HS_MAGE_LIGHTNING_EVOKER]Lightning Evocation[/hyperlink] inflicts guaranteed [hyperlink,GLOBAL.PROPERTIES.SUNDERED_RESISTANCE]Sundered Resistance[/hyperlink].</bullet></bulletlist>",
     "name": "Sundering Evocation"
   },
   {
@@ -77869,7 +77869,7 @@
   {
     "id": "HERO_SKILLS@RITUALIST@EMPOWERED_AWAKEN_ENTWINED",
     "description": "Target [hyperlink,GLOBAL.FloraObstacleConcept]Flora Obstacle[/hyperlink] transforms into a [hyperlink,GLOBAL.UNITS.ENTWINED_PROTECTOR_UNIT]Entwined Protector[/hyperlink] unit under your control.<br>This summon lasts for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
-    "hs_description": "Improve [hyperlink,GLOBAL.PROPERTIES.AWAKEN_FLORA]Awaken Entwined[/hyperlink]:<bulletlist><bullet>Now transforms the target into a [hyperlink,GLOBAL.UNITS.ENTWINED_PROTECTOR_UNIT]Entwined Protector[/hyperlink] instead.</bullet></bulletlist>",
+    "hs_description": "Improve [hyperlink,GLOBAL.PROPERTIES.AWAKEN_FLORA]Animate Flora[/hyperlink]:<bulletlist><bullet>Now transforms the target into a [hyperlink,GLOBAL.UNITS.ENTWINED_PROTECTOR_UNIT]Entwined Protector[/hyperlink] instead.</bullet></bulletlist>",
     "name": "Empowered Awakening"
   },
   {
@@ -78259,7 +78259,7 @@
   {
     "id": "HERO_SKILLS@SPUR_TO_ACTION",
     "ability_description": "Target friendly non-[hyperlink,GLOBAL.PROPERTIES.HERO]Hero[/hyperlink] unit regains its [hyperlink,GLOBAL.ActionPointConcept]Action Points[/hyperlink].",
-    "description": "Gains the [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Spur to Action[/hyperlink] ability.",
+    "description": "Gains the [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Command[/hyperlink] ability.",
     "name": "Spur to Action"
   },
   {
@@ -79140,7 +79140,7 @@
   },
   {
     "id": "HERO_TRAIT@INSPIRING_DEFENDER",
-    "description": "Has [hyperlink,GLOBAL.PROPERTIES.INSPIRING_DEFENSE]Inspiring Resistance[/hyperlink].",
+    "description": "Has [hyperlink,GLOBAL.PROPERTIES.INSPIRING_DEFENSE]Inspiring Defense[/hyperlink].",
     "name": "Inspiring Defender"
   },
   {
@@ -80158,7 +80158,7 @@
   },
   {
     "id": "INTERFACE@ENCHANTMENT_NON_REPEATING",
-    "description": "Damage and chance-based effects from <caststrategic></caststrategic> [hyperlink,GLOBAL.UnitEnchantmentConcept]Unit Enchantments[/hyperlink] and Hero Skills have increased potency on Single Shot attacks, like [hyperlink,GLOBAL.PROPERTIES.BASE_MELEE_CHARGE]Flyby Melee Charge[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BASE_MAGIC_BLAST]Magic Blast[/hyperlink].<br><br>Usually flat damage values are doubled, and the chances of [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] are increased by 30%",
+    "description": "Damage and chance-based effects from <caststrategic></caststrategic> [hyperlink,GLOBAL.UnitEnchantmentConcept]Unit Enchantments[/hyperlink] and Hero Skills have increased potency on Single Shot attacks, like [hyperlink,GLOBAL.PROPERTIES.BASE_MELEE_CHARGE]Charge Strike[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BASE_MAGIC_BLAST]Magic Blast[/hyperlink].<br><br>Usually flat damage values are doubled, and the chances of [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] are increased by 30%",
     "hyperlink": "[hyperlink,GLOBAL.EnchantingNonRepeatingConcept]Enchantments and Single Shot Attacks[/hyperlink]",
     "insert": "Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks.",
     "name": "Enchantments and Single Shot Attacks"
@@ -88431,7 +88431,7 @@
   {
     "id": "ITEM_FORGE@INFUSION@VERY_FAST_MOVEMENT",
     "description": "Unit has 6 <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]Combat Speed[/hyperlink].",
-    "name": "Unit gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]."
+    "name": "Unit gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]."
   },
   {
     "id": "ITEM_FORGE@INFUSIONS",
@@ -90697,7 +90697,7 @@
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@STONE_WALL_ABILITY",
     "description": "This unit ends its turn and goes into a defensive mode:<bulletlist><bullet>Extends its [hyperlink,GLOBAL.ZoneOfControlConcept]Zone of Control[/hyperlink] to all adjacent hexes.</bullet><bullet>Gains +2 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gains +2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Immune to [hyperlink,GLOBAL.FlankingConcept]<flank></flank> Flanking[/hyperlink].</bullet><bullet>All adjacent friendly units gain +3 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>The unit gains [hyperlink,GLOBAL.PROPERTIES.STONE_SKIN]Stone Skin[/hyperlink] until the end of the turn.</bullet><bullet>The unit heals 15 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].</bullet></bulletlist>",
-    "hyperlink": "[hyperlink,GLOBAL.DEFENSES.STONE_WALL]Stone Wall[/hyperlink]",
+    "hyperlink": "[hyperlink,GLOBAL.DEFENSES.STONE_WALL]Defense Mode: Stone Wall[/hyperlink]",
     "name": "Defense Mode: Stone Wall"
   },
   {
@@ -91080,7 +91080,7 @@
   },
   {
     "id": "META_EMPIRE@TRAIT_FROSTLING_INFLUENCE",
-    "description": "Frostlings have long since found this world, and none are unaffected by their freezing influence.<bulletlist><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROSTLING_TRANSFORMATION_PROPERTY_GROUP]Frostling Transformation[/hyperlink].</bullet><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROST_BLADES_PROPERTY_GROUP]Frost Strikes[/hyperlink].</bullet><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROST_ARROWS_PROPERTY_GROUP]Frost Arrows[/hyperlink].</bullet></bulletlist>",
+    "description": "Frostlings have long since found this world, and none are unaffected by their freezing influence.<bulletlist><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROSTLING_TRANSFORMATION_PROPERTY_GROUP]Frostling Transformation[/hyperlink].</bullet><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROST_BLADES_PROPERTY_GROUP]Frost Infusion[/hyperlink].</bullet><bullet>Independent Units gain [hyperlink,GLOBAL.PROPERTIES.FROST_ARROWS_PROPERTY_GROUP]Frost Arrows[/hyperlink].</bullet></bulletlist>",
     "name": "Frostling Influence"
   },
   {
@@ -95354,7 +95354,7 @@
   {
     "id": "SIGNATURE_HS@O03",
     "ability_description": "Heals target friendly unit +40 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] and dispels its [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink].<br>A target friendly unit that is dead can be revived with 60% of its total [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].",
-    "description": "Gains the [hyperlink,GLOBAL.PROPERTIES.RESTORATION]Patch Up[/hyperlink] ability.",
+    "description": "Gains the [hyperlink,GLOBAL.PROPERTIES.RESTORATION]Restoration[/hyperlink] ability.",
     "name": "Restoration"
   },
   {
@@ -97204,12 +97204,12 @@
     "id": "STATUSEFFECTS_UNITPROPERTIES@MIND_CONTROLLED",
     "description": "This unit is controlled by the opponent.<br>If the effect lasts until the end of combat, the unit will die, unless its original owner wins.",
     "description_keep": "This unit is controlled by the opponent.<br>If the opponent wins the combat and this unit survives, then the opponent will keep the unit.",
-    "modifier_description": "Base 30% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
+    "modifier_description": "Base 30% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "name": "Mind-Controlled"
   },
   {
     "id": "STATUSEFFECTS_UNITPROPERTIES@MIND_CONTROLLED@END_OF_COMBAT",
-    "modifier_description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] until the end of combat."
+    "modifier_description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] until the end of combat."
   },
   {
     "id": "STATUSEFFECTS_UNITPROPERTIES@RALLYING",
@@ -107072,9 +107072,9 @@
   },
   {
     "id": "TOME_ARCH_MAGE@SKILL3",
-    "description": "Grants enchanted units:<bulletlist><bullet>+20% damage.</bullet><bullet>[hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] last 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink], with a minimum of 1.</bullet><bullet>If enchanted unit is a non-mythic [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] unit, it gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet></bulletlist>",
+    "description": "Grants enchanted units:<bulletlist><bullet>+20% damage.</bullet><bullet>[hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] last 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink], with a minimum of 1.</bullet><bullet>If enchanted unit is a non-mythic [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] unit, it gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet></bulletlist>",
     "name": "Cosmic Overdrive",
-    "property_description": "Unit has:<bulletlist><bullet>+20% damage.</bullet><bullet>[hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] last 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink], with a minimum of 1.</bullet><bullet>If non-mythic [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] it gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet></bulletlist>"
+    "property_description": "Unit has:<bulletlist><bullet>+20% damage.</bullet><bullet>[hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink] last 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink], with a minimum of 1.</bullet><bullet>If non-mythic [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] it gains [hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "TOME_ARCH_MAGE@SKILL4",
@@ -107505,7 +107505,7 @@
   },
   {
     "id": "TOME_CHAOS_LORD@SKILL3",
-    "description": "<bulletlist><bullet>After 1 <turn></turn> in battle, 3 enemy non-[hyperlink,GLOBAL.HeroConcept]Hero[/hyperlink] units are [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] until the end of combat.</bullet><bullet>The city suffers -50 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] while it is besieged.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>After 1 <turn></turn> in battle, 3 enemy non-[hyperlink,GLOBAL.HeroConcept]Hero[/hyperlink] units are [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] until the end of combat.</bullet><bullet>The city suffers -50 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] while it is besieged.</bullet></bulletlist>",
     "name": "Incite Rebellion"
   },
   {
@@ -108588,7 +108588,7 @@
   },
   {
     "id": "TOME_GOLDEN@ABILITY5",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.FirstStrikeConcept]First Strike[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]</bullet><bullet>+40% damage against [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.</bullet></bulletlist>",
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.FirstStrikeConcept]First Strike[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]</bullet><bullet>+40% damage against [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.</bullet></bulletlist>",
     "name": "Polearm Weapon"
   },
   {
@@ -108774,7 +108774,7 @@
   },
   {
     "id": "TOME_HORDE@ABILITY_1",
-    "description": "At the start of battle, summon a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]Houndmaster[/hyperlink] [hyperlink,GLOBAL.PROPERTIES.SHOCK_UNIT]Shock Unit[/hyperlink] that inflicts [hyperlink,GLOBAL.PROPERTIES.MARKED]Marked[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink] with its attack.<br><br>Cannot benefit from Unit Enchantments.",
+    "description": "At the start of battle, summon a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]War Hound[/hyperlink] [hyperlink,GLOBAL.PROPERTIES.SHOCK_UNIT]Shock Unit[/hyperlink] that inflicts [hyperlink,GLOBAL.PROPERTIES.MARKED]Marked[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink] with its attack.<br><br>Cannot benefit from Unit Enchantments.",
     "name": "Unleash the Hounds"
   },
   {
@@ -108796,7 +108796,7 @@
   },
   {
     "id": "TOME_HORDE@SKILL1",
-    "description": "A [hyperlink,GLOBAL.PROPERTIES.RANGED_UNIT]Ranged Unit[/hyperlink] that summons a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]Houndmaster[/hyperlink] to debilitate enemies.",
+    "description": "A [hyperlink,GLOBAL.PROPERTIES.RANGED_UNIT]Ranged Unit[/hyperlink] that summons a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]War Hound[/hyperlink] to debilitate enemies.",
     "name": "Houndmaster"
   },
   {
@@ -110145,7 +110145,7 @@
   },
   {
     "id": "TOME_VIGOR@SKILL1",
-    "description": "Target [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] or [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit gains, for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]:<bulletlist><bullet>5 [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink]</bullet><bullet>5 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERK]Berserk[/hyperlink].</bullet></bulletlist>",
+    "description": "Target [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] or [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit gains, for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]:<bulletlist><bullet>5 [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink]</bullet><bullet>5 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.BERSERK]Berserk[/hyperlink].</bullet></bulletlist>",
     "name": "Unleash Beast"
   },
   {
@@ -110254,7 +110254,7 @@
   },
   {
     "id": "TOME_WILD@HERO_SKILL",
-    "description": "While this unit is the army leader, grants other [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] units:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FLANKER]Flanker[/hyperlink]</bullet><bullet>+<eventColor>{PACK_LEADER_CRIT_CHANCE>ResolvedCritChanceBonus}</eventColor>% [hyperlink,GLOBAL.CriticalHitConcept]<crit></crit> Critical Hit Chance[/hyperlink]</bullet></bulletlist>",
+    "description": "While this unit is the army leader, grants other [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] units:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FLANKER]Flanker[/hyperlink]</bullet><bullet>+<eventColor>{PACK_LEADER_CRIT_CHANCE>ResolvedCritChanceBonus}</eventColor>% [hyperlink,GLOBAL.CriticalHitConcept]<crit></crit> Critical Hit Chance[/hyperlink]</bullet></bulletlist>",
     "name": "Pack Leader"
   },
   {
@@ -110301,7 +110301,7 @@
   },
   {
     "id": "TOME_WILD@SKILL5",
-    "description": "Friendly [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] units in a 1-hex radius gain:<bulletlist><bullet>2 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink]</bullet></bulletlist>",
+    "description": "Friendly [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] units in a 1-hex radius gain:<bulletlist><bullet>2 [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink]</bullet><bullet>2 [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink]</bullet></bulletlist>",
     "name": "Call of the Wild"
   },
   {
@@ -110335,7 +110335,7 @@
   },
   {
     "id": "TOME_WILD_MAGIC@SKILL4",
-    "description": "<bulletlist><bullet>At the start of the battle, gain 6 [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]Houndmaster[/hyperlink] units on the attacker's side until the end of battle.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>At the start of the battle, gain 6 [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]War Hound[/hyperlink] units on the attacker's side until the end of battle.</bullet></bulletlist>",
     "name": "Unleash the War Hounds"
   },
   {
@@ -110568,7 +110568,7 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER",
-    "description": "<helpcolor>A Ruler risen from the ranks of their people.</helpcolor><br><bulletlist><bullet>Mortal Champions have access to unique army leadership hero skills.</bullet><bullet>Mortal Champion Rulers gain +20% [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink].</bullet><bullet>Start with +100 Relation with [hyperlink,GLOBAL.IndependentCityRelationConcept]Free Cities[/hyperlink].</bullet><bullet>Mortal Champion Rulers start with the [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Spur to Action[/hyperlink] ability in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].</bullet><bullet>Mortal Champions are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_CHAMPION_GOVERNOR]Champion Governors[/hyperlink].</bullet></bulletlist>",
+    "description": "<helpcolor>A Ruler risen from the ranks of their people.</helpcolor><br><bulletlist><bullet>Mortal Champions have access to unique army leadership hero skills.</bullet><bullet>Mortal Champion Rulers gain +20% [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink].</bullet><bullet>Start with +100 Relation with [hyperlink,GLOBAL.IndependentCityRelationConcept]Free Cities[/hyperlink].</bullet><bullet>Mortal Champion Rulers start with the [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Command[/hyperlink] ability in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].</bullet><bullet>Mortal Champions are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_CHAMPION_GOVERNOR]Champion Governors[/hyperlink].</bullet></bulletlist>",
     "description_short": "<helpcolor>A Ruler risen from the ranks of their people.</helpcolor>",
     "hyperlink": "[hyperlink,GLOBAL.MortalChampionConcept]Champion[/hyperlink]",
     "relation_modifier": "Ruler Origin: Champion of the People"
@@ -113057,9 +113057,9 @@
   },
   {
     "id": "UNITPROPERTIES@CAVALRY_SLAYER",
-    "description": "This unit deals +40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] units.",
-    "mod_description": "+40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.",
-    "mod_description_2": "+40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] units.",
+    "description": "This unit deals +40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] units.",
+    "mod_description": "+40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.",
+    "mod_description_2": "+40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] units.",
     "name": "Polearm",
     "name_2": "Cavalry Slayer"
   },
@@ -113253,7 +113253,7 @@
   },
   {
     "id": "UNITPROPERTIES@HERO",
-    "description": "Heroes are important units that can lead [hyperlink,GLOBAL.ArmyConcept]Armies[/hyperlink] and become powerful battle [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink].<br>Heroes are immune to [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Final Ultimatum[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink].<br><br>They are needed to:<bulletlist><bullet>Explore [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonders[/hyperlink].</bullet><bullet>Initiate a [hyperlink,GLOBAL.SiegeConcept]Siege[/hyperlink].</bullet><bullet>Govern [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>Build [hyperlink,GLOBAL.OutpostConcept]Outposts[/hyperlink].</bullet></bulletlist><br>If a Hero dies and the opponent is victorious, the Hero will go to their [hyperlink,GLOBAL.PrisonConcept]Prison[/hyperlink] or [hyperlink,GLOBAL.CryptConcept]Crypt[/hyperlink].",
+    "description": "Heroes are important units that can lead [hyperlink,GLOBAL.ArmyConcept]Armies[/hyperlink] and become powerful battle [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink].<br>Heroes are immune to [hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Mind-Controlled[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.DOMINATED]Dominated[/hyperlink].<br><br>They are needed to:<bulletlist><bullet>Explore [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonders[/hyperlink].</bullet><bullet>Initiate a [hyperlink,GLOBAL.SiegeConcept]Siege[/hyperlink].</bullet><bullet>Govern [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>Build [hyperlink,GLOBAL.OutpostConcept]Outposts[/hyperlink].</bullet></bulletlist><br>If a Hero dies and the opponent is victorious, the Hero will go to their [hyperlink,GLOBAL.PrisonConcept]Prison[/hyperlink] or [hyperlink,GLOBAL.CryptConcept]Crypt[/hyperlink].",
     "name": "Hero"
   },
   {
@@ -114494,7 +114494,7 @@
   },
   {
     "id": "UNIT_UPGRADES_CORE@CAN_BE_CAVALRY_REQUISITE",
-    "description": "This unit will become [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] if the race has a special mount trait.",
+    "description": "This unit will become [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] if the race has a special mount trait.",
     "name": "Optional Cavalry"
   },
   {
@@ -115117,7 +115117,7 @@
   {
     "id": "UPGRADES_CORE_UNITPROPERTIES@POLEARM_UNIT",
     "name": "Polearm Unit",
-    "prop_description": "Specialists in taking out large threats and cavalry and can counter shock unit charges.<br>Polearm Units have:<bulletlist><bullet>[hyperlink,GLOBAL.FirstStrikeConcept]First Strike[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]</bullet><bullet>+40% damage against [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.</bullet></bulletlist>"
+    "prop_description": "Specialists in taking out large threats and cavalry and can counter shock unit charges.<br>Polearm Units have:<bulletlist><bullet>[hyperlink,GLOBAL.FirstStrikeConcept]First Strike[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]</bullet><bullet>+40% damage against [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink] units.</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_CORE_UNITPROPERTIES@POLEARM_UNIT_WITH_ICON",
@@ -115139,7 +115139,7 @@
   {
     "id": "UPGRADES_CORE_UNITPROPERTIES@SCOUT",
     "name": "Scout Unit",
-    "prop_description": "Though weak in battle, these swift units are useful for exploring the world.<br>Scout units have [hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Orb of Seeing[/hyperlink] and can move faster on the world map."
+    "prop_description": "Though weak in battle, these swift units are useful for exploring the world.<br>Scout units have [hyperlink,GLOBAL.PROPERTIES.FARSIGHT_PROPERTY]Farsight[/hyperlink] and can move faster on the world map."
   },
   {
     "id": "UPGRADES_CORE_UNITPROPERTIES@SCOUT_WITH_ICON",
@@ -115311,7 +115311,7 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@BONE_WYVERN",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenseblight></defenseblight> [hyperlink,GLOBAL.BlightResistanceConcept]Blight Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenseblight></defenseblight> [hyperlink,GLOBAL.BlightResistanceConcept]Blight Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@BULWARK_STANDARD",
@@ -115347,15 +115347,15 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@FROST_WYVERN",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@GENERIC_MOUNT",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@GENERIC_MOUNT_FLYING",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@GHOSTWALK",
@@ -115368,7 +115368,7 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@GOLDEN_WYVERN",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensespirit></defensespirit> [hyperlink,GLOBAL.SpiritResistanceConcept]Spirit Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensespirit></defensespirit> [hyperlink,GLOBAL.SpiritResistanceConcept]Spirit Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@GUARDBREAKER",
@@ -115442,11 +115442,11 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@NIGHTMARE_MOUNT",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INTIMIDATING_AURA]Intimidating Aura[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VICIOUS_KILLER]Vicious Killer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LAVA_WALK]Lava Walk[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INTIMIDATING_AURA]Intimidating Aura[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VICIOUS_KILLER]Vicious Killer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LAVA_WALK]Lava Walk[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@OBSIDIAN_WYVERN",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@RANGED_ATTACK",
@@ -115508,7 +115508,7 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@RED_WYVERN",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@RELOAD",
@@ -115649,11 +115649,11 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WEAPON@INFERNAL_JUGGERNAUT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WEAPON@INFERNO_HOUND_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PACK_HUNTER]Pack Hunter[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PACK_HUNTER]Pack Hunter[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WEAPON@KINGSBLADE",
@@ -115691,7 +115691,7 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WEAPON@SWIFTFOOT_RAPTOR_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WEAPON@TRUESHOT@MODIFIER",
@@ -115708,11 +115708,11 @@
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@WHITE_WOLF_MOUNT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PACK_HUNTER]Pack Hunter[/hyperlink].</bullet><bullet>2 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PACK_HUNTER]Pack Hunter[/hyperlink].</bullet><bullet>2 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_TEST_UNITPROPERTIES@ZEPHYR_BIRD",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet><bullet>+4 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "UPGRADES_UNITPROPERTIES@ELUSIVE",
@@ -116571,9 +116571,9 @@
   },
   {
     "id": "WILDLIFE_UNITPROPERTIES@WILDHUNT_PRESENCE_03",
-    "description": "While this unit is in combat, all friendly units gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier Aura[/hyperlink]</bullet></bulletlist>",
+    "description": "While this unit is in combat, all friendly units gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier[/hyperlink]</bullet></bulletlist>",
     "name": "Presence of Gales",
-    "prop_description": "Units of this effect's owner gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier Aura[/hyperlink]</bullet></bulletlist>"
+    "prop_description": "Units of this effect's owner gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.WIND_BARRIER]Wind Barrier[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "WILDLIFE_UNITPROPERTIES@WILDHUNT_PRESENCE_04",
@@ -117528,11 +117528,11 @@
   },
   {
     "id": "EVOLVED@MOUNT@DIRE_BEAR",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.OVERWHELM]Overwhelm[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.OVERWHELM]Overwhelm[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@ELEPHANT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.LARGE_TARGET]Large Target[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@FROST_WYVERN",
@@ -117540,11 +117540,11 @@
   },
   {
     "id": "EVOLVED@MOUNT@GENERIC",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@GENERIC_FLYING",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] Movement.</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@GOLDEN_WYVERN",
@@ -117552,7 +117552,7 @@
   },
   {
     "id": "EVOLVED@MOUNT@NIGHTMARE",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INTIMIDATING_AURA]Intimidating Aura[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VICIOUS_KILLER]Vicious Killer[/hyperlink]</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink]</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INTIMIDATING_AURA]Intimidating Aura[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VICIOUS_KILLER]Vicious Killer[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@RED_WYVERN",
@@ -117564,11 +117564,11 @@
   },
   {
     "id": "EVOLVED@MOUNT@SWIFTFOOT_RAPTOR",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SWIFT]Swift[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SWIFT]Swift[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@UMBRAL_JUGGERNAUT",
-    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>Immunity to [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS]Umbral Malady[/hyperlink].</bullet></bulletlist>"
+    "description": "Unit gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FAST_MOVEMENT]Fast Movement[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>Immunity to [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS]Umbral Malady[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@MOUNT@WHITE_WOLF",
@@ -118135,7 +118135,7 @@
   },
   {
     "id": "EVOLVED@TOME_HORDE@KENNEL_MASTER",
-    "description": "Start combat with a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]Houndmaster[/hyperlink].",
+    "description": "Start combat with a [hyperlink,GLOBAL.UNITS.WAR_HOUND_UNIT]War Hound[/hyperlink].",
     "effect": "Summons a War Hound",
     "name": "Kennel Master"
   },
@@ -118468,7 +118468,7 @@
   },
   {
     "id": "EVOLVED@TOME_VIGOR@UNLEASH_BEAST",
-    "description": "Target friendly [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] or [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit and two others within 2 hexes gain [hyperlink,GLOBAL.PROPERTIES.KILLING_MOMENTUM]Killing Momentum[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+    "description": "Target friendly [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] or [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit and two others within 2 hexes gain [hyperlink,GLOBAL.PROPERTIES.KILLING_MOMENTUM]Killing Momentum[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
   },
   {
     "id": "EVOLVED@TOME_VIRTUE@HEROIC_STAND",
@@ -118484,7 +118484,7 @@
   },
   {
     "id": "EVOLVED@TOME_WILD@WILDSPEAKER",
-    "description": "A [hyperlink,GLOBAL.PROPERTIES.SUPPORT_UNIT]Support Unit[/hyperlink] that empowers your [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] units."
+    "description": "A [hyperlink,GLOBAL.PROPERTIES.SUPPORT_UNIT]Support Unit[/hyperlink] that empowers your [hyperlink,GLOBAL.PROPERTIES.ANIMAL]Animal[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] units."
   },
   {
     "id": "EVOLVED@TOME_WILD@WILDSPEAKER@SOOTHE_ANIMAL",
@@ -119586,7 +119586,7 @@
   },
   {
     "id": "UPGRADES_CORE_UNITPROPERTIES@SAILOR",
-    "description": "When on Water unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink]</bullet><bullet>+10% damage.</bullet></bulletlist>",
+    "description": "When on Water unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+10% damage.</bullet></bulletlist>",
     "name": "Sailor"
   },
   {
@@ -122950,7 +122950,7 @@
   {
     "id": "DLC@SILVERSEAS@MOUNT_ITEM@SEAMARE",
     "DLC": "SILVERSEAS",
-    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Athletics[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Optional Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.AMPHIBIOUS_MOVEMENT]Amphibious[/hyperlink] Movement.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet><bullet>+2 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>+2 <defenseblight></defenseblight> [hyperlink,GLOBAL.BlightResistanceConcept]Blight Protection[/hyperlink]</bullet></bulletlist>",
+    "description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.AMPHIBIOUS_MOVEMENT]Amphibious[/hyperlink] Movement.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink]</bullet><bullet>+2 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>+2 <defenseblight></defenseblight> [hyperlink,GLOBAL.BlightResistanceConcept]Blight Protection[/hyperlink]</bullet></bulletlist>",
     "name": "Seamare Mount"
   },
   {

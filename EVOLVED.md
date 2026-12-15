@@ -392,7 +392,8 @@ scripts), and `all.json`'s size.
   A signature skill's card has its own text where the dump gives it none, in place of its passive, and names the skills
   it unlocks, as the Hero Builder's tooltip (2026-12-15, below); the dump's line break after a list loses one `<br>`
   there too (`HbCard`). So a Giant King's first-tier rune is two cards, one per slot: 10 Mana and 20, unlocking other
-  skills (Reflecting Rune: Warding Aura and Lightning Strikes; Phaselock and Blink).
+  skills (Reflecting Rune: Warding Aura and Lightning Strikes; Phaselock and Blink). A dedication skill's card says the
+  affinity it is unlocked by ("Unlocked by: 8 Materium Affinity"); one unlocked by another skill has it as Requires.
 - `Spells.html?skill=` and `?governance=` (a unit's origins link there) show these cards; the Giant King's governance its four.
 - Upstream's hero cards and lists are gone from `Data/Builder.js` (`showItem`, `showSkill`, `showHeroGov`, `showInfusionListEntrySmall`, `findItemsWithArgument` and the like); `showHeroTrait` stays for the Faction Creator's ambition tooltips.
 
@@ -634,11 +635,22 @@ Builder" is "Faction Creator", as its page.
   their description. Elder of Shadow's passive says only "Whenever a unit is slain, this unit heals for 10 Temporary Hit
   Points", its text the +20 Hit Points, +1 Defense and +1 Resistance it gives too; a Giant King's rune's says its Mana
   upkeep, 10 in the first slot and 20 in the third (a rune's two skills share their text). As the game shows them, slips
-  included: Paragon of Materium's links the Materium Dedication's text ("+1 Defense, this effect stacks", Initiate's,
-  Adept's and Master's), not its own (+1 Retaliation Attack). The dump's line break after a list loses one `<br>`
+  included: Paragon of Materium's links the Materium Dedication's text, not its own (+1 Retaliation Attack), and reads
+  "+ Defense, this effect stacks" without a number, as in the game, which fills it from the skill's own resources only
+  (the maintainer's screenshot; not the mod's doing). The dump's line break after a list loses one `<br>`
   (`</bulletlist><br></br>`), as `StructureDescription`'s does: Madcaster's upkeep line stood two blank lines under its
   list, the game's one. A skill's abilities are blocks with a blank line between (`GetSkillData`): Nightsworn's
   Increased Upkeep stood against Night Creature's text, as a passive's text ends inside its line.
+  The skills it unlocks are links, as the game's (later that day): with Selectable Tooltips on, a name opens that skill's
+  tooltip on top (`SkillLinkHtml`, a `skillTooltipHandler` that `WireTooltipLinks` in `tooltips.js` wires to
+  `HeroSkillTooltip`; a tooltip is `SkillTooltipHtml`). Under them "Unlocked by:" and what the hero needs first, in the
+  game's red (`HeroSkillSources.json`'s `unlocked_by`, from the skill's Unlock Requirements): an affinity's level, the
+  Initiate, Adept, Master and Paragon skills 1, 3, 6 and 8 of theirs ("8 Materium Affinity" with its icon), or another
+  skill, as a link (Cosmic Caster's Madcaster). A skill's tooltip is spaced as the game's, measured on its screenshots
+  (`.hbb-tip` in `builds.css`): the text on the line under the name, where a blank line stood; each bullet after the
+  first and the text after a list a third of a line lower (Reaper's "Triggers once per turn."); the Unlocks list close
+  together and less indented. Profane Body Mastery and Fury Rune gave Athletics, a form trait, for Very Fast Movement
+  (Game data: a tag several resources share).
 
 ### Search
 
@@ -930,6 +942,7 @@ Animal, Fight for Power) offers a few of its list to choose from, so its chances
 `OfferedChances` in `Data/src/lookuputils.js`; 2026-11-09, were the shares): SpellBook.json's `offers` give how many (Num
 Recruit Options, 3 by default; Call Wild Animal's default land 4) and the pick weights of its Recruitment Settings
 (`pick_weights` in `spells.py`: Call Wild Animal's Tier II animals 75, those that Evolve 40, the others 100). A list no
+A link to a tag several resources share is named as the game names it (2026-12-15): of the library's kind (a property for `GLOBAL.PROPERTIES`, a unit for `GLOBAL.UNITS`), the one with the lowest id (`Texts.in_group`). It took the first in the game's packs: `VERY_FAST_MOVEMENT` read Athletics, a form trait sharing it, in 43 texts (Profane Body Mastery, Sign of the Vanguard), where the game shows Very Fast Movement, and its tooltip said Athletics' "Grants 5 Combat Speed" for 6. 22 link names changed, every one the dump shows now as the dump's: Mind-Controlled for Final Ultimatum (Charm and Dominate texts), War Hound for Houndmaster, Lightning Evocation for Lightning Evoker, Farsight for Orb of Seeing, Wind Barrier, Animate Flora.
 longer than the offer is offered whole, 100% each (Call Greater Animal's lands but the default, 75% there). How the game
 draws them is not in the data: the site takes them one by one, a unit not twice, each by share × weight. That a unit is
 not offered twice was tried in the game (2026-11-09): Call Greater Animal on water offers its Kraken and Storm Rune Crab

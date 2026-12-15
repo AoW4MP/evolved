@@ -548,6 +548,10 @@ function HbSkillCard(s) {
             .filter((x) => x.type !== "signature" && (x.required_skills || []).some((r) => String(r.resid) === String(s.resid)))
             .map((x) => x.name);
         if (unlocks.length) card.append(HbPart("Unlocks", [...new Set(unlocks)].join(", "), "hb-links"));
+        // and the affinity the game asks first (HeroSkillSources.json's unlocked_by): Paragon of Materium's "8 Materium
+        // Affinity". A skill it asks for is its Requires above
+        const needs = (jsonHeroSkillSources?.unlocked_by?.[s.resid] || []).filter((r) => r.text).map((r) => WmMarkup(r.text));
+        if (needs.length) card.append(HbPart("Unlocked by", needs.join(", ")));
     }
     const excluded = (s.excluded_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);
     if (excluded.length) card.append(HbPart("Can't be taken with", excluded.join(", "), "hb-links"));

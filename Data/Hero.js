@@ -433,18 +433,26 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
 
     // create description span
     var spa = document.createElement("SPAN");
+    spa.innerHTML = SkillTooltipHtml(skill, rulerSubType);
 
-    spa.innerHTML = '<span style="display:block;color:  #d7c297;">' + skillLoc.name.toUpperCase() + "</span>" + "<br>";
+    addTooltipListeners(img, spa);
+}
+
+// a skill's tooltip, spaced as the game's (builds.css' .hbb-tip): its name, its text on the next line (the abilities of
+// one the dump gives no text); a signature skill's ends with what it unlocks and what unlocks it
+function SkillTooltipHtml(skill, rulerSubType) {
+    const skillLoc = jsonHeroSkillsLocalized.find((entry) => entry.resid === skill.resid) || skill;
+    let html = '<span class="hbb-tip-title">' + skillLoc.name.toUpperCase() + "</span>";
 
     if ("group_name" in skill) {
-        spa.innerHTML += '<span style=" display:block;color:  aliceblue;">' + skillLoc.group_name + "</span>" + "<br>";
+        html += '<span style=" display:block;color:  aliceblue;">' + skillLoc.group_name + "</span>" + "<br>";
     }
 
     // a signature skill, as the game offers it, ends with the skills it unlocks (those that require it)
     const unlocks = skill.type == "signature" ? SignatureUnlocksText(skill) : "";
 
     if (skillLoc.description == undefined) {
-        spa.innerHTML += GetSkillData(skillLoc, rulerSubType);
+        html += GetSkillData(skillLoc, rulerSubType);
     } else {
         var description = skillLoc.description;
         description = description.replaceAll("<bulletlist></bullet>", "<bulletlist>");
@@ -454,23 +462,49 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
         description = description.replaceAll("</bulletlist><br></br>", "</bulletlist>");
         description = description.replaceAll("<br></br>", "<br>");
         description = AddTagIconsForStatusEffects(description);
-        spa.innerHTML += description + (unlocks ? "" : "<br>");
+        html += description + (unlocks ? "" : "<br>");
     }
-    spa.innerHTML += unlocks;
-
-    addTooltipListeners(img, spa);
+    return '<div class="hbb-tip">' + html + unlocks + "</div>";
 }
 
-// "Unlocks:" and the names of the skills a signature skill unlocks, under a line, as the game's tooltip shows them; ""
-// when it unlocks none
+// a hero skill's tooltip by its resid, for a link to it in another's ("Unlocks:"), with the hero's own abilities
+function HeroSkillTooltip(resid) {
+    const skill = jsonHeroSkills.find((s) => String(s.resid) === String(resid));
+    return skill ? SkillTooltipHtml(skill, rulerSubType) : "";
+}
+
+// a skill's name as the game links it in a tooltip: underlined, its own tooltip on top when hovered (tooltips.js'
+// WireTooltipLinks)
+function SkillLinkHtml(skill) {
+    const name = (jsonHeroSkillsLocalized.find((l) => l.resid === skill.resid) || skill).name;
+    return (
+        '<span class="hbb-skill-link">' + name + "</span>" +
+        '<span class="skillTooltipHandler" data-skill="' + skill.resid + '" style="display:none"></span>'
+    );
+}
+
+// the end of a signature skill's tooltip, as the game's: under a line, "Unlocks:" and the skills that require it, each
+// a link to its own tooltip; then "Unlocked by:" and what the hero needs first (HeroSkillSources.json's unlocked_by,
+// from aow4_diff_tools' heroskills.py), in the game's red: "8 [Materium] Materium Affinity" for Paragon of Materium,
+// Madcaster for Cosmic Caster. "" for one with neither
 function SignatureUnlocksText(skill) {
-    const names = [
-        ...new Set(
-            GetSignatureSkillUnlocks(skill).map((s) => (jsonHeroSkillsLocalized.find((l) => l.resid === s.resid) || s).name)
-        )
-    ];
-    if (!names.length) return "";
-    return '<div class="hbb-unlocks">Unlocks:<bulletlist>' + names.map((n) => "<bullet>" + n + "</bullet>").join("") + "</bulletlist></div>";
+    const names = new Set();
+    const unlocks = GetSignatureSkillUnlocks(skill).filter((s) => {
+        const name = (jsonHeroSkillsLocalized.find((l) => l.resid === s.resid) || s).name;
+        return !names.has(name) && names.add(name);
+    });
+    const needs = (jsonHeroSkillSources?.unlocked_by?.[skill.resid] || [])
+        .map((r) => {
+            if (r.text) return AddTagIconsForStatusEffects(r.text);
+            const other = jsonHeroSkills.find((s) => s.resid === r.skill);
+            return other ? SkillLinkHtml(other) : "";
+        })
+        .filter(Boolean);
+    const list = (items) => "<bulletlist>" + items.map((i) => "<bullet>" + i + "</bullet>").join("") + "</bulletlist>";
+    let html = "";
+    if (unlocks.length) html += '<div class="hbb-unlocks">Unlocks:' + list(unlocks.map(SkillLinkHtml)) + "</div>";
+    if (needs.length) html += '<div class="hbb-unlocks hbb-unlocked-by">Unlocked by:' + list(needs) + "</div>";
+    return html;
 }
 
 function ChooseSignatures(slot, nodeElement, evt) {

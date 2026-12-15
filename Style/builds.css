@@ -1316,11 +1316,55 @@
     color: #ef9a9a;
     font-size: 16px !important;
 }
-/* a signature skill's tooltip: the skills it unlocks, under a line, as the game's shows them (Hero.js SignatureUnlocksText) */
+/* a skill's tooltip in the Hero Builder, spaced as the game's (Hero.js SkillTooltipHtml), measured on its screenshots at a
+   line of 35px, the site's of 18: the text on the line under the name; each bullet after the first a third of a line
+   lower (10px there, 5 here), and the text after a list (Reaper's "Triggers once per turn."); a line broken inside a
+   bullet, a blank line ([br/]), only a line */
+.hbb-tip-title {
+    display: block;
+    color: #d7c297;
+}
+.hbb-tip bulletlist {
+    display: block;
+    margin-bottom: 5px;
+}
+.hbb-tip bullet:first-child {
+    margin-top: 0;
+}
+.hbb-tip bullet + bullet {
+    margin-top: 5px;
+}
+/* a signature skill's tooltip: the skills it unlocks, under a line, then what unlocks it, as the game's shows them
+   (SignatureUnlocksText): a list of links, close together and less indented */
 .hbb-unlocks {
-    margin-top: 6px;
-    padding-top: 4px;
+    margin-top: 3px;
+    padding-top: 2px;
     border-top: 1px solid rgb(215 194 151 / 35%);
+}
+.hbb-unlocks + .hbb-unlocked-by {
+    margin-top: 5px;
+    border-top: none;
+    padding-top: 0;
+}
+.hbb-unlocks bulletlist {
+    margin-bottom: 0;
+}
+.hbb-unlocks bullet {
+    padding-left: 5px;
+}
+.hbb-unlocks bullet + bullet {
+    margin-top: 0;
+}
+.hbb-unlocked-by bullet {
+    color: rgb(220 84 72);
+}
+/* an affinity in it, red and not underlined as the game's (its link is white) */
+.hbb-unlocked-by bullet span[style*="underline"] {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+.hbb-skill-link {
+    text-decoration: underline;
 }
 /* the pick-list of signature skills: its entries' names */
 .hbb-page ~ .selectionsHolder .list-name,

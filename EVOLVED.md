@@ -389,6 +389,10 @@ scripts), and `all.json`'s size.
 - Ambitions: one list (the tab bar hides when there is one tab): the major and minor ambition's goal and Renown, the skill the major one gives. The two the game marks WIP (Necromancer, Martyr) are left out, as before.
 - Governance: Rulers (Champion, Wizard King, Dragon Lord, Eldritch Sovereign, Giant King, Elder Vampire: the game gives a ruler type's governor with it) and Heroes (the other ten); the benefits by Renown level. The dump has the Giant King's four times, one per clan, each enabling its own giants: four cards, named by clan.
 - Skill List: tabs Class, Ruler (by ruler, the Giant Kings by clan), Signature (by the property that offers it: Astral…; its icon is the unit panel's Signature Skill button, `Icons/Interface/SignatureSkill.png` from `SignatureSkill_DEFAULT`, drawn at 28px as `hb-tab-icon`), Affinity and Other (Training Camp, Secret Spells, Quests and Adventures, Ruler Backgrounds), sorted by tree (under headings, in the tree's rows) or name. Class buttons keep a class's tree and the other tabs' skills; Active and Passive go by the ability a skill gives. A card names the skills it requires (any one of them, as the Hero Builder reads `required_skills`) and those it can't be taken with. Ascensions are on their own page. `heroskills.py` in aow4_diff_tools writes `Data/GEN/HeroSkillSources.json`: what gives a skill outside the trees, and the 85 the dump has that no one can get (the Invalid Hero Skills group, the old Ritualist and Wizard King I-III chains, nameless ones, 13 Pantheon skills now the Pantheon weapons' infusions), which upstream's list showed. Inspiring Presence is in the Invalid group but an event gives it (Cinren's Arcanum, a hero quest), so it is in.
+  A signature skill's card has its own text where the dump gives it none, in place of its passive, and names the skills
+  it unlocks, as the Hero Builder's tooltip (2026-12-15, below); the dump's line break after a list loses one `<br>`
+  there too (`HbCard`). So a Giant King's first-tier rune is two cards, one per slot: 10 Mana and 20, unlocking other
+  skills (Reflecting Rune: Warding Aura and Lightning Strikes; Phaselock and Blink).
 - `Spells.html?skill=` and `?governance=` (a unit's origins link there) show these cards; the Giant King's governance its four.
 - Upstream's hero cards and lists are gone from `Data/Builder.js` (`showItem`, `showSkill`, `showHeroGov`, `showInfusionListEntrySmall`, `findItemsWithArgument` and the like); `showHeroTrait` stays for the Faction Creator's ambition tooltips.
 
@@ -623,6 +627,18 @@ Builder" is "Faction Creator", as its page.
   which `zoom` leaves as they are: by their boxes on screen, as it did, the zoomed trees came out too narrow and
   overlapped (the lines were always placed by `offsetLeft`). The summary panel, which nothing filled (`CreateSummary`
   wasn't called; it and the three functions only it called went on 2026-12-04), is gone.
+  A signature skill's tooltip is the game's (2026-12-15): the skill's own text, then "Unlocks:" and the skills that
+  require it, under a line (`SignatureUnlocksText`). 61 signature skills the dump shows by their passive alone have a
+  text of their own, which the game shows when one is offered: `heroskills.py` writes them into
+  `HeroSkillSources.json` (`texts`, by resid, each filled in with the skill's own values) and `dataloader.js` makes them
+  their description. Elder of Shadow's passive says only "Whenever a unit is slain, this unit heals for 10 Temporary Hit
+  Points", its text the +20 Hit Points, +1 Defense and +1 Resistance it gives too; a Giant King's rune's says its Mana
+  upkeep, 10 in the first slot and 20 in the third (a rune's two skills share their text). As the game shows them, slips
+  included: Paragon of Materium's links the Materium Dedication's text ("+1 Defense, this effect stacks", Initiate's,
+  Adept's and Master's), not its own (+1 Retaliation Attack). The dump's line break after a list loses one `<br>`
+  (`</bulletlist><br></br>`), as `StructureDescription`'s does: Madcaster's upkeep line stood two blank lines under its
+  list, the game's one. A skill's abilities are blocks with a blank line between (`GetSkillData`): Nightsworn's
+  Increased Upkeep stood against Night Creature's text, as a passive's text ends inside its line.
 
 ### Search
 

@@ -43,7 +43,8 @@ const HB_HUMAN_HEROES = "Champion, Wizard King, Elder Vampire Pureblood";
 
 let hbSources = null;
 async function HbLoadSources() {
-    hbSources ??= await fetch("/evolved/Data/GEN/HeroSkillSources.json").then((res) => res.json());
+    // dataloader.js has it already, for the signature skills' own texts
+    hbSources ??= window.jsonHeroSkillSources ?? (await fetch("/evolved/Data/GEN/HeroSkillSources.json").then((res) => res.json()));
     return hbSources;
 }
 
@@ -114,7 +115,10 @@ function HbCard(name, type, icon, { tier, dlc, description, variant } = {}) {
     const card = SbCard({ name, tier, dlc, variant, description: "" }, type, icon);
     card.classList.add("hb-card");
     const text = card.querySelector(".sb-text");
-    if (description) text.innerHTML = WmMarkup(description);
+    // the dump writes a line break as "<br></br>", which a browser reads as two (AddTagIconsForStatusEffects makes it
+    // one); and a list already ends its line, so the game's blank line after one (Madcaster's "Increases unit upkeep")
+    // needs a single <br>
+    if (description) text.innerHTML = WmMarkup(description.replaceAll("</bulletlist><br></br>", "</bulletlist>"));
     else text.remove();
     return card;
 }
@@ -528,12 +532,23 @@ function HbAscensionAffinities(id) {
 
 function HbSkillCard(s) {
     const card = HbCard(s.name, HbSkillType(s), "/evolved/Icons/UnitIcons/" + s.icon + ".png", { dlc: s.DLC, description: s.description });
+    // a signature skill the dump shows by its passive has its own text from the game (heroskills.py's texts, which
+    // dataloader.js makes its description), as the game shows it: in place of the passive, which says the same or less
+    const ownText = s.type === "signature" && jsonHeroSkillSources?.texts?.[s.resid];
     for (const a of s.abilities || []) {
+        if (ownText && !("accuracy" in (HbAbilityOf(a.slug) || {}))) continue;
         const block = HbAbility(a.slug, s.name, s.description);
         if (block) card.append(block);
     }
     const required = (s.required_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);
     if (required.length) card.append(HbPart(required.length > 1 ? "Requires one of" : "Requires", required.join(", "), "hb-links"));
+    // and what a signature skill unlocks, as the game's tooltip ends: the skills that require it
+    if (s.type === "signature") {
+        const unlocks = jsonHeroSkillsLocalized
+            .filter((x) => x.type !== "signature" && (x.required_skills || []).some((r) => String(r.resid) === String(s.resid)))
+            .map((x) => x.name);
+        if (unlocks.length) card.append(HbPart("Unlocks", [...new Set(unlocks)].join(", "), "hb-links"));
+    }
     const excluded = (s.excluded_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);
     if (excluded.length) card.append(HbPart("Can't be taken with", excluded.join(", "), "hb-links"));
     // a spell it unlocks (AscendedInfo.json), as an artifact's spells are listed

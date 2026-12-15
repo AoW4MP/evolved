@@ -440,18 +440,37 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
         spa.innerHTML += '<span style=" display:block;color:  aliceblue;">' + skillLoc.group_name + "</span>" + "<br>";
     }
 
+    // a signature skill, as the game offers it, ends with the skills it unlocks (those that require it)
+    const unlocks = skill.type == "signature" ? SignatureUnlocksText(skill) : "";
+
     if (skillLoc.description == undefined) {
         spa.innerHTML += GetSkillData(skillLoc, rulerSubType);
     } else {
         var description = skillLoc.description;
         description = description.replaceAll("<bulletlist></bullet>", "<bulletlist>");
         description = description.replaceAll("</bullet></bulletlist>", "</bullet></bullet></bulletlist>");
+        // the dump writes a line break as "<br></br>", which a browser reads as two; and a list already ends its line,
+        // so the game's blank line after one (Madcaster's "Increases unit upkeep") needs a single <br>
+        description = description.replaceAll("</bulletlist><br></br>", "</bulletlist>");
         description = description.replaceAll("<br></br>", "<br>");
         description = AddTagIconsForStatusEffects(description);
-        spa.innerHTML += description + "<br>";
+        spa.innerHTML += description + (unlocks ? "" : "<br>");
     }
+    spa.innerHTML += unlocks;
 
     addTooltipListeners(img, spa);
+}
+
+// "Unlocks:" and the names of the skills a signature skill unlocks, under a line, as the game's tooltip shows them; ""
+// when it unlocks none
+function SignatureUnlocksText(skill) {
+    const names = [
+        ...new Set(
+            GetSignatureSkillUnlocks(skill).map((s) => (jsonHeroSkillsLocalized.find((l) => l.resid === s.resid) || s).name)
+        )
+    ];
+    if (!names.length) return "";
+    return '<div class="hbb-unlocks">Unlocks:<bulletlist>' + names.map((n) => "<bullet>" + n + "</bullet>").join("") + "</bulletlist></div>";
 }
 
 function ChooseSignatures(slot, nodeElement, evt) {
@@ -1500,18 +1519,10 @@ function ReturnHeroSkillItself(lookup, resid) {
     }
 }
 
+// a skill's abilities, one block each with a blank line between: a passive's text ends inside its line, so a <br> after
+// it only ended that line, and the next passive's name stood against it (Nightsworn's Increased Upkeep under Night
+// Creature), where an attack's card, a block, got the blank line
 function GetSkillData(a, subtype) {
-    var spa = "";
-    if ("abilities" in a) {
-        var l = 0;
-
-        for (l in a.abilities) {
-            let lookup = a.abilities[l].slug;
-            let thisSkill = ReturnSkillItself(lookup, subtype);
-            let abilityName = thisSkill.name;
-
-            spa += GetAbilityInfo(thisSkill).innerHTML + "<br>";
-        }
-    }
-    return spa;
+    if (!("abilities" in a)) return "";
+    return a.abilities.map((ability) => "<div>" + GetAbilityInfo(ReturnSkillItself(ability.slug, subtype)).innerHTML + "</div>").join("<br>");
 }

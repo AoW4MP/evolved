@@ -198,7 +198,8 @@ async function GetAllData(selectedLang) {
         "SpellBook.json",
         "AffinityAttacks.json",
         "UnitExtras.json",
-        "TomeUnits.json"
+        "TomeUnits.json",
+        "HeroSkillSources.json"
     ];
     const fileNames = [
         // ingame dump files
@@ -264,7 +265,8 @@ async function GetAllData(selectedLang) {
             "jsonSpellBook",
             "jsonAffinityAttacks",
             "jsonUnitExtras",
-            "jsonTomeUnits"
+            "jsonTomeUnits",
+            "jsonHeroSkillSources"
         ];
         const targets = [
             "jsonHeroItems",
@@ -448,6 +450,16 @@ function AddExtraData() {
     RestoreDumpLinks(dumps.map((d) => window[d + "Localized"]), jsonAllFromPOLocalized);
     // the spell book's texts are the dump's
     RestoreDumpLinks([jsonSpellBook.spells, jsonSpellBook.siege], jsonAllFromPOLocalized);
+
+    // a signature skill the dump shows by its ability alone has a text of its own, which the game shows when it is
+    // offered (HeroSkillSources.json's texts, from aow4_diff_tools/heroskills.py): Elder of Shadow's +20 Hit Points, +1
+    // Defense and +1 Resistance, which its ability leaves out; a Giant King's rune's Mana upkeep, by the rune's slot
+    for (const skills of [jsonHeroSkills, jsonHeroSkillsLocalized]) {
+        for (const skill of skills) {
+            const text = jsonHeroSkillSources?.texts?.[skill.resid];
+            if (text && !skill.description) skill.description = text;
+        }
+    }
 
     // add extra data to the main data set
     jsonHeroSkills = [...jsonHeroSkills, ...extraSkills];

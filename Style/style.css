@@ -1783,6 +1783,23 @@ hr {
     font-size: inherit;
 }
 
+/* a unit's name beside its tier numeral (GetUnitTierAndName): 160px in a card's lists (a spell's summons, what a
+   structure unlocks); in a Units page's list button, the width the button leaves beside the numeral (186px of 218), as
+   its icons (the exotic mount's, a subculture's) take some of it: at 160px "Aspirant Knight" was cut short once the
+   mount icon came to it. A tome page's button floats the tome's icon before it, and its numeral stands 25px further
+   in, so its name keeps the 160px it had */
+.unitListName {
+    width: 160px;
+}
+
+button.tablink > .unitListName {
+    width: calc(100% - 32px);
+}
+
+button.tablink > img + .unitListName {
+    width: calc(100% - 57px);
+}
+
 .unittype_icon {
     position: relative;
     display: inline-block;

@@ -709,7 +709,7 @@ function GetUnitTierAndName(id, subcultureCheck) {
         let name = unitLoc.name;
 
         // Add mount special tags if applicable
-        if (MountedSpecialList.includes(id) || CheckIfOptionalCavalry(id)) {
+        if (TakesExoticMount(unit)) {
             name += " <mountSpecial></mountSpecial>";
         }
 
@@ -719,9 +719,9 @@ function GetUnitTierAndName(id, subcultureCheck) {
             name += `<${subculture}></${subculture}>`;
         }
 
-        // Return the formatted name and tier
+        // Return the formatted name and tier (the name's width: .unitListName in style.css)
         return `
-            <p style="width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: none;">
+            <p class="unitListName" style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: none;">
                 ${getUnitTypeTag(unit.secondary_passives)} ${name}
             </p>
             <p style="text-align: right; color: white; top: -16px; position: relative;">
@@ -759,14 +759,28 @@ function GetStructureTierAndName(spell) {
     }
 }
 
+// a unit's groups: the game's Logic.RequisiteLogic.UnitType.Group tags it holds, by its own tags, its type's and its
+// requisites' (UnitExtras.json's groups, aow4_diff_tools' unitextras.py): Giant, DemiGiant, Undead...
+function UnitGroups(unit) {
+    return (jsonUnitExtras[unit.resid] || {}).groups || [];
+}
+
+// a unit that takes the faction's form and its form traits: the game's Is Player Race Unit (UnitExtras.json's
+// player_race), the culture units but the Observer and Magelock Cannon, and the tome units of the faction's people
 function CheckIfFormUnit(unit) {
-    if (MountedSpecialList.includes(unit.id) || extraFormUnitsList.includes(unit.id) || "culture_name" in unit) {
-        if (unit.id !== "observer" && unit.id != "magelock_cannon") {
-            return true;
-        }
-    } else {
-        return false;
-    }
+    return !!(jsonUnitExtras[unit.resid] || {}).player_race;
+}
+
+// a unit an exotic mount (a race trait's) mounts: the cavalry and the units that become cavalry with one, by the
+// game's faction mounts' requisite filters (UnitExtras.json's exotic_mount)
+function TakesExoticMount(unit) {
+    return !!(unit && (jsonUnitExtras[unit.resid] || {}).exotic_mount);
+}
+
+// whether a unit's sub_culture_name is a sub-culture of its own, shown and listed as one: not the Architect's starting
+// affinities ("Architects of Order"...), which give units nothing (UnitExtras.json's no_subculture)
+function HasSubculture(unit) {
+    return "sub_culture_name" in unit && !(jsonUnitExtras[unit.resid] || {}).no_subculture;
 }
 
 function GetTomeTierAndNameTome(id) {
@@ -1265,20 +1279,6 @@ function closeTabLinks(cityName) {
             tablinks[i].className = tablinks[i].className.replace(" w3-red", "");
         }
     }
-}
-
-function CheckIfOptionalCavalry(name) {
-    let optional = false;
-    const unit = findBy(jsonUnits, "id", name);
-
-    if (unit != undefined) {
-        // optional cavalry slug = 000003eb0000073f
-        const part = findBy(unit.secondary_passives, "slug", "000003eb0000073f");
-        if (part != undefined) {
-            optional = true;
-        }
-    }
-    return optional;
 }
 
 function addUnitTypeIcon(a, holder, origin) {
@@ -2599,8 +2599,8 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         dlcTag.append(AddDLCTag(unitEN.DLC));
     }
 
-    // if in the list of mounted, add tooltip
-    if (MountedSpecialList.includes(unitID) || CheckIfOptionalCavalry(unitID)) {
+    // a unit an exotic mount mounts: its tooltip
+    if (TakesExoticMount(unitEN)) {
         let newDivForMount = document.createElement("DIV");
         newDivForMount.className = "mountToolTip";
 
@@ -3143,7 +3143,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
     }
 
     let subculture = "";
-    if ("sub_culture_name" in unitData && !architectCultureUnits.includes(unitData.id)) {
+    if (HasSubculture(unitData)) {
         subculture = unitData.sub_culture_name.toLowerCase().replaceAll(" ", "_");
         if (culture == "primal") {
             subculture = "primal_" + subculture;
@@ -5000,64 +5000,31 @@ function compareUnitsByTierAndRelease(a, b) {
     return a.tier - b.tier || released(a) - released(b);
 }
 
+// the units the test takes, by tier and release, each id once (the dump writes a culture unit once per sub-culture),
+// leaving out the units no one meets (depCheckResID)
+function FindUnitsWhere(test) {
+    const ids = jsonUnits
+        .filter((u) => u.id && test(u) && !depCheckResID(u.resid))
+        .sort(compareUnitsByTierAndRelease)
+        .map((u) => u.id);
+    return [...new Set(ids)];
+}
+
+// the Tome Form page: the tome units that take the faction's form (CheckIfFormUnit) and are no culture's, the Evoker,
+// both zombies, the skeletons...: a unit a tome gives (TomeUnits.json: the thorned skeletons, which the game tags as no
+// tome's) or one the game tags a tome unit (UnitExtras.json's tome_unit: the Wavemaster of the Pirate Dwelling); not the
+// Trade Route, the supply routes' caravan, nor an unused Siege Trebuchet
 function FindFormUnits() {
-    let unitsList = [];
+    const fromTomes = new Set(Object.values(jsonTomeUnits.tomes).flat());
+    return FindUnitsWhere(
+        (u) => !("culture_name" in u) && CheckIfFormUnit(u) && (fromTomes.has(u.id) || (jsonUnitExtras[u.resid] || {}).tome_unit)
+    );
+}
 
-    for (let i = 0; i < jsonUnits.length; i++) {
-        if (extraFormUnitsList.includes(jsonUnits[i].id)) {
-            if (!isInArray(unitsList, jsonUnits[i].id)) {
-                unitsList.push(jsonUnits[i]);
-            }
-        }
-    }
-
-    // Sort the units list by tier
-    unitsList.sort(compareUnitsByTierAndRelease);
-
-    // Define the maximum length of each subarray
-    const maxLength = 10;
-
-    // Split the array into smaller arrays by tier
-    let splitArrays = [];
-    let currentArray = [];
-
-    let skip = false;
-    if (unitsList.length > maxLength) {
-        unitsList.forEach((item, index) => {
-            currentArray.push(item);
-
-            // Check if it's the last item or the tier changes
-            if (index === unitsList.length - 1 || unitsList[index + 1].tier !== item.tier) {
-                // Check if there's a gap of more than 1 in the tier
-                if (index < unitsList.length - 1 && unitsList[index + 1].tier - item.tier > 1) {
-                    // Insert "empty" entry
-                    const gap = unitsList[index + 1].tier - item.tier;
-                    for (let i = 1; i < gap; i++) {
-                        splitArrays.push(currentArray);
-                        currentArray = [];
-                    }
-                }
-
-                splitArrays.push(currentArray);
-                currentArray = [];
-            }
-        });
-    } else {
-        splitArrays.push(unitsList);
-    }
-
-    let sortedUnitListArray = [];
-
-    for (let z = 0; z < splitArrays.length; z++) {
-        let unitsSorted = [];
-        let x = 0;
-        for (x in splitArrays[z]) {
-            unitsSorted.push(splitArrays[z][x].id);
-        }
-        sortedUnitListArray.push(unitsSorted);
-    }
-
-    return sortedUnitListArray;
+// the units of any of the game's groups: the Demi-Giant page's Giant and DemiGiant (its tag filter "All Giants and
+// Demigiants Units")
+function FindUnitsInGroups(groups) {
+    return FindUnitsWhere((u) => UnitGroups(u).some((g) => groups.includes(g)));
 }
 
 function FindUnitsWithSecondaryPassive(trait) {
@@ -5116,7 +5083,7 @@ function FindUnitsWithSecondaryPassive(trait) {
         let unitsSorted = [];
 
         for (let x = 0; x < splitArrays[z].length; x++) {
-            if ("sub_culture_name" in splitArrays[z][x] && !architectCultureUnits.includes(splitArrays[z][x].id)) {
+            if (HasSubculture(splitArrays[z][x])) {
                 let newEntry = splitArrays[z][x].id + "," + splitArrays[z][x].sub_culture_name;
 
                 if (!isInArray(unitsSorted, newEntry)) {

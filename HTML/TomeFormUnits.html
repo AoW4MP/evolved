@@ -18,8 +18,8 @@
       <script src="/evolved/Data/Init.js"></script>
         <script>
             function HandlePage() {
-                // one list, tier I to V (the per-tier groups merged)
-                unitarray = [...new Set(FindFormUnits().flat())];
+                // the tome units that take the faction's form (FindFormUnits), tier I to V
+                unitarray = FindFormUnits();
                 SetButtonsAndDivs(unitarray, undefined, "unit");
                 SetLevelUpStuff();
                 SetCollapsibleStuff();

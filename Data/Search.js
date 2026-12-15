@@ -254,7 +254,11 @@ function searchData(keywords) {
     }, 2000);
 }
 
+// a unit no player meets: one nothing in the game fields, or the maintainer's unused warships (UnitExtras.json's unused,
+// aow4_diff_tools' unitextras.py: the Siege Trebuchet, the Siege Vehicle Ballista...), Fracture and the Townsman, or one
+// with the "DEPRECATED UNIT!" passive (the class base units, the old Naga units, Elya...)
 function depCheckResID(resid) {
+    if ((jsonUnitExtras[resid] || {}).unused) return true;
     let unitEN = findBy(jsonUnits, "resid", resid);
     if (invalidUnitCheckList.includes(unitEN.id)) {
         return true;
@@ -322,7 +326,7 @@ function returnUnitList(fieldToSearch) {
             if (unit.name.toLowerCase().includes(search) && !depCheckResID(unit.resid)) {
                 let entry;
 
-                if (unit.sub_culture_name && !architectCultureUnits.includes(enUnit.id)) {
+                if (unit.sub_culture_name && HasSubculture(enUnit)) {
                     entry = `${enUnit.id},${enUnit.sub_culture_name}`;
                 } else {
                     entry = enUnit.id;
@@ -339,7 +343,7 @@ function returnUnitList(fieldToSearch) {
                     const name = HbPlain(abilityMap[resistance.slug]?.name) || resistance.slug.replaceAll("_", " ");
                     if (name.toLowerCase().includes(search) && !depCheckResID(unit.resid)) {
                         let entry;
-                        if (unit.sub_culture_name && !architectCultureUnits.includes(enUnit.id)) {
+                        if (unit.sub_culture_name && HasSubculture(enUnit)) {
                             entry = `${enUnit.id},${enUnit.sub_culture_name}`;
                         } else {
                             entry = enUnit.id;
@@ -535,7 +539,7 @@ function findUnitWithAbility(ability, results) {
 
         if (checkSources.some((source) => source.slug === ability) && !depCheckResID(unit.resid)) {
             const entry =
-                unit.sub_culture_name && !architectCultureUnits.includes(enUnit.id)
+                unit.sub_culture_name && HasSubculture(enUnit)
                     ? `${enUnit.id},${enUnit.sub_culture_name}`
                     : enUnit.id;
 

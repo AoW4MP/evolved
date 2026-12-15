@@ -12,64 +12,6 @@ function cleanTranslation(text) {
     );
 }
 
-const architectCultureUnits = ["surveyor", "cultivator", "earthbreaker", "guardian", "shademaker", "architect"];
-
-const MountedSpecialList = [
-    "pioneer",
-    "pathfinder",
-    "scout",
-    "lightseeker",
-    "knight",
-    "outrider",
-    "dark_knight",
-    "tyrant_knight",
-    "wildspeaker",
-    "houndmaster",
-    "spellbreaker",
-    "dragoon",
-    "spirit_tracker",
-    "spellshield"
-];
-
-const extraFormUnitsList = [
-    "phantasm_warrior",
-    "evoker",
-    "white_witch",
-    "necromancer",
-    "zombie",
-    "decaying_zombie",
-    "skeleton",
-    "chaplain",
-    "zealot",
-    "inquisitor",
-    "glade_runner",
-    "pyromancer",
-    "warbreed",
-    "exemplar",
-    "transmuter",
-    "zephyr_archer",
-    "afflictor",
-    "stormbringer",
-    "constrictor",
-    "pyre_templar",
-    "monk",
-    "shade",
-    "wildspeaker",
-    "houndmaster",
-    "geomancer",
-    "paladin",
-    "oracle",
-    "pain_bringer",
-    "blood_cultist",
-    "subjugator",
-    "lieutenant",
-    "warlord",
-    "temptress",
-    "priest_of_the_weave",
-    "flowbinder_archer",
-    "wavemaster"
-];
-
 const incorrectIconOverrideList = [
     "summon_zealot",
     "summon_lightbringer",

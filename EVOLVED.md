@@ -722,6 +722,40 @@ Necrotize and the rest raise the Decaying Zombie; the Zombie comes from The Coll
 and hero skills), Abyssal Flames' Magma Spirit, Explosive Manifestation's Astral Siphoner, the thorned skeletons, and
 the Gold and Obsidian Wyverns and the Weaver Spider Matriarch.
 
+The Demi-Giant and Tome Form pages, and a unit card's Form Unit badge and exotic mount marker, read the game with the
+mod too (2026-12-15): `UnitExtras.json`'s `groups`, `player_race`, `tome_unit`, `exotic_mount` and `no_subculture`
+(`unitextras.py`), in place of four hand lists (the Demi-Giant page's `unitarray`, `extraFormUnitsList`,
+`MountedSpecialList` and `architectCultureUnits` in `dataloader.js`). A unit's groups are the game's
+`Logic.RequisiteLogic.UnitType.Group` tags it holds, by its own tags, its type's and its requisites' (`UnitGroups`).
+The Demi-Giant page lists the Giant and DemiGiant groups (`FindUnitsInGroups`), the game's "All Giants and Demigiants
+Units", which the Giant Kings' menhirs use: the four giants and nine demigiants, 13 against the list's 14, as the
+Accursed Ogre is an Accursed Fiend (on that page) and no demigiant. The Form Unit badge (`CheckIfFormUnit`) is the
+game's Is Player Race Unit, the units of the faction's people, which take its form and form traits: the culture units
+but the Observer and Magelock Cannon, whose ids the badge's code left out by hand, and the tome units of the faction's
+people. Not the RacialUnit tag, which the Magewright and the Decaying Zombie lack, though both take the form and its
+traits in play (the maintainer). The badge is new on the eight skeletons (Necromancy's and the thorned ones), the Tome
+of Piracy's Swashbuckler and the Great Bombard, and on the Trade Route (the supply routes' caravan). The Tome Form page lists the units of the faction's people that are no culture's and are tome units
+(`FindFormUnits`): a tome gives them (`TomeUnits.json`) or the game tags them so (`tome_unit`, a
+`TomeOfWonders.Units` tag, which its "All Racial Tome Units" filter reads: the Wavemaster's, of the Pirate Dwelling).
+45 units: the 35 of the list's 36 ids that name a unit (`skeleton` named none, as the mount list's `dark_knight`), the
+eight skeletons, the Swashbuckler and the Great Bombard; not the Trade Route. The exotic mount marker (`TakesExoticMount`) shows on the units an exotic mount (a race trait's
+faction mount) can mount, by its requisite filter: Cavalry Requisite or Can Be Cavalry Requisite, not Has Flying
+Mount. It was the list's units and the Optional Cavalry passive's; the Aspirant Knight, Dunerider, Peacebringer, Rose
+Knight and Wayfarer, cavalry the list lacked, have it now. A list button's unit name is as wide as the button leaves
+beside its tier, 186px (`.unitListName`), as the mount and subculture icons take some of it: at 160px "Aspirant
+Knight" was cut short once its mount icon came; a tome page's button, whose tome icon stands before the name, keeps
+160px. The Architect's units are one card each on the type and class pages and in Search, with no subculture on their
+card (`HasSubculture`), as they were by the list: the dump's "Architects of Order"... are its six starting affinities,
+sub-cultures that give units no requisite, appearance or research, as every other sub-culture does.
+
+A unit nothing in the game fields is not shown (`depCheckResID`, from `UnitExtras.json`'s `unused`, aow4_diff_tools'
+unitextras.py): no resource holds its id and nothing but a unit names its tag, or it is one of `UNUSED_UNITS`
+(citytree.py, the maintainer's). The Siege Trebuchet and the Siege Vehicle Ballista were on the Siegecraft page, and
+the Ram Warship and Ballista Warship in Search; the class base units, old Naga units and formation tests it flags
+too were hidden already. The Onager is the game's Siege Catapult, which Construct Onagers fields, with the Trebuchet
+figure (the Catapult Tower's too): its preview was the Ballista's and the unused Siege Trebuchet's (figure Ballista)
+was the Onager's, swapped back (`PreviewsAvif/onager.avif`, `trebuchet.avif`).
+
 A Units or Tomes page whose address names no entry opens on its list's first (`OpenFirstEntry`, from `SetLevelUpStuff`), and a subculture on its first unit, as the Tomes menu's links name a tome; upstream's Units menu links named a unit, which Evolved's left out, so those pages opened on all their cards. ☰ still shows them all. A card's images load once it shows (`LazyImages`, set in the same run of code as their `src`), as do a tome medallion's card's: the other cards are still built, but no longer download their pictures (Astral Tomes about 17 MB of them). Highlight Number (`highlightNumbersInDiv`) leaves numbers in tags and entities alone: it wrapped a unit link's `data-unit` id, and the link's tooltip failed (Blessed Soul's medallion).
 
 The Architect page has a subculture picker of the six starting affinities (2026-12-07), each with its versions of the

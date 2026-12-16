@@ -200,9 +200,12 @@ function EmDestinyPage() {
 // ------------------------------------------------------------------------------------------------------------- Prophecies
 
 // the Archon Prophecy's three Visions (society traits) and what each asks and gives by the affinity it is read as
-// (FactionCreation.json's SubSociety entries)
+// (FactionCreation.json's SubSociety entries): its quest's objectives, the lines the game shows on completing it and
+// what those name, from Prophecies.json (aow4_diff_tools' prophecies.py, from the game with the mod), and the units its
+// Military Aid drafts (TraitRallyUnits)
 function EmProphecies() {
     const visions = ["vision_of_destiny", "vision_of_promise", "vision_of_ruin"];
+    const reading = (id) => jsonProphecies?.[id] || {};
     const out = [];
     visions.forEach((id, rank) => {
         const t = findBy(jsonFactionCreation2Localized, "id", id);
@@ -234,17 +237,21 @@ function EmProphecies() {
                 affinity: EM_AFFINITIES[affinity],
                 dlc: (v.DLC || "").trim(),
                 icon: "/evolved/Icons/FactionCreation/" + v.id + ".png",
-                objective: EmText(v.objective),
-                rewards: (v.rewards || []).map(EmText).filter(Boolean),
-                units: (v.unit_unlocks || []).map((u) => u.slug)
+                objectives: (reading(v.id).objectives || []).map(EmProphecyLine),
+                rewards: (reading(v.id).rewards || []).map(EmProphecyLine),
+                granted: (reading(v.id).granted || []).map((g) => ({ name: HbPlain(RemoveHyperLinks(PoText(g.name))), description: PoText(g.description) })),
+                units: TraitRallyUnits(v)
             });
         }
     });
     return out;
 }
 
-// what a vision's completion gives: the reward texts' parts, in the order the old page showed them
-const EM_REWARD_PARTS = ["city_cap_buff", "throne_city_buff", "unit_reward", "war", "war_houses"];
+// an objective or reward line of Prophecies.json: the text prophecies.py filled in with the event's values, else
+// all.json's, an objective with its count as the game's own objectives write it ("0/1 City Raised at the Ruins")
+function EmProphecyLine(line) {
+    return (line.count ? "0/" + line.count + " " : "") + (line.html ?? PoText(line.text));
+}
 
 function EmProphecyCard(p) {
     if (p.kind === "vision") {
@@ -256,15 +263,10 @@ function EmProphecyCard(p) {
     const [affinity, tag] = p.affinity;
     const card = HbCard(p.name, EmIcon(tag) + " " + affinity + " · " + p.vision, p.icon, { dlc: p.dlc });
     card.classList.add("em-card");
-    const objective = p.objective || {};
-    const goals = ["objective_1", "objective_2", "objective_3"].map((k) => objective[k]).filter(Boolean);
-    if (goals.length) card.append(HbPart("Objective", WmMarkup(goals.join("<br>"))));
-    const rewards = [];
-    for (const r of p.rewards) {
-        for (const k of EM_REWARD_PARTS) if (r[k]) rewards.push(r[k]);
-        if (r.name || r.description) rewards.push((r.name ? "<b>" + r.name + "</b><br>" : "") + (r.description || ""));
-    }
-    if (rewards.length) card.append(HbPart("Rewards", WmMarkup(EmBullets(rewards))));
+    if (p.objectives.length) card.append(HbPart(p.objectives.length > 1 ? "Objectives" : "Objective", WmMarkup(EmBullets(p.objectives))));
+    if (p.rewards.length) card.append(HbPart("Rewards", WmMarkup(EmBullets(p.rewards))));
+    // what the lines name: a Mark, Age of Magic
+    for (const g of p.granted) card.append(HbPart(g.name, WmMarkup(g.description)));
     if (p.units.length) card.append(WmUnitList("Rally Units", p.units));
     return card;
 }
@@ -379,7 +381,7 @@ function EmFactionWords(e) {
     });
     return [
         e.name, e.group, e.vision, e.pantheon && "Pantheon", e.lore, e.description, e.effects, (e.bonuses || []).map(EmBonus), e.incompatible,
-        e.objective && Object.values(e.objective), (e.rewards || []).map((r) => Object.values(r)),
+        e.objectives, e.rewards, (e.granted || []).map((g) => [g.name, g.description]),
         texts(e.subtypes || []), texts(e.subcultures || [])
     ];
 }

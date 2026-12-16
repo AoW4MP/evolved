@@ -180,6 +180,37 @@
     font-size: 15px;
     text-shadow: 2px 2px black;
 }
+/* a card's text (these and the Spells, Heroes and Empire pages' .sb-card: a description, a part's, a passive's, a
+   Renown level's, a World Map card's and its story's) in lines 22px apart, each the same: a text icon (15-20px, a
+   status's 30px less the 10px it gives up above) made its own line 25px high, on the line's baseline, while one without
+   stood 17px under the one before (Cultivators' "Gain Population" with room above, "0/8 Increase Nature Affinity" close
+   under it). Each icon stands centred on the text's middle, inside its line; an ability's tag with no icon (Slippery's
+   <slippery>, empty) takes no room. Not the name and type, a part's label, the lore, the foot, unit lists and an ability
+   shown as on a unit's card, which keep theirs. The game's text has its lines further apart than the site's too (35px
+   lines for letters 21px high, the Hero Builder's measure) */
+:is(.wm-card, .sb-card) :is(.sb-text, .wm-part > div, .hb-passive > div:not(.hb-passive-name), .hb-levels > div:not(.hb-level-label),
+        .wm-about > div:not(.wm-lore, .wm-facts, .wm-columns), .wm-columns > div, .wm-story > p, .wm-story-option) {
+    line-height: 22px;
+}
+:is(.wm-card, .sb-card) :is(.sb-text, .wm-part > div, .hb-passive > div:not(.hb-passive-name), .hb-levels > div:not(.hb-level-label),
+        .wm-about > div:not(.wm-lore, .wm-facts, .wm-columns), .wm-columns > div, .wm-story > p, .wm-story-option)
+    :empty:not(span, br, div, img, a, p, hr, input, button):not(:is(.wm-units, .unitUnlocks, .itemAbility) *) {
+    display: inline-block;
+    vertical-align: middle;
+    top: 0;
+}
+:is(.wm-card, .sb-card) :is(.wm-units, .unitUnlocks, .itemAbility) {
+    line-height: normal;
+}
+/* and its bullets a third of a line apart, as the game's (the Hero Builder's tooltips, .hbb-tip) */
+.wm-card bullet + bullet,
+.sb-card bullet + bullet {
+    margin-top: 5px;
+}
+/* an ability shown as on a unit's card keeps that card's spacing */
+:is(.wm-card, .sb-card) .itemAbility bullet + bullet {
+    margin-top: 0;
+}
 .wm-title {
     grid-column: 1 / -1;
     display: flex;

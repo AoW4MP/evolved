@@ -38,8 +38,10 @@ function buildAbilityTagCache() {
         const tag = abilityName.replaceAll(" ", "_").toLowerCase();
         const tooltipspan = `<span class="statusEffectHandler">${abilityName}</span>`;
         const replacement = `${underline}<${tag}></${tag}>${tooltipspan}${endtag}`;
+        // without the status icon: a game link by the name to what gives the status (StatusLinkNamesOther)
+        const bare = `${underline}${tooltipspan}${endtag}`;
 
-        abilityTagCache.set(abilityName, { replacement, tag, linkedOnly: ability.linkedOnly });
+        abilityTagCache.set(abilityName, { replacement, bare, tag, linkedOnly: ability.linkedOnly });
     }
     StatusIconRules();
 
@@ -55,9 +57,10 @@ function buildAbilityTagCache() {
 // A status effect named in a text has its icon, the game's (its ability's, Icons/UnitIcons/<icon>.png), wherever its
 // name opens it: icons.css had rules for 40 names by hand, so Remorse stood bare beside Weakened in Willbreaker's list,
 // as 237 others did. A name that opens something else (the Fire Hex a hero casts) has none, as abilities and passives
-// have none in text. Put before icons.css, whose rules win (Dominated's mindcontrolled.png, Hyper-Awareness's badge)
+// have none in text. Put before icons.css, whose rules win (Dominated's mindcontrolled.png, Hyper-Awareness's badge).
+// A name that opens a status is marked (opensStatus), for the game's links by it to something else (StatusLinkNamesOther)
 function StatusIconRules() {
-    if (typeof jsonStatusEffects === "undefined" || document.getElementById("status-icons")) return;
+    if (typeof jsonStatusEffects === "undefined") return;
     const statuses = new Set(jsonStatusEffects.effects.map((e) => e.slug));
     const icons = new Map();
     for (const slug of statuses) {
@@ -65,8 +68,12 @@ function StatusIconRules() {
         const entry = abilityTagCache.get(name);
         if (!entry || icons.has(entry.tag)) continue;
         const opened = findBy(jsonUnitAbilitiesLocalized, "name", name);
-        if (opened?.icon && statuses.has(opened.slug)) icons.set(entry.tag, opened.icon);
+        if (opened?.icon && statuses.has(opened.slug)) {
+            icons.set(entry.tag, opened.icon);
+            entry.opensStatus = true;
+        }
     }
+    if (document.getElementById("status-icons")) return;
     const style = document.createElement("style");
     style.id = "status-icons";
     style.textContent =
@@ -76,17 +83,46 @@ function StatusIconRules() {
     document.head.prepend(style);
 }
 
+// Whether a game link by the name of a status effect (one its name opens: StatusIconRules) names something else of the
+// game, what gives the status. Vision of Destiny's "All owned units gain Mark of Shadow" links the auto spell the units
+// keep (PROPHECY_MARK_OF_SHADOW_AUTOSPELL), which gives them the Mark of Shadow status, Slippery and Flanker for a turn,
+// when an enemy dies; so do Holy Aura's link to its enchantment, Arcfire Weapons' to its spell. Such a link has no
+// status icon, as an ability's has none (the game shows none on any link: the other Marks', no statuses, have none). A
+// status is linked by the tags of its property, those in it and its descriptions' (StatusEffects.json's tags,
+// aow4_diff_tools' statuseffects.py): Stunned's links name STUNNED, the paralysis in its STUNNED_GROUP. Key: the
+// link's, "GLOBAL.PROPERTIES.<tag>"; a name with a status the file gives no tags is left as it was
+let statusTagsByName;
+function StatusLinkNamesOther(name, key) {
+    if (!key?.startsWith("GLOBAL.PROPERTIES.") || typeof jsonStatusEffects === "undefined") return false;
+    if (!abilityTagCache?.get(name)?.opensStatus) return false;
+    if (!statusTagsByName) {
+        statusTagsByName = new Map();
+        for (const e of jsonStatusEffects.effects) {
+            const name = e.name.split("^")[0];
+            if (!statusTagsByName.has(name)) statusTagsByName.set(name, new Set());
+            const tags = statusTagsByName.get(name);
+            if (!e.tags?.length) tags.add(null);
+            for (const tag of e.tags || []) tags.add(tag);
+        }
+    }
+    const tags = statusTagsByName.get(name);
+    return !!tags && !tags.has(null) && !tags.has(key.slice("GLOBAL.PROPERTIES.".length));
+}
+
 function extractHyperlinks(text) {
     const links = [];
     let index = 0;
 
     // '<hyperlink data-slug="…">': a link to an ability its name doesn't tell apart; data-global="…": the concept the
-    // game links to (RestoreDumpLinks)
-    text = text.replace(/<hyperlink((?: data-(?:slug|global)="[^"]*")*)>(.*?)<\/hyperlink>/g, (_, attrs, inner) => {
+    // game links to; data-unit="…": the unit, by its DataStoreTag (RestoreDumpLinks); data-key="…": what a game link
+    // to an ability names (processConceptHyperlinks)
+    text = text.replace(/<hyperlink((?: data-(?:slug|global|unit|key)="[^"]*")*)>(.*?)<\/hyperlink>/g, (_, attrs, inner) => {
         const token = `__HYPERLINK_${index}__`;
         const slug = attrs.match(/data-slug="([^"]*)"/)?.[1];
         const global = attrs.match(/data-global="([^"]*)"/)?.[1];
-        links.push({ token, inner, slug, global });
+        const unit = attrs.match(/data-unit="([^"]*)"/)?.[1];
+        const key = attrs.match(/data-key="([^"]*)"/)?.[1];
+        links.push({ token, inner, slug, global, unit, key });
         index++;
         return token;
     });
@@ -135,10 +171,11 @@ function processConceptHyperlinks(text) {
         // are, so the ability names in plain text are not looked for in it again
         if (!concept && (abilityTagCache?.has(displayText.trim()) || AbilityLinkInOtherWords(displayText.trim()))) {
             const slug = abilityLinkSlugs.get(globalName);
-            return `<hyperlink${slug ? ` data-slug="${slug}"` : ""}>${displayText.trim()}</hyperlink>`;
+            return `<hyperlink${slug ? ` data-slug="${slug}"` : ""} data-key="${globalName}">${displayText.trim()}</hyperlink>`;
         }
         // a unit's link opens the unit, whether or not the game's libraries give it a line of its own
-        if (globalName.startsWith("GLOBAL.UNITS.") && UnitByLinkWords(displayText)) return UnitLink(displayText.trim(), UnitByLinkWords(displayText));
+        const unit = globalName.startsWith("GLOBAL.UNITS.") && (UnitByTag(globalName.slice(13), displayText) ?? UnitByLinkWords(displayText));
+        if (unit) return UnitLink(displayText.trim(), unit);
         if (!concept) return noTooltip; // no tooltip available, just underline
 
         // Hidden handler lets HandleExtraTooltips wire up the tooltip
@@ -297,6 +334,22 @@ function UnitByLinkWords(words) {
     return unitsByName.get(plain) ?? unitsByName.get(plain.replace(/s$/, "")) ?? unitsByName.get(plain.replace(/ies$/, "y"));
 }
 
+// A unit by the DataStoreTag a link of the game's names it by ("[hyperlink,GLOBAL.UNITS.ARCHON_ASTRA]", UnitExtras.json's
+// tag): of the few units that share one (Champion and Raider RAIDER), the one the link's words name, else one shown
+let unitsByTag = null;
+function UnitByTag(tag, words) {
+    if (!unitsByTag) {
+        unitsByTag = new Map();
+        for (const unit of jsonUnits) {
+            const t = jsonUnitExtras[unit.resid]?.tag;
+            if (t) unitsByTag.set(t, [...(unitsByTag.get(t) ?? []), unit]);
+        }
+    }
+    const units = unitsByTag.get(tag) ?? [];
+    const named = UnitByLinkWords(words ?? "");
+    return units.find((u) => u.id === named?.id) ?? units.find((u) => !depCheckResID(u.resid)) ?? units[0];
+}
+
 // the link: underlined, with the handler HandleExtraTooltips wires the tooltip to
 function UnitLink(words, unit) {
     return (
@@ -338,7 +391,7 @@ function UnitTooltip(resid) {
         `<div class="unit-tip-stats"><span>Tier ${romanize(unit.tier || 1)}</span><span>${unit.armor}<defense></defense></span><span>${unit.resistance}<resistance></resistance></span></div>` +
         attacks +
         `<div class="unit-tip-row unit-tip-foot"><span>${movement ? link(movement) + ": " : ""}${unit.mp}<mp></mp></span>` +
-        (unit.upkeep ? `<span>Upkeep: ${unit.upkeep}</span>` : "") +
+        (unit.upkeep ? `<span>Upkeep: ${UnitUpkeep(unit) || "0"}</span>` : "") +
         "</div></div>";
     return tip;
 }
@@ -368,16 +421,23 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
 
     for (const link of extracted.links) {
         let restored;
+        const unit = link.unit && (UnitByTag(link.unit, link.inner) ?? UnitByLinkWords(link.inner));
 
-        if (link.global && jsonConceptTooltipsLocalized?.[link.global]) {
+        if (unit) {
+            // the unit the game links to
+            restored = UnitLink(link.inner.trim(), unit);
+        } else if (link.global && jsonConceptTooltipsLocalized?.[link.global]) {
             // the concept the game links to, as a link of all.json opens it: "Overcharge" is Overcharged Spell there,
             // not the Overcharge ability
             restored =
                 `<span style="color:white;text-decoration:underline">${link.inner.trim()}</span>` +
                 `<span class="conceptTooltipHandler" data-global="${link.global}" style="display:none"></span>`;
         } else if (abilityTagCache.has(link.inner)) {
-            // Existing: unit ability → status effect tooltip; by its slug where its name is another's too
-            restored = abilityTagCache.get(link.inner).replacement;
+            // Existing: unit ability → status effect tooltip; by its slug where its name is another's too. A status's
+            // icon only where the game's link names the status (a dump text's link, by gameLinkTargets)
+            const key = link.key ?? gameLinkTargets.get(source)?.get(LinkWordsKey(link.inner));
+            const entry = abilityTagCache.get(link.inner);
+            restored = StatusLinkNamesOther(link.inner, key) ? entry.bare : entry.replacement;
             if (link.slug) restored = restored.replace('<span class="statusEffectHandler">', `<span class="statusEffectHandler" data-slug="${link.slug}">`);
         } else {
             // the game dump's links carry only their words ("<hyperlink>Provinces</hyperlink>"): find the concept by name
@@ -2293,11 +2353,11 @@ async function showFreeCityUpgradeSetFromList(list, divID) {
     }
 }
 
+// the Free Cities page: a tab for each kind of set, as the game separates them
 async function showFreeCityUpgradeSets() {
-    let list = [];
-    list = findFreeCitySets();
-
-    SetCollapsibleButtonsAndDivs("Free City Sets", list, "freeCity");
+    for (const [kind, label] of [["thematic", "Thematic"], ["culture", "Culture"], ["dwelling", "Dwellings"]]) {
+        SetCollapsibleButtonsAndDivs(label, jsonFreeCities.filter((set) => set.kind === kind), "freeCity");
+    }
 }
 
 async function showSpellsWithArgument(argument, argumentType, overwritetext) {
@@ -2342,23 +2402,6 @@ async function showHeroSkillFromString(string, divID) {
     const skill = HbSkills(await HbLoadSources(), { all: true }).find((s) => s.id === string);
     const raw = findBy(jsonHeroSkillsLocalized, "id", string);
     SbShowCards([HbSkillCard(skill || { ...raw, kind: "Other", heading: "", from: [] })], divID);
-}
-
-function findFreeCitySets() {
-    let finalCheckedList = [];
-
-    for (let j = 0; j < jsonFreeCities.length; j++) {
-        if (!isInArray(finalCheckedList, jsonFreeCities[j])) {
-            finalCheckedList.push(jsonFreeCities[j]);
-        }
-    }
-
-    // Remove duplicate objects from the array
-    const uniqueArray = finalCheckedList.filter((item, index) => {
-        return index === finalCheckedList.findIndex((obj) => obj.id === item.id && obj.name === item.name);
-    });
-
-    return uniqueArray;
 }
 
 function findEnchantmentsSpells() {
@@ -2869,7 +2912,7 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
     // an amount 1px lower than its label and its icon on the text's middle (.unit_tier_value): capitals and figures
     // beside lowercase words read as standing higher though they share the baseline
     const upkeepAmount = (html) => '<span class="unit_tier_value">' + html + "</span>";
-    upkeepValue.innerHTML = upkeepAmount(unitEN.upkeep);
+    upkeepValue.innerHTML = upkeepAmount(UnitUpkeep(unitEN) || "0");
     const tierSpan = document.createElement("span");
     tierSpan.innerHTML =
         '<span style="color:#d7c297;text-transform: uppercase ">' +
@@ -2887,89 +2930,12 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         "</span>";
     addTooltipListeners(tier.querySelector("#upkeeplabel"), upkeepSpan);
 
-    let summonInfo = canBeSummoned(unitEN.id);
-    if (summonInfo == true) {
-        upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, ""));
-    }
-
-    let critChance = 0;
-    let lowUpkeep = false;
-    let faithfulUpkeep = false;
-    for (let y = 0; y < unitEN.secondary_passives.length; y++) {
-        if (unitEN.secondary_passives[y].icon == "findMgicOrinIcon") {
-            if (lowUpkeep === true) {
-                upkeepValue.innerHTML = upkeepAmount(getSummonedUpkeep(unitEN, 0.75));
-            } else if (faithfulUpkeep === true) {
-                upkeepValue.innerHTML = upkeepAmount(getSummonedUpkeep(unitEN, 0.9));
-            } else {
-                upkeepValue.innerHTML = upkeepAmount(getSummonedUpkeep(unitEN, ""));
-            }
-
-            if (summonInfo.length > 0) {
-                for (let p = 0; p < summonInfo.length; p++) {
-                    let castcost = "";
-                    if (summonInfo[p].tactical === true) {
-                        castcost = summonInfo[p].operation_point_cost + "<casttactical></casttactical>";
-                    } else {
-                        castcost = summonInfo[p].operation_point_cost + "<caststrategic></caststrategic>";
-                    }
-                    prodcost.innerHTML = "<br> Spell: " + summonInfo[p].casting_cost + castcost;
-                }
-            }
-        }
+    if (canBeSummoned(unitEN.id)) {
+        upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN) || "0");
     }
 
     for (let x = 0; x < unitEN.primary_passives.length; x++) {
         addPassiveslot(unitEN.primary_passives[x].slug, unitTabHolder);
-
-        if (unitEN.primary_passives[x].icon == "findlowmaintenanceicon") {
-            if (unitEN.upkeep.indexOf("influence") != -1) {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 0.75) + "*");
-            } else {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 0.75) + ">*");
-            }
-            let lowUpkeep = true;
-
-            if (summonInfo.length > 0) {
-                upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, 0.75) + "*");
-            }
-        }
-
-        if (unitEN.primary_passives[x].slug.indexOf("high_maintenance") != -1) {
-            if (unitEN.upkeep.indexOf("influence") != -1) {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 1.5) + "*");
-            } else {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 1.5) + ">*");
-            }
-
-            let lowUpkeep = true;
-
-            if (summonInfo.length > 0) {
-                if (unitEN.upkeep.indexOf("influence") != -1) {
-                    upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, 1.5) + "*");
-                } else {
-                    upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, 1.5) + ">*");
-                }
-            }
-        }
-
-        if (unitEN.primary_passives[x].slug.indexOf("faithful") != -1) {
-            if (unitEN.upkeep.indexOf("influence") != -1) {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 0.9) + "*");
-            } else {
-                upkeepValue.innerHTML = upkeepAmount(ReduceUpkeepPercentage(unitEN.upkeep, 0.9) + ">*");
-            }
-
-            let faithfulUpkeep = true;
-
-            if (summonInfo.length > 0) {
-                if (unitEN.upkeep.indexOf("influence") != -1) {
-                    upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, 0.9) + "*");
-                } else {
-                    upkeepValue.innerHTML += "<br> Summoned: " + upkeepAmount(getSummonedUpkeep(unitEN, 0.9) + ">*");
-                }
-            }
-        }
     }
 
     // the enchantments' passives, as the game's unit panel shows them; the enchantment itself where it shows none.
@@ -3089,13 +3055,18 @@ function canBeSummoned(id) {
     return false;
 }
 
-// a unit's upkeep when summoned: its tier's Upkeep Cost (Summoned) in the game with the mod (aow4_diff_tools'
-// unitextras.py; the mod's Tier IV and V take 5 and 10 Imperium, upstream's table here had the game's 3 and 7)
-function getSummonedUpkeep(unit, lowMaintenance) {
-    const base = (jsonUnitExtras[unit.resid] || {}).summoned_upkeep;
-    if (!base) return "";
+// a unit's upkeep: its tier's as its own upkeep modifiers (Low Maintenance -20%, High Maintenance, Faithful...) change
+// it, in the game with the mod: UnitExtras.json's upkeep (aow4_diff_tools' unitextras.py) where it isn't the dump's;
+// "" for none (the City Barge's)
+function UnitUpkeep(unit) {
+    return jsonUnitExtras[unit.resid]?.upkeep ?? unit.upkeep;
+}
 
-    return lowMaintenance ? ReduceUpkeepPercentage(base, lowMaintenance) : base;
+// a unit's upkeep when summoned: its tier's Upkeep Cost (Summoned) in the game with the mod, as its own upkeep
+// modifiers change it (aow4_diff_tools' unitextras.py; the mod's Tier IV and V take 5 and 10 Imperium, upstream's
+// table here had the game's 3 and 7)
+function getSummonedUpkeep(unit) {
+    return jsonUnitExtras[unit.resid]?.summoned_upkeep ?? "";
 }
 
 function createFoundUnitInHereIcon(parent, imgSrc, imgFallbackSrc, link, tooltipText, overIcon) {
@@ -3119,12 +3090,10 @@ function createFoundUnitInHereIcon(parent, imgSrc, imgFallbackSrc, link, tooltip
     parent.appendChild(btn);
 }
 
+// where a unit comes from: its culture, the tomes, spells, structures, traits, wonders and the rest that give it, and the
+// texts that link to it (MentionsUnit)
 function backtrackUnitOrigins(unitData, name, holder) {
-    if (name == "Guardian" || name == "Astra") {
-        name = name + " ";
-    }
-
-    const GetAllMatchingAbilities = CheckIfMatchingAbility(name);
+    const GetAllMatchingAbilities = CheckIfMatchingAbility(unitData);
 
     let holderOrigin = holder.querySelectorAll("div#originHolder")[0];
     holderOrigin.innerHTML = "";
@@ -3166,7 +3135,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    let spells = CheckIfInSpells(unitData.id, name);
+    let spells = CheckIfInSpells(unitData);
 
     for (let x = 0; x < spells.length; x++) {
         const tomeSource = spells[x].sources.find((s) => s.kind === "Tome");
@@ -3193,7 +3162,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         holderOrigin.appendChild(miniIcon);
     }
 
-    let siege = CheckIfInSiege(name);
+    let siege = CheckIfInSiege(unitData);
     for (let x = 0; x < siege.length; x++) {
         const tooltipText = `Unit mentioned in Siege Project <hyperlink>${siege[x].name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/SiegeProjectIcons/${siege[x].icon}`;
@@ -3202,7 +3171,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    let struc = CheckIfInStructure(unitData.id, name);
+    let struc = CheckIfInStructure(unitData);
     for (let x = 0; x < struc.length; x++) {
         const tooltipText = `Unit mentioned in Structure <hyperlink>${struc[x].name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/UpgradeIcons/${struc[x].icon}.png`;
@@ -3215,7 +3184,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         holderOrigin.appendChild(miniIcon);
     }
 
-    let traitFound = CheckIfInTraits(unitData.id);
+    let traitFound = CheckIfInTraits(unitData);
     for (let x = 0; x < traitFound.length; x++) {
         const tooltipText = `Unit added by Faction Trait <hyperlink>${traitFound[x].name}</hyperlink>`;
         // if from GEN, use FACTIONCREATION folder
@@ -3270,7 +3239,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         holderOrigin.appendChild(miniIcon);
     }
 
-    let tree = CheckIfInEmpireTree(name);
+    let tree = CheckIfInEmpireTree(unitData);
     for (let x = 0; x < tree.length; x++) {
         const tooltipText = `Unit mentioned in <hyperlink>${tree[x].category} ${tree[x].required_level}</<hyperlink> : <hyperlink>${tree[x].name}</<hyperlink>`;
         const imgSrc = `/evolved/Icons/EmpireProgressionIcons/${tree[x].icon}.png`;
@@ -3279,7 +3248,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    const unitAbility = CheckIfFromAbility(name, GetAllMatchingAbilities);
+    const unitAbility = CheckIfFromAbility(GetAllMatchingAbilities);
 
     for (const [ability, units] of unitAbility) {
         const unitNames = [...new Set(units.map((u) => u.name))];
@@ -3290,7 +3259,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    let infusion = OncePerName(CheckIfFromInfusion(name, GetAllMatchingAbilities));
+    let infusion = OncePerName(CheckIfFromInfusion(unitData, GetAllMatchingAbilities));
 
     for (let x = 0; x < infusion.length; x++) {
         const tooltipText = `Unit mentioned in Infusion <hyperlink>${infusion[x].name} </<hyperlink>`;
@@ -3307,7 +3276,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
     // the skills that let cities draft the unit (StructurePredictions.json's skills) first, then those that mention it
     const draftSkills = Object.keys(jsonStructurePredictions?.skills || {}).filter((id) => jsonStructurePredictions.skills[id].includes(unitData.id));
     const skillsDrafting = draftSkills.map((id) => findBy(jsonHeroSkills, "id", id)).filter(Boolean);
-    let heroSkill = OncePerName([...skillsDrafting, ...CheckIfFromHeroSkill(name, GetAllMatchingAbilities)]);
+    let heroSkill = OncePerName([...skillsDrafting, ...CheckIfFromHeroSkill(unitData, GetAllMatchingAbilities)]);
     for (let x = 0; x < heroSkill.length; x++) {
         const tooltipText = draftSkills.includes(heroSkill[x].id)
             ? `Unit production unlocked by Hero Skill <hyperlink>${heroSkill[x].name}</hyperlink>`
@@ -3318,7 +3287,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    let governance = CheckIfFromGovernance(name);
+    let governance = CheckIfFromGovernance(unitData);
     for (let x = 0; x < governance.length; x++) {
         const tooltipText = `Unit mentioned in Governance <hyperlink>${governance[x].name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/GovernanceIcons/${governance[x].icon}.png`;
@@ -3340,8 +3309,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
     if (freecity.length > 0) {
         let tooltipText = `Unit is a possible Rally unit from Free Cities: `;
         for (let x = 0; x < freecity.length; x++) {
-            const lookup = findBy(jsonAllFromPOLocalized, "id", freecity[x].lookup);
-            tooltipText += "<bullet>" + lookup.name + "</bullet>";
+            tooltipText += "<bullet>" + FreeCityName(freecity[x]) + "</bullet>";
         }
         const imgSrc = `/evolved/Icons/Text/free_city.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
@@ -3375,52 +3343,72 @@ function showAffinitySymbols(tomes) {
     return allAffinity;
 }
 
-// a link naming the unit, in a dump's text or in one the tools filled in
-function UnitNameLink(unitName) {
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    return new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>|\\]\\s*${escapedName}\\s*\\[\\/hyperlink\\]`, "i");
+// whether a text links to the unit. A link of the game's names it by its DataStoreTag (UnitExtras.json's tag), as
+// RestoreDumpLinks writes it ('<hyperlink data-unit="ARCHON_ASTRA">Astra</hyperlink>') or a text the tools filled in
+// has it ("[hyperlink,GLOBAL.UNITS.ARCHON_ASTRA]Astra[/hyperlink]"); of units that share a tag, the one its words name.
+// A link of the dump's own, its target unknown, names it by its words (its name or their plural). Words that are no
+// link, and a link to an ability or a concept, are no mention ("Architect" links the culture, the Trade Route concept
+// is no Trade Route unit), but where they say the unit is summoned, spawned or raised (SummonedInWords). A link the
+// game's text points elsewhere (gameLinkTargets) is none whatever its words: the Umbral Mistress's Surrender
+// "Disables Fury and Gratitude", her Fury ability. Without: what of the text says nothing of where the unit comes from
+function MentionsUnit(text, unit, without) {
+    if (!text) return false;
+    const targets = gameLinkTargets.get(text);
+    if (without) text = text.replace(without, "");
+    for (const m of text.matchAll(ANY_LINK)) {
+        const words = m[2] ?? m[4];
+        const target = m[1] === "" ? targets?.get(LinkWordsKey(words)) : undefined;
+        const key = m[3] ?? target;
+        const tag = key !== undefined ? (key.startsWith("GLOBAL.UNITS.") ? key.slice(13) : null) : m[1].match(/data-unit="([^"]*)"/)?.[1];
+        const linked = tag ? UnitByTag(tag, words) : m[1] === "" && !target ? UnitByLinkWords(words) : null;
+        if (linked?.id === unit.id) return true;
+    }
+    return SummonedInWords(text).some((u) => u.id === unit.id);
+}
+const ANY_LINK = /<hyperlink((?: data-[a-z]+="[^"]*")*)>([\s\S]*?)<\/hyperlink>|\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/g;
+
+// the units a text says, in words of its own outside its links, that it summons, spawns or raises: "Spawns an Iron
+// Golem" (Golem Mine), "Summons Living Vines" (Wild Eruption), an infusion's name "Summon Primal Mammoth". The
+// capitalized words after the verb, less the last ones till they name a unit ("Summon Rose Knight Guards")
+const summonedInWords = new Map();
+function SummonedInWords(text) {
+    if (summonedInWords.has(text)) return summonedInWords.get(text);
+    const plain = text.replace(ANY_LINK, " | ").replace(/<[^>]*>/g, " ");
+    const units = [];
+    summonedInWords.set(text, units);
+    for (const m of plain.matchAll(/\b(?:[Ss]ummons?|[Ss]pawns?|[Rr]aises?)\s+(?:(?:a|an|one|two|three|\d+)\s+)?((?:[A-Z][\w'-]*\s+)*[A-Z][\w'-]*)/g)) {
+        const words = m[1].split(/\s+/);
+        for (let n = words.length; n > 0; n--) {
+            const unit = UnitByLinkWords(words.slice(0, n).join(" "));
+            if (unit) {
+                units.push(unit);
+                break;
+            }
+        }
+    }
+    return units;
 }
 
-function CheckIfInSpells(unitID, unitName) {
-    const regex = UnitNameLink(unitName);
+function CheckIfInSpells(unit) {
     // the versions of a spell count once
     const seen = new Set();
     return jsonSpellBook.spells.filter((s) => {
-        if (seen.has(s.id) || !(s.units.includes(unitID) || regex.test(s.description))) return false;
+        if (seen.has(s.id) || !(s.units.includes(unit.id) || MentionsUnit(s.description, unit))) return false;
         seen.add(s.id);
         return true;
     });
 }
 
-function CheckIfMatchingAbility(unitName) {
-    const ability = new Set();
-
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    // Match <hyperlink> NAME </hyperlink> with flexible spaces around name
-    const regex = new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>`, "i");
-
-    for (let i = 0; i < jsonUnitAbilities.length; i++) {
-        if (unitName === "Fire Runestone") {
-            unitName = "Runestone";
-        }
-
-        // what a unit can't become is no origin: "cannot be transformed into a Decaying Zombie"
-        const description = jsonUnitAbilities[i].description.replace(/cannot be [^.]*\./gi, "");
-
-        if (description.indexOf(unitName + "s") != -1) {
-            ability.add(jsonUnitAbilities[i].slug);
-        }
-
-        if (regex.test(description)) {
-            ability.add(jsonUnitAbilities[i].slug);
-        }
-    }
-
-    return ability;
+// the abilities whose text links to the unit; what a unit can't become is no origin: "cannot be transformed into a
+// Decaying Zombie"
+function CheckIfMatchingAbility(unit) {
+    return new Set(
+        jsonUnitAbilities.filter((a) => MentionsUnit(a.description, unit, /cannot be [^.]*\./gi)).map((a) => a.slug)
+    );
 }
 
 // the matching abilities and passives, each once by name, with the units that have it: [ability, units]
-function CheckIfFromAbility(unitName, matchingList) {
+function CheckIfFromAbility(matchingList) {
     const byName = new Map();
 
     for (const unit of jsonUnits) {
@@ -3442,123 +3430,36 @@ function OncePerName(list) {
     return list.filter((entry) => !seen.has(entry.name) && seen.add(entry.name));
 }
 
-function CheckIfFromHeroSkill(unitName, matchingList) {
-    let resultslist = new Set();
-
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    // Match <hyperlink> NAME </hyperlink> with flexible spaces around name
-    const regex = new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>`, "i");
-
-    let j = 0;
-    for (const skill of jsonHeroSkills) {
-        if ("abilities" in skill) {
-            for (const ability of skill.abilities) {
-                if (matchingList.has(ability.slug)) {
-                    resultslist.add(skill);
-                }
-            }
-        }
-
-        if (regex.test(skill.description)) {
-            resultslist.add(skill);
-        }
-    }
-    return Array.from(resultslist);
+function CheckIfFromHeroSkill(unit, matchingList) {
+    return jsonHeroSkills.filter(
+        (skill) => (skill.abilities ?? []).some((ability) => matchingList.has(ability.slug)) || MentionsUnit(skill.description, unit)
+    );
 }
 
-function CheckIfFromGovernance(unitName) {
-    let governance = new Set();
-
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    // Match <hyperlink> NAME </hyperlink> with flexible spaces around name
-    const regex = new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>`, "i");
-
-    for (let i = 0; i < jsonHeroGovernance.length; i++) {
-        if (jsonHeroGovernance[i].screen_description.indexOf(unitName) != -1) {
-            governance.add(jsonHeroGovernance[i]);
-        }
-    }
-    return Array.from(governance);
+function CheckIfFromGovernance(unit) {
+    return jsonHeroGovernance.filter((g) => MentionsUnit(g.screen_description, unit));
 }
 
-function CheckIfInSiege(unitName) {
-    const regex = UnitNameLink(unitName);
-    return jsonSpellBook.siege.filter((p) => regex.test(p.description));
+function CheckIfInSiege(unit) {
+    return jsonSpellBook.siege.filter((p) => MentionsUnit(p.description, unit));
 }
 
+// the free cities whose set has the unit, those with Recruitment Points: a Rally of the Lieges can draft it
 function CheckIfInFreeCitySets(unitName) {
-    let freecity = new Set();
-    for (let i = 0; i < jsonFreeCities.length; i++) {
-        for (const entry of jsonFreeCities[i].mandatory) {
-            if ("units" in entry) {
-                //   showSpellsWithArgument;
-
-                const entriesNoSpace = entry.units.replaceAll(" ", "");
-                const entries = entriesNoSpace.split(",");
-
-                for (const unit of entries) {
-                    if (unit == unitName) {
-                        freecity.add(jsonFreeCities[i]);
-                    }
-                }
-            }
-        }
-        for (const entry of jsonFreeCities[i].upgrades) {
-            if ("units" in entry) {
-                const entriesNoSpace = entry.units.replaceAll(" ", "");
-                const entries = entriesNoSpace.split(",");
-
-                for (const unit of entries) {
-                    if (unit == unitName) {
-                        freecity.add(jsonFreeCities[i]);
-                    }
-                }
-            }
-        }
-    }
-    return Array.from(freecity);
+    return jsonFreeCities.filter((set) => set.rally && [...set.mandatory, ...set.upgrades]
+        .some((entry) => entry.units?.split(", ").includes(unitName)));
 }
 
-function CheckIfInStructure(id, unitName) {
-    let structure = new Set();
-    let i = 0;
-    if (unitName == "Architect") {
-        // skip architect as a word
-        return [];
-    }
-
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    // Match <hyperlink> NAME </hyperlink> with flexible spaces around name
-    const regex = new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>`, "i");
-    if (unitName == "Titan") {
-        const archonGate = findBy(jsonStructureUpgrades, "id", "_teleporter___archon_gate");
-        structure.add(archonGate);
-        return Array.from(structure);
-    }
-
-    for (let i = 0; i < jsonStructureUpgrades.length; i++) {
-        if (jsonStructureUpgrades[i].description.indexOf(unitName) != -1) {
-            structure.add(jsonStructureUpgrades[i]);
-        }
-
-        if (jsonStructureUpgrades[i].description.indexOf(unitName) != -1) {
-            structure.add(jsonStructureUpgrades[i]);
-        }
-
-        if (jsonStructurePredictions?.units?.[String(jsonStructureUpgrades[i].resid)]?.includes(id)) {
-            structure.add(jsonStructureUpgrades[i]);
-        }
-    }
-
-    return Array.from(structure);
+// the structures whose text links to the unit, or that let cities draft it (StructurePredictions.json's units: the
+// Archon Gate's Titan)
+function CheckIfInStructure(unit) {
+    return jsonStructureUpgrades.filter(
+        (s) => MentionsUnit(s.description, unit) || jsonStructurePredictions?.units?.[String(s.resid)]?.includes(unit.id)
+    );
 }
 
 function CheckIfInTomes(unitID) {
     let tome = new Set();
-
-    if (unitID == "young_frost_dragon" || unitID == "young_obsidian_dragon" || unitID == "young_golden_dragon") {
-        unitID = "young_fire_dragon";
-    }
 
     for (let i = 0; i < jsonTomes.length; i++) {
         if (jsonTomes[i].skills) {
@@ -3574,45 +3475,17 @@ function CheckIfInTomes(unitID) {
     return Array.from(tome);
 }
 
-function CheckIfFromInfusion(unitName, matchingAbilities) {
-    let infusions = new Set();
-
-    for (const entry of jsonItemForgeUpgrades) {
-        // check the descriptions
-        if ("abilities" in entry) {
-            for (const slug of entry.abilities) {
-                if (matchingAbilities.has(slug.slug)) {
-                    infusions.add(entry);
-                }
-            }
-        }
-
-        if (entry.name.indexOf(unitName) != -1) {
-            infusions.add(entry);
-        }
-
-        if (entry.description.indexOf(unitName) != -1) {
-            infusions.add(entry);
-        }
-    }
-
-    return Array.from(infusions);
+function CheckIfFromInfusion(unit, matchingAbilities) {
+    return jsonItemForgeUpgrades.filter(
+        (entry) =>
+            (entry.abilities ?? []).some((a) => matchingAbilities.has(a.slug)) ||
+            MentionsUnit(entry.description, unit) ||
+            SummonedInWords(entry.name).some((u) => u.id === unit.id)
+    );
 }
 
-function CheckIfInEmpireTree(unitName) {
-    let tree = new Set();
-
-    const escapedName = escapeRegex(unitName.trim()).replace(/\s+/g, "\\s+");
-    // Match <hyperlink> NAME </hyperlink> with flexible spaces around name
-    const regex = new RegExp(`<hyperlink\\b[^>]*>\\s*${escapedName}\\s*<\\/hyperlink>`, "i");
-
-    for (let i = 0; i < jsonEmpire.length; i++) {
-        if (regex.test(jsonEmpire[i].description)) {
-            tree.add(jsonEmpire[i]);
-        }
-    }
-
-    return Array.from(tree);
+function CheckIfInEmpireTree(unit) {
+    return jsonEmpire.filter((e) => MentionsUnit(e.description, unit));
 }
 
 // the units a unit evolves (or is promoted) into: UnitExtras.json's evolves_into (unitextras.py, from the game with the
@@ -3628,18 +3501,24 @@ function CheckIfEvolveTarget(unitID) {
     return jsonUnits.findLast((u) => EvolveTargetsOf(u).includes(unitID)) || "";
 }
 
-function CheckIfInTraits(unitID) {
-    let wonder = new Set();
-    for (let i = 0; i < jsonFactionCreation.length; i++) {
-        if ("unit_unlocks" in jsonFactionCreation[i]) {
-            for (let k = 0; k < jsonFactionCreation[i].unit_unlocks.length; k++) {
-                if (unitID === jsonFactionCreation[i].unit_unlocks[k].slug) {
-                    wonder.add(jsonFactionCreation[i]);
-                }
-            }
-        }
-    }
-    return Array.from(wonder);
+// the faction traits whose completion gives a Military Aid that drafts the unit for the Rally of the Lieges (the
+// Visions of Destiny's readings: Mark of Order's Astra, Titan and Righteous Judge), by Prophecies.json's military_aid
+// and UnitExtras.json's (aow4_diff_tools' prophecies.py and unitextras.py)
+function CheckIfInTraits(unit) {
+    const aid = jsonUnitExtras[unit.resid]?.military_aid ?? [];
+    return jsonFactionCreation.filter((trait) => TraitMilitaryAid(trait).some((id) => aid.includes(id)));
+}
+
+function TraitMilitaryAid(trait) {
+    return jsonProphecies?.[trait.id]?.military_aid ?? [];
+}
+
+// the units a faction trait's Military Aid drafts for the Rally of the Lieges (see CheckIfInTraits), each once
+function TraitRallyUnits(trait) {
+    const aid = TraitMilitaryAid(trait);
+    const units = jsonUnits.filter((u) => !depCheckResID(u.resid) &&
+        (jsonUnitExtras[u.resid]?.military_aid ?? []).some((id) => aid.includes(id)));
+    return [...new Set(units.map((u) => u.id))];
 }
 
 // the society traits that let cities draft the unit (Tidecallers' water units: StructurePredictions.json's traits)
@@ -3663,17 +3542,6 @@ function ArtifactTab(relic) {
 
 function CheckIfInAncientWonder(unitID) {
     return jsonSpellBook.sites.filter((site) => site.units.includes(unitID));
-}
-
-function ReduceUpkeepPercentage(value, percentage) {
-    let number = value.split("<");
-    let reducedUpkeep = Math.round(percentage * parseInt(number[0]));
-    let comb = reducedUpkeep + "<" + number[1] + "<" + number[2];
-    if (number.length > 2) {
-        comb += "<" + number[3] + "<" + number[4];
-    }
-
-    return comb;
 }
 
 function ReturnWeaknessOrResistanceNumber(slug) {
@@ -3718,40 +3586,28 @@ function GetDamageReductionPercentage(number, additionalNumber) {
     }
     return percentage;
 }
+// the medals, the experience each needs after the one before and its rewards: the unit's tier's Medal Experience in the
+// game with the mod (UnitExtras.json's medal_xp, each in all, from aow4_diff_tools' unitextras.py). An evolving tier
+// (Evolve - Tier 1...) needs less for the Legend medal, where the unit evolves, which has no rewards then
 function addLevelUpInfo(units, a, holder) {
     const levelup = holder.querySelector("div#levelup");
     levelup.innerHTML = "";
 
-    const xpByTier = {
-        1: 40,
-        2: 60,
-        3: 80,
-        4: 80,
-        5: 100
-    };
-
-    // Add medal sections
-    let xpNeeded = xpByTier[units.tier] || 0;
-
+    const xp = jsonUnitExtras[units.resid]?.medal_xp ?? [];
     const evolveTargets = EvolveTargetsOf(units);
 
     const medals = [
-        { name: "Soldier", icon: "medal_soldier", xp: 1, rewards: units.medal_rewards_2 },
-        { name: "Veteran", icon: "medal_veteran", xp: 2, rewards: units.medal_rewards_3 },
-        { name: "Elite", icon: "medal_elite", xp: 3, rewards: units.medal_rewards_4 },
-        { name: "Champion", icon: "medal_champion", xp: 4, rewards: units.medal_rewards_5 },
-        {
-            name: "Legend",
-            icon: "medal_legend",
-            xp: evolveTargets.length ? 4 : 10,
-            rewards: evolveTargets.length ? [] : units.medal_rewards_6
-        }
+        { name: "Soldier", icon: "medal_soldier", rewards: units.medal_rewards_2 },
+        { name: "Veteran", icon: "medal_veteran", rewards: units.medal_rewards_3 },
+        { name: "Elite", icon: "medal_elite", rewards: units.medal_rewards_4 },
+        { name: "Champion", icon: "medal_champion", rewards: units.medal_rewards_5 },
+        { name: "Legend", icon: "medal_legend", rewards: units.medal_rewards_6 }
     ];
 
-    for (const medal of medals) {
-        addMedalEntry(medal.name, medal.icon, xpNeeded * medal.xp, levelup);
+    medals.forEach((medal, i) => {
+        addMedalEntry(medal.name, medal.icon, (xp[i] ?? 0) - (xp[i - 1] ?? 0), levelup);
         addRewards(medal.rewards, levelup);
-    }
+    });
 
     // If the unit evolves, show evolution link: to each it can become (the Wyvern Fledgling's four Wyverns)
     if (evolveTargets.length) {
@@ -4541,12 +4397,16 @@ function StructureDescription(structure) {
 // A structure's Help Text, the yellow line at the foot of its tooltip in the game ("Use mana to cast Spells"), or
 // "" for one without: Data/GEN/StructurePredictions.json names its text (the dump leaves it out), all.json has it
 function StructureHelp(structure) {
-    const id = jsonStructurePredictions?.help?.[String(structure.resid)] || structure.help;
-    if (!id) return "";
-    const at = id.lastIndexOf("@");
-    const entry = findBy(jsonAllFromPOLocalized, "id", id.slice(0, at));
-    const text = entry?.[id.slice(at + 1).toLowerCase()];
+    const text = PoText(jsonStructurePredictions?.help?.[String(structure.resid)] || structure.help);
     return text ? '<div class="structure-help">' + AddTagIconsForStatusEffects(text) + "</div>" : "";
+}
+
+// a game text by its msgid ("CULTURE_FEUDAL@SUBCULTURE@MONARCHY@TOME_NAME"), "" if none: all.json's entry is the
+// msgid less its last part, the field that part in lower case
+function PoText(msgid) {
+    if (!msgid) return "";
+    const at = msgid.lastIndexOf("@");
+    return findBy(jsonAllFromPOLocalized, "id", msgid.slice(0, at))?.[msgid.slice(at + 1).toLowerCase()] ?? "";
 }
 
 // A requirement text as a list: most come as one, but a single requirement is often plain text, some on two lines
@@ -5147,14 +5007,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     }
 
     if ("description" in currentTrait || "extraLookup" in currentTrait) {
-        if ("requirement" in currentTrait) {
-            if (currentTrait.requirement.indexOf("Vision of Destiny") != -1) {
-                // vision trait setup
-                if ("rewards" in currentTrait) {
-                }
-                descriptionDiv.innerHTML += "Earn 500 points by:<br>";
-            }
-        }
         if ("extraLookup" in currentTrait) {
             const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup);
             if ("hyperlink" in valueLookup) {
@@ -5231,44 +5083,9 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         descriptionDiv.innerHTML += "</bulletlist>";
     }
 
-    if ("objective" in currentTrait) {
-        descriptionDiv.innerHTML += "<br><hr><span style='color:beige'>Objective: </span><br>";
-        const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.objective);
-        if (valueLookup) {
-            descriptionDiv.innerHTML += valueLookup.objective_1 + "<br>";
-            descriptionDiv.innerHTML += valueLookup.objective_2 ? valueLookup.objective_2 + "<br>" : "";
-            descriptionDiv.innerHTML += valueLookup.objective_3 ? valueLookup.objective_3 + "<br>" : "";
-        }
-    }
 
-    if ("rewards" in currentTrait) {
-        descriptionDiv.innerHTML += "<br><hr><span style='color:beige'>Rewards: </span><br>";
-        for (let i = 0; i < currentTrait.rewards.length; i++) {
-            const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.rewards[i]);
-            if (valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.city_cap_buff
-                    ? "<bullet>" + valueLookup.city_cap_buff + "</bullet>"
-                    : "";
-                descriptionDiv.innerHTML += valueLookup.throne_city_buff
-                    ? "<bullet>" + valueLookup.throne_city_buff + "</bullet>"
-                    : "";
-                descriptionDiv.innerHTML += valueLookup.unit_reward
-                    ? "<bullet>" + valueLookup.unit_reward + "</bullet>"
-                    : "";
-                descriptionDiv.innerHTML += valueLookup.war ? "<bullet>" + valueLookup.war + "</bullet>" : "";
-
-                descriptionDiv.innerHTML += valueLookup.war_houses
-                    ? "<bullet>" + valueLookup.war_houses + "</bullet>"
-                    : "";
-                descriptionDiv.innerHTML += valueLookup.name ? "<bullet>" + valueLookup.name + "<br>" : "";
-                descriptionDiv.innerHTML += valueLookup.description ? valueLookup.description + "</bullet>" : "";
-            }
-        }
-    }
-
-    if ("unit_unlocks" in currentTrait) {
-        descriptionDiv.append(UnitUnlocksMenu(currentTrait.unit_unlocks.map((u) => u.slug), "Rally Units"));
-    }
+    const rallyUnits = TraitRallyUnits(currentTrait);
+    if (rallyUnits.length) descriptionDiv.append(UnitUnlocksMenu(rallyUnits, "Rally Units"));
 
     let tier = divOrigin.querySelector("#modtier");
     tier.innerHTML = "";
@@ -5333,117 +5150,51 @@ function showTrait(a, divOrigin) {
     }
 }
 
+// a free city's upgrade set as a card (Data/GEN/FreeCities.json, aow4_diff_tools' freecities.py): its name and
+// description, its tier and the Recruitment Points it adds to the Rally of the Lieges, what it always has (the game
+// picks one of each of those lists) and what it can gain, by kind
+const FREE_CITY_PARTS = {
+    units: ["Units", (id) => `<a href="/evolved/HTML/Units.html?unit=${id}" target="_blank">${GetUnitTierAndName(id)}</a>`],
+    spells: ["Spells", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
+    enchantments: ["Enchantments", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
+    transformations: ["Transformations", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
+    buildings: ["Buildings", (id) => `<a href="/evolved/HTML/Spells.html?structure=${id}" target="_blank">${GetStructureTierAndName(id) ?? id}</a>`],
+    heroes: ["Hero Class", (id) => `<p>${PoText(id)}</p>`],
+};
+
+function FreeCityName(set) {
+    return PoText(set.name) + (set.affinity ? " (" + set.affinity + ")" : "");
+}
+
 function showFreeCityUpgrade(a, divOrigin) {
-    let thisFreeCity = jsonFreeCities.find((entry) => entry.id === a);
-
-    const modName = divOrigin.querySelector("#modname");
-    // lookup name and description from lookup
-
-    const valueLookup = findBy(jsonAllFromPOLocalized, "id", thisFreeCity.lookup);
-    let description = valueLookup.description;
-
-    modName.innerHTML = valueLookup.name.toUpperCase();
-    const tier = divOrigin.querySelector("#modtier");
-    tier.innerHTML = "";
-
-    const descriptionDiv = divOrigin.querySelector("#moddescription");
-
-    descriptionDiv.innerHTML = description;
+    const set = jsonFreeCities.find((entry) => entry.id === a);
+    divOrigin.querySelector("#modname").innerHTML = FreeCityName(set).toUpperCase();
+    divOrigin.querySelector("#modtier").innerHTML = set.tier ?? "";
+    let description = AddTagIconsForStatusEffects(PoText(set.description));
+    if (set.rally) {
+        description += `<br><br>Adds ${set.rally} <recruitmentPoints></recruitmentPoints> Recruitment Points to the Rally of the Lieges.`;
+    }
+    divOrigin.querySelector("#moddescription").innerHTML = description;
     const typesDiv = divOrigin.querySelector("#affectUnitTypes");
     typesDiv.style.display = "block";
     typesDiv.style.float = "none";
-
-    typesDiv.innerHTML = "Mandatory: <hr><br>";
-
-    GetFreecityLines(thisFreeCity.mandatory, typesDiv);
-    typesDiv.innerHTML += "Upgrades: <hr><br>";
-    GetFreecityLines(thisFreeCity.upgrades, typesDiv);
-}
-
-function GetFreecityLines(thisFreeCityPart, typesDiv) {
-    for (const entry of thisFreeCityPart) {
-        if ("units" in entry) {
-            const entriesNoSpace = entry.units.replaceAll(" ", "");
-            const entries = entriesNoSpace.split(",");
-            typesDiv.innerHTML += "One of: <hr>";
-            for (const unit of entries) {
-                let div = document.createElement("DIV");
-                div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML =
-                    '<a href="/evolved/HTML/Units.html?unit=' +
-                    unit +
-                    '" target="_blank">' +
-                    GetUnitTierAndName(unit) +
-                    "</a>";
-                typesDiv.appendChild(div);
-            }
-        }
-
-        if ("enchantments" in entry) {
-            const entriesNoSpace = entry.enchantments.replaceAll(" ", "");
-            const entries = entriesNoSpace.split(",");
-            typesDiv.innerHTML += "One of: <br>";
-            for (const unit of entries) {
-                let div = document.createElement("DIV");
-                div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML =
-                    '<a href="/evolved/HTML/Spells.html?spell=' +
-                    unit +
-                    '" target="_blank">' +
-                    GetSpellTierAndName(unit) +
-                    "</a>";
-                typesDiv.appendChild(div);
-            }
-        }
-        if ("spells" in entry) {
-            const entriesNoSpace = entry.spells.replaceAll(" ", "");
-            const entries = entriesNoSpace.split(",");
-            typesDiv.innerHTML += "One of: <br>";
-            for (const unit of entries) {
-                let div = document.createElement("DIV");
-                div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML =
-                    '<a href="/evolved/HTML/Spells.html?spell=' +
-                    unit +
-                    '" target="_blank">' +
-                    GetSpellTierAndName(unit) +
-                    "</a>";
-                typesDiv.appendChild(div);
-            }
-        }
-        if ("transformations" in entry) {
-            const entriesNoSpace = entry.transformations.replaceAll(" ", "");
-            const entries = entriesNoSpace.split(",");
-            typesDiv.innerHTML += "One of: <br>";
-            for (const unit of entries) {
-                let div = document.createElement("DIV");
-                div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML =
-                    '<a href="/evolved/HTML/Spells.html?spell=' +
-                    unit +
-                    '" target="_blank">' +
-                    GetSpellTierAndName(unit) +
-                    "</a>";
-                typesDiv.appendChild(div);
-            }
-        }
-        if ("buildings" in entry) {
-            const entriesNoSpace = entry.buildings.replaceAll(" ", "");
-            const entries = entriesNoSpace.split(",");
-            typesDiv.innerHTML += "One of: <br>";
-            for (const unit of entries) {
-                let div = document.createElement("DIV");
-                div.setAttribute("style", "margin-right: 20px;");
-                div.innerHTML =
-                    '<a href="/evolved/HTML/Spells.html?structure=' +
-                    unit +
-                    '" target="_blank">' +
-                    GetStructureTierAndName(unit) +
-                    "</a>";
-                typesDiv.appendChild(div);
-            }
+    let html = "Mandatory: <hr>";
+    for (const entry of set.mandatory) {
+        const items = Object.entries(entry).flatMap(([key, ids]) => FreeCityItems(key, ids));
+        html += (items.length > 1 ? "One of: <br>" : "") + items.join("") + "<br>";
+    }
+    html += "Upgrades: <hr>";
+    for (const entry of set.upgrades) {
+        for (const [key, ids] of Object.entries(entry)) {
+            html += FREE_CITY_PARTS[key][0] + ": <br>" + FreeCityItems(key, ids).join("") + "<br>";
         }
     }
+    typesDiv.innerHTML = html;
+}
+
+// the links of a list of a set's ids, of one kind
+function FreeCityItems(key, ids) {
+    return ids.split(", ").map((id) => `<div style="margin-right: 20px;">${FREE_CITY_PARTS[key][1](id)}</div>`);
 }
 
 function showHeroTrait(a, divOrigin) {

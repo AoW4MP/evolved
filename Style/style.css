@@ -1330,7 +1330,9 @@ tab {
     text-align: center;
 }
 
-/* six mentions fit beside the portrait down to the card's edge; more start another column */
+/* six mentions fit beside the portrait, the last 10px above the card's edge as the first are from its side (its top is
+   templates.html's 140px: at 150 a Decaying Zombie's sixth row met the edge, a round icon over it); more start another
+   column */
 #originHolder {
     display: flex;
     flex-flow: column wrap;

@@ -55,6 +55,13 @@ function fetchJsonFiles(filePaths) {
 var jsonSiegeProjects;
 // "GLOBAL.PROPERTIES.<tag>" → slug, for the abilities a name doesn't tell apart (AddExtraData)
 var abilityLinkSlugs = new Map();
+// a text RestoreDumpLinks gave the game's links → where each points, by its words (LinkWordsKey): the Umbral
+// Mistress's Surrender, "Disables <hyperlink>Fury</hyperlink> and ...", links GLOBAL.PROPERTIES.FURY, her Fury ability,
+// not the Fury unit (MentionsUnit)
+var gameLinkTargets = new Map();
+function LinkWordsKey(words) {
+    return words.replace(/<[^>]*>|\[\/?bullet[^\]]*\]|\s+/g, "").toLowerCase();
+}
 
 const dlcMap = {
     DRAGONLORDS: {
@@ -141,7 +148,8 @@ async function GetAllData(selectedLang) {
         "AffinityAttacks.json",
         "UnitExtras.json",
         "TomeUnits.json",
-        "HeroSkillSources.json"
+        "HeroSkillSources.json",
+        "Prophecies.json"
     ];
     const fileNames = [
         // ingame dump files
@@ -208,7 +216,8 @@ async function GetAllData(selectedLang) {
             "jsonAffinityAttacks",
             "jsonUnitExtras",
             "jsonTomeUnits",
-            "jsonHeroSkillSources"
+            "jsonHeroSkillSources",
+            "jsonProphecies"
         ];
         const targets = [
             "jsonHeroItems",
@@ -255,14 +264,17 @@ async function GetAllData(selectedLang) {
 // A link to an ability that shares its name with another (abilityLinkSlugs) names it by its slug:
 // '<hyperlink data-slug="00000497000044D9">Water Shift</hyperlink>'. A link to a concept names it, as its words may
 // name something else: Overcharge Cast's "Grant your Spells [hyperlink,GLOBAL.SpellOverchargeConcept]Overcharge" is
-// '<hyperlink data-global="GLOBAL.SpellOverchargeConcept">Overcharge</hyperlink>', not the Overcharge ability. So is
-// a link the dump has already. Not a unit's: UnitNameLink and the like find a unit by its link's words
+// '<hyperlink data-global="GLOBAL.SpellOverchargeConcept">Overcharge</hyperlink>', not the Overcharge ability. A link to
+// a unit names it by its DataStoreTag: '<hyperlink data-unit="ARCHON_TITAN">Titan</hyperlink>' (UnitByTag, MentionsUnit).
+// So is a link the dump has already. Where each of a text's links points is kept in gameLinkTargets
 const relinkedBy = new WeakMap();
 function RestoreDumpLinks(dumps, allFromPO) {
     const HYPERLINK = /\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/g;
     const words = (s) => s.replace(/<[^>]*>|\[\/?bullet[^\]]*\]|\s+/g, "");
     const concept = (key) => (!key.startsWith("GLOBAL.UNITS.") && jsonConceptTooltipsLocalized?.[key] ? key : undefined);
-    const openTag = (slug, global) => "<hyperlink" + (slug ? ` data-slug="${slug}"` : "") + (global ? ` data-global="${global}"` : "") + ">";
+    const unitTag = (key) => (key.startsWith("GLOBAL.UNITS.") ? key.slice("GLOBAL.UNITS.".length) : undefined);
+    const openTag = (slug, global, unit) =>
+        "<hyperlink" + (slug ? ` data-slug="${slug}"` : "") + (global ? ` data-global="${global}"` : "") + (unit ? ` data-unit="${unit}"` : "") + ">";
 
     // the texts of all.json with links, by their words; of two with the same words, the one with more links. Made once
     // for an all.json (AddExtraData's three calls read the same one in English), with the texts relinked by it: the
@@ -276,7 +288,7 @@ function RestoreDumpLinks(dumps, allFromPO) {
     for (const entry of linked.size ? [] : allFromPO) {
         for (const [key, text] of Object.entries(entry)) {
             if (key === "id" || typeof text !== "string" || !text.includes("[hyperlink,")) continue;
-            const links = [...text.matchAll(HYPERLINK)].map((m) => ({ words: m[2].trim(), slug: abilityLinkSlugs.get(m[1]), global: concept(m[1]) }));
+            const links = [...text.matchAll(HYPERLINK)].map((m) => ({ words: m[2].trim(), key: m[1], slug: abilityLinkSlugs.get(m[1]), global: concept(m[1]), unit: unitTag(m[1]) }));
             const k = words(text.replace(HYPERLINK, "$2"));
             // a text that is a link and nothing else ("Defense Mode") is a name: the dump's names stay unlinked
             if (links.length === 1 && words(links[0].words) === k) continue;
@@ -316,7 +328,7 @@ function RestoreDumpLinks(dumps, allFromPO) {
         // if it is that link's words and nothing else. Edits in the text's order: [start, end, new text]
         const edits = [];
         let from = 0;
-        for (const { words: link, slug, global } of links) {
+        for (const { words: link, slug, global, unit } of links) {
             const icon = link.match(/^(?:<(\w+)><\/\1>\s*)+/)?.[0].replace(/\s+/g, "") ?? "";
             const name = link.replace(/<[^>]*>/g, "").trim();
             if (!name) continue;
@@ -329,7 +341,7 @@ function RestoreDumpLinks(dumps, allFromPO) {
             if (holders.size > 1 || !holders.has(null)) {
                 const [own] = holders;
                 const ownWords = own && own.close !== undefined && text.slice(own.end, own.close).replace(/<[^>]*>/g, "").trim();
-                if (global && holders.size === 1 && own.tag === "<hyperlink>" && words(ownWords || "") === words(name)) edits.push([own.start, own.end, openTag(null, global)]);
+                if ((global || unit) && holders.size === 1 && own.tag === "<hyperlink>" && words(ownWords || "") === words(name)) edits.push([own.start, own.end, openTag(null, global, unit)]);
                 continue;
             }
             let start = at[m.index];
@@ -337,10 +349,11 @@ function RestoreDumpLinks(dumps, allFromPO) {
             const before = text.slice(0, start).trimEnd();
             if (icon && before.toLowerCase().endsWith(icon.toLowerCase())) start = before.length - icon.length;
             const end = at[from - 1] + 1;
-            edits.push([start, start, openTag(slug, global)], [end, end, "</hyperlink>"]);
+            edits.push([start, start, openTag(slug, global, unit)], [end, end, "</hyperlink>"]);
         }
         // from the last, so each edit's place stands: a link's end before the next link's start at the same place
         for (const [start, end, insert] of edits.reverse()) text = text.slice(0, start) + insert + text.slice(end);
+        gameLinkTargets.set(text, new Map(links.map((l) => [LinkWordsKey(l.words), l.key])));
         return text;
     }
 

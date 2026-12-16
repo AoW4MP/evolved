@@ -1,1013 +1,2546 @@
 [
-    {
-        "id": "followers_of_alchemy",
-        "DLC": "EMPIRESANDASHES",
-        "lookup": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ALCHEMY",
-        "mandatory": [
-            {
-                "units": "afflictor"
-            },
-            {
-                "units": "transmuter"
-            },
-            {
-                "transformations": "steel_skin,goldtouched"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "afflictor, transmuter"
-            },
-            {
-                "spells": "adaptive_armor, disperse_afflicting_miasma, antimagic_tincture,gilding_blast,goldtouched,melt_armor, mysterious_tonic, steel_skin"
-            },
-            {
-                "buildings": "alchemists_lab, herbalist"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_constructs",
-        "DLC": "EMPIRESANDASHES",
-        "lookup": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@CONSTRUCTS",
-        "mandatory": [
-            {
-                "units": "bronze_golem, iron_golem"
-            },
-            {
-                "units": "ironclad"
-            },
-            {
-                "transformations": "linked_minds"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "copper_golem, iron_golem_assistant, bronze_golem, iron_golem, ironclad, golden_golem"
-            },
-            {
-                "spells": "cascading_command_defend, cascading_command_reposition, compounding_defense,destabilized_mana_core,linked_minds,pinning_barrage,steel_skin,warding_metals,tuning_kits"
-            },
-            {
-                "buildings": "golem_mine, war_foundry, worker_construct_nexus"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_antimagic",
-        "DLC": "EMPIRESANDASHES",
-        "lookup": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ANTIMAGIC",
-        "mandatory": [
-            {
-                "units": "astral_siphoner, iron_golem"
-            },
-            {
-                "transformations": "magical_wards"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "astral_siphoner, iron_golem_assistant, iron_golem, severing_golem"
-            },
-            {
-                "spells": "adaptive_armor, arcane_bind, astral_severance,disruption_wave,final_banishment,disrupting_blades,magical_wards,mirror_veil,null_shield, spell-tempered_shields, staves_of_warding, antimagic_tincture"
-            }
-           
-        ]
-    },
-    {
-        "id": "masters_of_calamity",
-        "DLC": "WAYSOFWAR",
-        "lookup": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@CALAMITY",
-        "mandatory": [
-            {
-                "units": "shade, accursed_blade"
-            },
-            {
-                "units": "accursed_trickster"
-            },
-            {
-                "transformations": "living_shadows"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "shade, accursed_ogre, accursed_blade,accursed_trickster, inferno_puppy, calamity_dragon"
-            },
-            {
-                "spells": "accursed_armors, accursed_projectiles, comet_of_calamity, living_shadows, rending_shadows, shadow_blades, frost_arrows, frost_blades, searing_seal, bloodfury_weapons"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_prosperity",
-        "DLC": "WAYSOFWAR",
-        "lookup": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@PROSPERITY",
-        "mandatory": [
-            {
-                "units": "monk"
-            },
-            {
-                "units": "radiant_guardian"
-            },
-            {
-                "units": "righteous_judge"
-            },
-            {
-                "transformations": "inner_mastery"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "zealot, blessed_dragon, radiant_guardian,righteous_judge,prosperity_dragon,monk"
-            },
-            {
-                "spells": "empowered_strikes,focus_aim,inner_mastery,mantra_of_purification,grand_protection,blessed_armors,staves_of_grace, anointed_people, keepers_mark"
-            }
-        ]
-    },
-    {
-        "id": "sanguine_vampires",
-        "DLC": "THRONESOFBLOOD",
-        "lookup": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@SANGUINE",
-        "mandatory": [
-            {
-                "units": "blood_maggot"
-            },
-            {
-                "units": "blood_cultist"
-            },
-            {
-                "transformations": "gift_of_the_old_blood"
-            },
-            {
-                "enchantments": "sanguine_focus"
-            },
-            {
-                "enchantments": "bloodfury_weapons"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "blood_exarch, blood_cultist, blood_maggot"
-            },
-            {
-                "spells": "mantle_of_the_blood_noble, tears_of_the_crimson_sovereign, blood_drinking_blades, flesh_carved_runes,rite_of_bloodletting,rite_of_life_leeching, sanguine_focus, gift_of_the_old_blood, bloodfury_weapons"
-            },
-            {
-                "buildings": "carnival_of_flesh, blood_altar, crimson_court"
-            }
-        ],
-        "hero_trait": "turned_vampire"
-    },
-    {
-        "id": "dreadful_vampires",
-        "DLC": "THRONESOFBLOOD",
-        "lookup": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@DREADFUL",
-        "mandatory": [
-            {
-                "transformations": "gift_of_the_old_blood"
-            },
-            {
-                "enchantments": "painbound"
-            },
-            {
-                "enchantments": "joy_siphoners"
-            },
-            {
-                "enchantments": "cruel_weaponry"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "pain_bringer,corrupt_soul, banshee"
-            },
-            {
-                "spells": "agonize, painbound, tormenting_projectiles, cause_despair, painbound, joy_siphoners, cruel_weaponry"
-            },
-            {
-                "buildings": "basilica_of_lamentation, doomdepth_trench"
-            }
-        ],
-        "hero_trait": "turned_vampire"
-    },
-    {
-        "id": "followers_of_fey",
-        "DLC": "PRIMALFURY",
-        "lookup": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@FEY",
-        "mandatory": [
-            {
-                "units": "mistling"
-            },
-            {
-                "units": "nymph,autumn_fairy, spring_fairy, summer_fairy, winter_fairy"
-            },
-            {
-                "units": "druid_of_the_cycle"
-            },
-            {
-                "transformations": "feytouched"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "mistling, nymph,autumn_fairy, spring_fairy, summer_fairy, winter_fairy, druid_of_the_cycle"
-            },
-            {
-                "spells": "fey_embrace, feytouched, havoc_magic, mass_hysteria, staves_of_mist"
-            },
-            {
-                "buildings": "garden_of_bliss, sacred_meadow"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_storms",
-        "DLC": "PRIMALFURY",
-        "lookup": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@STORMS",
-        "mandatory": [
-            {
-                "units": "stormbringer"
-            },
-            {
-                "units": "storm_giant"
-            },
-            {
-                "transformations": "naga_transformation"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "lesser_storm_spirit, lesser_tide_spirit, stormscale_serpent, storm_spirit,stormbringer,thunderbird,tide_spirit, storm_giant"
-            },
-            {
-                "spells": "amplified_arrows, chain_lightning, fulmination, lightning_blades, lightning_focus, lightning_storm, naga_transformation"
-            },
-            {
-                "buildings": "resonance_fields, channeling_tower"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_the_cleansing_flame",
-        "DLC": "ELDRITCHREALMS",
-        "lookup": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@FLAME",
-     
-        "mandatory": [
-            {
-                "units": "pyre_templar"
-            },
-            {
-                "enchantments": "pureflame_staves"
-            },
-            {
-                "enchantments": "flame_blessed_champions"
-            },
-            {
-                "spells": "zealous_ignition"
-            },
-            {
-                "buildings": "pyreshrine"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "pyromancer, zealot, inquisitor, pyre_templar"
-            },
-            {
-                "spells": "searing_blades, fiery_arrows, scion_of_flame, anointed_people, legion_of_zeal, keepers_mark, inquisitors_mark, condemnation, inspiring_chant, mass_condemnation, ignite, immolate,flame_blessed_champions, pureflame_staves, zealous_ignition"
-            },
-            {
-                "buildings": "pyreshrine, circle_of_zealotry, sanctuary"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_corruption",
-        "DLC": "ELDRITCHREALMS",
-        "lookup": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@CORRUPTION",
-        "mandatory": [
-            {
-                "units": "constrictor"
-            },
-            {
-                "units": "umbral_mistress"
-            },
-            {
-                "enchantments": "constricting_focus"
-            },
-            {
-                "spells": "corrupted_boon"
-            },
-            {
-                "spells": "treacherous_reflection"
-            },
-            {
-                "spells": "conjure_tentacle"
-            },
-            {
-                "spells": "retaliating_growths"
-            },
-            {
-                "transformations": "gloom_strider"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "constrictor, umbral_mistress, corrupt_soul, white_witch, reaper, astral_siphoner, evoker"
-            },
-            {
-                "spells": "conjure_tentacle, constricting_focus, corrupted_boon, retaliating_growths, gloom_strider, treacherous_reflection, frost_arrows, frost_blades, ice_coffin, devouring_void, withering_mist, sleep_of_oblivion, astral_blood, magical_wards, arcane_bind, phasing_enchantment"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_the_dragon",
-        "DLC": "DRAGONLORDS",
-        "lookup": "DLC@DRAGONLORDS@MINOR_FACTION@UPGRADE_SET@DRAGON",
-        "mandatory": [
-            {
-                "units": "young_fire_dragon, young_frost_dragon, young_golden_dragon, young_obsidian_dragon"
-            },
-            {
-                "units": "slither, gold_wyvern, obsidian_wyvern"
-            },
-            {
-                "transformations": "draconian_transformation"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "slither, gold_wyvern, obsidian_wyvern, young_fire_dragon, young_frost_dragon, young_golden_dragon, young_obsidian_dragon"
-            },
-            {
-                "spells": "draconian_transformation, draconic_vitality, flamer_focus"
-            },
-            {
-                "buildings": "wyvern_eyrie"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_astral",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ASTRAL_INITIATE",
-        "mandatory": [
-            {
-                "units": "astral_siphoner, watcher, astral_serpent"
-            },
-            {
-                "units": "mirror_mimic, phase_beast"
-            },
-            {
-                "transformations": "magical_wards"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "astral_wisp, evoker, phantasm_warrior"
-            },
-            {
-                "spells": "lightning_blades, lightning_bolt, mark_of_invulnerability, static_shield"
-            },
-            {
-                "buildings": "channeling_tower"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_astral",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ASTRAL_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "astral_siphoner, watcher, astral_serpent"
-            },
-            {
-                "units": "mirror_mimic, phase_beast"
-            },
-            {
-                "transformations": "astral_blood"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "watcher, flow_serpent, astral_siphoner"
-            },
-            {
-                "spells": "frenzying_focus, astral_blood, chain_lightning, conjure_amplification_pylon, mental_mark, lightning_bolt"
-            },
-            {
-                "buildings": "resonance_fields"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_astral",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ASTRAL_MASTER",
-        "mandatory": [
-            {
-                "units": "astral_siphoner, watcher, astral_serpent"
-            },
-            {
-                "units": "mirror_mimic, phase_beast"
-            },
-            {
-                "transformations": "astral_attunement"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "phase_beast, astral_keeper, astral_serpent"
-            },
-            {
-                "spells": "astral_attunement, explosive_manifestation, phasing_enchantment, astral_blood, arcane_bind, arcane_restoration, arcane_supercharge, summon_astral_reflection, mirror_veil"
-            },
-            {
-                "buildings": "summoning_well, chrono_gate"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_chaos",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@CHAOS_INITIATE",
-        "mandatory": [
-            {
-                "units": "fire_wyvern, magma_spirit, skald"
-            },
-            {
-                "units": "chaos_eater, warbreed, fire_giant"
-            },
-            {
-                "transformations": "spawnkin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "lesser_magma_spirit, houndmaster, pyromancer"
-            },
-            {
-                "spells": "ignite, fury_of_the_horde, searing_steel, fiery_arrows"
-            },
-            {
-                "buildings": "ritual_pyre"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_chaos",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@CHAOS_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "fire_wyvern, magma_spirit, skald"
-            },
-            {
-                "units": "chaos_eater, warbreed, fire_giant"
-            },
-            {
-                "transformations": "revelers_heart"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "skald,gremlin, butcher_ogre"
-            },
-            {
-                "spells": "curse_of_misfortune, infectious_insanity, mark_of_misfortune, revelers_heart"
-            },
-            {
-                "buildings": "carnival_of_flesh"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_chaos",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@CHAOS_MASTER",
-        "mandatory": [
-            {
-                "units": "fire_wyvern, magma_spirit, skald"
-            },
-            {
-                "units": "chaos_eater, warbreed, fire_giant"
-            },
-            {
-                "transformations": "demonkin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "chaos_eater, warbreed"
-            },
-            {
-                "spells": "demonic_siphon, demonkin, flameburst_weapons, havoc_magic, mass_hysteria, scion_of_flame, vessels_of_chaos"
-            },
-            {
-                "buildings": "demon_gate"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_nature",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@NATURE_INITIATE",
-        "mandatory": [
-            {
-                "units": "nymph, spring_fairy, goretusk_matriarch"
-            },
-            {
-                "units": "druid_of_the_cycle,white_wolf, swamp_troll"
-            },
-            {
-                "transformations": "animal_kinship"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "warg, wildspeaker, goretusk_matriarch"
-            },
-            {
-                "spells": "poison_arrows, vine_prison, mark_as_prey, blight_blades"
-            },
-            {
-                "buildings": "wildlife_sanctuary, herbalist"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_nature",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@NATURE_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "nymph, spring_fairy, goretusk_matriarch"
-            },
-            {
-                "units": "druid_of_the_cycle,white_wolf, swamp_troll"
-            },
-            {
-                "transformations": "leafskin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "entwined_protector, glade_runner, spring_fairy, nymph"
-            },
-            {
-                "spells": "animate_flora, blossom_of_life, leafskin, animal_kinship"
-            },
-            {
-                "buildings": "sacred_meadow, bountiful_fields"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_nature",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@NATURE_MASTER",
-        "mandatory": [
-            {
-                "units": "nymph, spring_fairy, goretusk_matriarch"
-            },
-            {
-                "units": "druid_of_the_cycle,white_wolf, swamp_troll"
-            },
-            {
-                "transformations": "supergrowth, gaias_chosen"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "druid_of_the_cycle, horned_god, white_wolf"
-            },
-            {
-                "spells": "devolve, diffuse_health, parting_gifts, withering_decay, supergrowth, totem_of_the_wild, unleash_beast, leafskin, gaias_chosen, animal_kinship"
-            },
-            {
-                "buildings": "garden_of_bliss, sacred_meadow"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_materium",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@MATERIUM_INITIATE",
-        "mandatory": [
-            {
-                "units": "iron_golem, stone_spirit, bronze_golem"
-            },
-            {
-                "units": "golden_golem, transmuter, rock_giant"
-            },
-            {
-                "transformations": "earthkin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "bronze_golem, gargoyle, lesser_stone_spirit"
-            },
-            {
-                "spells": "rock_blast, spell-tempered_shields, stone_skin, sundering_blades, seeker_arrows"
-            },
-            {
-                "buildings": "runecarvers_camp, central_quarry"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_materium",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@MATERIUM_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "iron_golem, stone_spirit, bronze_golem"
-            },
-            {
-                "units": "golden_golem, transmuter, rock_giant"
-            },
-            {
-                "transformations": "earthkin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "bronze_golem, iron_golem_assistant, iron_golem, wind_rager"
-            },
-            {
-                "spells": "abducting_cyclone, dust_storm, spell-tempered_shields"
-            },
-            {
-                "buildings": "runecarvers_camp, golem_mine"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_materium",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@MATERIUM_MASTER",
-        "mandatory": [
-            {
-                "units": "iron_golem, stone_spirit, bronze_golem"
-            },
-            {
-                "units": "golden_golem, transmuter, rock_giant"
-            },
-            {
-                "transformations": "steel_skin, goldtouched"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "stone_spirit, golden_golem, transmuter"
-            },
-            {
-                "spells": "adaptive_armor, crushing_earth, goldtouched, lava_burst, melt_armor, meteor_projectiles, meteor_shower, seismic_shock, steel_skin, earthkin"
-            },
-            {
-                "buildings": "great_foundry, bazaar_of_wonders"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_shadow",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@SHADOW_INITIATE",
-        "mandatory": [
-            {
-                "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
-            },
-            {
-                "units": "bone_dragon, living_fog"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "lesser_snow_spirit, skeleton_militia, skeleton_archer, skeleton_mage, skeleton_warrior, necromancer, white_witch"
-            },
-            {
-                "spells": "frost_blades, ice_coffin, raise_zombie, frost_arrows, soul_fire, necrotic_projectiles"
-            },
-            {
-                "buildings": "school_of_cryomancy"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_shadow",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@SHADOW_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
-            },
-            {
-                "units": "bone_dragon, living_fog"
-            },
-            {
-                "transformations": "joy_siphoners, wightborn"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "banshee, bone_horror, necromancer, corrupt_soul"
-            },
-            {
-                "spells": "cruel_weaponry, cause_despair, necrotic_projectiles, joy_siphoners, soul_overflow, soulbinders"
-            },
-            {
-                "buildings": "doomdepth_trench"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_shadow",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@SHADOW_MASTER",
-        "mandatory": [
-            {
-                "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
-            },
-            {
-                "units": "bone_dragon, living_fog"
-            },
-            {
-                "transformations": "wightborn"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "white_witch, living_fog, reaper, bone_dragon"
-            },
-            {
-                "spells": "withering_mist, devouring_void, fetid_legion, frostling_transformation, greater_reanimation, sleep_of_oblivion, wightborn, joy_siphoners, necrotic_projectiles"
-            },
-            {
-                "buildings": "doomdepth_trench, frostspire"
-            }
-        ]
-    },
-    {
-        "id": "initiate_of_order",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ORDER_INITIATE",
-        "mandatory": [
-            {
-                "units": "inquisitor, blessed_soul, unicorn"
-            },
-            {
-                "units": "exemplar, subjugator"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "chaplain, zealot"
-            },
-            {
-                "spells": "condemnation, legion_of_zeal, staves_of_mending, wrath_of_the_faithful, inspiring_chant"
-            },
-            {
-                "buildings": "abbey, circle_of_zealotry"
-            }
-        ]
-    },
-    {
-        "id": "followers_of_order",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ORDER_FOLLOWER",
-        "mandatory": [
-            {
-                "units": "inquisitor, blessed_soul, unicorn"
-            },
-            {
-                "units": "exemplar, subjugator"
-            },
-            {
-                "transformations": "anointed_people"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "inquisitor, lightbringer, blessed_soul"
-            },
-            {
-                "spells": "conjure_divine_beacon, mass_condemnation, mighty_meek, inquisitors_mark, legion_of_zeal"
-            },
-            {
-                "buildings": "tithe_collector"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_order",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ORDER_MASTER",
-        "mandatory": [
-            {
-                "units": "inquisitor, blessed_soul, unicorn"
-            },
-            {
-                "units": "exemplar, subjugator"
-            },
-            {
-                "transformations": "angelic_transformation"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "exemplar, shrine_of_smiting, subjugator"
-            },
-            {
-                "spells": "anointed_people, anthem_of_victory, angelic_transformation, intimidating_aura, keepers_mark, resurrect_unit, salvation, supreme_magic"
-            },
-            {
-                "buildings": "_sanctuary, rulers_statue"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_demons",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@DEMON_MASTER",
-        "mandatory": [
-            {
-                "units": "butcher_ogre, gremlin"
-            },
-            {
-                "units": "skald"
-            },
-            {
-                "units": "chaos_eater, warbreed"
-            },
-            {
-                "transformations": "demonkin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "inferno_puppy, nightmare"
-            },
-            {
-                "spells": "vessels_of_chaos, havoc_magic, mass_hysteria, spawnkin, demonic_siphon, revelers_heart, mark_of_misfortune, infectious_insanity, bloodfury_weapons, ignite, searing_steel, fiery_arrows, flameburst_weapons, scion_of_flame"
-            },
-            {
-                "buildings": "carnival_of_flesh, demon_gate"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_frost",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@FROST_MASTER",
-        "mandatory": [
-            {
-                "units": "dire_penguin, ice_spider, white_witch"
-            },
-            {
-                "units": "brewer_ogre, frost_wyvern, snow_spirit"
-            },
-            {
-                "units": "ice_spider_matriarch, white_wolf"
-            },
-            {
-                "transformations": "frostling_transformation"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "lesser_snow_spirit, frost_dragon"
-            },
-            {
-                "spells": "ice_coffin, frost_arrows, frost_blades, withering_mist"
-            },
-            {
-                "buildings": "frostspire, school_of_cryomancy"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_creation",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@CREATION_MASTER",
-        "mandatory": [
-            {
-                "units": "river_troll, stone_spirit"
-            },
-            {
-                "units": "fire_giant, rock_giant, storm_giant, swamp_troll"
-            },
-            {
-                "transformations": "supergrowth"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "lesser_stone_spirit, brewer_ogre, butcher_ogre, earth_titan, karagh"
-            },
-            {
-                "spells": "rock_blast, stone_skin, crushing_earth, lava_burst, meteor_projectiles, meteor_shower, seismic_shock, earthkin"
-            },
-            {
-                "buildings": "central_quarry, runecarvers_camp"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_necromancy",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@NECROMANCY_MASTER",
-        "mandatory": [
-            {
-                "units": "skeleton_militia, skeleton_archer, skeleton_mage, skeleton_warrior"
-            },
-            {
-                "units": "necromancer"
-            },
-            {
-                "units": "bone_horror, corrupt_soul, banshee, bone_wyvern"
-            },
-            {
-                "units": "bone_dragon, subjugator"
-            },
-            {
-                "transformations": "wightborn"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "skeleton_militia, skeleton_archer, skeleton_mage, skeleton_warrior, reaper"
-            },
-            {
-                "spells": "soul_overflow, soulbinders, necrotic_projectiles, raise_zombie, soul_fire, fetid_legion, greater_reanimation"
-            }
-        ]
-    },
-    {
-        "id": "masters_of_beasts",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@BEAST_MASTER",
-        "mandatory": [
-            {
-                "units": "carrion_bird, dire_penguin, razorback, warg, houndmaster"
-            },
-            {
-                "units": "goretusk_matriarch, thunderbird, glade_runner"
-            },
-            {
-                "units": "white_wolf, phase_beast, exemplar"
-            },
-            {
-                "transformations": "animal_kinship"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "goretusk_piglet, wildspeaker"
-            },
-            {
-                "spells": "unleash_beast, totem_of_the_wild, devolve, mark_as_prey, animal_kinship, supergrowth"
-            },
-            {
-                "buildings": "sacred_meadow, wildlife_sanctuary"
-            }
-        ]
-    },{
-        "id": "masters_of_flora",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@FLORA_MASTER",
-        "mandatory": [
-            {
-                "units": "nymph"
-            },
-            {
-                "units": "druid_of_the_cycle, swamp_troll, entwined_scourge"
-            },
-           
-            {
-                "transformations": "leafskin"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "horned_god, entwined_protector, floral_stinger, entwined_thrall"
-            },
-            {
-                "spells": "supergrowth, parting_gifts, diffuse_health, vine_prison, poison_arrows, blight_blades, leafskin, blossom_of_life, animate_flora"
-            },
-            {
-                "buildings": "garden_of_bliss, herbalist, bountiful_fields, sacred_meadow"
-            }
-        ]
-    },{
-        "id": "masters_of_the_ethereal",
-        "lookup": "MINOR_FACTION@UPGRADE_SET@ETHEREAL_MASTER",
-        "mandatory": [
-            {
-                "units": "astral_wisp, phantasm_warrior"
-            },
-              {
-                "units": "flow_serpent, astral_keeper,lightbringer"
-            },
-              {
-                "units": "astral_siphoner, watcher, astral_serpent, spirit_wolf, blessed_soul, banshee, corrupt_soul"
-            },
-            {
-                "units": "phase_beast, living_fog"
-            },
-           
-            {
-                "transformations": "astral_attunement"
-            }
-        ],
-        "upgrades": [
-            {
-                "units": "shrine_of_smiting"
-            },
-            {
-                "spells": "phasing_enchantment, summon_astral_reflection, astral_attunement, arcane_supercharge, arcane_restoration, astral_blood, frenzying_focus, resurrect_unit, keepers_mark"
-            },
-            {
-                "buildings": "summoning_well"
-            }
-        ]
-    }
+ {
+  "id": "architects_of_astral",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@ASTRAL@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "watcher"
+   },
+   {
+    "units": "mirror_mimic"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "watcher"
+   },
+   {
+    "spells": "resilient_incarnation, conjure_elemental"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "architects_of_chaos",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@CHAOS@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "magma_spirit"
+   },
+   {
+    "units": "warbreed"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "fire_wyvern, magma_spirit"
+   },
+   {
+    "spells": "resilient_incarnation, conjure_elemental"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "architects_of_materium",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@MATERIUM@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "bronze_golem, iron_golem"
+   },
+   {
+    "units": "golden_golem"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "bronze_golem, iron_golem"
+   },
+   {
+    "spells": "resilient_incarnation, conjure_elemental"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "architects_of_nature",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@NATURE@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "glade_runner, spring_fairy"
+   },
+   {
+    "units": "druid_of_the_cycle"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "spring_fairy, glade_runner"
+   },
+   {
+    "spells": "resilient_incarnation, conjure_elemental"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "architects_of_order",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@ORDER@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "blessed_soul"
+   },
+   {
+    "units": "exemplar"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "blessed_soul"
+   },
+   {
+    "spells": "conjure_elemental, resilient_incarnation"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "architects_of_shadow",
+  "kind": "culture",
+  "DLC": "ARCHONPROPHECY",
+  "name": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@FREE_CITY_SET@SHADOW@NAME",
+  "description": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "corrupt_soul"
+   },
+   {
+    "units": "living_fog"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "corrupt_soul"
+   },
+   {
+    "spells": "resilient_incarnation, conjure_elemental"
+   },
+   {
+    "enchantments": "incarnate_mark"
+   }
+  ]
+ },
+ {
+  "id": "barbarian",
+  "kind": "culture",
+  "name": "CULTURE_BARBARIAN@BARBARIAN@NAME",
+  "description": "CULTURE_SAVAGE@SAVAGE@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "glade_runner, nymph, skald"
+   },
+   {
+    "units": "druid_of_the_cycle, fire_giant, rock_giant, storm_giant, warbreed"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "glade_runner, nymph, skald"
+   },
+   {
+    "spells": "vision_of_victory"
+   },
+   {
+    "enchantments": "brutal_mark"
+   },
+   {
+    "buildings": "_forester___forest_of_stakes"
+   }
+  ]
+ },
+ {
+  "id": "dark_cult_of_death",
+  "kind": "culture",
+  "name": "CULTURE_DARK@SUBCULTURE@CULTOFDEATH@TOME_NAME",
+  "description": "CULTURE_DARK@DARK@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "bone_horror, skald, banshee, phase_beast, bone_dragon"
+   },
+   {
+    "units": "phase_beast, bone_dragon"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "bone_horror, skald, phase_beast, bone_dragon, banshee"
+   },
+   {
+    "spells": "deathwaltz"
+   },
+   {
+    "enchantments": "mark_of_the_death_cult"
+   },
+   {
+    "buildings": "_researchpost___mausoleum"
+   }
+  ]
+ },
+ {
+  "id": "dark_cult_of_tyranny",
+  "kind": "culture",
+  "name": "CULTURE_DARK@SUBCULTURE@CULTOFTYRANNY@TOME_NAME",
+  "description": "CULTURE_DARK@DARK@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "banshee, corrupt_soul, watcher"
+   },
+   {
+    "units": "living_fog, warbreed"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "corrupt_soul, watcher, banshee, living_fog, warbreed"
+   },
+   {
+    "spells": "baneful_curse"
+   },
+   {
+    "enchantments": "mark_of_tyranny"
+   },
+   {
+    "buildings": "_mine___dark_forge"
+   }
+  ]
+ },
+ {
+  "id": "feudal_aristocracy",
+  "kind": "culture",
+  "name": "CULTURE_FEUDAL@SUBCULTURE@ARISTOCRACY@TOME_NAME",
+  "description": "CULTURE_FEUDAL@FEUDAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "skald, liege_guard"
+   },
+   {
+    "units": "exemplar, transmuter, subjugator, knight"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "skald, liege_guard, inquisitor, exemplar, knight, transmuter, subjugator"
+   },
+   {
+    "spells": "hold_the_line, call_to_glory"
+   },
+   {
+    "buildings": "_farm___farmstead"
+   }
+  ]
+ },
+ {
+  "id": "feudal_monarchy",
+  "kind": "culture",
+  "name": "CULTURE_FEUDAL@SUBCULTURE@MONARCHY@TOME_NAME",
+  "description": "CULTURE_FEUDAL@FEUDAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "skald, longbow"
+   },
+   {
+    "units": "exemplar, transmuter, subjugator, knight"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "skald, longbow, inquisitor, exemplar, knight, subjugator, transmuter"
+   },
+   {
+    "spells": "monarchs_decree, call_to_glory"
+   },
+   {
+    "buildings": "_farm___farmstead"
+   }
+  ]
+ },
+ {
+  "id": "high",
+  "kind": "culture",
+  "name": "CULTURE_HIGH@HIGH@NAME",
+  "description": "CULTURE_HIGH@HIGH@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "blessed_soul, inquisitor, zephyr_archer"
+   },
+   {
+    "units": "exemplar, subjugator"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "blessed_soul, inquisitor, zephyr_archer"
+   },
+   {
+    "spells": "awaken_inner_radiance, warding_blessing"
+   },
+   {
+    "enchantments": "dormant_enchantment"
+   },
+   {
+    "buildings": "_researchpost___sunshrine"
+   }
+  ]
+ },
+ {
+  "id": "industrious",
+  "kind": "culture",
+  "name": "CULTURE_INDUSTRIOUS@INDUSTRIOUS@NAME",
+  "description": "CULTURE_INDUSTRIOUS@INDUSTRIOUS@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "glade_runner, nymph, skald"
+   },
+   {
+    "units": "druid_of_the_cycle, fire_giant, rock_giant, storm_giant, warbreed"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "bronze_golem, inquisitor, iron_golem"
+   },
+   {
+    "spells": "bolstering_chant, steelfury_chant"
+   },
+   {
+    "enchantments": "rune_of_industry"
+   },
+   {
+    "buildings": "_quarry___builders_quarters"
+   }
+  ]
+ },
+ {
+  "id": "mercantile_barony",
+  "kind": "culture",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@CULTURE_MERCANTILE@SUBCULTURE@BARONY@TOME_NAME",
+  "description": "DLC@SILVERSEAS@CULTURE_MERCANTILE@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "swashbuckler, bronze_golem, iron_golem"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "copper_golem"
+   },
+   {
+    "enchantments": "bounty_hunters_writ"
+   },
+   {
+    "buildings": "_mine___trade_district"
+   }
+  ]
+ },
+ {
+  "id": "mercantile_cartel",
+  "kind": "culture",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@CULTURE_MERCANTILE@SUBCULTURE@CARTEL@TOME_NAME",
+  "description": "DLC@SILVERSEAS@CULTURE_MERCANTILE@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "gremlin, accursed_lamenter, swashbuckler"
+   },
+   {
+    "units": "phase_beast"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "houndmaster"
+   },
+   {
+    "enchantments": "signia_of_the_cartel"
+   },
+   {
+    "buildings": "_mine___privateers_camp"
+   }
+  ]
+ },
+ {
+  "id": "mystic_school_of_attunement",
+  "kind": "culture",
+  "name": "CULTURE_MYSTIC@SUBCULTURE@ATTUNEMENT_SEEKERS@TOME_NAME",
+  "description": "CULTURE_MYSTIC@MYSTIC@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "magma_spirit, snow_spirit, stone_spirit, storm_spirit, tide_spirit, astral_serpent, astral_siphoner, watcher"
+   },
+   {
+    "units": "mirror_mimic, phase_beast, phoenix, transmuter"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "astral_serpent, astral_siphoner, tide_spirit, watcher, magma_spirit, snow_spirit, stone_spirit, storm_spirit"
+   },
+   {
+    "spells": "magic_shield"
+   },
+   {
+    "enchantments": "scroll_of_attunement"
+   },
+   {
+    "buildings": "_conduit___mystic_abbey"
+   }
+  ]
+ },
+ {
+  "id": "mystic_school_of_potential",
+  "kind": "culture",
+  "name": "CULTURE_MYSTIC@SUBCULTURE@SPELL_ARCANISTS@TOME_NAME",
+  "description": "CULTURE_MYSTIC@MYSTIC@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "magma_spirit, snow_spirit, stone_spirit, storm_spirit, tide_spirit, astral_serpent, astral_siphoner, watcher"
+   },
+   {
+    "units": "mirror_mimic, phase_beast, phoenix, transmuter"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "astral_serpent, astral_siphoner, tide_spirit, watcher, magma_spirit, snow_spirit, stone_spirit, storm_spirit"
+   },
+   {
+    "spells": "cosmic_ablation"
+   },
+   {
+    "enchantments": "ciphers_of_dissonance"
+   },
+   {
+    "buildings": "_researchpost___spell_arcanist_library"
+   }
+  ]
+ },
+ {
+  "id": "mystic_school_of_summoning",
+  "kind": "culture",
+  "name": "CULTURE_MYSTIC@SUBCULTURE@ASTRAL_SUMMONERS@TOME_NAME",
+  "description": "CULTURE_MYSTIC@MYSTIC@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "magma_spirit, snow_spirit, stone_spirit, storm_spirit, tide_spirit, astral_serpent, astral_siphoner, watcher"
+   },
+   {
+    "units": "mirror_mimic, phase_beast, phoenix, transmuter"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "astral_serpent, astral_siphoner, tide_spirit, watcher, magma_spirit, snow_spirit, stone_spirit, storm_spirit"
+   },
+   {
+    "spells": "conjure_astral_ward"
+   }
+  ]
+ },
+ {
+  "id": "nomad_conquerors",
+  "kind": "culture",
+  "DLC": "RISEFROMRUIN",
+  "name": "DLC@RISEFROMRUIN@CULTURE_NOMAD@SUBCULTURE@CONQUERERS@TOME_NAME",
+  "description": "DLC@RISEFROMRUIN@CULTURE_NOMAD@NOMAD@LORE",
+  "rally": 2,
+  "mandatory": [],
+  "upgrades": []
+ },
+ {
+  "id": "nomad_scavengers",
+  "kind": "culture",
+  "DLC": "RISEFROMRUIN",
+  "name": "DLC@RISEFROMRUIN@CULTURE_NOMAD@SUBCULTURE@SCAVENGERS@TOME_NAME",
+  "description": "DLC@RISEFROMRUIN@CULTURE_NOMAD@NOMAD@LORE",
+  "rally": 2,
+  "mandatory": [],
+  "upgrades": []
+ },
+ {
+  "id": "oathsworn_harmony",
+  "kind": "culture",
+  "DLC": "WAYSOFWAR",
+  "name": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@RESEARCH_WISDOM@NAME",
+  "description": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "blessed_soul, radiant_guardian, nymph"
+   },
+   {
+    "units": "druid_of_the_cycle, righteous_judge, exemplar"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "blessed_soul, radiant_guardian, nymph"
+   },
+   {
+    "enchantments": "pledge_of_harmony"
+   },
+   {
+    "buildings": "_conduit___school_of_contemplation"
+   }
+  ]
+ },
+ {
+  "id": "oathsworn_righteousness",
+  "kind": "culture",
+  "DLC": "WAYSOFWAR",
+  "name": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@RESEARCH_RIGHTEOUSNESS@NAME",
+  "description": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "radiant_guardian, blessed_soul"
+   },
+   {
+    "units": "righteous_judge, exemplar, subjugator"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "radiant_guardian, blessed_soul"
+   },
+   {
+    "enchantments": "pledge_of_righteousness"
+   },
+   {
+    "buildings": "_conduit___school_of_discipline"
+   }
+  ]
+ },
+ {
+  "id": "oathsworn_strife",
+  "kind": "culture",
+  "DLC": "WAYSOFWAR",
+  "name": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@RESEARCH_BRAVERY@NAME",
+  "description": "DLC@WAYSOFWAR@CULTURE_OATHSWORN@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "skald, shade, accursed_blade"
+   },
+   {
+    "units": "accursed_trickster, warbreed, subjugator"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "accursed_blade, shade, skald"
+   },
+   {
+    "enchantments": "pledge_of_strife"
+   },
+   {
+    "buildings": "_conduit___school_of_mastery"
+   }
+  ]
+ },
+ {
+  "id": "primal_ash_sabertooth",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_SABERTOOTH@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "magma_spirit, sabertooth, zephyr_archer"
+   },
+   {
+    "units": "infernal_juggernaut, phoenix"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "magma_spirit, sabertooth, zephyr_archer"
+   },
+   {
+    "spells": "conjure_primal_sabertooth, ancestral_harmony"
+   },
+   {
+    "enchantments": "sabertooth_primal_communion"
+   },
+   {
+    "buildings": "_conduit___ash_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_dune_serpent",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_SERPENT@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "caustic_worm, zephyr_archer"
+   },
+   {
+    "units": "phoenix"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "caustic_worm, zephyr_archer"
+   },
+   {
+    "spells": "conjure_primal_serpent, ancestral_harmony"
+   },
+   {
+    "enchantments": "serpent_primal_communion"
+   },
+   {
+    "buildings": "_conduit___dune_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_glacial_mammoth",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_MAMMOTH@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "mammoth, snow_spirit"
+   },
+   {
+    "units": "white_wolf"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "mammoth, snow_spirit"
+   },
+   {
+    "spells": "conjure_primal_mammoth, ancestral_harmony"
+   },
+   {
+    "enchantments": "mammoth_primal_communion"
+   },
+   {
+    "buildings": "_conduit___glacial_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_mire_crocodile",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_CROCODILE@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "entwined_protector, nymph, pestilence_crocodile"
+   },
+   {
+    "units": "druid_of_the_cycle, entwined_scourge"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "entwined_protector, nymph, pestilence_crocodile"
+   },
+   {
+    "spells": "conjure_primal_crocodile, ancestral_harmony"
+   },
+   {
+    "enchantments": "crocodile_primal_communion"
+   },
+   {
+    "buildings": "_conduit___mire_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_storm_crow",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_CROW@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "storm_spirit, thunderbird"
+   },
+   {
+    "units": "exemplar, storm_giant"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "storm_spirit, thunderbird"
+   },
+   {
+    "spells": "conjure_primal_crow, ancestral_harmony"
+   },
+   {
+    "enchantments": "crow_primal_communion"
+   },
+   {
+    "buildings": "_conduit___storm_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_sylvan_wolf",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_WOLF@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "glade_runner, spirit_wolf"
+   },
+   {
+    "units": "white_wolf"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "glade_runner, spirit_wolf"
+   },
+   {
+    "spells": "conjure_primal_wolf, ancestral_harmony"
+   },
+   {
+    "enchantments": "wolf_primal_communion"
+   },
+   {
+    "buildings": "_conduit___sylvan_megalith"
+   }
+  ]
+ },
+ {
+  "id": "primal_tunneling_spider",
+  "kind": "culture",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL_SPIDER@NAME",
+  "description": "DLC@PRIMALFURY@CULTURE_PRIMAL@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "caustic_worm, dread_spider_matriarch"
+   },
+   {
+    "units": "hunter_spider_matriarch, ice_spider_matriarch"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "caustic_worm, dread_spider_matriarch"
+   },
+   {
+    "spells": "conjure_primal_spider, ancestral_harmony"
+   },
+   {
+    "enchantments": "spider_primal_communion"
+   },
+   {
+    "buildings": "_conduit___tunneling_megalith"
+   }
+  ]
+ },
+ {
+  "id": "reaver_federated",
+  "kind": "culture",
+  "DLC": "EMPIRESANDASHES",
+  "name": "DLC@EMPIRESANDASHES@CULTURE_REAVER@SUBCULTURE@FEDERATED@TOME_NAME",
+  "description": "DLC@EMPIRESANDASHES@CULTURE_REAVER@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "inquisitor, iron_golem, bronze_golem, skald"
+   },
+   {
+    "units": "ironclad, roving_furnace, transmuter, warbreed"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "bronze_golem, inquisitor, iron_golem, skald"
+   },
+   {
+    "spells": "sundering_barrage, revitalizing_alliance"
+   },
+   {
+    "enchantments": "banner_of_the_federation"
+   },
+   {
+    "buildings": "_mine___reaver_manufactorum"
+   }
+  ]
+ },
+ {
+  "id": "reaver_imperial",
+  "kind": "culture",
+  "DLC": "EMPIRESANDASHES",
+  "name": "DLC@EMPIRESANDASHES@CULTURE_REAVER@SUBCULTURE@IMPERIAL@TOME_NAME",
+  "description": "DLC@EMPIRESANDASHES@CULTURE_REAVER@LORE",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "inquisitor, iron_golem, bronze_golem, skald"
+   },
+   {
+    "units": "ironclad, roving_furnace, transmuter, warbreed"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "bronze_golem, inquisitor, iron_golem, skald"
+   },
+   {
+    "spells": "designate_target, suppressing_barrage"
+   },
+   {
+    "enchantments": "engraving_of_focus"
+   },
+   {
+    "buildings": "_quarry___imperial_warfactory"
+   }
+  ]
+ },
+ {
+  "id": "dreadful_vampires",
+  "kind": "thematic",
+  "DLC": "THRONESOFBLOOD",
+  "name": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@DREADFUL@NAME",
+  "description": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@DREADFUL@DESCRIPTION",
+  "tier": "Follower or Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "transformations": "painbound"
+   },
+   {
+    "transformations": "gift_of_the_old_blood"
+   },
+   {
+    "enchantments": "cruel_weaponry"
+   },
+   {
+    "transformations": "joy_siphoners"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "pain_bringer, corrupt_soul, banshee"
+   },
+   {
+    "spells": "agonize, cause_despair"
+   },
+   {
+    "enchantments": "tormenting_imbuement, cruel_weaponry"
+   },
+   {
+    "transformations": "painbound, joy_siphoners"
+   },
+   {
+    "buildings": "_conduit___basilica_of_lamentation, _conduit___doomdepth_trench"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_alchemy",
+  "kind": "thematic",
+  "DLC": "EMPIRESANDASHES",
+  "name": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ALCHEMY@NAME",
+  "description": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ALCHEMY@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "afflictor"
+   },
+   {
+    "units": "transmuter"
+   },
+   {
+    "transformations": "steel_skin, goldtouched"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "afflictor, transmuter"
+   },
+   {
+    "spells": "disperse_afflicting_miasma, antimagic_tincture, gilding_blast, melt_armor"
+   },
+   {
+    "enchantments": "adaptive_armor, mysterious_tonic"
+   },
+   {
+    "transformations": "goldtouched, steel_skin"
+   },
+   {
+    "buildings": "_researchpost___alchemists_lab, _conduit___herbalist"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_astral",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ASTRAL_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ASTRAL_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "astral_siphoner, watcher, astral_serpent"
+   },
+   {
+    "units": "mirror_mimic, phase_beast"
+   },
+   {
+    "transformations": "astral_blood"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "astral_siphoner, flow_serpent, watcher"
+   },
+   {
+    "spells": "chain_lightning, conjure_amplification_pylon, mental_mark, fulmination"
+   },
+   {
+    "enchantments": "frenzying_imbuement"
+   },
+   {
+    "transformations": "astral_blood"
+   },
+   {
+    "buildings": "_conduit___resonance_fields"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_chaos",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@CHAOS_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@CHAOS_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "fire_wyvern, magma_spirit, skald"
+   },
+   {
+    "units": "chaos_eater, warbreed, fire_giant"
+   },
+   {
+    "transformations": "revelers_heart"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "gremlin, skald, butcher_ogre"
+   },
+   {
+    "spells": "curse_of_misfortune, infectious_insanity"
+   },
+   {
+    "enchantments": "mark_of_misfortune"
+   },
+   {
+    "transformations": "revelers_heart"
+   },
+   {
+    "buildings": "_farms___carnival_of_flesh"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_fey",
+  "kind": "thematic",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@FEY@NAME",
+  "description": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@FEY@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "mistling"
+   },
+   {
+    "units": "autumn_fairy, nymph, spring_fairy, summer_fairy, winter_fairy"
+   },
+   {
+    "units": "druid_of_the_cycle"
+   },
+   {
+    "transformations": "feytouched"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "mistling, autumn_fairy, nymph, spring_fairy, summer_fairy, winter_fairy, druid_of_the_cycle"
+   },
+   {
+    "spells": "fey_embrace, mass_hysteria"
+   },
+   {
+    "enchantments": "havoc_magic, staves_of_mist"
+   },
+   {
+    "transformations": "feytouched"
+   },
+   {
+    "buildings": "_farm___garden_of_bliss, _farm___sacred_meadow"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_materium",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@MATERIUM_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@MATERIUM_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "iron_golem, stone_spirit, bronze_golem"
+   },
+   {
+    "units": "golden_golem, transmuter, rock_giant"
+   },
+   {
+    "transformations": "earthkin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "iron_golem, iron_golem_assistant, wind_rager, copper_golem"
+   },
+   {
+    "spells": "displacing_winds, dust_storm"
+   },
+   {
+    "enchantments": "spell-tempered_shields"
+   },
+   {
+    "buildings": "_mine___golem_mine, _quarry___runecarvers_camp"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_nature",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@NATURE_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@NATURE_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "nymph, spring_fairy, goretusk_matriarch"
+   },
+   {
+    "units": "druid_of_the_cycle, white_wolf, swamp_troll"
+   },
+   {
+    "transformations": "leafskin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "entwined_protector, glade_runner, nymph, spring_fairy"
+   },
+   {
+    "spells": "animate_flora, blossom_of_life"
+   },
+   {
+    "transformations": "leafskin, animal_kinship"
+   },
+   {
+    "buildings": "_farm___bountiful_fields, _farm___sacred_meadow"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_order",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ORDER_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ORDER_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "inquisitor, blessed_soul, unicorn"
+   },
+   {
+    "units": "exemplar, subjugator"
+   },
+   {
+    "transformations": "anointed_people"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "inquisitor, lightbringer, blessed_soul"
+   },
+   {
+    "spells": "conjure_divine_beacon, mass_condemnation"
+   },
+   {
+    "enchantments": "mighty_meek, inquisitors_mark, legion_of_zeal"
+   },
+   {
+    "buildings": "_mine___tithe_collector"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_shadow",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@SHADOW_FOLLOWER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@SHADOW_FOLLOWER@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
+   },
+   {
+    "units": "bone_dragon, living_fog"
+   },
+   {
+    "transformations": "joy_siphoners, wightborn"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "banshee, bone_horror, necromancer, corrupt_soul"
+   },
+   {
+    "spells": "cause_despair, soul_overflow"
+   },
+   {
+    "enchantments": "cruel_weaponry, necrotic_imbuement, soulbinders"
+   },
+   {
+    "transformations": "joy_siphoners"
+   },
+   {
+    "buildings": "_conduit___doomdepth_trench"
+   }
+  ]
+ },
+ {
+  "id": "followers_of_the_dragon",
+  "kind": "thematic",
+  "DLC": "DRAGONLORDS",
+  "name": "DLC@DRAGONLORDS@MINOR_FACTION@UPGRADE_SET@DRAGON@NAME",
+  "description": "DLC@DRAGONLORDS@MINOR_FACTION@UPGRADE_SET@DRAGON@DESCRIPTION",
+  "tier": "Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "young_fire_dragon, young_frost_dragon, young_golden_dragon, young_obsidian_dragon"
+   },
+   {
+    "units": "slither, gold_wyvern, obsidian_wyvern"
+   },
+   {
+    "transformations": "draconian_transformation"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "gold_wyvern, obsidian_wyvern, slither, young_fire_dragon, young_frost_dragon, young_golden_dragon, young_obsidian_dragon"
+   },
+   {
+    "spells": "purifying_flame"
+   },
+   {
+    "enchantments": "dragonstrike_infusion"
+   },
+   {
+    "transformations": "draconian_transformation, draconic_vitality"
+   },
+   {
+    "buildings": "_mine___wyvern_eyrie"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_astral",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ASTRAL_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ASTRAL_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "astral_siphoner, watcher, astral_serpent"
+   },
+   {
+    "units": "mirror_mimic, phase_beast"
+   },
+   {
+    "transformations": "magical_wards"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "astral_wisp, evoker, phantasm_warrior"
+   },
+   {
+    "spells": "fulmination, mark_of_invulnerability"
+   },
+   {
+    "enchantments": "lightning_blades"
+   },
+   {
+    "buildings": "_conduit___channeling_tower"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_chaos",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@CHAOS_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@CHAOS_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "fire_wyvern, magma_spirit, skald"
+   },
+   {
+    "units": "chaos_eater, warbreed, fire_giant"
+   },
+   {
+    "transformations": "spawnkin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "houndmaster, pyromancer, lesser_magma_spirit"
+   },
+   {
+    "spells": "ignite, fury_of_the_horde"
+   },
+   {
+    "enchantments": "searing_blades, fiery_imbuement"
+   },
+   {
+    "buildings": "_forester___ritual_pyre"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_materium",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@MATERIUM_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@MATERIUM_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "iron_golem, stone_spirit, bronze_golem"
+   },
+   {
+    "units": "golden_golem, transmuter, rock_giant"
+   },
+   {
+    "transformations": "earthkin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "copper_golem, gargoyle, lesser_stone_spirit"
+   },
+   {
+    "spells": "rock_blast, stone_skin"
+   },
+   {
+    "enchantments": "spell-tempered_shields, sundering_blades, seeker_arrows"
+   },
+   {
+    "buildings": "_quarry___central_quarry, _quarry___runecarvers_camp"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_nature",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@NATURE_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@NATURE_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "nymph, spring_fairy, goretusk_matriarch"
+   },
+   {
+    "units": "druid_of_the_cycle, white_wolf, swamp_troll"
+   },
+   {
+    "transformations": "animal_kinship"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "wildspeaker, goretusk_matriarch, warg"
+   },
+   {
+    "spells": "vine_prison, mark_as_prey"
+   },
+   {
+    "enchantments": "poison_imbuement, blight_blades"
+   },
+   {
+    "buildings": "_conduit___herbalist, _forester___wildlife_sanctuary"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_order",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ORDER_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ORDER_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "inquisitor, blessed_soul, unicorn"
+   },
+   {
+    "units": "exemplar, subjugator"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "chaplain, zealot"
+   },
+   {
+    "spells": "condemnation, wrath_of_the_faithful, inspiring_chant"
+   },
+   {
+    "enchantments": "legion_of_zeal, staves_of_mending"
+   },
+   {
+    "buildings": "_researchpost___abbey, _quarry___circle_of_zealotry"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_shadow",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@SHADOW_INITIATE@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@SHADOW_INITIATE@DESCRIPTION",
+  "tier": "Initiate",
+  "rally": 2,
+  "mandatory": [
+   {
+    "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
+   },
+   {
+    "units": "bone_dragon, living_fog"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "lesser_snow_spirit, skeleton_militia, skeleton_archer, skeleton_mage, skeleton_warrior, necromancer, white_witch"
+   },
+   {
+    "spells": "ice_coffin, raise_zombies, necrotize"
+   },
+   {
+    "enchantments": "frost_infusion, frost_arrows, necrotic_imbuement"
+   },
+   {
+    "buildings": "_researchpost___school_of_cryomancy"
+   }
+  ]
+ },
+ {
+  "id": "initiates_of_the_umbral_abyss",
+  "kind": "thematic",
+  "DLC": "ELDRITCHREALMS",
+  "name": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@ABYSS@NAME",
+  "description": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@ABYSS@DESCRIPTION",
+  "tier": "Initiate or Follower",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "constrictor"
+   },
+   {
+    "spells": "conjure_tentacle"
+   },
+   {
+    "spells": "retaliating_growths"
+   },
+   {
+    "spells": "umbral_exile"
+   },
+   {
+    "enchantments": "constricting_focus"
+   },
+   {
+    "transformations": "umbral_flesh"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "constrictor, white_witch, evoker"
+   },
+   {
+    "spells": "conjure_tentacle, retaliating_growths, ice_coffin, umbral_exile"
+   },
+   {
+    "enchantments": "constricting_focus, frost_arrows, frost_infusion"
+   },
+   {
+    "transformations": "magical_wards, umbral_flesh"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_antimagic",
+  "kind": "thematic",
+  "DLC": "EMPIRESANDASHES",
+  "name": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ANTIMAGIC@NAME",
+  "description": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@ANTIMAGIC@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "astral_siphoner, iron_golem"
+   },
+   {
+    "transformations": "magical_wards"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "iron_golem_assistant, astral_siphoner, iron_golem, severing_golem"
+   },
+   {
+    "spells": "arcane_bond, astral_severance, disruption_wave, final_banishment, antimagic_tincture"
+   },
+   {
+    "enchantments": "adaptive_armor, disrupting_weapons, mirror_veil, null_shield, spell-tempered_shields, staves_of_warding"
+   },
+   {
+    "transformations": "magical_wards"
+   },
+   {
+    "buildings": "_conduit___spell_jammer"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_astral",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ASTRAL_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ASTRAL_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "astral_siphoner, watcher, astral_serpent"
+   },
+   {
+    "units": "mirror_mimic, phase_beast"
+   },
+   {
+    "transformations": "astral_attunement"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "phase_beast, astral_keeper, astral_serpent, mirror_mimic"
+   },
+   {
+    "spells": "explosive_manifestation, arcane_bond, arcane_restoration, arcane_supercharge, summon_astral_reflection"
+   },
+   {
+    "enchantments": "phasing_enchantment, mirror_veil"
+   },
+   {
+    "transformations": "astral_attunement, astral_blood"
+   },
+   {
+    "buildings": "_conduit___summoning_well, _teleporter___chrono_gate"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_beasts",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@BEAST_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@BEAST_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "carrion_bird, dire_penguin, razorback, warg, houndmaster"
+   },
+   {
+    "units": "goretusk_matriarch, thunderbird, glade_runner"
+   },
+   {
+    "units": "white_wolf, phase_beast, exemplar"
+   },
+   {
+    "transformations": "animal_kinship"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "goretusk_piglet, wildspeaker"
+   },
+   {
+    "spells": "unleash_beast, totem_of_the_wild, devolve, mark_as_prey"
+   },
+   {
+    "transformations": "animal_kinship, supergrowth"
+   },
+   {
+    "buildings": "_forester___wildlife_sanctuary, _farm___sacred_meadow"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_calamity",
+  "kind": "thematic",
+  "DLC": "WAYSOFWAR",
+  "name": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@CALAMITY@NAME",
+  "description": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@CALAMITY@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "shade, accursed_blade"
+   },
+   {
+    "units": "accursed_trickster"
+   },
+   {
+    "transformations": "living_shadows"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "calamity_dragon, shade, accursed_ogre, accursed_blade, accursed_trickster, inferno_puppy"
+   },
+   {
+    "spells": "comet_of_calamity, rending_shadows"
+   },
+   {
+    "enchantments": "accursed_armors, accursed_imbuement, shadow_weapons, frost_arrows, frost_infusion, searing_blades, bloodfury_weapons"
+   },
+   {
+    "transformations": "living_shadows"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_chaos",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@CHAOS_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@CHAOS_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "fire_wyvern, magma_spirit, skald"
+   },
+   {
+    "units": "chaos_eater, warbreed, fire_giant"
+   },
+   {
+    "transformations": "demonkin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "chaos_eater, warbreed"
+   },
+   {
+    "spells": "mass_hysteria"
+   },
+   {
+    "enchantments": "demonic_siphon, flameburst_weapons, havoc_magic"
+   },
+   {
+    "transformations": "demonkin, scion_of_flame, vessels_of_chaos"
+   },
+   {
+    "buildings": "_teleporter___demon_gate"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_constructs",
+  "kind": "thematic",
+  "DLC": "EMPIRESANDASHES",
+  "name": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@CONSTRUCTS@NAME",
+  "description": "DLC@EMPIRESANDASHES@MINOR_FACTION@UPGRADE_SET@CONSTRUCTS@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "bronze_golem, iron_golem"
+   },
+   {
+    "units": "ironclad"
+   },
+   {
+    "transformations": "linked_minds"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "copper_golem, iron_golem_assistant, bronze_golem, iron_golem, ironclad, golden_golem"
+   },
+   {
+    "spells": "cascading_command_defend, cascading_command_reposition, destabilized_mana_core, pinning_barrage"
+   },
+   {
+    "enchantments": "compounding_defense, warding_metals, tuning_kits"
+   },
+   {
+    "transformations": "linked_minds, steel_skin"
+   },
+   {
+    "buildings": "_mine___golem_mine, _quarry___war_foundry, _quarry___worker_construct_nexus"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_corruption",
+  "kind": "thematic",
+  "DLC": "ELDRITCHREALMS",
+  "name": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@CORRUPTION@NAME",
+  "description": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@CORRUPTION@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "constrictor"
+   },
+   {
+    "units": "umbral_mistress"
+   },
+   {
+    "spells": "corrupted_boon"
+   },
+   {
+    "spells": "treacherous_reflection"
+   },
+   {
+    "spells": "conjure_tentacle"
+   },
+   {
+    "spells": "retaliating_growths"
+   },
+   {
+    "enchantments": "constricting_focus"
+   },
+   {
+    "transformations": "gloom_strider"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "constrictor, umbral_mistress, corrupt_soul, white_witch, reaper, astral_siphoner, evoker"
+   },
+   {
+    "spells": "conjure_tentacle, corrupted_boon, retaliating_growths, treacherous_reflection, ice_coffin, devouring_void, withering_mist, sleep_of_oblivion, arcane_bond"
+   },
+   {
+    "enchantments": "constricting_focus, frost_arrows, frost_infusion, phasing_enchantment"
+   },
+   {
+    "transformations": "gloom_strider, astral_blood, magical_wards"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_creation",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@CREATION_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@CREATION_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "river_troll, stone_spirit"
+   },
+   {
+    "units": "fire_giant, rock_giant, storm_giant, swamp_troll"
+   },
+   {
+    "transformations": "supergrowth"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "lesser_stone_spirit, brewer_ogre, butcher_ogre, earth_titan, karagh"
+   },
+   {
+    "spells": "rock_blast, stone_skin, crushing_earth, lava_burst, meteor_shower, seismic_shock"
+   },
+   {
+    "enchantments": "meteor_imbuement"
+   },
+   {
+    "transformations": "earthkin"
+   },
+   {
+    "buildings": "_quarry___central_quarry, _quarry___runecarvers_camp"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_demons",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@DEMON_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@DEMON_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "butcher_ogre, gremlin"
+   },
+   {
+    "units": "skald"
+   },
+   {
+    "units": "chaos_eater, warbreed"
+   },
+   {
+    "transformations": "demonkin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "inferno_puppy, nightmare"
+   },
+   {
+    "spells": "mass_hysteria, infectious_insanity, ignite"
+   },
+   {
+    "enchantments": "havoc_magic, demonic_siphon, mark_of_misfortune, bloodfury_weapons, searing_blades, fiery_imbuement, flameburst_weapons"
+   },
+   {
+    "transformations": "vessels_of_chaos, spawnkin, revelers_heart, scion_of_flame"
+   },
+   {
+    "buildings": "_teleporter___demon_gate, _farms___carnival_of_flesh"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_flora",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@FLORA_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@FLORA_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "nymph"
+   },
+   {
+    "units": "druid_of_the_cycle, swamp_troll, entwined_scourge"
+   },
+   {
+    "transformations": "leafskin"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "horned_god, entwined_protector, entwined_thrall, floral_stinger"
+   },
+   {
+    "spells": "parting_gifts, diffuse_health, vine_prison, blossom_of_life, animate_flora"
+   },
+   {
+    "enchantments": "blades_of_decay, poison_imbuement, blight_blades"
+   },
+   {
+    "transformations": "supergrowth, leafskin"
+   },
+   {
+    "buildings": "_farm___garden_of_bliss, _conduit___herbalist, _farm___sacred_meadow, _farm___bountiful_fields"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_frost",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@FROST_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@FROST_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "dire_penguin, ice_spider, white_witch"
+   },
+   {
+    "units": "brewer_ogre, frost_wyvern, snow_spirit"
+   },
+   {
+    "units": "ice_spider_matriarch, white_wolf"
+   },
+   {
+    "transformations": "frostling_transformation"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "lesser_snow_spirit, frost_dragon"
+   },
+   {
+    "spells": "ice_coffin, withering_mist"
+   },
+   {
+    "enchantments": "frost_arrows, frost_infusion"
+   },
+   {
+    "buildings": "_researchpost___frostspire, _researchpost___school_of_cryomancy"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_materium",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@MATERIUM_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@MATERIUM_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "iron_golem, stone_spirit, bronze_golem"
+   },
+   {
+    "units": "golden_golem, transmuter, rock_giant"
+   },
+   {
+    "transformations": "steel_skin, goldtouched"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "stone_spirit, golden_golem, transmuter"
+   },
+   {
+    "spells": "crushing_earth, lava_burst, melt_armor, meteor_shower, seismic_shock"
+   },
+   {
+    "enchantments": "adaptive_armor, meteor_imbuement"
+   },
+   {
+    "transformations": "goldtouched, steel_skin, earthkin"
+   },
+   {
+    "buildings": "_mine___great_foundry, _mine___bazaar_of_wonders"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_nature",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@NATURE_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@NATURE_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "nymph, spring_fairy, goretusk_matriarch"
+   },
+   {
+    "units": "druid_of_the_cycle, white_wolf, swamp_troll"
+   },
+   {
+    "transformations": "supergrowth, gaias_chosen"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "druid_of_the_cycle, horned_god, white_wolf"
+   },
+   {
+    "spells": "devolve, diffuse_health, parting_gifts, totem_of_the_wild, unleash_beast"
+   },
+   {
+    "enchantments": "blades_of_decay"
+   },
+   {
+    "transformations": "supergrowth, leafskin, gaias_chosen, animal_kinship"
+   },
+   {
+    "buildings": "_farm___garden_of_bliss, _farm___sacred_meadow"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_necromancy",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@NECROMANCY_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@NECROMANCY_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "necromancer"
+   },
+   {
+    "units": "bone_horror, corrupt_soul, banshee, bone_wyvern"
+   },
+   {
+    "units": "bone_dragon, subjugator"
+   },
+   {
+    "transformations": "wightborn"
+   },
+   {
+    "units": "skeleton_militia, skeleton_archer, skeleton_mage, skeleton_warrior"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "reaper, skeleton_archer, skeleton_mage, skeleton_militia, skeleton_warrior"
+   },
+   {
+    "spells": "soul_overflow, raise_zombies, necrotize, greater_reanimation"
+   },
+   {
+    "enchantments": "soulbinders, necrotic_imbuement, fetid_legion"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_order",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ORDER_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ORDER_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "inquisitor, blessed_soul, unicorn"
+   },
+   {
+    "units": "exemplar, subjugator"
+   },
+   {
+    "transformations": "angelic_transformation"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "exemplar, shrine_of_smiting, subjugator"
+   },
+   {
+    "spells": "anthem_of_victory, resurrect_unit, salvation"
+   },
+   {
+    "enchantments": "intimidation_aura, keepers_mark, supreme_magic"
+   },
+   {
+    "transformations": "anointed_people, angelic_transformation"
+   },
+   {
+    "buildings": "_conduit___rulers_statue, _conduit___sanctuary"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_prosperity",
+  "kind": "thematic",
+  "DLC": "WAYSOFWAR",
+  "name": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@PROSPERITY@NAME",
+  "description": "DLC@WAYSOFWAR@MINOR_FACTION@UPGRADE_SET@PROSPERITY@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "monk"
+   },
+   {
+    "units": "radiant_guardian"
+   },
+   {
+    "units": "righteous_judge"
+   },
+   {
+    "transformations": "inner_mastery"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "blessed_dragon, radiant_guardian, righteous_judge, prosperity_dragon, monk, zealot"
+   },
+   {
+    "spells": "mantra_of_purification, grand_protection"
+   },
+   {
+    "enchantments": "empowered_strikes, focus_aim, blessed_armors, staves_of_grace, keepers_mark"
+   },
+   {
+    "transformations": "inner_mastery, anointed_people"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_shadow",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@SHADOW_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@SHADOW_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "banshee, bone_horror, corrupt_soul, bone_wyvern"
+   },
+   {
+    "units": "bone_dragon, living_fog"
+   },
+   {
+    "transformations": "wightborn"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "white_witch, living_fog, reaper, bone_dragon"
+   },
+   {
+    "spells": "withering_mist, devouring_void, greater_reanimation, sleep_of_oblivion"
+   },
+   {
+    "enchantments": "fetid_legion, necrotic_imbuement"
+   },
+   {
+    "transformations": "frostling_transformation, wightborn, joy_siphoners"
+   },
+   {
+    "buildings": "_researchpost___frostspire, _conduit___doomdepth_trench"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_storms",
+  "kind": "thematic",
+  "DLC": "PRIMALFURY",
+  "name": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@STORMS@NAME",
+  "description": "DLC@PRIMALFURY@MINOR_FACTION@UPGRADE_SET@STORMS@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "stormbringer"
+   },
+   {
+    "units": "storm_giant"
+   },
+   {
+    "transformations": "naga_transformation"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "lesser_storm_spirit, lesser_tide_spirit, stormscale_serpent, storm_spirit, stormbringer, thunderbird, tide_spirit, storm_giant"
+   },
+   {
+    "spells": "chain_lightning, fulmination, lightning_storm"
+   },
+   {
+    "enchantments": "amplifying_imbuement, lightning_blades, lightning_focus"
+   },
+   {
+    "transformations": "naga_transformation"
+   },
+   {
+    "buildings": "_conduit___channeling_tower, _conduit___resonance_fields"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_the_cleansing_flame",
+  "kind": "thematic",
+  "DLC": "ELDRITCHREALMS",
+  "name": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@FLAME@NAME",
+  "description": "DLC@ELDRITCHREALMS@MINOR_FACTION@UPGRADE_SET@FLAME@DESCRIPTION",
+  "tier": "Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "units": "pyre_templar"
+   },
+   {
+    "enchantments": "pureflame_staves"
+   },
+   {
+    "enchantments": "flame_blessed_champions"
+   },
+   {
+    "spells": "zealous_ignition"
+   },
+   {
+    "buildings": "_forester__pyreshrine"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "pyromancer, zealot, inquisitor, pyre_templar"
+   },
+   {
+    "spells": "condemnation, inspiring_chant, mass_condemnation, ignite, immolate, zealous_ignition"
+   },
+   {
+    "enchantments": "searing_blades, fiery_imbuement, legion_of_zeal, keepers_mark, inquisitors_mark, flame_blessed_champions, pureflame_staves"
+   },
+   {
+    "transformations": "scion_of_flame, anointed_people"
+   },
+   {
+    "buildings": "_conduit___sanctuary, _quarry___circle_of_zealotry, _forester__pyreshrine"
+   }
+  ]
+ },
+ {
+  "id": "masters_of_the_ethereal",
+  "kind": "thematic",
+  "name": "MINOR_FACTION@UPGRADE_SET@ETHEREAL_MASTER@NAME",
+  "description": "MINOR_FACTION@UPGRADE_SET@ETHEREAL_MASTER@DESCRIPTION",
+  "tier": "Master",
+  "rally": 5,
+  "mandatory": [
+   {
+    "units": "astral_wisp, phantasm_warrior"
+   },
+   {
+    "units": "flow_serpent, astral_keeper, lightbringer"
+   },
+   {
+    "units": "astral_siphoner, watcher, astral_serpent, spirit_wolf, blessed_soul, banshee, corrupt_soul"
+   },
+   {
+    "units": "phase_beast, living_fog"
+   },
+   {
+    "transformations": "astral_attunement"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "shrine_of_smiting"
+   },
+   {
+    "spells": "summon_astral_reflection, arcane_supercharge, arcane_restoration, resurrect_unit"
+   },
+   {
+    "enchantments": "phasing_enchantment, frenzying_imbuement, keepers_mark"
+   },
+   {
+    "transformations": "astral_attunement, astral_blood"
+   },
+   {
+    "buildings": "_conduit___summoning_well"
+   }
+  ]
+ },
+ {
+  "id": "sanguine_vampires",
+  "kind": "thematic",
+  "DLC": "THRONESOFBLOOD",
+  "name": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@SANGUINE@NAME",
+  "description": "DLC@THRONESOFBLOOD@MINOR_FACTION@UPGRADE_SET@SANGUINE@DESCRIPTION",
+  "tier": "Follower or Master",
+  "rally": 3,
+  "mandatory": [
+   {
+    "transformations": "gift_of_the_old_blood"
+   },
+   {
+    "units": "blood_maggot"
+   },
+   {
+    "enchantments": "sanguine_focus"
+   },
+   {
+    "enchantments": "bloodfury_weapons"
+   },
+   {
+    "units": "blood_cultist"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "blood_exarch, blood_cultist, blood_maggot"
+   },
+   {
+    "spells": "tears_of_the_crimson_sovereign, rite_of_bloodletting, rite_of_life_leeching"
+   },
+   {
+    "enchantments": "mantle_of_the_blood_noble, blood_drinking_blades, sanguine_focus, bloodfury_weapons"
+   },
+   {
+    "transformations": "flesh_carved_runes, gift_of_the_old_blood"
+   },
+   {
+    "buildings": "crimson_court, _conduit___blood_altar, _farms___carnival_of_flesh"
+   }
+  ]
+ },
+ {
+  "id": "avaricious_pirate_materium",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@AVARICIOUS@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@AVARICIOUS@DESCRIPTION",
+  "affinity": "Materium",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "transmuter, golden_golem"
+   },
+   {
+    "spells": "curse_of_misfortune"
+   },
+   {
+    "enchantments": "searing_blades, plundering_blades, ember_dust_residue"
+   },
+   {
+    "transformations": "goldtouched"
+   }
+  ]
+ },
+ {
+  "id": "avaricious_pirate_shadow",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@AVARICIOUS@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@AVARICIOUS@DESCRIPTION",
+  "affinity": "Shadow",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "golden_golem, living_fog, transmuter"
+   },
+   {
+    "spells": "ice_coffin, sleep_of_oblivion"
+   },
+   {
+    "enchantments": "plundering_blades, ember_dust_residue, fetid_legion, frost_arrows, frost_infusion"
+   }
+  ]
+ },
+ {
+  "id": "bloodthirsty_pirate_astral",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@BLOODTHIRSTY@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@BLOODTHIRSTY@DESCRIPTION",
+  "affinity": "Astral",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "flow_serpent, astral_siphoner, watcher"
+   },
+   {
+    "spells": "chain_lightning, arcane_supercharge"
+   },
+   {
+    "enchantments": "plundering_blades, lightning_focus, frenzying_imbuement, phasing_enchantment"
+   },
+   {
+    "transformations": "astral_blood"
+   }
+  ]
+ },
+ {
+  "id": "bloodthirsty_pirate_chaos",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@BLOODTHIRSTY@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@BLOODTHIRSTY@DESCRIPTION",
+  "affinity": "Chaos",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "butcher_ogre, gremlin, houndmaster, warbreed"
+   },
+   {
+    "spells": "infectious_insanity, ignite"
+   },
+   {
+    "enchantments": "bloodfury_weapons, fiery_imbuement, plundering_blades, ember_dust_residue"
+   },
+   {
+    "transformations": "revelers_heart"
+   }
+  ]
+ },
+ {
+  "id": "crystal_dwelling",
+  "kind": "dwelling",
+  "DLC": "GIANTKINGS",
+  "name": "DLC@GIANTKINGS@CITYDEFINITION_STRATEGIC@CRYSTAL_DWELLING@NAME",
+  "description": "DLC@GIANTKINGS@CITYDEFINITION_STRATEGIC@CRYSTAL_DWELLING@DESCRIPTION",
+  "mandatory": [
+   {
+    "units": "lithorine_core"
+   },
+   {
+    "units": "lithorine_needler"
+   },
+   {
+    "units": "lithorine_shardlancer"
+   },
+   {
+    "units": "lithorine_gemcaster"
+   },
+   {
+    "units": "lithorine_simulacrum"
+   },
+   {
+    "heroes": "DLC@GIANTKINGS@UNITS_WILDLIFE@LITHORINE_06@NAME"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "lithorine_core, lithorine_needler, lithorine_shardlancer, lithorine_gemcaster, lithorine_simulacrum, transmuter, knight, subjugator, stone_spirit, inquisitor, zephyr_archer, evoker, wind_rager, lesser_stone_spirit"
+   }
+  ]
+ },
+ {
+  "id": "heroic_pirate_nature",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@HEROIC@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@HEROIC@DESCRIPTION",
+  "affinity": "Nature",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "nymph, druid_of_the_cycle"
+   },
+   {
+    "spells": "blossom_of_life, animate_flora, vine_prison, parting_gifts"
+   },
+   {
+    "enchantments": "plundering_blades, ember_dust_residue"
+   }
+  ]
+ },
+ {
+  "id": "heroic_pirate_order",
+  "kind": "dwelling",
+  "DLC": "SILVERSEAS",
+  "name": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@HEROIC@NAME",
+  "description": "DLC@SILVERSEAS@PIRATE_DWELLING_PERSONALITY@HEROIC@DESCRIPTION",
+  "affinity": "Order",
+  "mandatory": [
+   {
+    "units": "swashbuckler"
+   },
+   {
+    "spells": "conjure_pirate_cannon_tower"
+   },
+   {
+    "enchantments": "raiders_of_the_sea"
+   },
+   {
+    "units": "wavemaster"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "exemplar, zealot, inquisitor"
+   },
+   {
+    "enchantments": "plundering_blades, ember_dust_residue, supreme_magic, intimidation_aura, mighty_meek"
+   }
+  ]
+ },
+ {
+  "id": "umbral_dwelling",
+  "kind": "dwelling",
+  "DLC": "ELDRITCHREALMS",
+  "name": "DLC@ELDRITCHREALMS@CITYDEFINITIONS_STRATEGIC@UMBRAL_DWELLING@NAME",
+  "description": "DLC@ELDRITCHREALMS@CITYDEFINITIONS_STRATEGIC@UMBRAL_DWELLING@DESCRIPTION",
+  "mandatory": [
+   {
+    "units": "splitterling"
+   },
+   {
+    "units": "willthief, abductor"
+   },
+   {
+    "units": "umbral_juggernaut"
+   },
+   {
+    "units": "umbral_mistress, direcaster"
+   },
+   {
+    "units": "umbral_tyrant"
+   },
+   {
+    "heroes": "DLC@ELDRITCHREALMS@UMBRAL_TYRANT_RULER_TYPE@NAME"
+   }
+  ],
+  "upgrades": [
+   {
+    "units": "constrictor, abductor, living_fog, corrupt_soul, chaos_eater"
+   },
+   {
+    "spells": "infectious_insanity, cause_despair, devouring_void, conjure_tentacle, retaliating_growths, umbral_exile, mass_hysteria, withering_mist, sleep_of_oblivion"
+   },
+   {
+    "enchantments": "cruel_weaponry, constricting_focus, havoc_magic"
+   }
+  ]
+ }
 ]

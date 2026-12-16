@@ -1,11 +1,19 @@
 {
- "generated": "2026-12-10 21:27",
- "build": "exe of 2026-12-10",
+ "generated": "2026-12-16 23:57",
+ "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "effects": [
   {
    "slug": "000003e3000049ef",
    "name": "Blind",
+   "tags": [
+    "BLINDED",
+    "BLINDED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BLINDED_ABILITY_MODIFIER"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -18,6 +26,11 @@
   {
    "slug": "0000048b00000ca4",
    "name": "Static Shield",
+   "tags": [
+    "STATIC_SHIELD_GROUP",
+    "STATIC_SHIELD_STATUS_EFFECT_DESCRIPTION",
+    "STATIC_SHIELD_MAGIC_EFFECT_SHIELD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -28,6 +41,10 @@
   {
    "slug": "0000049300001803",
    "name": "Accelerated Movement",
+   "tags": [
+    "ACCELERATED_MOVEMENT",
+    "SCOUT_UNIT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -38,6 +55,13 @@
   {
    "slug": "000004c000000803",
    "name": "Elemental Infusion",
+   "tags": [
+    "ELEMENTAL_INFUSION_STORMS_GROUP",
+    "ELEMENTAL_INFUSION_STORMS_STATUS_EFFECT",
+    "TSR_STRATEGIC_LIGHTNING_RESIST_BUFF",
+    "LIGHTNING_RESISTANCE",
+    "ELEMENTAL_INFUSION_STORMS_HALO"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -48,6 +72,11 @@
   {
    "slug": "000003df00001d34",
    "name": "Increased Status Resistance",
+   "tags": [
+    "TSR_STRATEGIC_STATUS_RESIST_BUFF",
+    "FERVOR",
+    "STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -58,6 +87,11 @@
   {
    "slug": "0000049700004421",
    "name": "Whiteout",
+   "tags": [
+    "WHITEOUT_UNIT_PROP",
+    "WHITEOUT_AUTO_SPELL",
+    "WHITEOUT_STATUS_RESISTANCE_LOSS"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -68,6 +102,12 @@
   {
    "slug": "0000035700000332",
    "name": "Resurgence",
+   "tags": [
+    "RESURGENCE",
+    "EXPIRE_AUTO_SPELL_DESCREPTION",
+    "DEEP_BOND_RESURGENCE_DESCRIPTION",
+    "DEATHWALTZ_EFFECT_DESC_RESURGENCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -78,6 +118,7 @@
   {
    "slug": "000004c000000274",
    "name": "Duelist's Protection",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -88,6 +129,17 @@
   {
    "slug": "000004e4000006f0",
    "name": "Accursed Sea Witch",
+   "tags": [
+    "ACCURSED_SEA_WITCH_EFFECT_DESCRIPTION",
+    "SOTAM_DAWNUSK_PROPERTY_GROUP",
+    "STATUS_RESISTANCE",
+    "CONTROL_LOSS_IMMUNITY",
+    "FIERCE",
+    "WAIL_OF_THE_LOST",
+    "MAGIC_DAMAGE_INCREASE_PROPERTY_GROUP",
+    "FIERCE_CANNOT_ROUTE",
+    "MAGIC_DAMAGE_INCREASE_ABILITY_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -98,6 +150,15 @@
   {
    "slug": "0000041500000103",
    "name": "Slowed",
+   "tags": [
+    "SLOWED",
+    "DOWNPOURING_SLOWED_EFFECT_DESCRIPTION",
+    "SLOWED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SLOWED_TACTICAL_MOVE_POINT_MODIFIER"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -110,6 +171,10 @@
   {
    "slug": "0000048d00002045",
    "name": "Prepared Strike",
+   "tags": [
+    "PREPARED_STRIKE",
+    "PREPARED_STRIKE_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -120,6 +185,10 @@
   {
    "slug": "0000049700001764",
    "name": "Sharpened Conjure Weapon",
+   "tags": [
+    "ANIMATED_WEAPONS_OFFENSE_MOD",
+    "HS_ANIMATED_WEAPONS_OFFENSE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -130,6 +199,10 @@
   {
    "slug": "000004c8000007af",
    "name": "Requiem of the Damned",
+   "tags": [
+    "REQUIEM_OF_THE_DAMNED_AUTO_SPELL",
+    "REQUIEM_OF_THE_DAMNED_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -140,6 +213,14 @@
   {
    "slug": "000003e30000459f",
    "name": "Wet",
+   "tags": [
+    "WET",
+    "WET_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "WET_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -152,6 +233,9 @@
   {
    "slug": "000004c8000009d4",
    "name": "Yearning for the Song",
+   "tags": [
+    "MORALE_DECREASE_LAMENTER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -164,6 +248,12 @@
   {
    "slug": "0000048d00001ba3",
    "name": "Morbid Sacrifice",
+   "tags": [
+    "MORBID_SACRIFICE_UNIT_PROPERTY_GROUP",
+    "MORBID_SACRIFICE_HITPOINT_BONUS",
+    "MORBID_SACRIFICE_HITPOINT_BONUS_PROPERTY",
+    "MORBID_SACRIFICE_MORALE_BONUS_PROPERTY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -174,6 +264,11 @@
   {
    "slug": "00000497000001f2",
    "name": "Fury of the Dune Serpent",
+   "tags": [
+    "FURY_SERPENT",
+    "FURY_SERPENT_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -184,6 +279,10 @@
   {
    "slug": "000004c800000433",
    "name": "Irradiant Flare",
+   "tags": [
+    "IRRADIANT_FLARE_AUTO_SPELL",
+    "IRRADIANT_FLARE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -194,6 +293,12 @@
   {
    "slug": "0000041b000019e0",
    "name": "Zeal",
+   "tags": [
+    "ZEAL",
+    "ZEAL_EFFECT_DESCRIPTION",
+    "ZEAL_ABILITY_MODIFIER_SINGLE",
+    "ZEAL_ABILITY_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -204,6 +309,9 @@
   {
    "slug": "000004c8000009d3",
    "name": "Lamenters' Song",
+   "tags": [
+    "MORALE_INCREASE_LAMENTER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -216,6 +324,22 @@
   {
    "slug": "000003e1000013e6",
    "name": "Berserk",
+   "tags": [
+    "BERSERK",
+    "THRILL_OF_COMBAT_STATUS_EFFECT_DESCRIPTION",
+    "UNLEASH_BEAST_STATUS_EFFECT_DESCRIPTION",
+    "BERSERK_DESCRIPTION",
+    "BERSERK_DESCRIPTION_2",
+    "BERSERK_DESCRIPTION_3",
+    "BERSERK_DESCRIPTION_NO_OOT",
+    "RAGE_BERSERK_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BERSERK_BERSERK",
+    "BERSERK_IGNORE_MORALE",
+    "BERSERK_FIGURE_LOSS_IGNORE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -226,6 +350,12 @@
   {
    "slug": "000003eb000006b8",
    "name": "Life Steal",
+   "tags": [
+    "NEW_LIFE_STEAL",
+    "NEW_LIFE_STEAL_ITEM_TT",
+    "LIFE_STEAL_SINGLE_PROP",
+    "LIFE_STEAL_REPEATING_PROP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -236,6 +366,10 @@
   {
    "slug": "0000049700003a5c",
    "name": "Gorged",
+   "tags": [
+    "GORGED",
+    "GORGED_STATUS_EFFECT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -246,6 +380,12 @@
   {
    "slug": "0000048d0000104e",
    "name": "Warseeker",
+   "tags": [
+    "WARSEEKER",
+    "HS_WARSEEKER_STATUS_EFFECT",
+    "WARSEEKER_PROPERTY_DAMAGE_MOD",
+    "WARSEEKER_STAT_BONUS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -256,6 +396,11 @@
   {
    "slug": "0000049700000b37",
    "name": "Fire Hex",
+   "tags": [
+    "FIRE_HEX_PROP_GROUP",
+    "FIRE_HEX_STATUS_EFFECT",
+    "FIRE_HEX_ON_DAMAGE_EFFECT"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -266,6 +411,7 @@
   {
    "slug": "000004c00000019b",
    "name": "Stoneshard Recycling",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -276,6 +422,13 @@
   {
    "slug": "000004970000109b",
    "name": "Pacified",
+   "tags": [
+    "PACIFIED",
+    "PACIFICED_STATUS_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -286,6 +439,10 @@
   {
    "slug": "000004c000000c5e",
    "name": "Mastered Focus",
+   "tags": [
+    "MAGE_MASTERED_FOCUS",
+    "MAGE_MASTERED_FOCUS_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -296,6 +453,7 @@
   {
    "slug": "0000041b00001b98",
    "name": "Chaos Brand",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -306,6 +464,14 @@
   {
    "slug": "000003e300005fea",
    "name": "Visions of Death",
+   "tags": [
+    "MARKED_FOR_DEATH",
+    "MARKED_FOR_DEATH_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "MARKED_FOR_DEATH_AUTO_SPELL"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -316,6 +482,10 @@
   {
    "slug": "000004c000000c4c",
    "name": "Inexorable Cast",
+   "tags": [
+    "INEXORABLE_PROWESS_MOD",
+    "INEXORABLE_PROWESS_STATUS_EFFECT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -326,6 +496,10 @@
   {
    "slug": "00000387000014fa",
    "name": "Obscured",
+   "tags": [
+    "OBSCURED",
+    "LIVING_SHADOWS_OBSCURED"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -336,6 +510,14 @@
   {
    "slug": "0000041b00000baf",
    "name": "Immobilized",
+   "tags": [
+    "IMMOBILIZED",
+    "IMMOBILIZED_EFFECT_DESCRIPTION_3",
+    "IMMOBILIZED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -346,6 +528,9 @@
   {
    "slug": "000004c000000be2",
    "name": "Decaying Dissolution",
+   "tags": [
+    "DECAYING_DISSOLUTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -356,6 +541,7 @@
   {
    "slug": "0000049700003d3f",
    "name": "Cosmic Resonance",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -366,6 +552,13 @@
   {
    "slug": "0000048d00001a0f",
    "name": "Mortal Blessing",
+   "tags": [
+    "MORTAL_BLESSING",
+    "MORTAL_BLESSING_STATUS_EFFECT",
+    "MORTAL_BLESSING_STAT",
+    "MORTAL_BLESSING_PROP_MOD",
+    "MORTAL_BLESSING_FATEBRINGER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -376,6 +569,10 @@
   {
    "slug": "000004c000000b8b",
    "name": "Sniper's Focus",
+   "tags": [
+    "HS_SNIPERS_FOCUS_MODIFIER_PROPERTY",
+    "HS_SNIPERS_FOCUS_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -386,6 +583,9 @@
   {
    "slug": "0000049300000c94",
    "name": "Volatile Summon",
+   "tags": [
+    "VOLATILE_SUMMON"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -396,6 +596,15 @@
   {
    "slug": "000003e100001303",
    "name": "Diseased",
+   "tags": [
+    "DISEASED",
+    "COMBAT_TRAIT_37_EFFECT_DESCRIPTION",
+    "DISEASE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "DISEASED_AUTO_SPELL"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -406,6 +615,11 @@
   {
    "slug": "000004c000000489",
    "name": "Holy Aura",
+   "tags": [
+    "HOLY_AURA_PROP",
+    "HOLY_AURA_AUTO_SPELL",
+    "HOLY_AURA_HALO"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -416,6 +630,10 @@
   {
    "slug": "0000048b000000e5",
    "name": "Soulbinders",
+   "tags": [
+    "SOULBINDERS_GROUP",
+    "SOULBINDERS_ABILITY_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -426,6 +644,15 @@
   {
    "slug": "0000041b00000baa",
    "name": "Burning",
+   "tags": [
+    "BURNING",
+    "BURNING_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BURNING_DAMAGE_OVER_TIME",
+    "BURNING_COUNTABLE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -440,6 +667,11 @@
   {
    "slug": "0000048d00000e86",
    "name": "Fires of War",
+   "tags": [
+    "FIRES_OF_WAR",
+    "CHAOS_DRAGON_FIRES_OF_WAR_EFFECT_DESCRIPTION",
+    "CHAOS_DRAGON_FIRES_OF_WAR_PROP_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -450,6 +682,9 @@
   {
    "slug": "0000049700000c53",
    "name": "Phantasmal Ritual",
+   "tags": [
+    "PHANTASMAL_RITUAL_STATUS"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -460,6 +695,12 @@
   {
    "slug": "000004c00000092c",
    "name": "Fervor",
+   "tags": [
+    "FERVOR",
+    "FEVOR_STATUS_EFFECT",
+    "TSR_STRATEGIC_STATUS_RESIST_BUFF",
+    "STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -470,6 +711,7 @@
   {
    "slug": "000004c0000001ac",
    "name": "Stoneshard Recycling",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -480,6 +722,13 @@
   {
    "slug": "0000048d00001bea",
    "name": "Windstance",
+   "tags": [
+    "WINDSTANCE",
+    "SWIFT",
+    "STORMSTRIKE_WINDSTANCE",
+    "SLIPPERY_ITEM",
+    "SLIPPERY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -490,6 +739,10 @@
   {
    "slug": "000004c000000884",
    "name": "Inexorable Cast",
+   "tags": [
+    "INEXORABLE_CAST_MOD",
+    "INEXORABLE_CAST_STATUS_EFFECT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -500,6 +753,15 @@
   {
    "slug": "0000041b00000bae",
    "name": "Stunned",
+   "tags": [
+    "STUNNED_GROUP",
+    "STUNNED_EFFECT_DESCRIPTION",
+    "STUNNED_EFFECT_DESCRIPTION_SPECIAL_T2",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "STUNNED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -510,6 +772,11 @@
   {
    "slug": "8d1fd0c9000002a0",
    "name": "Earth Shatter",
+   "tags": [
+    "EARTH_SHATTER_PROPERTY_GROUP",
+    "EARTH_SHATTER_STATUS_EFFECT_DESCRIPTION",
+    "EARTH_SHATTER_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -520,6 +787,11 @@
   {
    "slug": "000004c000000309",
    "name": "Devoured Power",
+   "tags": [
+    "COMBATPROPERTY_DEVOURED_POWER",
+    "STRENGTHENED_MODIFIER",
+    "HEALTH"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -530,6 +802,10 @@
   {
    "slug": "000004c000000873",
    "name": "Elemental Focus",
+   "tags": [
+    "ELEMENTAL_FOCUS",
+    "ELEMENTAL_FOCUS_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -540,6 +816,12 @@
   {
    "slug": "000004c00000083a",
    "name": "Elemental Infusion",
+   "tags": [
+    "ELEMENTAL_INFUSION_FROST_GROUP",
+    "ELEMENTAL_INFUSION_FROST_STATUS_EFFECT",
+    "FROST_RESISTANCE",
+    "ELEMENTAL_INFUSION_FROST_HALO"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -550,6 +832,12 @@
   {
    "slug": "000004c000000834",
    "name": "Elemental Infusion",
+   "tags": [
+    "ELEMENTAL_INFUSION_EARTH_GROUP",
+    "ELEMENTAL_INFUSION_EARTH_STATUS_EFFECT",
+    "DEFENSE",
+    "ELEMENTAL_INFUSION_EARTH_HALO"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -560,6 +848,7 @@
   {
    "slug": "0000048b000005dd",
    "name": "Status Effect Immunity: Slowed",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -570,6 +859,10 @@
   {
    "slug": "000004c0000006fa",
    "name": "Life Seed",
+   "tags": [
+    "LIFE_SEED_ON_DEATH",
+    "LIFE_SEED_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -580,6 +873,10 @@
   {
    "slug": "0000048d00000753",
    "name": "Spirit Summon: Materium",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -590,6 +887,12 @@
   {
    "slug": "000004c00000082c",
    "name": "Elemental Infusion",
+   "tags": [
+    "ELEMENTAL_INFUSION_FLAMES_GROUP",
+    "ELEMENTAL_INFUSION_FLAMES_STATUS_EFFECT",
+    "FIRE_RESISTANCE",
+    "ELEMENTAL_INFUSION_FLAMES_HALO"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -600,6 +903,10 @@
   {
    "slug": "000003e300005618",
    "name": "Reckless Rage",
+   "tags": [
+    "RECKLESS_RAGE_MOD",
+    "RECKLESS_RAGE_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -610,6 +917,12 @@
   {
    "slug": "000003eb000006ac",
    "name": "Natural Regeneration",
+   "tags": [
+    "NATURAL_REGENERATION_GROUP",
+    "NATURAL_VITALITY_STATUS_EFFECT",
+    "NATURAL_REGENERATION",
+    "NATURAL_REGENERATION_STATS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -620,6 +933,10 @@
   {
    "slug": "000004a600000a73",
    "name": "Still as Stone",
+   "tags": [
+    "STILL_AS_STONE_STAT_BONUS",
+    "STILL_AS_STONE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -630,6 +947,11 @@
   {
    "slug": "000003e30000720f",
    "name": "Afflicted",
+   "tags": [
+    "AFFLICTING_MIASMA_STATUS_EFFECT",
+    "INFECTIOUS_AFFLICTION_STATUS_EFFECT",
+    "AFFLICTING_MIASMA_PHYSICAL"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -640,6 +962,13 @@
   {
    "slug": "0000048d00001cac",
    "name": "Looted Power",
+   "tags": [
+    "LOOTED_POWER",
+    "LOOTED_POWER_STATUS_EFFECT",
+    "LOOTED_POWER_STAT_BONUS",
+    "LOOTED_POWER_ATTACK_MOD",
+    "LOOTED_POWER_SUPPORT_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -650,6 +979,14 @@
   {
    "slug": "0000041b00000bab",
    "name": "Poisoned",
+   "tags": [
+    "POISONED",
+    "POISONED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "POISONED_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -662,6 +999,15 @@
   {
    "slug": "000003e300006f65",
    "name": "Ghostfire",
+   "tags": [
+    "GHOSTFIRE",
+    "GHOSTFIRE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BURNING_COUNTABLE",
+    "GHOSTFIRE_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -672,6 +1018,10 @@
   {
    "slug": "00000497000037cf",
    "name": "Mana Drained",
+   "tags": [
+    "MANA_DRAINED",
+    "MANA_DRAINED_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -682,6 +1032,9 @@
   {
    "slug": "0000045e00000580",
    "name": "Control Loss Immunity",
+   "tags": [
+    "CONTROL_LOSS_IMMUNITY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -692,6 +1045,10 @@
   {
    "slug": "0000048d00000717",
    "name": "Spirit Summon: Order",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -702,6 +1059,7 @@
   {
    "slug": "000004c000000169",
    "name": "Stoneshard Recycling",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -712,6 +1070,15 @@
   {
    "slug": "0000049700004445",
    "name": "Chilled",
+   "tags": [
+    "CHILLED",
+    "CHILLED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "CHILLED_DAMAGE_OVER_TIME",
+    "CHILLED_AUTO_SPELL"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -724,6 +1091,9 @@
   {
    "slug": "000003df000013a5",
    "name": "Primal Exhaustion",
+   "tags": [
+    "PRIMAL_EXHAUSTION_PROPERTY_GROUP"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -734,6 +1104,9 @@
   {
    "slug": "0000045e0000083f",
    "name": "Giant Slayer",
+   "tags": [
+    "GIANT_SLAYER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -744,6 +1117,10 @@
   {
    "slug": "000004a600000bdc",
    "name": "Prepared Spell",
+   "tags": [
+    "PREPARED_SPELL",
+    "PREPARED_SPELL_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -754,6 +1131,7 @@
   {
    "slug": "000003e1000019a1",
    "name": "Slaughter Empowerment",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -764,6 +1142,11 @@
   {
    "slug": "0000048b000010ba",
    "name": "Rite of Stoic Defense",
+   "tags": [
+    "RITE_OF_STOIC_DEFENSE_GROUP",
+    "RITE_OF_STOIC_DEFENSE_STATUS_DESCRIPTION",
+    "RITE_OF_STOIC_DEFENSE_STATS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -774,6 +1157,12 @@
   {
    "slug": "0000041b00000536",
    "name": "Evasion",
+   "tags": [
+    "EVASION",
+    "EVASION_UNTIL_NEXT_COMBAT_EFFECT_DESCRIPTION",
+    "EVASION_EFFECT_DESCRIPTION",
+    "EVASION_ACCURACY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -786,6 +1175,14 @@
   {
    "slug": "000004a6000000a4",
    "name": "Infected",
+   "tags": [
+    "FOUL_FIRE_PROPERTY_GROUP",
+    "SOUL_FIRE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SOUL_FIRE_ON_DEATH"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -796,6 +1193,10 @@
   {
    "slug": "0000048b00000afa",
    "name": "Warrior's Fury",
+   "tags": [
+    "WARRIOR_FURY_NEUTRAL",
+    "WARRIOR_SOUL_REPEATING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -806,6 +1207,11 @@
   {
    "slug": "000004970000437b",
    "name": "Rob",
+   "tags": [
+    "ROB",
+    "ROB_DESCRIPTION",
+    "ROBBED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -816,6 +1222,7 @@
   {
    "slug": "0000049700004235",
    "name": "Revitalizing Rush",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -826,6 +1233,7 @@
   {
    "slug": "0000049c000000da",
    "name": "Surrender",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -836,6 +1244,10 @@
   {
    "slug": "0000049700003d37",
    "name": "Cosmic Resonance",
+   "tags": [
+    "COSMIC_RESONANCE_ASTRAL_PROTECTION",
+    "COSMIC_RESONANCE_STATUS_EFFECT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -846,6 +1258,11 @@
   {
    "slug": "0000049c000000d0",
    "name": "Fury",
+   "tags": [
+    "FURY_GROUP_UNIT_PROPERTY",
+    "FURY_STATUS_EFFECT_DESCRIPTION",
+    "FURY_DISABLE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -856,6 +1273,18 @@
   {
    "slug": "000003e3000054f1",
    "name": "Sprinting",
+   "tags": [
+    "SPRINT_PROP_GROUP",
+    "SPRINT_EFFECT_DESCRIPTION",
+    "SKIRMISHER_DISCIPLINE_PROP_GROUP",
+    "HS_SKIRMISHER_TRAINING_GROUP",
+    "SECOND_WIND_PROP_GROUP",
+    "SLIPPERY_ITEM",
+    "SWIFT",
+    "SKIRMISHER",
+    "ELUSIVE",
+    "SLIPPERY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -866,6 +1295,17 @@
   {
    "slug": "0000049700000219",
    "name": "Fury of the Tunneling Spider",
+   "tags": [
+    "FURY_SPIDER",
+    "FURY_EFFECT_DESCRIPTION_SPIDER",
+    "RING_OF_VAMPIRISM_PROPERTY_GROUP",
+    "LIFEDRINKER_PROPERTY_GROUP",
+    "NEW_LIFE_STEAL",
+    "FURY_SPIDER_MODIFIER",
+    "PRIMAL_FURY_STACK",
+    "LIFE_STEAL_SINGLE_PROP",
+    "LIFE_STEAL_REPEATING_PROP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -876,6 +1316,13 @@
   {
    "slug": "0000041b00000b17",
    "name": "Insanity",
+   "tags": [
+    "INSANITY",
+    "INSANITY_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -886,6 +1333,14 @@
   {
    "slug": "00000497000042fe",
    "name": "Ember Dust",
+   "tags": [
+    "EMBER_DUST",
+    "EMBER_DUST_STATUS_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "EMBER_DUST_ON_DAMAGED_EFFECT"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -896,6 +1351,12 @@
   {
    "slug": "0000049700003f0a",
    "name": "Graven Strength",
+   "tags": [
+    "NOCTUS_ARCANUM_PROP_GROUP",
+    "NOCTUS_ARCANUM_EFFECT_DESCRIPTION",
+    "NOCTUS_ARCANUM_MOD",
+    "NOCTUS_ARCANUM_HP_BONUS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -906,6 +1367,13 @@
   {
    "slug": "0000049700003e0e",
    "name": "Ydgaard's Trade",
+   "tags": [
+    "YDGAARDS_TRADE_PROPERTY_GROUP",
+    "YDGAARDS_TRADE_DESCRIPTION",
+    "YDGAARDS_TRADE_HP_LOSS",
+    "YDGAARDS_TRADE_MOD",
+    "YDGAARDS_TRADE_GLOBAL_INCOME"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -916,6 +1384,11 @@
   {
    "slug": "0000048d0000067e",
    "name": "Star Blades: Shadow",
+   "tags": [
+    "STAR_BLADES",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -926,6 +1399,7 @@
   {
    "slug": "0000049700003d49",
    "name": "Cosmic Resonance",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -936,6 +1410,7 @@
   {
    "slug": "0000049700003d53",
    "name": "Cosmic Resonance",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -946,6 +1421,10 @@
   {
    "slug": "0000045e00000353",
    "name": "Gravecall",
+   "tags": [
+    "GRAVECALL__AUTO_SPELL_SUMMON",
+    "GRAVECALL_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -956,6 +1435,7 @@
   {
    "slug": "0000049700003d4e",
    "name": "Cosmic Resonance",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -966,6 +1446,7 @@
   {
    "slug": "0000049700003d44",
    "name": "Cosmic Resonance",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -976,6 +1457,11 @@
   {
    "slug": "0000049700003b1b",
    "name": "Abyssal Flames",
+   "tags": [
+    "ABYSSAL_FLAMES_PROPERTY_GROUP",
+    "ABYSSAL_FLAMES_RESISTANCE_DESCRIPTION",
+    "ABYSSAL_FLAMES_FIRE_RESISTANCE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -986,6 +1472,12 @@
   {
    "slug": "0000049700003a67",
    "name": "Demonic Satiation",
+   "tags": [
+    "DEMONIC_SATIATION",
+    "DEMONIC_HUNGER_STATUS_EFFECT",
+    "DEMONIC_SATIATION_HP_BONUS",
+    "DEMONIC_SATIATION_ABILITY_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -996,6 +1488,14 @@
   {
    "slug": "0000049700003750",
    "name": "Command: Retreat",
+   "tags": [
+    "COMMAND_RETREAT_STATUS_DESCRIPTION",
+    "SECOND_WIND_PROP_GROUP",
+    "VERY_FAST_MOVEMENT_ITEM",
+    "SLIPPERY_ITEM",
+    "VERY_FAST_MOVEMENT",
+    "SLIPPERY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1006,6 +1506,11 @@
   {
    "slug": "0000041b000013b4",
    "name": "+1 <hyperlink>Retaliation Attack</hyperlink>",
+   "tags": [
+    "EXTRA_RETALIATION",
+    "COMMAND_DEFEND_STATUS_DESCRIPTION",
+    "COMMITTED_CHARGE_PROP_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1016,6 +1521,12 @@
   {
    "slug": "0000048b00001063",
    "name": "Rite of Fanaticism",
+   "tags": [
+    "RITE_OF_FANATICISM_GROUP",
+    "RITE_OF_FANATICISM_STATUS_DESCRIPTION",
+    "MARTYR",
+    "RESURGENCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1026,6 +1537,13 @@
   {
    "slug": "000004970000364c",
    "name": "Infernal Might",
+   "tags": [
+    "INFERNAL_MIGHT_FIEND",
+    "INFERNAL_BLAZE_DESCRIPTION",
+    "INFERNAL_MIGHT",
+    "INFERNAL_BLAZE_MOD_FIEND",
+    "INFERNAL_BLAZE_MOD_REP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1036,6 +1554,14 @@
   {
    "slug": "000003e300005873",
    "name": "Refuged",
+   "tags": [
+    "REFUGED",
+    "SHATTERING_REFUGE_STATUS_EFFECT_DESCRIPTION",
+    "ASTRA_REFUGE_DESCRIPTION",
+    "INVULNERABLE",
+    "STUNNED_GROUP",
+    "STUNNED"
+   ],
    "kinds": [
     "Negative",
     "Positive"
@@ -1047,6 +1573,14 @@
   {
    "slug": "0000048d0000180a",
    "name": "Mark of Shadow",
+   "tags": [
+    "PROPHECY_MARK_OF_SHADOW_PROP_GROUP",
+    "PROPHECY_MARK_OF_SHADOW_EFFECT_DESCRIPTION",
+    "SECOND_WIND_PROP_GROUP",
+    "SLIPPERY_ITEM",
+    "SLIPPERY",
+    "FLANKER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1057,6 +1591,13 @@
   {
    "slug": "000003e1000013c8",
    "name": "Bolstered Defense",
+   "tags": [
+    "BOLSTERED_DEFENSE",
+    "COAGULATE_DEFENSE_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "BOLSTERED_DEFENSE_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "BOLSTERED_DEFENSE_EFFECT_DESCRIPTION",
+    "BOLSTERED_DEFENSE_DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1069,6 +1610,13 @@
   {
    "slug": "000003e100001411",
    "name": "Bolstered Resistance",
+   "tags": [
+    "BOLSTERED_RESISTANCE",
+    "COAGULATE_RESISTANCE_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "BOLSTERED_RESISTANCE_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "BOLSTERED_RESISTANCE_EFFECT_DESCRIPTION",
+    "BOLSTERED_RESISTANCE_DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1081,6 +1629,12 @@
   {
    "slug": "00000497000035c9",
    "name": "Mantle of the Blood Noble",
+   "tags": [
+    "MANTLE_OF_THE_BLOOD_NOBLE_BUFF",
+    "MANTLE_OF_THE_BLOOD_NOBLE_EFFECT_DESCRIPTIO",
+    "MANTLE_OF_THE_BLOOD_NOBLE_HP_BONUS",
+    "MANTLE_OF_THE_BLOOD_NOBLE_HEAL_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1091,6 +1645,11 @@
   {
    "slug": "000004970000352f",
    "name": "Reaper",
+   "tags": [
+    "REAPER_BUFF",
+    "REAPER_STATUS_EFFECT",
+    "REAPER_STAT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1101,6 +1660,11 @@
   {
    "slug": "00000497000034de",
    "name": "Blood Rite",
+   "tags": [
+    "BLOOD_RITE_PROP_GROUP",
+    "BLOOD_RITE_EFFECT_DESCRIPTION",
+    "BLOOD_RITE_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1111,6 +1675,11 @@
   {
    "slug": "0000049700003407",
    "name": "Blood of the Exarch",
+   "tags": [
+    "BLOOD_OF_THE_EXARCH",
+    "GIFT_BLOOD_OF_THE_EXARCH_EFFECT_DESCRIPTION",
+    "BLOOD_OF_THE_EXARCH_ABILITY_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1121,6 +1690,10 @@
   {
    "slug": "8d1fd0c900000342",
    "name": "Static Shields",
+   "tags": [
+    "STATIC_SHIELD_MAGIC_EFFECT_SHIELD",
+    "STATIC_SHIELD_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1131,6 +1704,10 @@
   {
    "slug": "00000497000033ab",
    "name": "Bloated",
+   "tags": [
+    "BLOATED",
+    "CORPSE_GORGE_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1141,6 +1718,11 @@
   {
    "slug": "0000048b00000386",
    "name": "Fortified Summons",
+   "tags": [
+    "HS_FORTIFIED_SUMMONS_BONUS_PROPERTY_GROUP",
+    "HS_FORTIFIED_SUMMONS_STATUS_EFFECT_DESCRIPTION",
+    "HS_FORTIFIED_SUMMONS_STAT_BONUS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1151,6 +1733,13 @@
   {
    "slug": "000004970000362e",
    "name": "Life Steal",
+   "tags": [
+    "NEW_LIFE_STEAL",
+    "RITE_OF_LIFE_LEECHING_EFFECT_DESCRIPTION",
+    "NEW_LIFE_STEAL_ITEM_TT",
+    "LIFE_STEAL_SINGLE_PROP",
+    "LIFE_STEAL_REPEATING_PROP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1161,6 +1750,12 @@
   {
    "slug": "000004970000327a",
    "name": "Dagger of the Rite",
+   "tags": [
+    "DAGGER_OF_THE_RITE_PROP_GROUP",
+    "DAGGER_OF_THE_RITE_EFFECT_DESCRIPTION",
+    "DAGGER_OF_THE_RITE_MOD",
+    "RESURGENCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1171,6 +1766,14 @@
   {
    "slug": "0000049700003184",
    "name": "Fumbling Despair",
+   "tags": [
+    "FUMBLING_DESPAIR",
+    "FUMBLING_DESPAIR_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "FUMBLING_DESPAIR_MOD"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1181,6 +1784,14 @@
   {
    "slug": "0000049700003110",
    "name": "Torment",
+   "tags": [
+    "TORMENT",
+    "TORMENT_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "TORMENT_ABILITY_MOD"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1191,6 +1802,14 @@
   {
    "slug": "0000049700002ef4",
    "name": "Blood Parasite",
+   "tags": [
+    "BLOOD_PARASITE",
+    "BLOOD_PARASITE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BLOOD_PARASITE_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1201,6 +1820,10 @@
   {
    "slug": "0000049700002f16",
    "name": "Blood Empowerment",
+   "tags": [
+    "BLOOD_EMPOWERMENT_ABILITY_MOD",
+    "BLOOD_EMPOWERMENT_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1211,6 +1834,9 @@
   {
    "slug": "0000049700002dc1",
    "name": "Revenant Whispers",
+   "tags": [
+    "REVENANT_WHISPERS_DESCRIPTION_STRATEGIC"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1221,6 +1847,17 @@
   {
    "slug": "0000049700002da1",
    "name": "Unholy Champion",
+   "tags": [
+    "UNHOLY_CHAMPION_PROPERTY_GROUP",
+    "UNHOLY_CHAMPIONSTATUS_EFFECT_DESCRIPTION",
+    "UNDYING_GROUP",
+    "UNDYING",
+    "ARMOR_OF_FEAR",
+    "UNHOLY_CHAMPION_ABILITY_MODIFIER",
+    "HOPELESSNESS_DEFENSE_LOW_MORALE",
+    "HOPELESSNESS_DEFENSE_VERY_LOW_MORALE",
+    "HOPELESSNESS_DEFENSE_ROUTING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1231,6 +1868,20 @@
   {
    "slug": "0000049700000a61",
    "name": "Enrapturing Domination",
+   "tags": [
+    "ENRAPTURING_DOMINATION",
+    "DOMINATED_POSSESSION",
+    "MIND_CONTROLLED",
+    "DOMINATED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "THRILLING_DOMINATION",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BERSERK",
+    "MADDEDNED_THRALL_MOD",
+    "BERSERK_BERSERK",
+    "BERSERK_IGNORE_MORALE",
+    "BERSERK_FIGURE_LOSS_IGNORE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1241,6 +1892,11 @@
   {
    "slug": "0000041300000cfa",
    "name": "True Strike",
+   "tags": [
+    "TRUE_STRIKE",
+    "TRUE_STRIKE_EFFECT_DESCRIPTION",
+    "TRUE_STRIKE_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1253,6 +1909,12 @@
   {
    "slug": "0000049700002d4c",
    "name": "Virtuous Spirit",
+   "tags": [
+    "VIRTUOUS_SPIRIT_BUFF_PROP_GROUP",
+    "VIRTUOUS_SPIRIT_EFFECT_DESCRIPTION",
+    "VIRTUOUS_SPIRIT_DEFENSE",
+    "VIRTUOUS_SPIRIT_REDUCE_HEALTH_LOSS_PENALTY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1263,6 +1925,10 @@
   {
    "slug": "0000049700002b97",
    "name": "Celestial Guardians",
+   "tags": [
+    "CELESTIAL_GUARDIANS_AUTO_SPELL",
+    "CELESTIAL_GUARDIANS_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1273,6 +1939,12 @@
   {
    "slug": "0000049700002ac7",
    "name": "Heroic Stand",
+   "tags": [
+    "HEROIC_STAND_PROP_GROUP",
+    "HEROIC_STAND_DESCRIPTION",
+    "HEROIC_STAND_FIGURE_LOSS_IGNORE",
+    "STEADFAST"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1283,6 +1955,10 @@
   {
    "slug": "00000497000025ff",
    "name": "Sharpened Conjure Weapon",
+   "tags": [
+    "ANIMATED_WEAPONS_OFFENSE_MOD",
+    "HS_ANIMATED_WEAPONS_OFFENSE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1293,6 +1969,12 @@
   {
    "slug": "000004970000244b",
    "name": "Nature's Might",
+   "tags": [
+    "NATURES_MIGHT",
+    "NATURES_MIGHT_DESCRIPTION",
+    "NATURES_MIGHT_REPEATING_MOD",
+    "NATURES_MIGHT_SINGLE_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1303,6 +1985,12 @@
   {
    "slug": "0000049700001b02",
    "name": "Ley Line Focus",
+   "tags": [
+    "LEY_LINE_FOCUS_BUFF_PROP_GROUP",
+    "LEY_LINE_FOCUS_STATUS_DESCRIPTION",
+    "LEY_LINE_FOCUS_ABILITY_MOD",
+    "LEY_LINE_FOCUS_DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1313,6 +2001,10 @@
   {
    "slug": "0000049700002c9d",
    "name": "Dungeon Hazard",
+   "tags": [
+    "DUNGEON_HAZARD_AUTO_SPELL",
+    "DUNGEON_HAZARD_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1323,6 +2015,12 @@
   {
    "slug": "0000049700001774",
    "name": "Reinforced Conjure Weapon",
+   "tags": [
+    "REINFORCED_CONJURED_WEAPON_PROP_GROUP",
+    "SHARED_ANIMATED_WEAPONS_OFFENSE_SUMMON_EFFECT",
+    "REINFORCED_CONJURED_WEAPON_HP_DEF_RES_UP",
+    "REINFORCED_CONJURED_WEAPON_STATUS_RES"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1333,6 +2031,9 @@
   {
    "slug": "000004130000000b",
    "name": "Increased Morale (Minor)",
+   "tags": [
+    "MORALE_INCREASE_MINOR"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1343,6 +2044,10 @@
   {
    "slug": "0000048d00000741",
    "name": "Spirit Summon: Chaos",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1353,6 +2058,10 @@
   {
    "slug": "000004970000176b",
    "name": "Sharpened Conjure Weapon",
+   "tags": [
+    "ANIMATED_WEAPONS_OFFENSE_MOD",
+    "HS_ANIMATED_WEAPONS_OFFENSE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1363,6 +2072,10 @@
   {
    "slug": "000004970000175d",
    "name": "Sharpened Conjure Weapon",
+   "tags": [
+    "ANIMATED_WEAPONS_OFFENSE_MOD",
+    "HS_ANIMATED_WEAPONS_OFFENSE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1373,6 +2086,13 @@
   {
    "slug": "000004970000158e",
    "name": "Volatile Charge",
+   "tags": [
+    "VOLATILE_CHARGE",
+    "VOLATILE_CHARGE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1383,6 +2103,13 @@
   {
    "slug": "0000049700001522",
    "name": "Counter Stance",
+   "tags": [
+    "COUNTER_STANCE_PROP_GROUP",
+    "FIRST_STRIKE_EFFECT_DESCRIPTION",
+    "EXTRA_RETALIATION",
+    "FIRST_STRIKE",
+    "DEFENSIVE_MASTERS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1393,6 +2120,11 @@
   {
    "slug": "0000049700000ec3",
    "name": "Infernal Might",
+   "tags": [
+    "INFERNAL_MIGHT",
+    "INFERNAL_BLAZE_DESCRIPTION",
+    "INFERNAL_BLAZE_MOD_REP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1403,6 +2135,11 @@
   {
    "slug": "0000049700000b2d",
    "name": "Frost Hex",
+   "tags": [
+    "FROST_HEX_PROP_GROUP",
+    "FROST_HEX_STATUS_EFFECT",
+    "FROST_HEX_ON_DAMAGE_EFFECT"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1413,6 +2150,10 @@
   {
    "slug": "0000049700000dbe",
    "name": "Umbran Exile",
+   "tags": [
+    "UMBRAN_EXILE",
+    "UMBRAN_EXILE_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1423,6 +2164,12 @@
   {
    "slug": "0000049700000d12",
    "name": "Tyrant's Mark",
+   "tags": [
+    "TYRANTS_MARK",
+    "TYRANTS_MARK_DESCRIPTION",
+    "HASTENED",
+    "HASTENED_TACTICAL_MOVE_POINT_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1433,6 +2180,11 @@
   {
    "slug": "000003e1000013a7",
    "name": "Strengthened",
+   "tags": [
+    "STRENGTHENED",
+    "STRENGTHENED_EFFECT_DESCRIPTION",
+    "STRENGTHENED_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1445,6 +2197,10 @@
   {
    "slug": "0000049700000c54",
    "name": "Quickening Ritual",
+   "tags": [
+    "VERY_FAST_MOVEMENT_ITEM",
+    "VERY_FAST_MOVEMENT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1455,6 +2211,12 @@
   {
    "slug": "00000413000018dd",
    "name": "Dominated",
+   "tags": [
+    "DOMINATED",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1465,6 +2227,10 @@
   {
    "slug": "0000049700000c06",
    "name": "Eldritch Rituals",
+   "tags": [
+    "EMPOWERING_RITUAL_MOD",
+    "EMPOWERING_RITUAL_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1475,6 +2241,11 @@
   {
    "slug": "0000049700000b77",
    "name": "Arcfire Weapons",
+   "tags": [
+    "ARCFIRE_WEAPONS_PROP_GROUP",
+    "ARCFIRE_WEAPONS_DESCRIPTION",
+    "ARCFIRE_WEAPONS_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1485,6 +2256,11 @@
   {
    "slug": "0000049700000b41",
    "name": "Necro Hex",
+   "tags": [
+    "NECRO_HEX_PROP_GROUP",
+    "NECRO_HEX_STATUS_EFFECT",
+    "NECRO_HEX_ON_DEATH"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1495,6 +2271,10 @@
   {
    "slug": "0000049700000af2",
    "name": "Infernal Rebirth",
+   "tags": [
+    "INFERNAL_REBIRTH",
+    "INFERNAL_REBIRTH_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1505,6 +2285,13 @@
   {
    "slug": "0000049700000a85",
    "name": "Greater Empower",
+   "tags": [
+    "GREATER_EMPOWER",
+    "GREATER_EMPOWER_STATUS_DESCREPTION",
+    "RESURGENCE",
+    "GREATER_EMPOWER_MOD",
+    "GREATER_EMPOWER_STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1515,6 +2302,12 @@
   {
    "slug": "0000049700000a7c",
    "name": "Empower",
+   "tags": [
+    "EMPOWER",
+    "EMPOWER_STATUS_DESCREPTION",
+    "EMPOWER_MOD",
+    "RESURGENCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1525,6 +2318,12 @@
   {
    "slug": "00000493000004ac",
    "name": "Scrying Sanctum",
+   "tags": [
+    "EYESTALK_ROOT_PROPERTY",
+    "EYESTALK_ROOTS_PROPERTY",
+    "EXTRA_RANGE_ABILITY_MODIFIER",
+    "FARSIGHT_PROPERTY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1535,6 +2334,14 @@
   {
    "slug": "0000049700000a44",
    "name": "Madness",
+   "tags": [
+    "MADNESS",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "INSANITY",
+    "MADNESS_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1545,6 +2352,15 @@
   {
    "slug": "0000049300001487",
    "name": "Subdued",
+   "tags": [
+    "SUBDUED_GROUP",
+    "SUBDUED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SUBDUED",
+    "SUBDUED_PLAIN_PROP"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1555,6 +2371,11 @@
   {
    "slug": "000004970000020c",
    "name": "Fury of the Glacial Mammoth",
+   "tags": [
+    "FURY_MAMMOTH",
+    "FURY_MAMMOTH_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1565,6 +2386,10 @@
   {
    "slug": "000003df00001a2e",
    "name": "Increased Lightning Protection",
+   "tags": [
+    "TSR_STRATEGIC_LIGHTNING_RESIST_BUFF",
+    "LIGHTNING_RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1575,6 +2400,11 @@
   {
    "slug": "00000497000001ff",
    "name": "Fury of the Storm Crow",
+   "tags": [
+    "FURY_CROW",
+    "FURY_CROW_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1585,6 +2415,11 @@
   {
    "slug": "00000497000001e5",
    "name": "Fury of the Ash Sabertooth",
+   "tags": [
+    "FURY_SABERTOOTH",
+    "FURY_SABERTOOTH_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1595,6 +2430,11 @@
   {
    "slug": "00000497000001d8",
    "name": "Fury of the Mire Crocodile",
+   "tags": [
+    "FURY_CROCODILE",
+    "FURY_CROCODILE_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1605,6 +2445,11 @@
   {
    "slug": "0000048d000000bc",
    "name": "Overcharged",
+   "tags": [
+    "OVERCHARGED",
+    "OVERCHARGED_EFFECT_DESCRIPTION",
+    "OVERCHARGED_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1615,6 +2460,11 @@
   {
    "slug": "0000049700000140",
    "name": "Fury of the Sylvan Wolf",
+   "tags": [
+    "FURY_WOLF",
+    "FURY_WOLF_MODIFIER",
+    "PRIMAL_FURY_STACK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1625,6 +2475,11 @@
   {
    "slug": "0000049700000553",
    "name": "Clinging Mist",
+   "tags": [
+    "CLINGING_MIST",
+    "CLINGING_MIST_DESCRIPTION",
+    "CLINGING_MIST_EVASION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1637,6 +2492,14 @@
   {
    "slug": "00000415000000bd",
    "name": "Distracted",
+   "tags": [
+    "DISTRACTED",
+    "DISTRACTED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "DISTRACTED_FLANKED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1649,6 +2512,10 @@
   {
    "slug": "0000048d000008fb",
    "name": "Aimed",
+   "tags": [
+    "AIMED_PROPERTY_MODIFIER",
+    "AIMED_STATUS_EFFECT_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1659,6 +2526,10 @@
   {
    "slug": "000004930000181e",
    "name": "Well Supplied",
+   "tags": [
+    "WELL_SUPPLIED",
+    "HEALTH"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1669,6 +2540,7 @@
   {
    "slug": "000004930000174c",
    "name": "Mercifully Returned",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -1679,6 +2551,10 @@
   {
    "slug": "000003e300004edd",
    "name": "Awakened: Guardian",
+   "tags": [
+    "AWAKENED_DORMANT_SPEARS",
+    "AWAKENED_DORMANT_SPEARS_AMOUNT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1689,6 +2565,12 @@
   {
    "slug": "00000493000004a7",
    "name": "Quicksilver Basin",
+   "tags": [
+    "QUICKSILVER_POOL_PROPERTY",
+    "FAST_MOVEMENT_ITEM",
+    "FAST_INITIATIVE_PROPERTY_GROUP",
+    "FAST_MOVEMENT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1699,6 +2581,7 @@
   {
    "slug": "00000493000015c1",
    "name": "Dire Queen",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -1709,6 +2592,7 @@
   {
    "slug": "00000493000012ce",
    "name": "Doomed",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -1719,6 +2603,15 @@
   {
    "slug": "000003e300005b7e",
    "name": "Decaying",
+   "tags": [
+    "DECAYING",
+    "DECAYING_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "DECAYING_DAMAGE_OVER_TIME",
+    "DECAYING_HEAL_MODIFIER"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1731,6 +2624,10 @@
   {
    "slug": "0000049300000fae",
    "name": "Benevolent Blood Parasite",
+   "tags": [
+    "BERSERK_BLOOD_PARASITE",
+    "BERSERK_PARASITE_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1741,6 +2638,9 @@
   {
    "slug": "0000045e00000d38",
    "name": "Lesser Spirit Shield",
+   "tags": [
+    "REFLECTION_SPIRIT_SHIELD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1751,6 +2651,10 @@
   {
    "slug": "0000049300000fa2",
    "name": "Benevolent Blood Parasite",
+   "tags": [
+    "BENEVOLENT_BLOOD_PARASITE",
+    "BENEVOLENT_PARASITE_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1761,6 +2665,9 @@
   {
    "slug": "0000048b00000bf3",
    "name": "Awakened: Cleansing Light",
+   "tags": [
+    "AWAKENED_DORMANT_CLEANSING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1771,6 +2678,17 @@
   {
    "slug": "00000493000004b1",
    "name": "Soothing Shrine",
+   "tags": [
+    "SUNLIGHT_GEYSER_PROPERTY",
+    "HEROTRAIT_LEADERSHIP_12_PROP_GROUP",
+    "UNIQUE_EVENT_GRATEFUL_PROPERTY_GROUP",
+    "CONDEMNING_STRIKES_GROUP",
+    "ZEAL",
+    "FAITHFUL",
+    "ZEAL_ABILITY_MODIFIER_SINGLE",
+    "ZEAL_ABILITY_MODIFIER",
+    "FAITHFUL_UPKEEP_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1781,6 +2699,9 @@
   {
    "slug": "00000493000001bd",
    "name": "Marked for Evolution",
+   "tags": [
+    "MARKED_FOR_EVOLUTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1791,6 +2712,15 @@
   {
    "slug": "000003e300005d8e",
    "name": "Gilded",
+   "tags": [
+    "GILDED",
+    "GILDED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "STUNNED",
+    "GILDED_KILL_REWARD"
+   ],
    "kinds": [
     "Negative",
     "Positive"
@@ -1802,6 +2732,10 @@
   {
    "slug": "0000041b00001cdd",
    "name": "Bulwark",
+   "tags": [
+    "BULWARK_STAT_BONUS",
+    "BULWARK_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1812,6 +2746,10 @@
   {
    "slug": "0000048d000021e5",
    "name": "Focused Aim",
+   "tags": [
+    "STEADY_AIM_MODIFIER_PROPERTY",
+    "STEADY_AIM_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1822,6 +2760,13 @@
   {
    "slug": "000003e100001394",
    "name": "Frozen",
+   "tags": [
+    "FROZEN",
+    "FROZEN_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1834,6 +2779,11 @@
   {
    "slug": "000003e3000067b3",
    "name": "Star Blades: Order",
+   "tags": [
+    "STAR_BLADES",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1844,6 +2794,12 @@
   {
    "slug": "000003e10000154a",
    "name": "Defensive Masters",
+   "tags": [
+    "DEFENSIVE_MASTERS",
+    "CASCADING_COMMAND_DEFEND_EFFECT_DESCRIPTION",
+    "ENDURANCE_POTION_DEFEND_EFFECT_DESCRIPTION",
+    "DEFENSIVE_ENCOURAGEMENT_STATUS_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1854,6 +2810,9 @@
   {
    "slug": "0000048d0000219d",
    "name": "Bounty",
+   "tags": [
+    "BOUNTY"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1864,6 +2823,10 @@
   {
    "slug": "0000048d000020c7",
    "name": "Leverage",
+   "tags": [
+    "LEVERAGE",
+    "LEVERAGE_FLANKED_PROP"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1874,6 +2837,9 @@
   {
    "slug": "0000048d00001faf",
    "name": "Engaged by Levies",
+   "tags": [
+    "ENGAGED_BY_LEVIES"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1884,6 +2850,10 @@
   {
    "slug": "0000048d00002049",
    "name": "Prepared Shot",
+   "tags": [
+    "PREPARED_SHOT",
+    "PREPARED_SHOT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1894,6 +2864,9 @@
   {
    "slug": "0000048d00001c61",
    "name": "Building Momentum",
+   "tags": [
+    "BUILDING_MOMENTUM"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1904,6 +2877,14 @@
   {
    "slug": "0000048d00001c55",
    "name": "Momentum",
+   "tags": [
+    "MOMENTUM",
+    "MOMENTUM_STATUS_EFFECT",
+    "MOMENTUM_MODIFIER_DAMAGE",
+    "MOMENTUM_MODIFIER_HEALING",
+    "FIERY_MOMENTUM_DYNAMIC_GROUP",
+    "MOMENTUM_STATS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1914,6 +2895,10 @@
   {
    "slug": "000003df00001ace",
    "name": "Increased Defense",
+   "tags": [
+    "TSR_STRATEGIC_DEFENSE_BUFF",
+    "DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1924,6 +2909,10 @@
   {
    "slug": "0000048d00001be8",
    "name": "Stormstance",
+   "tags": [
+    "STORMSTANCE",
+    "STORMSTANCE_DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1934,6 +2923,10 @@
   {
    "slug": "0000048d00001b17",
    "name": "Doomed",
+   "tags": [
+    "DOOMED",
+    "DOOMED_EFFECT_DESC"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1944,6 +2937,10 @@
   {
    "slug": "000003e300004864",
    "name": "Universal Camouflage",
+   "tags": [
+    "UNIVERSAL_CAMOUFLAGE",
+    "MORBID_SACRIFICE_UNIVERSAL_CAMOUFLAGE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1954,6 +2951,9 @@
   {
    "slug": "0000048b00000b35",
    "name": "Frenzy",
+   "tags": [
+    "FRENZY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1964,6 +2964,10 @@
   {
    "slug": "0000048d00001610",
    "name": "Resilient Incarnation",
+   "tags": [
+    "RESILIENT_INCARNATION_PROPERTY",
+    "RESILIENT_INCARNATION_PROPERTY_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1974,6 +2978,9 @@
   {
    "slug": "000003df000013de",
    "name": "Fallen",
+   "tags": [
+    "FALLEN_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -1984,6 +2991,10 @@
   {
    "slug": "000003e300007405",
    "name": "Tireless Retaliation",
+   "tags": [
+    "TIRELESS_RETALIATION",
+    "HS_DEFENDER_TIRELESS_RETALIATOR_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -1994,6 +3005,18 @@
   {
    "slug": "00000497000041c3",
    "name": "Thrilling Domination",
+   "tags": [
+    "THRILLING_DOMINATION",
+    "DOMINATED_POSSESSION",
+    "MIND_CONTROLLED",
+    "DOMINATED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BERSERK",
+    "BERSERK_BERSERK",
+    "BERSERK_IGNORE_MORALE",
+    "BERSERK_FIGURE_LOSS_IGNORE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2004,6 +3027,9 @@
   {
    "slug": "000003df000013ea",
    "name": "Drained",
+   "tags": [
+    "DRAINED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2014,6 +3040,10 @@
   {
    "slug": "000003eb0000053e",
    "name": "Charge Resistance",
+   "tags": [
+    "CHARGE_RESISTANCE",
+    "HS_DEFENDER_BRACED_DEFENSE_STATUS_EFFECT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2024,6 +3054,15 @@
   {
    "slug": "0000041b00001c51",
    "name": "Soulbound",
+   "tags": [
+    "SOULBOUND",
+    "SOULBOUND_EFFECT_DESCRIPTION_STRATEGIC",
+    "SOULBOUND_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SOULBOUND_ON_DEATH"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2034,6 +3073,10 @@
   {
    "slug": "0000048d00000e95",
    "name": "Materium Hardening",
+   "tags": [
+    "MATERIUM_HARDENING",
+    "MATERIUM_DRAGON_ELDER_EFFECT_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2044,6 +3087,10 @@
   {
    "slug": "0000048d00000caf",
    "name": "Channel Power",
+   "tags": [
+    "CHANNEL_POWER_ABILITY_MODIFIER",
+    "CHANNEL_POWER_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2054,6 +3101,10 @@
   {
    "slug": "0000041b0000161c",
    "name": "Damage Deflection",
+   "tags": [
+    "MAGIC_DEFLECTION_DAMAGE_REFLECTION",
+    "HS_DEFENDER_DEFLECTING_DEFENSE_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2064,6 +3115,10 @@
   {
    "slug": "0000048d0000076f",
    "name": "Spirit Summon: Shadow",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2074,6 +3129,10 @@
   {
    "slug": "0000048d0000075c",
    "name": "Spirit Summon: Nature",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2084,6 +3143,10 @@
   {
    "slug": "0000048d0000074a",
    "name": "Spirit Summon: Astral",
+   "tags": [
+    "SPIRIT_SUMMON_ABILITY",
+    "SPIRIT_SUMMON_AUTOSPELL_STATUS_DESC"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2094,6 +3157,9 @@
   {
    "slug": "0000048d00000738",
    "name": "Spirit Summon Recharging",
+   "tags": [
+    "SPIRIT_SUMMON_CAST_COOLDOWN_STATUS_DESC"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2104,6 +3170,11 @@
   {
    "slug": "0000048b000017c6",
    "name": "Pall of Gloom",
+   "tags": [
+    "PALL_OF_GLOOM_PROPERTY_GROUP",
+    "PALL_OF_GLOOM_STATUS_EFFECT_DESCRIPTION",
+    "PALL_OF_GLOOM_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2114,6 +3185,11 @@
   {
    "slug": "0000048d0000067b",
    "name": "Star Blades: Nature",
+   "tags": [
+    "STAR_BLADES",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2124,6 +3200,11 @@
   {
    "slug": "0000048d00000678",
    "name": "Star Blades: Materium",
+   "tags": [
+    "STAR_BLADES",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2134,6 +3215,11 @@
   {
    "slug": "0000048d00000675",
    "name": "Star Blades: Astral",
+   "tags": [
+    "STAR_BLADES_ASTRAL",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2144,6 +3230,11 @@
   {
    "slug": "0000048d00000672",
    "name": "Star Blades: Chaos",
+   "tags": [
+    "STAR_BLADES",
+    "STAR_BLADES_STATUS_DESCRIPTION",
+    "STAR_BLADES_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2154,6 +3245,14 @@
   {
    "slug": "0000048d000008ed",
    "name": "Dissonance",
+   "tags": [
+    "DISSONANCE_PROPERTY_GROUP",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "DISSONANCE",
+    "DISSONANCE_PROPERTY_COUNTABLE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2164,6 +3263,9 @@
   {
    "slug": "000003df000013d8",
    "name": "Jinxed",
+   "tags": [
+    "JINXED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2174,6 +3276,15 @@
   {
    "slug": "0000048d000005dd",
    "name": "Retaliating Growths",
+   "tags": [
+    "RETALIATING_GROWTHS_PROPERTY_GROUP",
+    "RETALIATING_GROWTHS",
+    "HYPER_AWARE_UNIT_PASSIVE",
+    "TIRELESS_RETALIATION",
+    "HYPER_AWARE_AWARENESS",
+    "TENTACLES_CONSTRICTING_FOCUS_ABILITY_MODIFIER",
+    "DEFENSIVE_MASTERS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2184,6 +3295,12 @@
   {
    "slug": "0000048d000005c2",
    "name": "Constricted",
+   "tags": [
+    "CONSTRICTED",
+    "CONSTRICTED_EFFECT_DESCRIPTION",
+    "CONSTRICTED_DAMAGE_OVER_TIME",
+    "IMMOBILIZED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2194,6 +3311,11 @@
   {
    "slug": "00000497000000d2",
    "name": "Ammunition: Shrapnel Shot",
+   "tags": [
+    "AMMUNITION_SHRAPNEL_SHOT_PROPERTY",
+    "AMMUNITION_SHRAPNEL_SHOT_EFFECT_DESCRIPTION",
+    "AMMUNITION_SHRAPNEL_SHOT_DIRECT_FIRE_PLUGIN"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2204,6 +3326,10 @@
   {
    "slug": "000003df00001a32",
    "name": "Slowed Movement",
+   "tags": [
+    "TSR_STRATEGIC_SLOWED_MOVEMENT",
+    "SLOW_MOVEMENT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2214,6 +3340,11 @@
   {
    "slug": "00000497000000cf",
    "name": "Ammunition: Incendiary Shot",
+   "tags": [
+    "AMMUNITION_INCENDIARY_SHOT_PROPERTY",
+    "AMMUNITION_INCENDIARY_SHOT_EFFECT_DESCRIPTION",
+    "AMMUNITION_INCENDIARY_SHOT_DIRECT_FIRE_PLUGIN"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2224,6 +3355,11 @@
   {
    "slug": "00000497000000cc",
    "name": "Ammunition: Sundering Shot",
+   "tags": [
+    "AMMUNITION_SUNDERING_SHOT_PROPERTY",
+    "AMMUNITION_SUNDERING_SHOT_EFFECT_DESCRIPTION",
+    "AMMUNITION_SUNDERING_SHOT_DIRECT_FIRE_PLUGIN"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2234,6 +3370,15 @@
   {
    "slug": "0000048d00000131",
    "name": "Subdued",
+   "tags": [
+    "SUBDUED_GROUP",
+    "SUBDUED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SUBDUED",
+    "SUBDUED_PLAIN_PROP"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2244,6 +3389,11 @@
   {
    "slug": "000004970000472a",
    "name": "Damned",
+   "tags": [
+    "DAMNED",
+    "DAMNED_STATUS_EFFECT",
+    "DAMNED_ON_UNIT_DEATH"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2254,6 +3404,11 @@
   {
    "slug": "0000045e000002ee",
    "name": "Static Charge",
+   "tags": [
+    "STATIC_CHARGE",
+    "STATIC_CHARGE_STATUS_DESCRIPTION",
+    "STATIC_CHARGE_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2264,6 +3419,11 @@
   {
    "slug": "0000048b00001355",
    "name": "Destructive Regrowth",
+   "tags": [
+    "DESTRUCTIVE_REGROWTH_PROPERTY_GROUP",
+    "DESTRUCTIVE_REGROWTH_STATUS_EFFECT_DESCRIPTION",
+    "DESTRUCTIVE_REGROWTH_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2274,6 +3434,10 @@
   {
    "slug": "0000048b00000b0e",
    "name": "Warrior's Fury (Paragon)",
+   "tags": [
+    "WARRIOR_FURY_DEVOTEE",
+    "WARRIOR_SOUL_REPEATING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2284,6 +3448,10 @@
   {
    "slug": "0000048b00000b09",
    "name": "Warrior's Fury (Devotee)",
+   "tags": [
+    "WARRIOR_FURY_DEVOTEE",
+    "WARRIOR_SOUL_REPEATING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2294,6 +3462,10 @@
   {
    "slug": "0000048b00000b04",
    "name": "Warrior's Fury (Adherent)",
+   "tags": [
+    "WARRIOR_FURY_ADHERENT",
+    "WARRIOR_SOUL_REPEATING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2304,6 +3476,10 @@
   {
    "slug": "0000048b0000057f",
    "name": "Go For The Kill",
+   "tags": [
+    "HS_GO_FOR_THE_KILL_ABILITY_MODIFIER",
+    "HS_GO_FOR_THE_KILL_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2314,6 +3490,10 @@
   {
    "slug": "0000048b00000548",
    "name": "Critical Skirmisher",
+   "tags": [
+    "HS_CRITICAL_SKIRMISHER_BONUS",
+    "HS_CRITICAL_SKIRMISHER_BONUS_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2324,6 +3504,10 @@
   {
    "slug": "0000048b0000053e",
    "name": "Prepared Shot",
+   "tags": [
+    "PREPARED_SHOT",
+    "PREPARED_SHOT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2334,6 +3518,10 @@
   {
    "slug": "0000048b0000053a",
    "name": "Prepared Strike",
+   "tags": [
+    "PREPARED_STRIKE",
+    "PREPARED_STRIKE_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2344,6 +3532,10 @@
   {
    "slug": "0000048b00000514",
    "name": "Mastered Focus",
+   "tags": [
+    "HS_MASTERED_FOCUS_MODIFIER_PROPERTY",
+    "HS_MASTERED_FOCUS_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2354,6 +3546,10 @@
   {
    "slug": "0000048b0000050a",
    "name": "Focused Hunt",
+   "tags": [
+    "HS_FOCUSED_HUNT_MODIFIER_PROPERTY",
+    "HS_FOCUSED_HUNT_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2364,6 +3560,10 @@
   {
    "slug": "0000048b00000500",
    "name": "Focused Aim",
+   "tags": [
+    "HS_FOCUSED_AIM_MODIFIER_PROPERTY",
+    "HS_FOCUSED_AIM_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2374,6 +3574,10 @@
   {
    "slug": "0000048b000004ef",
    "name": "Sniper's Focus",
+   "tags": [
+    "HS_SNIPERS_FOCUS_MODIFIER_PROPERTY",
+    "HS_SNIPERS_FOCUS_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2384,6 +3588,11 @@
   {
    "slug": "0000048b000002be",
    "name": "Prepared Charge",
+   "tags": [
+    "HS_PREPARED_CHARGE_GROUP",
+    "HS_PREPARED_CHRAGE_STATUS_EFFECT",
+    "HS_PREPARED_CHARGE_MODIFIER_PROPERTY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2394,6 +3603,10 @@
   {
    "slug": "0000048b000002b2",
    "name": "Reckless Rage",
+   "tags": [
+    "RECKLESS_RAGE_MOD",
+    "RECKLESS_RAGE_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2404,6 +3617,9 @@
   {
    "slug": "0000049700004694",
    "name": "Water Walk",
+   "tags": [
+    "WATER_WALK"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2414,6 +3630,12 @@
   {
    "slug": "0000045e000002ec",
    "name": "Regeneration",
+   "tags": [
+    "REGENERATION_-_PROPERTY_GROUP",
+    "REGENERATION_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "REGENERATION_EFFECT_DESCRIPTION",
+    "REGENERATION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2427,6 +3649,11 @@
   {
    "slug": "0000045e0000032f",
    "name": "Flash Freeze",
+   "tags": [
+    "FLASH_FREEZE_PROPERTY_GROUP",
+    "FLASH_FREEZE_STATUS_EFFECT_DESCRIPTION",
+    "FLASH_FREEZE__STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2437,6 +3664,10 @@
   {
    "slug": "000003e100001383",
    "name": "Stalwart",
+   "tags": [
+    "STALWART",
+    "FEARLESS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2447,6 +3678,9 @@
   {
    "slug": "000003e300004ef4",
    "name": "Killing Momentum",
+   "tags": [
+    "KILLING_MOMENTUM"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2457,6 +3691,12 @@
   {
    "slug": "0000041b00000721",
    "name": "Status Protection",
+   "tags": [
+    "STATUS_PROTECTION",
+    "BOLSTERED_RESISTANCE_EFFECT_DESCRIPTION_ONCE_PER_TURN",
+    "STATUS_PROTECTION_EFFECT_DESCRIPTION",
+    "STATUS_PROTECTION_STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2469,6 +3709,10 @@
   {
    "slug": "000003fe00000e50",
    "name": "Nature's Bounty",
+   "tags": [
+    "NATURE_BOUNTY_PROP_GROUP",
+    "NATURES_BOUNTY_HP_UP"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2479,6 +3723,9 @@
   {
    "slug": "000003fe00000cca",
    "name": "Haunted",
+   "tags": [
+    "HAUNTED"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2489,6 +3736,11 @@
   {
    "slug": "0000041b000012f6",
    "name": "Lightning Torrent",
+   "tags": [
+    "LIGHTNING_TORRENT_PROPERTY_GROUP",
+    "LIGHTNING_TORRENT_STATUS_EFFECT_DESCRIPTION",
+    "LIGHTNING_TORRENT_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2499,6 +3751,12 @@
   {
    "slug": "0000042a000004d6",
    "name": "Encouraged",
+   "tags": [
+    "ENCOURAGED",
+    "ENCOURAGED_EFFECT_DESCRIPTION_1",
+    "ENCOURAGED_EFFECT_DESCRIPTION_3",
+    "ENCOURAGED_EFFECT_DESCRIPTION_NEXT_COMBAT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2511,6 +3769,11 @@
   {
    "slug": "0000042a000004ca",
    "name": "Demoralized",
+   "tags": [
+    "DEMORALIZED",
+    "DEMORALIZED_EFFECT_DESCRIPTION",
+    "DEMORALIZED_EFFECT_DESCRIPTION_STRATEGIC"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2523,6 +3786,15 @@
   {
    "slug": "000003e100001403",
    "name": "Sundered Resistance",
+   "tags": [
+    "SUNDERED_RESISTANCE",
+    "SUNDERED_RESISTANCE_EFFECT_DESCRIPTION",
+    "SUNDERED_RESISTANCE_EFFECT_DESCRIPTION_STRATEGIC",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SUNDERED_RESISTANCE_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2535,6 +3807,15 @@
   {
    "slug": "000003e1000013d3",
    "name": "Sundered Defense",
+   "tags": [
+    "SUNDERED_DEFENSE",
+    "SUNDERED_DEFENSE_EFFECT_DESCRIPTION",
+    "SUNDERED_DEFENSE_EFFECT_DESCRIPTION_STRATEGIC",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "SUNDERED_DEFENSE_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2547,6 +3828,15 @@
   {
    "slug": "0000041b00000bb1",
    "name": "Remorse",
+   "tags": [
+    "REMORSE_PROP_GROUP",
+    "REMORSE_EFFECT_DESCRIPTION",
+    "REMORSE_EFFECT_DESCRIPTION_STRATEGIC",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "REMORSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2559,6 +3849,12 @@
   {
    "slug": "0000045e000002ed",
    "name": "Hastened",
+   "tags": [
+    "HASTENED",
+    "HASTENED_EFFECT_DESCRIPTION_3",
+    "HASTENED_EFFECT_DESCRIPTION_1",
+    "HASTENED_TACTICAL_MOVE_POINT_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2571,6 +3867,13 @@
   {
    "slug": "000003e300005c8d",
    "name": "Stone Skin",
+   "tags": [
+    "STONE_SKIN",
+    "STONE_SKIN_EFFECT_DESCRIPTION",
+    "STONE_SKIN_RESISTANCE_DOWN",
+    "STONE_SKIN_DEFENSE",
+    "STONE_SKIN_EFFECT_PROPERTY"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2581,6 +3884,15 @@
   {
    "slug": "0000041b000019e5",
    "name": "Condemned",
+   "tags": [
+    "CONDEMNED",
+    "WRATH_OF_THE_EMPEROR_EFFECT_DESCRIPTION_CONDEMNED",
+    "CONDEMN_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "CONDEMN_STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2591,6 +3903,10 @@
   {
    "slug": "0000041b00001aeb",
    "name": "Exalted Champion",
+   "tags": [
+    "EXALTED_CHAMPION_ABILITY_MODIFIER",
+    "EXALTED_CHAMPION_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2601,6 +3917,12 @@
   {
    "slug": "8d1fd0c900000297",
    "name": "Condemn Army",
+   "tags": [
+    "CONDEMN_ARMY_PROPERTY_GROUP",
+    "CONDEMN_ARMY_DEFENSE",
+    "CONDEMNED",
+    "CONDEMN_STATUS_RESISTANCE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2611,6 +3933,11 @@
   {
    "slug": "0000041b000019dc",
    "name": "Faithful",
+   "tags": [
+    "FAITHFUL",
+    "FAITHFUL_EFFECT_DESCRIPTION",
+    "FAITHFUL_UPKEEP_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2621,6 +3948,10 @@
   {
    "slug": "0000041b000017d6",
    "name": "Sleep of Oblivion",
+   "tags": [
+    "SLEEP_OF_OBLIVION_UNDYING",
+    "SLEEP_OF_OBLIVION_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2631,6 +3962,10 @@
   {
    "slug": "0000041b000017a2",
    "name": "Ritual of Somnia",
+   "tags": [
+    "RITUAL_OF_SOMNIA_PROPERTY_GROUP",
+    "RITUAL_OF_SOMNIA_AUTO_SPELL"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2641,6 +3976,11 @@
   {
    "slug": "0000041b000016bb",
    "name": "Blizzard",
+   "tags": [
+    "BLIZZARD_PROPERTY_GROUP",
+    "BLIZZARD_STATUS_EFFECT_DESCRIPTION",
+    "BLIZZARD_WEAKNESS"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2651,6 +3991,9 @@
   {
    "slug": "0000041b00001451",
    "name": "Fangir's Defense",
+   "tags": [
+    "FANGIRS_DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2661,6 +4004,12 @@
   {
    "slug": "0000041b00000b1d",
    "name": "Infectious Insanity",
+   "tags": [
+    "INFECTIOUS_INSANITY",
+    "INFECTIOUS_INSANITY_EFFECT_DESCRIPTION",
+    "INFECTIOUS_INSANITY_MODIFIER",
+    "INSANITY"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2671,6 +4020,14 @@
   {
    "slug": "0000041b00000b09",
    "name": "Misfortune",
+   "tags": [
+    "MISFORTUNE",
+    "MISFORTUNE_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "MISFORTUNE_MODIFIER"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2683,6 +4040,14 @@
   {
    "slug": "0000041b0000071c",
    "name": "Status Vulnerability",
+   "tags": [
+    "STATUS_VULNERABILITY",
+    "STATUS_VULNERABILITY_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "STATUS_VULNERABILITY_STATUS_RES"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2695,6 +4060,14 @@
   {
    "slug": "0000041b00000530",
    "name": "Marked",
+   "tags": [
+    "MARKED",
+    "MARKED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "MARKED_ACCURACY"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2708,6 +4081,11 @@
   {
    "slug": "0000045e000002ef",
    "name": "Rally",
+   "tags": [
+    "RALLYING_PROPERTY_GROUP",
+    "RALLYING_EFFECT_DESCRIPTION",
+    "RALLYING"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2720,6 +4098,7 @@
   {
    "slug": "000003fe00000c60",
    "name": "Draconic Catalyst",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -2730,6 +4109,7 @@
   {
    "slug": "000003fe00000c63",
    "name": "Draconic Catalyst",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -2740,6 +4120,7 @@
   {
    "slug": "000003fe00000ace",
    "name": "Gorgon's Curse",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -2750,6 +4131,7 @@
   {
    "slug": "000003fe00000abe",
    "name": "Gorgon's Curse",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -2760,6 +4142,14 @@
   {
    "slug": "000003fe00000a13",
    "name": "Electrified",
+   "tags": [
+    "ELECTRIFIED",
+    "ELECTRIFIED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "ELECRIFIED_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2770,6 +4160,9 @@
   {
    "slug": "000003fe000009ac",
    "name": "Nature Leeching",
+   "tags": [
+    "HORNED_GOD_TYRANT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2780,6 +4173,9 @@
   {
    "slug": "000003df000013e4",
    "name": "Withered",
+   "tags": [
+    "WITHERED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2790,6 +4186,7 @@
   {
    "slug": "000004130000000a",
    "name": "Increased Morale (Major)",
+   "tags": [],
    "kinds": [
     "Positive"
    ],
@@ -2800,6 +4197,9 @@
   {
    "slug": "000003df000013e1",
    "name": "Flourishing",
+   "tags": [
+    "FLOURISHING_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2810,6 +4210,7 @@
   {
    "slug": "0000041300000009",
    "name": "Lowered Morale (Major)",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -2820,6 +4221,9 @@
   {
    "slug": "0000041300000008",
    "name": "Lowered Morale (Minor)",
+   "tags": [
+    "MORALE_DECREASE_MINOR"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2830,6 +4234,12 @@
   {
    "slug": "000003e3000073bd",
    "name": "Molten Fury",
+   "tags": [
+    "FLURRY_PROP_GROUP",
+    "FLURRY_EFFECT_DESCRIPTION",
+    "FLURRY_ABILITY_MODIFIER",
+    "FLURRY_ABILITY_MODIFIER_BASE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2840,6 +4250,10 @@
   {
    "slug": "000003bd00002ecd",
    "name": "Invulnerable",
+   "tags": [
+    "INVULNERABLE",
+    "MARK_OF_INVULNERABILITY_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2850,6 +4264,7 @@
   {
    "slug": "000003e3000072d7",
    "name": "Master Skirmisher - Attacks Disabled",
+   "tags": [],
    "kinds": [
     "Negative"
    ],
@@ -2860,6 +4275,11 @@
   {
    "slug": "000004130000056d",
    "name": "Steadfast",
+   "tags": [
+    "STEADFAST",
+    "STEADFAST_EFFECT_DESCRIPTION",
+    "RAGE_STEADFAST_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2870,6 +4290,10 @@
   {
    "slug": "000003e3000066d0",
    "name": "Revels of Carnage",
+   "tags": [
+    "REVELS_OF_CARNAGE_XP_BONUS",
+    "REVELS_OF_CARNAGE_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2880,6 +4304,9 @@
   {
    "slug": "000003e300006564",
    "name": "Awakened: Radiant Light",
+   "tags": [
+    "AWAKENED_DORMANT_RADIANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2890,6 +4317,10 @@
   {
    "slug": "000003e300005fe0",
    "name": "Soul Overflow",
+   "tags": [
+    "SOUL_OVERFLOW_STAT_BONUS",
+    "SOUL_OVERFLOW_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2900,6 +4331,10 @@
   {
    "slug": "000003e3000056e7",
    "name": "Absorbed Mind",
+   "tags": [
+    "DEVOUR_MIND_STAT_UP",
+    "DEVOUR_MIND_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2910,6 +4345,10 @@
   {
    "slug": "000003e3000055ee",
    "name": "Visions of Woe",
+   "tags": [
+    "VISIONS_OF_WOE_MOD",
+    "VISIONS_OF_WOE_DESCRIPTION"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2920,6 +4359,11 @@
   {
    "slug": "000003e30000520b",
    "name": "Entwined",
+   "tags": [
+    "ENTWINED",
+    "ENTWINED_EFFECT_DESCRIPTION",
+    "ENTWINED_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2930,6 +4374,9 @@
   {
    "slug": "000003e300004ee0",
    "name": "Awakened: Shield of Light",
+   "tags": [
+    "AWAKENED_DORMANT_DEFENDER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2940,6 +4387,9 @@
   {
    "slug": "000003e300004c72",
    "name": "Awakened: Seeking Arrows",
+   "tags": [
+    "AWAKENED_DORMANT_HUNTER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2950,6 +4400,12 @@
   {
    "slug": "000003ec00002713",
    "name": "Awakened",
+   "tags": [
+    "AWAKENED",
+    "AWAKEN_STATUS_DESCRIPTION",
+    "AWAKENED_MOD_SINGLE",
+    "AWAKENED_MOD"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2960,6 +4416,15 @@
   {
    "slug": "0000041b00000bad",
    "name": "Bleeding",
+   "tags": [
+    "BLEEDING",
+    "BLEEDING_EFFECT_DESCRIPTION",
+    "REMORSE_EFFECT_DESCRIPTION_STRATEGIC",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BLEEDING_DAMAGE_OVER_TIME"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -2970,6 +4435,11 @@
   {
    "slug": "000003e1000015b2",
    "name": "Fortune",
+   "tags": [
+    "FORTUNE",
+    "FORTUNE_EFFECT_DESCRIPTION",
+    "FORTUNE_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2982,6 +4452,9 @@
   {
    "slug": "000003e100001533",
    "name": "Vigilant",
+   "tags": [
+    "VIGILANT_NUM_OVERWATCH"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -2992,6 +4465,14 @@
   {
    "slug": "000003e1000013bb",
    "name": "Weakened",
+   "tags": [
+    "WEAKENED",
+    "WEAKENED_EFFECT_DESCRIPTION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "WEAKENED_MODIFIER"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3004,6 +4485,12 @@
   {
    "slug": "0000049700002a37",
    "name": "Hyper-Awareness",
+   "tags": [
+    "HYPER_AWARE",
+    "HYPER_AWARE_EFFECT_DESCRIPTION",
+    "HYPER_AWARE_UNIT_PASSIVE",
+    "HYPER_AWARE_AWARENESS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3016,6 +4503,9 @@
   {
    "slug": "000003df00001c7b",
    "name": "Cursed by Greed",
+   "tags": [
+    "SOULCURSE_OF_GREED_STATUS"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3026,6 +4516,9 @@
   {
    "slug": "000003df00001aee",
    "name": "Soaked",
+   "tags": [
+    "TSR_STRATEGIC_WET_STATUS"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3036,6 +4529,10 @@
   {
    "slug": "000003df00001ae5",
    "name": "Quickened Movement",
+   "tags": [
+    "TSR_STRATEGIC_QUICK_MOVEMENT",
+    "FAST_MOVEMENT"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3046,6 +4543,10 @@
   {
    "slug": "000003df00001ada",
    "name": "Decreased Defense",
+   "tags": [
+    "TSR_STRATEGIC_DEFENSE_DEBUFF",
+    "DEFENSE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3056,6 +4557,9 @@
   {
    "slug": "000003df000013cd",
    "name": "Steeled",
+   "tags": [
+    "STEELED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3066,6 +4570,10 @@
   {
    "slug": "000003df00001a2a",
    "name": "Increased Resistance",
+   "tags": [
+    "TSR_STRATEGIC_RESIST_BUFF",
+    "RESISTANCE"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3076,6 +4584,9 @@
   {
    "slug": "000003df000013f6",
    "name": "Traumatized",
+   "tags": [
+    "TRAUMATIZED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3086,6 +4597,9 @@
   {
    "slug": "000003df000013f3",
    "name": "Inspired",
+   "tags": [
+    "INSPIRED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3096,6 +4610,9 @@
   {
    "slug": "000003df000013f0",
    "name": "Dwindling",
+   "tags": [
+    "DWINDLING_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3106,6 +4623,9 @@
   {
    "slug": "000003df000013ed",
    "name": "Empowered",
+   "tags": [
+    "EMPOWERED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3116,6 +4636,9 @@
   {
    "slug": "000003df000013e7",
    "name": "Imbued",
+   "tags": [
+    "IMBUED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3126,6 +4649,9 @@
   {
    "slug": "000003df000013db",
    "name": "Elevated",
+   "tags": [
+    "ELEVATED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3136,6 +4662,9 @@
   {
    "slug": "000003df000013d5",
    "name": "Lucky",
+   "tags": [
+    "LUCKY_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3146,6 +4675,9 @@
   {
    "slug": "000003df000013d2",
    "name": "Fatigued",
+   "tags": [
+    "FATIGUED_UNIT_PROPERTY_FLAG"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3156,6 +4688,10 @@
   {
    "slug": "8d1fd0c9000005ff",
    "name": "Resilient Incarnation",
+   "tags": [
+    "RESILIENT_INCARNATION_PROPERTY",
+    "RESILIENT_INCARNATION_PROPERTY_STATUS_EFFECT_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3166,6 +4702,11 @@
   {
    "slug": "8d1fd0c90000057c",
    "name": "Pyroclastic Eruption",
+   "tags": [
+    "PYROCLASTIC_ERUPTION_PROPERTY_GROUP",
+    "PYROCLASTIC_ERUPTION_STATUS_EFFECT_DESCRIPTION",
+    "PYROCLASTIC_ERUPTION_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3176,6 +4717,11 @@
   {
    "slug": "8d1fd0c900000576",
    "name": "Destructive Regrowth",
+   "tags": [
+    "DESTRUCTIVE_REGROWTH_PROPERTY_GROUP",
+    "DESTRUCTIVE_REGROWTH_STATUS_EFFECT_DESCRIPTION",
+    "DESTRUCTIVE_REGROWTH_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3186,6 +4732,15 @@
   {
    "slug": "8d1fd0c90000053f",
    "name": "Retaliating Growths",
+   "tags": [
+    "RETALIATING_GROWTHS_PROPERTY_GROUP",
+    "RETALIATING_GROWTHS",
+    "HYPER_AWARE_UNIT_PASSIVE",
+    "TIRELESS_RETALIATION",
+    "HYPER_AWARE_AWARENESS",
+    "DEFENSIVE_MASTERS",
+    "TENTACLES_CONSTRICTING_FOCUS_ABILITY_MODIFIER"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3196,6 +4751,11 @@
   {
    "slug": "8d1fd0c900000525",
    "name": "Dungeon Hazard",
+   "tags": [
+    "DUNGEON_HAZARD_PROPERTY_GROUP",
+    "DUNGEON_HAZARD_STATUS_EFFECT_DESCRIPTION",
+    "DUNGEON_HAZARD_DEFENSE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3206,6 +4766,10 @@
   {
    "slug": "8d1fd0c9000004be",
    "name": "Shifting Phase",
+   "tags": [
+    "SHIFTING_PHASE_EVASION",
+    "SHIFTING_PHASE_DESCRIPTION"
+   ],
    "kinds": [
     "Positive"
    ],
@@ -3216,6 +4780,10 @@
   {
    "slug": "8d1fd0c900000327",
    "name": "Wrath of the Emperor",
+   "tags": [
+    "WRATH_OF_THE_EMPEROR_PROP_GROUP",
+    "DEMORALIZED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3226,6 +4794,12 @@
   {
    "slug": "0000048b00000052",
    "name": "Mind-Controlled",
+   "tags": [
+    "MIND_CONTROLLED",
+    "DOMINATED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3236,6 +4810,16 @@
   {
    "slug": "0000048d00000566",
    "name": "Possessed",
+   "tags": [
+    "DOMINATED_POSSESSION",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "BERSERK",
+    "BERSERK_BERSERK",
+    "BERSERK_IGNORE_MORALE",
+    "BERSERK_FIGURE_LOSS_IGNORE"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3246,6 +4830,11 @@
   {
    "slug": "0000048b0000011c",
    "name": "Final Ultimatum",
+   "tags": [
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY",
+    "FINAL_ULTIMATUM_MIND_CONTROLLED"
+   ],
    "kinds": [
     "Negative"
    ],
@@ -3256,6 +4845,11 @@
   {
    "slug": "8d1fd0c900000450",
    "name": "Final Ultimatum",
+   "tags": [
+    "FINAL_ULTIMATUM_MIND_CONTROLLED",
+    "MIND_CONTROLLED",
+    "DISRUPTION_TOOLTIP_PROPERTY"
+   ],
    "kinds": [
     "Negative"
    ],

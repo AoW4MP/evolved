@@ -3739,8 +3739,9 @@ function showTome(a, divOrigin) {
             div.innerHTML = "<unit></unit>" + tomeLoc.passives[l].name;
 
             let spa = document.createElement("SPAN");
-            spa.innerHTML = tomeLoc.passives[l].type + "<br>";
-            spa.innerHTML += tomeLoc.passives[l].description;
+            // its kind above the text ("Tome Passive"); a culture's has none in the dump (the Primal Dens, Astral Echoes)
+            const kind = tomeLoc.passives[l].type;
+            spa.innerHTML = (kind ? kind + "<br>" : "") + tomeLoc.passives[l].description;
 
             addTooltipListeners(div, spa);
 

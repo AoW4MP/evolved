@@ -29,7 +29,8 @@
             // its tome.
 
             let general = null;
-            const picked = { culture: "feudal", sub: "" };
+            // the page opens on General Research, the row's first emblem, as upstream's did (until 2026-12-17 on Feudal, the City Tree's)
+            const picked = { culture: "", sub: "" };
             let cultures = [];
 
             function HandlePage() {
@@ -48,8 +49,8 @@
                 const old = new URLSearchParams(location.search).get("type");
                 const wanted = hash.get("sub") || old;
                 const oldCulture = cultures.find((c) => c.tomes.some((t) => t.id === old));
-                if (old === general.id || hash.get("culture") === general.id) picked.culture = general.id;
-                else if (cultures.some((c) => c.key === hash.get("culture"))) picked.culture = hash.get("culture");
+                picked.culture = general.id;
+                if (cultures.some((c) => c.key === hash.get("culture"))) picked.culture = hash.get("culture");
                 else if (oldCulture) picked.culture = oldCulture.key;
 
                 const picker = document.getElementById("culturePicker");

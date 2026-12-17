@@ -3774,57 +3774,22 @@ function showTome(a, divOrigin) {
         }
     }
 
-    for (let l = 0; l < jsonExtraAscendedInfo.length; l++) {
-        // remove duplicates
-
-        if (jsonExtraAscendedInfo[l].description.indexOf(tomeEN.name) != -1) {
-            let div = document.createElement("DIV");
-            div.className = "initialBonusText";
-            let name = GetHeroSkillName(jsonExtraAscendedInfo[l].id);
-            div.innerHTML = "<pantheon></pantheon>" + name;
-
-            let heroSkillIconAndDesc = GetHeroSkillDescription(jsonExtraAscendedInfo[l].id);
-
-            if (heroSkillIconAndDesc != undefined) {
-                let spa2;
-                // its a ability
-                if (heroSkillIconAndDesc[0] != "") {
-                    spa2 = GetAbilityInfo(heroSkillIconAndDesc[0]);
-                } else {
-                    // its a passive
-                    spa2 = CreatePassiveSlotToolTip(
-                        heroSkillIconAndDesc[1].icon,
-                        heroSkillIconAndDesc[1].name,
-                        heroSkillIconAndDesc[1].description
-                    );
-                }
-                let title = document.createElement("SPAN");
-                title.innerHTML = heroSkillIconAndDesc[1].name.toUpperCase();
-                title.setAttribute("style", "color:#deb887 ");
-
-                title.innerHTML += "<br>" + "Ascension Skill" + "<br><br>";
-
-                spa2.prepend(title);
-                addTooltipListeners(div, spa2);
-                unitTypesDiv.appendChild(div);
-            }
-        }
+    // the Ascensions whose tomes it is one of (TomeExtras.json: the game's filter of each), and a Primal sub-culture's
+    // Avatar, which its tome's hero skill group holds (the dump's hero_skills) and its Primal Communion quest gives
+    for (const id of TomeAscensions(tomeEN)) AddTomeHeroSkill(unitTypesDiv, id, "<pantheon></pantheon>", "Ascension Skill");
+    for (const { slug } of tomeEN.hero_skills || []) {
+        const quest = jsonHeroSkillSources?.skills?.[slug]?.find((f) => f.kind === "Quest");
+        AddTomeHeroSkill(unitTypesDiv, slug, "<hero></hero>", "Hero Skill" + (quest ? ", from the " + quest.name : ""));
     }
 
-    // casting points
-    div = document.createElement("DIV");
-    div.className = "initialBonusText initialBonusCastingPoints";
-    let amount = "";
-    if (tomeEN.tier != 0) {
-        amount = 5;
+    // the casting points researching it gives (TomeExtras.json); none for a culture's tome, a pact, General Research
+    const points = TomeExtra(tomeEN).casting_points;
+    if (points) {
+        div = document.createElement("DIV");
+        div.className = "initialBonusText initialBonusCastingPoints";
+        div.innerHTML = "+" + points.tactical + "<casttactical></casttactical>" + "+" + points.strategic + "<caststrategic></caststrategic>";
+        unitTypesDiv.appendChild(div);
     }
-
-    if (amount != "") {
-        div.innerHTML =
-            "+" + amount + "<casttactical></casttactical>" + "+" + amount + "<caststrategic></caststrategic>";
-    }
-
-    unitTypesDiv.appendChild(div);
 
     SbTomeMedallions(SbTomeSkills(tomeEN), divOrigin.querySelector("#tomeskills"));
     if (!unitTypesDiv.textContent.trim()) divOrigin.querySelector(".InitialBonus").hidden = true;
@@ -4261,7 +4226,7 @@ function GetStructure(structureID) {
 }
 
 function GetHeroSkillName(skillID) {
-    // ?. so a skill the game has renamed (AscendedInfo.json) is left out instead of breaking the tome
+    // ?. so a skill the dump lacks is left out instead of breaking the tome
     return findBy(jsonHeroSkills, "id", skillID)?.name || undefined;
 }
 
@@ -4765,15 +4730,60 @@ function GetCultureUnitsOf(cultureName, subCultureName) {
     return units.map((u) => u.id);
 }
 
-// a Dwelling's pact, which has no affinity either: Crystal Pact, Eldritch Pact, and the Pirate Dwelling's Pirate Bond
+// what the game says of a tome that the dump leaves out (TomeExtras.json, from aow4_diff_tools/tomes.py): its casting
+// points, its kind (Culture, Pact, General: none for a tome of affinities), its culture and sub-culture, its skills' icons
+function TomeExtra(tome) {
+    return jsonTomeExtras.tomes[tome.id] || {};
+}
+
+// a culture's key in the Culture page's address and its emblem's file (Icons/Text/feudal.png): its name, in lower case
+function CultureKey(name) {
+    return name.toLowerCase();
+}
+
+// a Dwelling's pact, which has no affinity either: Crystal Pact, Eldritch Pact, and the Pirate Dwelling's Pirate Bond (the
+// game's TomeOfWonders.Tomes.Special tag, which General Research has with TomeOfWonders.Tomes.General)
 function IsDwellingPact(tome) {
-    return tome.id.endsWith("_pact") || tome.id == "pirate_bond";
+    return TomeExtra(tome).kind === "Pact";
+}
+
+// the Ascensions a tome is one of the tomes of (TomeExtras.json): one of them researched, the game offers heroes the skill
+function TomeAscensions(tome) {
+    return Object.keys(jsonTomeExtras.ascensions).filter((id) => jsonTomeExtras.ascensions[id].includes(tome.id));
+}
+
+// the spells an Ascension gives, and the Ascension that gives a spell: SpellBook.json's sources (aow4_diff_tools/spells.py),
+// a "Hero Skill" by the skill's name (Ascension: Shadowshaper's Summon Willthief)
+function AscensionSpells(id) {
+    const name = id in jsonTomeExtras.ascensions && jsonHeroSkills.find((s) => s.id === id)?.name;
+    if (!name) return [];
+    return [...new Set(jsonSpellBook.spells.filter((e) => e.sources.some((s) => s.kind === "Hero Skill" && s.name === name)).map((e) => e.id))];
+}
+function AscensionOfSpell(spellId) {
+    const names = (jsonSpellBook.spells.find((e) => e.id === spellId)?.sources || []).filter((s) => s.kind === "Hero Skill").map((s) => s.name);
+    return names.length ? jsonHeroSkills.find((s) => names.includes(s.name) && s.id in jsonTomeExtras.ascensions) : undefined;
+}
+
+// a hero skill on a tome card's Initial Bonus list: its name, and its ability's card on hover, else its passive's
+function AddTomeHeroSkill(list, id, icon, label) {
+    const name = GetHeroSkillName(id);
+    const skill = GetHeroSkillDescription(id);
+    if (!name || !skill) return;
+    const div = document.createElement("DIV");
+    div.className = "initialBonusText";
+    div.innerHTML = icon + name;
+    const tip = skill[0] != "" ? GetAbilityInfo(skill[0]) : CreatePassiveSlotToolTip(skill[1].icon, skill[1].name, skill[1].description);
+    const title = document.createElement("SPAN");
+    title.setAttribute("style", "color:#deb887 ");
+    title.innerHTML = skill[1].name.toUpperCase() + "<br>" + label + "<br><br>";
+    tip.prepend(title);
+    addTooltipListeners(div, tip);
+    list.appendChild(div);
 }
 
 function GetAllTomesWithAffinity(affinity, dualOnly) {
     let arrayResultPlain = [];
     let arrayResultDual = [];
-    let arrayResultGeneral = [];
     for (const tome of jsonTomes) {
         if ("affinities" in tome) {
             if (dualOnly != undefined) {
@@ -4789,19 +4799,16 @@ function GetAllTomesWithAffinity(affinity, dualOnly) {
                     }
                 }
             }
-        } else if (affinity == "general" || affinity == "dwelling") {
-            // no affinities: General Research and the culture tomes, or the Dwellings' pacts
-            if (tome.id != "" && IsDwellingPact(tome) == (affinity == "dwelling")) {
-                arrayResultPlain.push(tome);
-            }
+        } else if (affinity == "dwelling" && IsDwellingPact(tome)) {
+            // no affinities: the Dwellings' pacts (the culture tomes and General Research have their own page)
+            arrayResultPlain.push(tome);
         }
     }
-    if (affinity != "general" && affinity != "dwelling") {
+    if (affinity != "dwelling") {
         arrayResultPlain.sort((a, b) => a.tier - b.tier);
         arrayResultDual.sort((a, b) => a.tier - b.tier);
     } else {
-        // General Research first, then by name, which keeps a culture's tomes ("Dark - ...") together
-        arrayResultPlain.sort((a, b) => (b.id == "general_research") - (a.id == "general_research") || a.name.localeCompare(b.name));
+        arrayResultPlain.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     const merged = arrayResultPlain
@@ -5266,7 +5273,7 @@ function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
             return " ," + artifactSpells.id;
         }
     }
-    let ascendedSpells = findBy(jsonExtraAscendedInfo, "extraspell", spell.id);
+    let ascendedSpells = AscensionOfSpell(spell.id);
     if (ascendedSpells != undefined) {
         if (showorigin) {
             const tomeOriginAff = modCard.querySelector("#originTomeAffinities");

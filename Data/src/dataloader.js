@@ -131,7 +131,7 @@ async function GetAllData(selectedLang) {
         "UnitEnchantments.json",
         "all_spawnsets.json",
         "BuilderLookup.json",
-        "AscendedInfo.json",
+        "TomeExtras.json",
         "BuilderLookupHero.json",
         "FactionCreation.json",
         "StatusEffects.json",
@@ -199,7 +199,7 @@ async function GetAllData(selectedLang) {
             "jsonUnitEnchantments",
             "jsonSpawnTables",
             "jsonBuilderLookUp",
-            "jsonExtraAscendedInfo",
+            "jsonTomeExtras",
             "jsonBuilderHeroLookUp",
 
             "jsonFactionCreation",

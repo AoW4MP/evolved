@@ -506,26 +506,22 @@ function HbSkillSourceText(f) {
 }
 
 // the tome a skill needs, as a spell's source on the Spells pages (SbSource)
-function HbTomeSource(name) {
-    const tome = jsonTomes.find((t) => t.name === name);
-    if (!tome) return "<span>" + name + "</span>";
+function HbTomeSource(tome) {
     const affinities = Object.entries(SB_AFFINITIES)
         .filter(([, icon]) => (tome.affinities || "").includes("<" + icon + ">"))
         .map(([affinity]) => affinity);
     return SbSource({ kind: "Tome", id: tome.id, name: tome.name, tier: tome.tier, icon: tome.icon, affinities });
 }
 
-// the tomes an Ascension needs, any one of them (AscendedInfo.json)
+// the tomes an Ascension needs, any one of them (TomeExtras.json, from aow4_diff_tools/tomes.py: the game's filter)
 function HbAscensionTomes(id) {
-    const info = jsonExtraAscendedInfo.find((a) => a.id === id);
-    return info ? info.description.split(",").map((n) => n.trim()).filter(Boolean) : [];
+    return (jsonTomeExtras.ascensions[id] || []).map((t) => jsonTomes.find((x) => x.id === t)).filter(Boolean);
 }
 
 function HbAscensionAffinities(id) {
     const affinities = new Set();
-    for (const name of HbAscensionTomes(id)) {
-        const tome = jsonTomes.find((t) => t.name === name);
-        for (const [affinity, icon] of Object.entries(SB_AFFINITIES)) if ((tome?.affinities || "").includes("<" + icon + ">")) affinities.add(affinity);
+    for (const tome of HbAscensionTomes(id)) {
+        for (const [affinity, icon] of Object.entries(SB_AFFINITIES)) if ((tome.affinities || "").includes("<" + icon + ">")) affinities.add(affinity);
     }
     return [...affinities];
 }
@@ -555,9 +551,9 @@ function HbSkillCard(s) {
     }
     const excluded = (s.excluded_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);
     if (excluded.length) card.append(HbPart("Can't be taken with", excluded.join(", "), "hb-links"));
-    // a spell it unlocks (AscendedInfo.json), as an artifact's spells are listed
-    const spell = jsonExtraAscendedInfo.find((a) => a.id === s.id)?.extraspell;
-    if (spell) card.append(SpellList([spell], "Unlocks Spell"));
+    // a spell it unlocks (SpellBook.json's sources: AscensionSpells), as an artifact's spells are listed
+    const spells = AscensionSpells(s.id);
+    if (spells.length) card.append(SpellList(spells, spells.length > 1 ? "Unlocks Spells" : "Unlocks Spell"));
     // the units it lets the empire's cities draft (StructurePredictions.json, from aow4_diff_tools/citytree.py)
     const units = jsonStructurePredictions?.skills?.[s.id];
     if (units) card.append(WmUnitList("Unlocks", units));
@@ -567,7 +563,7 @@ function HbSkillCard(s) {
         if (tomes.length) {
             const sources = foot.querySelector(".sb-sources");
             sources.innerHTML = '<div class="hb-foot-label">' + (tomes.length > 1 ? "One of these tomes researched" : "Tome researched") + "</div>";
-            sources.append(...tomes.map((n) => WmElement("div", "sb-source", WmMarkup(HbTomeSource(n)))));
+            sources.append(...tomes.map((t) => WmElement("div", "sb-source", WmMarkup(HbTomeSource(t)))));
         }
         card.append(foot);
     } else if (s.from.length) {

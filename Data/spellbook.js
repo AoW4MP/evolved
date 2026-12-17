@@ -153,9 +153,8 @@ function SbUnitCard(skill) {
     const unit = findBy(jsonUnits, "id", skill.unit_slug);
     const loc = findBy(jsonUnitsLocalized, "resid", unit.resid);
     const card = SbCard({ name: loc.name, description: skill.description }, "<unit></unit> " + skill.type, "/evolved/Icons/UnitUnlockIcons/" + skill.unit_slug + ".png");
-    const dragons = ["young_fire_dragon", "young_frost_dragon", "young_obsidian_dragon", "young_golden_dragon"];
     const part = WmElement("div", "wm-part");
-    part.append(WmUnits(skill.name === "Young Dragon" ? dragons : [skill.unit_slug]));
+    part.append(WmUnits([skill.unit_slug]));
     card.append(part);
     card.append(SbFoot({ sources: [] }, ["<b>Recruit Cost</b> " + GetCostUnit(skill.unit_slug)]));
     return card;
@@ -236,8 +235,10 @@ function SbTomeSkills(tome) {
         else if (spells.some(named)) add(skill, spells.filter(named), SbSpellCard);
         else if (spells.some(family)) add(skill, spells.filter(family), SbSpellCard);
         else if (!jsonSpellBook.left_out.some((e) => e.name === skill.name)) {
+            // an Empire Bonus (Mentorship, Dragon Infusion), with the skill's own icon (TomeExtras.json)
             const type = skill.type.includes("Empire Bonus") ? "<empire></empire> Empire Bonus" : skill.type;
-            const card = SbCard({ name: skill.name, description: skill.description }, type, "/evolved/Icons/ExtraIcons/" + skill.name.replaceAll(" ", "_").toLowerCase() + ".png");
+            const icon = TomeExtra(tome).skill_icons?.[skill.name];
+            const card = SbCard({ name: skill.name, description: skill.description }, type, icon ? "/evolved/Icons/TomeSkillIcons/" + icon + ".png" : "");
             skills.push({ ...skill, cards: [card] });
         }
     }
@@ -276,11 +277,14 @@ function SbTomeMedallions(skills, holder) {
 }
 
 // a tome's own page: its affinity's for a tome of one affinity, Dual Tomes for one of two (each affinity's page lists it too,
-// as GetAllTomesWithAffinity has it), the Culture page for a culture's and General Research, Dwelling Tomes for a pact
+// as GetAllTomesWithAffinity has it), the Culture page for a culture's and General Research, Dwelling Tomes for a pact (the
+// game's kinds, TomeExtras.json)
 const SB_TOME_PAGES = { empirearcana: "AstralTomes", empirechaos: "ChaosTomes", empirematter: "MateriumTomes", empirenature: "NatureTomes", empireorder: "OrderTomes", empireshadow: "ShadowTomes" };
 function SbTomePage(t) {
-    if (IsDwellingPact(t)) return "/evolved/HTML/DwellingTomes.html?type=" + t.id + "&";
-    if (!t.affinities) return "/evolved/HTML/GeneralCultureTomes.html#culture=" + (t.id === "general_research" ? t.id : t.id.split("_")[0] + "&sub=" + t.id);
+    const { kind, culture } = TomeExtra(t);
+    if (kind === "Pact") return "/evolved/HTML/DwellingTomes.html?type=" + t.id + "&";
+    if (kind === "General") return "/evolved/HTML/GeneralCultureTomes.html#culture=" + t.id;
+    if (kind === "Culture") return "/evolved/HTML/GeneralCultureTomes.html#culture=" + CultureKey(culture) + "&sub=" + t.id;
     const page = t.affinities.includes("2 ") ? SB_TOME_PAGES[t.affinities.match(/<(empire\w+)>/)[1]] : "DualTomes";
     return "/evolved/HTML/" + page + ".html?type=" + t.id + "&";
 }
@@ -288,8 +292,10 @@ function SbTomePage(t) {
 // what a tome is: its affinity pips (a pip per point, as on its page: "2 <empireorder></empireorder> ..." is two; not
 // the Tome of the Cosmos' Reputation) and "Tome", a culture's or a pact's
 function SbTomeType(t) {
-    if (IsDwellingPact(t)) return "Dwelling Pact";
-    if (!t.affinities) return t.id === "general_research" ? "Tome" : "Culture Tome";
+    const { kind } = TomeExtra(t);
+    if (kind === "Pact") return "Dwelling Pact";
+    if (kind === "Culture") return "Culture Tome";
+    if (!t.affinities) return "Tome";
     const pips = t.affinities
         .split(", ")
         .filter((a) => a && !a.includes("reputa"))

@@ -1591,13 +1591,12 @@ function SetTomePreview(span, origin) {
                     struc.name +
                     "</bullet>";
             }
-            // empire upgrades
+            // empire upgrades, with the skill's own icon (TomeExtras.json)
             else if (origin.skills[index].type.indexOf("Empire") != -1) {
-                var imageLinkName = origin.skills[index].name.replaceAll(" ", "_").toLowerCase();
+                const icon = TomeExtra(origin).skill_icons?.[origin.skills[index].name];
                 span.innerHTML +=
-                    '<bullet> <img width="20px" src="/evolved/Icons/ExtraIcons/' +
-                    imageLinkName +
-                    '.png">' +
+                    "<bullet>" +
+                    (icon ? ' <img width="20px" src="/evolved/Icons/TomeSkillIcons/' + icon + '.png">' : " ") +
                     origin.skills[index].name +
                     "</bullet>";
             }

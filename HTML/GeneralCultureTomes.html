@@ -22,34 +22,38 @@
         <script src="/evolved/Data/worldmap.js"></script>
         <script src="/evolved/Data/spellbook.js"></script>
         <script>
-            // Evolved's own Culture page: the culture's emblem and its subculture picked as on the City Tree, and that one's tome
-            // under them, with General Research as a choice of its own. An old link's ?type=<tome> still opens its tome.
+            // Evolved's own Culture page: the culture's emblem and its sub-culture picked as on the City Tree, and that one's tome
+            // under them, with General Research as a choice of its own. The game's: whose tome a culture tome is, and its kind
+            // (TomeExtras.json, from aow4_diff_tools/tomes.py), and the sub-cultures' names, icons and order, as the faction
+            // creation shows them (Cultures.json, as the culture pages of the Units menu). An old link's ?type=<tome> still opens
+            // its tome.
 
-            const GENERAL = "general_research";
-            // an emblem whose name isn't the tome's
-            const ICON = { reaver_federated: "reaver_federate", oathsworn_harmony: "harmony", oathsworn_righteousness: "righteousness", oathsworn_strife: "strife" };
-
+            let general = null;
             const picked = { culture: "feudal", sub: "" };
             let cultures = [];
 
             function HandlePage() {
-                const tomes = jsonTomes.filter((t) => t.id && !t.affinities && !IsDwellingPact(t) && t.id !== GENERAL);
-                const keys = [...new Set(tomes.map((t) => t.id.split("_")[0]))].sort();
-                cultures = keys.map((key) => {
-                    const own = tomes.filter((t) => t.id === key || t.id.startsWith(key + "_")).sort((a, b) => a.name.localeCompare(b.name));
-                    return { key, name: own[0].name.split(" - ")[0], tomes: own };
+                general = jsonTomes.find((t) => TomeExtra(t).kind === "General");
+                const tomes = jsonTomes.filter((t) => TomeExtra(t).kind === "Culture");
+                cultures = [...new Set(tomes.map((t) => TomeExtra(t).culture))].sort().map((name) => {
+                    const subs = jsonCultures[name] || [];
+                    const own = tomes
+                        .filter((t) => TomeExtra(t).culture === name)
+                        .map((t) => ({ ...t, sub: subs.find((s) => s.name === TomeExtra(t).sub_culture) }))
+                        .sort((a, b) => subs.indexOf(a.sub) - subs.indexOf(b.sub));
+                    return { key: CultureKey(name), name, tomes: own };
                 });
 
                 const hash = new URLSearchParams(location.hash.slice(1));
                 const old = new URLSearchParams(location.search).get("type");
                 const wanted = hash.get("sub") || old;
-                if (old === GENERAL || hash.get("culture") === GENERAL) picked.culture = GENERAL;
+                const oldCulture = cultures.find((c) => c.tomes.some((t) => t.id === old));
+                if (old === general.id || hash.get("culture") === general.id) picked.culture = general.id;
                 else if (cultures.some((c) => c.key === hash.get("culture"))) picked.culture = hash.get("culture");
-                else if (cultures.some((c) => c.key === old?.split("_")[0])) picked.culture = old.split("_")[0];
+                else if (oldCulture) picked.culture = oldCulture.key;
 
                 const picker = document.getElementById("culturePicker");
-                const general = jsonTomes.find((t) => t.id === GENERAL);
-                picker.append(Emblem(GENERAL, general.name, "/evolved/Icons/TomeIcons/" + general.icon + ".png"));
+                picker.append(Emblem(general.id, general.name, "/evolved/Icons/TomeIcons/" + general.icon + ".png"));
                 for (const c of cultures) picker.append(Emblem(c.key, c.name, "/evolved/Icons/Text/" + c.key + ".png"));
                 Pick(picked.culture, wanted);
             }
@@ -76,7 +80,8 @@
                     button.className = "subscultureButton";
                     button.dataset.key = t.id;
                     button.innerHTML =
-                        '<img src="/evolved/Icons/Text/' + (ICON[t.id] || t.id) + '.png" alt="" /><span class="subCultureName">' + t.name.split(" - ")[1] + "</span>";
+                        (t.sub?.icon ? '<img src="/evolved/Icons/UnitIcons/' + t.sub.icon + '.png" alt="" />' : "") +
+                        '<span class="subCultureName">' + (t.sub?.name || TomeExtra(t).sub_culture) + "</span>";
                     button.onclick = () => {
                         picked.sub = t.id;
                         ShowTome();
@@ -89,12 +94,12 @@
 
             async function ShowTome() {
                 const own = cultures.find((c) => c.key === picked.culture);
-                const id = picked.sub || (own ? own.tomes[0].id : GENERAL);
+                const id = picked.sub || (own ? own.tomes[0].id : general.id);
                 const hash = new URLSearchParams({ culture: picked.culture });
                 if (picked.sub) hash.set("sub", picked.sub);
                 history.replaceState(null, "", location.pathname + "#" + hash);
 
-                document.getElementById("cultureName").textContent = own ? own.name + " Culture" : "General Research";
+                document.getElementById("cultureName").textContent = own ? own.name + " Culture" : general.name;
                 const src = document.querySelector('#culturePicker > [data-key="' + picked.culture + '"] img').src;
                 document.querySelectorAll(".cu-title-icon").forEach((img) => (img.src = src));
                 for (const button of document.querySelectorAll("#culturePicker > button, #subculturePicker > button")) {

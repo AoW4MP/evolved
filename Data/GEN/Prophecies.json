@@ -1,6 +1,12 @@
 {
  "vision_of_destiny_order": {
   "quest": "Prophecy Trait Quest - Destiny of Order: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@ORDER_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@ORDER@OBJECTIVE_1",
@@ -32,6 +38,12 @@
  },
  "vision_of_destiny_chaos": {
   "quest": "Prophecy Trait Quest - Destiny of Chaos: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@CHAOS_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@CHAOS@OBJECTIVE_1",
@@ -63,6 +75,12 @@
  },
  "vision_of_destiny_astral": {
   "quest": "Prophecy Trait Quest - Destiny of Astral: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@ASTRAL_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@ASTRAL@OBJECTIVE_1",
@@ -94,6 +112,12 @@
  },
  "vision_of_destiny_materium": {
   "quest": "Prophecy Trait Quest - Destiny of Materium: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@MATERIUM_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@MATERIUM@OBJECTIVE_1",
@@ -125,6 +149,12 @@
  },
  "vision_of_destiny_nature": {
   "quest": "Prophecy Trait Quest - Destiny of Nature: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@NATURE_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@NATURE@OBJECTIVE_1",
@@ -160,6 +190,12 @@
  },
  "vision_of_destiny_shadow": {
   "quest": "Prophecy Trait Quest - Destiny of Shadow: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@SHADOW_2",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_DESTINY@SHADOW@OBJECTIVE_1",
@@ -191,6 +227,16 @@
  },
  "vision_of_promise_materium": {
   "quest": "Prophecy Trait Quest - Construction of Promise: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@MATERIUM",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]."
+   },
+   {
+    "text": "DLC@ARCHONPROPHECY@STORY_EVENT@1167_977@REWARD",
+    "html": "Your [hyperlink,GLOBAL.ThroneCityConcept]Throne City[/hyperlink] gains 10 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] per [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink] you control."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_PROMISE@CONSTRUCT_MATERIUM@OBJECTIVE_1"
@@ -209,6 +255,16 @@
  },
  "vision_of_promise_order": {
   "quest": "Prophecy Trait Quest - Conquest of Promise: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@ORDER",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]."
+   },
+   {
+    "text": "TRIGGER@TOOLTIP@RACIAL_UNIT_GAIN",
+    "html": "You gain a [hyperlink,GLOBAL.UNITS.PALADIN]Paladin[/hyperlink] of the <eventColor>{EventRace}</eventColor>."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_PROMISE@CONQUEST_ORDER@OBJECTIVE_1"
@@ -228,10 +284,76 @@
  },
  "vision_of_promise_nature": {
   "quest": "Prophecy Trait Quest - Reclamation of Promise: Quest",
+  "start": [
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@NATURE",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]."
+   },
+   {
+    "text": "TRIGGER@TOOLTIP@RACIAL_UNIT_GAIN",
+    "html": "You gain a [hyperlink,GLOBAL.UNITS.]Glade Runner[/hyperlink] of the <eventColor>{EventRace}</eventColor>."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_PROMISE@RECLAMATION_NATURE@OBJECTIVE_1"
    }
+  ],
+  "defenders": [
+   [
+    {
+     "unit": 4110283712772,
+     "count": 1
+    },
+    {
+     "unit": 4273492479840,
+     "count": 3
+    },
+    {
+     "unit": 4312147171461,
+     "count": 2
+    }
+   ],
+   [
+    {
+     "unit": 4273492482736,
+     "count": 1
+    },
+    {
+     "unit": 4264902529363,
+     "count": 1
+    },
+    {
+     "unit": 4273492478523,
+     "count": 2
+    },
+    {
+     "unit": 4514010630880,
+     "count": 2
+    }
+   ],
+   [
+    {
+     "unit": 4273492480620,
+     "count": 1
+    },
+    {
+     "unit": 4312147173757,
+     "count": 1
+    },
+    {
+     "unit": 4514010628985,
+     "count": 1
+    },
+    {
+     "unit": 4514010631775,
+     "count": 1
+    },
+    {
+     "unit": 4312147173755,
+     "count": 2
+    }
+   ]
   ],
   "rewards": [
    {
@@ -247,6 +369,16 @@
  },
  "vision_of_ruin_astral": {
   "quest": "Prophecy Trait Quest - Desolations of Magic: Quest",
+  "start": [
+   {
+    "text": "DLC@ARCHONPROPHECY@STORY_EVENT@1167_1004@REWARD",
+    "html": "Gain 10 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] per turn."
+   },
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@ASTRAL",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_RUIN@MAGIC_ASTRAL@OBJECTIVE_1",
@@ -277,6 +409,16 @@
  },
  "vision_of_ruin_chaos": {
   "quest": "Prophecy Trait Quest - Desolations of War: Quest",
+  "start": [
+   {
+    "text": "DLC@ARCHONPROPHECY@STORY_EVENT@1167_1008@REWARD",
+    "html": "Your [hyperlink,GLOBAL.ThroneCityConcept]Throne City[/hyperlink] gains 20 <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] per turn."
+   },
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@CHAOS",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_RUIN@WAR_CHAOS@OBJECTIVE_1",
@@ -303,6 +445,16 @@
  },
  "vision_of_ruin_shadow": {
   "quest": "Prophecy Trait Quest - Desolations of Death: Quest",
+  "start": [
+   {
+    "text": "DLC@ARCHONPROPHECY@STORY_EVENT@1167_1016@REWARD",
+    "html": "Gain 5 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per turn."
+   },
+   {
+    "text": "TRIGGER@TOOLTIP@AFFINITY_REWARD@SHADOW",
+    "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]."
+   }
+  ],
   "objectives": [
    {
     "text": "DLC@ARCHONPROPHECY@PROPHECY_TRAITS@VISION_OF_RUIN@DEATH_SHADOW@OBJECTIVE_1",

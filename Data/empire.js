@@ -199,29 +199,17 @@ function EmDestinyPage() {
 
 // ------------------------------------------------------------------------------------------------------------- Prophecies
 
-// the Archon Prophecy's three Visions (society traits) and what each asks and gives by the affinity it is read as
-// (FactionCreation.json's SubSociety entries): its quest's objectives, the lines the game shows on completing it and
-// what those name, from Prophecies.json (aow4_diff_tools' prophecies.py, from the game with the mod), and the units its
-// Military Aid drafts (TraitRallyUnits)
+// the Archon Prophecy's three Visions (society traits) by the affinity each is read as (FactionCreation.json's SubSociety
+// entries), under the Vision's name: what the reading gives as it begins, its quest's objectives, the lines the game
+// shows on completing it and what those name, from Prophecies.json (aow4_diff_tools' prophecies.py, from the game with
+// the mod), and the units its Military Aid drafts (TraitRallyUnits). The Visions have no card of their own (2026-12-17,
+// the maintainer's call): their lore and effects said nothing their readings don't, and took a place in each group
 function EmProphecies() {
     const visions = ["vision_of_destiny", "vision_of_promise", "vision_of_ruin"];
     const reading = (id) => jsonProphecies?.[id] || {};
     const out = [];
     visions.forEach((id, rank) => {
         const t = findBy(jsonFactionCreation2Localized, "id", id);
-        out.push({
-            id,
-            name: t.name,
-            plain: t.name,
-            vision: t.name,
-            rank,
-            place: -1,
-            kind: "vision",
-            dlc: (t.DLC || "").trim(),
-            icon: "/evolved/Icons/TraitIcons/" + t.icon + ".png",
-            lore: t.lore_description,
-            effects: (t.effect_descriptions || []).map((e) => e.name)
-        });
         for (const v of jsonFactionCreation.filter((e) => e.type === "SubSociety" && e.requirement === t.name)) {
             const affinity = EM_AFFINITIES.findIndex(([, , empire]) => v.affinity.includes("<" + empire + ">"));
             // "Visions of Destiny : Astral Affinity: Scholars" is Scholars; "Visions of Promise: Order" is Order
@@ -237,7 +225,9 @@ function EmProphecies() {
                 affinity: EM_AFFINITIES[affinity],
                 dlc: (v.DLC || "").trim(),
                 icon: "/evolved/Icons/FactionCreation/" + v.id + ".png",
+                start: (reading(v.id).start || []).map(EmProphecyLine),
                 objectives: (reading(v.id).objectives || []).map(EmProphecyLine),
+                defenders: reading(v.id).defenders || [],
                 rewards: (reading(v.id).rewards || []).map(EmProphecyLine),
                 granted: (reading(v.id).granted || []).map((g) => ({ name: HbPlain(RemoveHyperLinks(PoText(g.name))), description: PoText(g.description) })),
                 units: TraitRallyUnits(v)
@@ -253,17 +243,36 @@ function EmProphecyLine(line) {
     return (line.count ? "0/" + line.count + " " : "") + (line.html ?? PoText(line.text));
 }
 
+// the armies a reading's quest puts where it sends the player, one row each, "or" between them as the game spawns one
+// (Promise of Nature's ruins: Prophecies.json's defenders, by the units' resid), a unit's count before it; folded away,
+// as a long unit list is (WmUnitList), at the maintainer's word: three armies made the card the tab's longest
+function EmDefenders(armies) {
+    const part = WmElement("details", "wm-story", "<summary>Defenders</summary>");
+    armies.forEach((army, i) => {
+        if (i) part.append(WmElement("div", "wm-season", "or"));
+        const row = WmElement("div", "wm-units");
+        for (const { unit, count } of army) {
+            const link = WmUnit(jsonUnits.find((u) => u.resid == unit)?.id ?? String(unit));
+            if (count < 2) {
+                row.append(link);
+                continue;
+            }
+            const entry = WmElement("span", "em-army-unit", '<span class="em-count">' + count + "×</span>");
+            entry.append(link);
+            row.append(entry);
+        }
+        part.append(row);
+    });
+    return part;
+}
+
 function EmProphecyCard(p) {
-    if (p.kind === "vision") {
-        const card = HbCard(p.name, "<questpoints></questpoints> Prophecy · Society Trait", p.icon, { dlc: p.dlc, description: p.lore });
-        card.classList.add("em-card", "em-vision");
-        card.append(HbPart("Effects", WmMarkup(EmBullets(p.effects))));
-        return card;
-    }
     const [affinity, tag] = p.affinity;
     const card = HbCard(p.name, EmIcon(tag) + " " + affinity + " · " + p.vision, p.icon, { dlc: p.dlc });
     card.classList.add("em-card");
+    if (p.start.length) card.append(HbPart("Starting Bonus", WmMarkup(EmBullets(p.start))));
     if (p.objectives.length) card.append(HbPart(p.objectives.length > 1 ? "Objectives" : "Objective", WmMarkup(EmBullets(p.objectives))));
+    if (p.defenders.length) card.append(EmDefenders(p.defenders));
     if (p.rewards.length) card.append(HbPart("Rewards", WmMarkup(EmBullets(p.rewards))));
     // what the lines name: a Mark, Age of Magic
     for (const g of p.granted) card.append(HbPart(g.name, WmMarkup(g.description)));
@@ -381,7 +390,8 @@ function EmFactionWords(e) {
     });
     return [
         e.name, e.group, e.vision, e.pantheon && "Pantheon", e.lore, e.description, e.effects, (e.bonuses || []).map(EmBonus), e.incompatible,
-        e.objectives, e.rewards, (e.granted || []).map((g) => [g.name, g.description]),
+        e.start, e.objectives, e.rewards, (e.granted || []).map((g) => [g.name, g.description]),
+        (e.defenders || []).flat().map(({ unit }) => jsonUnits.find((u) => u.resid == unit)?.name),
         texts(e.subtypes || []), texts(e.subcultures || [])
     ];
 }

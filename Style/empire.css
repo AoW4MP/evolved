@@ -14,6 +14,15 @@
 .em-needs {
     margin-top: 2px;
 }
+/* a reading's Defenders (EmDefenders): a unit's count before its link, on its baseline */
+.em-army-unit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+}
+.em-count {
+    color: #e8e2d4;
+}
 
 /* ---------------------------------------------------------------- Pantheon Tree: a page's parts side by side on the Empire
    Tree's panel; a node, of whatever kind, joined by lines to what it follows */

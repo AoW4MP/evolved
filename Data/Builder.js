@@ -166,6 +166,12 @@ function processConceptHyperlinks(text) {
         const visible = `<span style="color:white;text-decoration:underline">${""}${displayText.trim()}</span>`;
         const noTooltip = `<span style="color:white;">${""}${displayText.trim()}</span>`;
 
+        // a unit's link opens the unit, whether or not the game's libraries give it a line of its own; before abilities,
+        // whose names some units share: the Paladin's link opened Paladin, the status its aura gives (so did the
+        // Penguin's, Reaper's, Longbow's and Totem of the Wild's)
+        const unit = globalName.startsWith("GLOBAL.UNITS.") && (UnitByTag(globalName.slice(13), displayText) ?? UnitByLinkWords(displayText));
+        if (unit) return UnitLink(displayText.trim(), unit);
+
         // a link to an ability ("[hyperlink,GLOBAL.PROPERTIES.INFERNAL_BLAZE]Infernal Blaze[/hyperlink]") opens the
         // ability's tooltip; alltexts.py writes no concept tooltip for one the site has. Written as the dump's links
         // are, so the ability names in plain text are not looked for in it again
@@ -173,9 +179,6 @@ function processConceptHyperlinks(text) {
             const slug = abilityLinkSlugs.get(globalName);
             return `<hyperlink${slug ? ` data-slug="${slug}"` : ""} data-key="${globalName}">${displayText.trim()}</hyperlink>`;
         }
-        // a unit's link opens the unit, whether or not the game's libraries give it a line of its own
-        const unit = globalName.startsWith("GLOBAL.UNITS.") && (UnitByTag(globalName.slice(13), displayText) ?? UnitByLinkWords(displayText));
-        if (unit) return UnitLink(displayText.trim(), unit);
         if (!concept) return noTooltip; // no tooltip available, just underline
 
         // Hidden handler lets HandleExtraTooltips wire up the tooltip
@@ -410,10 +413,11 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
     const extracted = extractHyperlinks(text);
     text = extracted.text;
 
-    // a concept link's words stay its own: "Enters Defense Mode" links the concept, not the ability inside it too
+    // a concept link's words stay its own: "Enters Defense Mode" links the concept, not the ability inside it too; so do
+    // a unit link's, "Paladin" the unit, not Paladin, the status its aura gives
     const conceptLinks = [];
     text = text.replace(
-        /<span style="color:white;text-decoration:underline">[^]*?<\/span><span class="conceptTooltipHandler"[^>]*><\/span>/g,
+        /<span style="color:white;text-decoration:underline">[^]*?<\/span><span class="(?:conceptTooltipHandler|unitTooltipHandler)"[^>]*><\/span>/g,
         (link) => `__CONCEPTLINK_${conceptLinks.push(link) - 1}__`
     );
     if (!onlyGameLinks) text = text.replace(abilityNamesRegex, (name) => abilityTagCache.get(name).replacement);

@@ -212,12 +212,12 @@ function EmProphecies() {
         const t = findBy(jsonFactionCreation2Localized, "id", id);
         for (const v of jsonFactionCreation.filter((e) => e.type === "SubSociety" && e.requirement === t.name)) {
             const affinity = EM_AFFINITIES.findIndex(([, , empire]) => v.affinity.includes("<" + empire + ">"));
-            // "Visions of Destiny : Astral Affinity: Scholars" is Scholars; "Visions of Promise: Order" is Order
-            const name = v.name.split(":").pop().trim();
+            // the reading's name is the game's, the title of its quest's first event (Prophecies.json's, AddExtraData):
+            // Destiny of Astral, Paradise, Lost
             out.push({
                 id: v.id,
-                name: name.replace(/ Affinity$/, ""),
-                plain: name,
+                name: v.name,
+                plain: v.name,
                 vision: t.name,
                 rank,
                 place: affinity,
@@ -335,7 +335,10 @@ function EmCultures() {
             icon: "/evolved/Icons/FactionCreation/" + e.icon + ".png",
             affinities: EM_AFFINITIES.filter(([, , empire]) => (e.affinity || "").includes("<" + empire + ">")),
             description: EmCreatorText(e),
-            subcultures: jsonFactionCreation.filter((s) => s.type === "SubCulture" && s.requirement === e.name),
+            // in the game's order, by its names (AddExtraData, from Cultures.json)
+            subcultures: jsonFactionCreation
+                .filter((s) => s.type === "SubCulture" && s.requirement === e.name)
+                .sort((a, b) => (a.order ?? 99) - (b.order ?? 99)),
             incompatible: (e.incompatible || []).map((i) => i.name)
         }));
 }
@@ -350,7 +353,7 @@ function EmCultureCard(c) {
         const bare = [];
         for (const s of c.subcultures) {
             const text = EmText(s.extraLookup)?.description || s.description;
-            const name = s.name.replace(c.name + " - ", "");
+            const name = s.name;
             if (!text) bare.push(name);
             else part.append(EmPassive(name, text, s.icon ? "/evolved/Icons/FactionCreation/" + s.icon + ".png" : ""));
         }

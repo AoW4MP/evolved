@@ -19,19 +19,13 @@
      <script src="/evolved/Data/Init.js"></script>
        
         <script>
-        function HandlePage() {
-            // the starting affinities, as the dump names each unit's versions ("Architects of Order"): the affinity
-            // decides the attacks' damage types. Their buttons say the affinity alone, under the culture's title
-            const affinities = [...new Set(jsonUnits.filter((u) => u.culture_name == "Architect").map((u) => u.sub_culture_name))];
-            CreateParts(affinities, [], (affinity) => affinity.replace("Architects of ", ""));
-            affinities.forEach((affinity, i) => {
-                const unitarray = GetCultureUnitsOf("Architect", affinity);
-                SetButtonsAndDivs(unitarray, "buttonHolder" + i, "unit", "dataHolder" + i, affinity);
-            });
-            SetLevelUpStuff();
-        }
-
-    </script>
+            function HandlePage() {
+                // the starting affinities, the game's sub-cultures of the Architect ("Architects of Order"): the affinity
+                // decides the attacks' damage types. Their buttons say the affinity alone, under the culture's title
+                ShowSubcultureUnits("Architect", (name) => name.replace("Architects of ", ""));
+                SetLevelUpStuff();
+            }
+        </script>
 
 
     <title>Age of Wonders 4 Evolved - Architect Units</title>

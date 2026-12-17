@@ -47,10 +47,16 @@ function buildAbilityTagCache() {
 
     // the names linked wherever they stand, in one pass and the longest first: "Mana Drained" is one link, with no
     // "Drained" link inside it
-    const names = [...abilityTagCache.keys()]
-        .filter((name) => !abilityTagCache.get(name).linkedOnly) // "Renew", "Possession": only where a text links them
-        .sort((a, b) => b.length - a.length)
-        .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const linked = [...abilityTagCache.keys()].filter((name) => !abilityTagCache.get(name).linkedOnly); // "Renew", "Possession": only where a text links them
+    const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const inside = new RegExp(`\\b(?:${linked.map(escape).join("|")})\\b`);
+    // and a unit's name that holds one is matched whole, and left as it is: the game links no word of it, and "the
+    // defending Colossal Penguin" (Dire Queen) linked Penguin, the status; so did Fire Dragon its Dragon, Undead Titan
+    // its Undead, Weaver Spider its Weaver and Spider (48 units)
+    const units = [...new Set((typeof jsonUnitsLocalized !== "undefined" ? jsonUnitsLocalized : []).map((u) => u.name))].filter(
+        (name) => name && !abilityTagCache.has(name) && inside.test(name)
+    );
+    const names = [...linked, ...units].sort((a, b) => b.length - a.length).map(escape);
     abilityNamesRegex = new RegExp(`\\b(?:${names.join("|")})\\b`, "g");
 }
 
@@ -420,7 +426,7 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
         /<span style="color:white;text-decoration:underline">[^]*?<\/span><span class="(?:conceptTooltipHandler|unitTooltipHandler)"[^>]*><\/span>/g,
         (link) => `__CONCEPTLINK_${conceptLinks.push(link) - 1}__`
     );
-    if (!onlyGameLinks) text = text.replace(abilityNamesRegex, (name) => abilityTagCache.get(name).replacement);
+    if (!onlyGameLinks) text = text.replace(abilityNamesRegex, (name) => abilityTagCache.get(name)?.replacement ?? name);
     text = text.replace(/__CONCEPTLINK_(\d+)__/g, (_, i) => conceptLinks[i]);
 
     for (const link of extracted.links) {
@@ -3068,17 +3074,11 @@ function backtrackUnitOrigins(unitData, name, holder) {
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText);
     }
 
-    let subculture = "";
-    if (HasSubculture(unitData)) {
-        subculture = unitData.sub_culture_name.toLowerCase().replaceAll(" ", "_");
-        if (culture == "primal") {
-            subculture = "primal_" + subculture;
-        }
-    }
-    if (subculture != "") {
-        const capitalized = subculture.charAt(0).toUpperCase() + subculture.slice(1);
-        const tooltipText = `Subculture Unit from <hyperlink>${capitalized}</hyperlink>`;
-        const imgSrc = `/evolved/Icons/Text/${subculture}.png`;
+    // its sub-culture, by the game's name and icon (Cultures.json, as the culture pages' tabs)
+    const subculture = HasSubculture(unitData) && (jsonCultures[unitData.culture_name] || []).find((s) => s.name == unitData.sub_culture_name);
+    if (subculture) {
+        const tooltipText = `Subculture Unit from <hyperlink>${subculture.name}</hyperlink>`;
+        const imgSrc = `/evolved/Icons/UnitIcons/${subculture.icon}.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, null, tooltipText);
     }
@@ -3143,7 +3143,8 @@ function backtrackUnitOrigins(unitData, name, holder) {
 
     let traitFound = CheckIfInTraits(unitData);
     for (let x = 0; x < traitFound.length; x++) {
-        const tooltipText = `Unit added by Faction Trait <hyperlink>${traitFound[x].name}</hyperlink>`;
+        // a Vision's reading: "Vision of Destiny: Destiny of Order", the reading by the game's name (AddExtraData)
+        const tooltipText = `Unit added by Faction Trait <hyperlink>${traitFound[x].requirement}: ${traitFound[x].name}</hyperlink>`;
         // if from GEN, use FACTIONCREATION folder
         const imgSrc = `/evolved/Icons/FactionCreation/${traitFound[x].id}.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;

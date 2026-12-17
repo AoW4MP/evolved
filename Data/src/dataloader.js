@@ -149,7 +149,8 @@ async function GetAllData(selectedLang) {
         "UnitExtras.json",
         "TomeUnits.json",
         "HeroSkillSources.json",
-        "Prophecies.json"
+        "Prophecies.json",
+        "Cultures.json"
     ];
     const fileNames = [
         // ingame dump files
@@ -217,7 +218,8 @@ async function GetAllData(selectedLang) {
             "jsonUnitExtras",
             "jsonTomeUnits",
             "jsonHeroSkillSources",
-            "jsonProphecies"
+            "jsonProphecies",
+            "jsonCultures"
         ];
         const targets = [
             "jsonHeroItems",
@@ -463,16 +465,35 @@ function AddExtraData() {
         }
     }
 
-    // the dump leaves out the Sealbearer's seal icons: the game picks them by subculture
-    const missingAbilityIcons = {
-        magic_seal_ability_0000049000000E8C_0000049700000fb5: "0000049700001068", // Transference Seal
-        magic_seal_ability_0000049000000E8C_0000049700000fb2: "0000049700001064", // Resonance Seal
-        magic_seal_ability_0000049000000E8C_0000049700000fb8: "000004970000106C" // Fire Seal
-    };
+    // the icons the dump leaves out of a unit's abilities, the game's (UnitExtras.json's ability_icons,
+    // aow4_diff_tools' unitextras.py): the Sealbearer's seals, which its sub-culture's plugin makes a Transference,
+    // Resonance or Fire Seal
+    const abilityIcons = Object.assign({}, ...Object.values(jsonUnitExtras).map((e) => e.ability_icons || {}));
     for (const ability of [...jsonUnitAbilities, ...jsonUnitAbilitiesLocalized]) {
-        if (ability.icon == undefined && ability.slug in missingAbilityIcons) {
-            ability.icon = missingAbilityIcons[ability.slug];
+        if (ability.icon == undefined && ability.slug in abilityIcons) {
+            ability.icon = abilityIcons[ability.slug];
         }
+    }
+
+    // a Vision's reading has the game's name, the title of its quest's first event (Prophecies.json's name,
+    // aow4_diff_tools' prophecies.py: Destiny of Nature, Paradise, Lost): upstream's FactionCreation.json, which the
+    // faction builder and the unit cards take the readings from, gave names no game text has ("Visions of Destiny :
+    // Nature Affinity: Cultivators")
+    for (const entry of jsonFactionCreation) {
+        const name = PoText(jsonProphecies?.[entry.id]?.name);
+        if (name) entry.name = name;
+    }
+
+    // a sub-culture has the game's name and place among its culture's, as its faction creation shows them
+    // (Cultures.json, aow4_diff_tools' unitextras.py; found by its name's msgid, the Architect's six by their names):
+    // upstream's FactionCreation.json named them "Mystic - School of Attunement", "Reaver - Federated", in its own order
+    for (const entry of jsonFactionCreation) {
+        if (entry.type !== "SubCulture") continue;
+        const subcultures = jsonCultures[entry.requirement] || [];
+        const order = subcultures.findIndex((s) => s.msgid === entry.extraLookup + "@NAME" || s.name === entry.name);
+        if (order < 0) continue;
+        entry.name = subcultures[order].name;
+        entry.order = order;
     }
 }
 

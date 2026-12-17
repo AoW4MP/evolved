@@ -19,19 +19,9 @@
 
         <script src="/evolved/Data/Init.js"></script>
         <script>
-            const listOfSub = ["Attunement", "Potential", "Summoning"];
-            const listOfIcons = ["mystic_school_of_"];
-             const listOfName = ["School of "];
-          
-
             function HandlePage() {
-                // create parts
-                CreateParts(listOfSub, listOfIcons, listOfName);
-
-                listOfSub.forEach((sub, i) => {
-                    const unitarray = GetCultureUnitsOf("Mystic", sub);
-                    SetButtonsAndDivs(unitarray, "buttonHolder" + i, "unit", "dataHolder" + i, sub);
-                });
+                // a tab per sub-culture, the game's (ShowSubcultureUnits)
+                ShowSubcultureUnits("Mystic");
                 SetLevelUpStuff();
             }
         </script>

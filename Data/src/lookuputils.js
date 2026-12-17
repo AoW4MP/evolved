@@ -387,51 +387,62 @@ function OfferedChances(weights, n) {
     return chance;
 }
 
-  // names: what goes before each subculture's name in its button ("School of "), or a function that gives the button's
-  // name
-  function CreateParts(subcultures, icons, names) {
-                const presetPoint = document.getElementById("presetPoint");
+// A culture page's tabs, one per sub-culture of the culture, and its units under each: the game's sub-cultures, in
+// the order of its culture's list of them, with their names and icons (Data/GEN/Cultures.json, aow4_diff_tools'
+// unitextras.py), which are the dump's sub_culture_name. label gives a tab's words from the name (the Architect's
+// "Order" for "Architects of Order")
+function ShowSubcultureUnits(culture, label = (name) => name) {
+    const subcultures = jsonCultures[culture] || [];
+    CreateParts(subcultures, label);
+    subcultures.forEach(({ name }, i) => {
+        SetButtonsAndDivs(GetCultureUnitsOf(culture, name), "buttonHolder" + i, "unit", "dataHolder" + i, name);
+    });
+}
 
-                // Create the main holder div for buttons
-                const holder = document.createElement("div");
-                holder.className = "subcultureHolder";
+// the tabs, under the page's title, and a part under them for each sub-culture's cards
+function CreateParts(subcultures, label) {
+    const presetPoint = document.getElementById("presetPoint");
 
-                // Generate the subculture buttons
-                subcultures.forEach((sub) => {
-                    const button = document.createElement("button");
-                    button.className = "subscultureButton";
-                    button.setAttribute("onclick", `showSubDiv(event,'${sub}')`);
+    // Create the main holder div for buttons
+    const holder = document.createElement("div");
+    holder.className = "subcultureHolder";
 
-                    const img = document.createElement("img");
-                    img.src = `/evolved/Icons/FactionCreation/${sub.toLowerCase().replaceAll(" ","_")}.png`;
-                    img.width = 50;
+    // Generate the subculture buttons
+    subcultures.forEach(({ name, icon }) => {
+        const button = document.createElement("button");
+        button.className = "subscultureButton";
+        button.setAttribute("onclick", `showSubDiv(event,'${name}')`);
 
-                    const span = document.createElement("span");
-                    span.className = "subCultureName";
-                    span.id = `subCultureName${sub}`;
-                    span.textContent = typeof names == "function" ? names(sub) : `${names}${sub}`;
+        const img = document.createElement("img");
+        img.src = `/evolved/Icons/UnitIcons/${icon}.png`;
+        img.width = 50;
 
-                    button.appendChild(img);
-                    button.appendChild(span);
-                    holder.appendChild(button);
-                });
+        const span = document.createElement("span");
+        span.className = "subCultureName";
+        span.id = `subCultureName${name}`;
+        span.textContent = label(name);
 
-                // under the page title, above the cards
-                presetPoint.querySelector(".textblocktitle").after(holder);
+        button.appendChild(img);
+        button.appendChild(span);
+        holder.appendChild(button);
+    });
 
-                // Generate subDiv sections
-                subcultures.forEach((sub, i) => {
-                    const div = document.createElement("div");
-                    div.className = "subDiv";
-                    div.id = sub;
+    // under the page title, above the cards
+    presetPoint.querySelector(".textblocktitle").after(holder);
 
-                    div.innerHTML = `
+    // Generate subDiv sections
+    subcultures.forEach(({ name }, i) => {
+        const div = document.createElement("div");
+        div.className = "subDiv";
+        div.id = name;
+
+        div.innerHTML = `
     <div class="w3-container">
       <div id="buttonHolder${i}" class="w3-bar w3-black"></div>
       <div id="dataHolder${i}" class="dataholder"></div>
     </div>
   `;
 
-                    presetPoint.append(div);
-                });
-            }
+        presetPoint.append(div);
+    });
+}

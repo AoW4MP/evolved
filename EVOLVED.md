@@ -161,8 +161,10 @@ whose Show Prediction is off gets no prediction, as in the game: `Data/GEN/Struc
 `Data/Builder.js`: `GetChampionMedalText` finds a unit's Champion medal effect for an ability. Upstream only matched a
 medal named after the ability ("Champion Heal"); the Sealbearer's one medal for all three seals ("Champion Seals") has
 a "Transference Seal:" section and so on, and each seal now shows its own section. `Data/src/dataloader.js`:
-`AddExtraData` gives the three seal abilities the icons the dump leaves out (the game picks them by subculture);
-`Icons/UnitIcons/0000049700001064`, `…68` and `…6C.png` are exported from the game with `clbicons.py`.
+`AddExtraData` gives the three seal abilities the icons the dump leaves out, the game's: the ability plugin of each
+sub-culture that makes the seal a Transference, Resonance or Fire Seal names its icon (`UnitExtras.json`'s
+`ability_icons`, aow4_diff_tools' unitextras.py, since 2026-12-17 in place of a hand-kept list of the three);
+`Icons/UnitIcons/0000049700001064`, `…68` and `…6C.png` are the game's, which the tool writes where one is missing.
 
 `Data/src/dataloader.js`: `RestoreDumpLinks` puts back the links the dump's texts lose. A dump text with the same words
 as a text of `all.json` gets that text's links, written as the dump writes them ("inflicts
@@ -386,6 +388,24 @@ scripts), and `all.json`'s size.
 - Spells sharing an id with different texts each have their card (`Ancestral Harmony` for each animal); the old pages showed the first's text on every copy.
 - What no one can get is left out (`left_out` in the file, with the reason): the property that unlocks it is given by nothing, such as the Empire Tree's Rites, Elemental Bane and Raise Zombies. A story realm's spells are left out too, as are those the data can't tell are unused (`NOT_SPELLS` in `spells.py`, from the maintainer): Construct Population and Signet of Loyalty (not in use), Move Portal (a button that moves a Shrouded Isles portal), Bone Horror Ritual (an old mod spell) and Astral Wisp Ritual (replaced by Astral Keeper Ritual). The Fey Invasion's relic spells and siege projects, which the dump lacks, are in, their texts filled by the tool.
 - Upkeep comes from the spell's cost data, so Corrupt Pact, Tyrannical Exploitation and Faithful Whispers show theirs, which the dump leaves out.
+- A unit enchantment's card has its Upkeep per Unit (2026-12-17, the maintainer: all Unit Enchantments show their
+  upkeep; `SpellBook.json`'s `unit_upkeep`): its own cost data has none (Mage Armor's carries a developer's "Former Upkeep
+  3"), as the game charges it on each unit it is on, the game's Unit Enchantment Upkeep ("added to the Unit Upkeep of
+  each Unit that is using it"): the Upkeep Link of the unit upgrades it gives (`TUnitUpgradeUpkeep`, "Unit Enchantment
+  Upkeep - Cheapest (2/0 per unit)"...), the same for all of one spell's. All 133: 2 Mana (44), 3 Mana (36), 2 Gold 3
+  Mana (36), 3 Gold 4 Mana (11), 5 Gold 5 Mana (5), Undead Resentment 2 Gold 1 Souls; the mod changes 9 (Cosmos
+  Awakening, Infernal Focus...). "Upkeep per Unit" is the site's label (the game's own is "Base Upkeep per Unit" for a
+  unit's); an amount after a gold icon stands 3px further on (`.sb-costs gold + .number-highlight`), as the icon is
+  drawn 3px right of its place. A thrall cost is 20px tall as the other resources' (`thralls` in `icons.css`,
+  `max-height`, `top` 3px): sized by its width, the 52x66 icon stood 25px tall and pushed its line's words 3px lower
+  than the casting points' beside it (Blood Moon Ritual, the maintainer's screenshot).
+- Which City and World spells have upkeep with no "Sustained" in their kind (checked for the maintainer's reports to
+  Paradox, 2026-12-17; the game's own, the mod changes none): City Spell Shadow Negotiations (3 Gold), Training Regimen
+  (10 Mana), Tyrannical Exploitation (3 Mana); World Spell Desecrate Structure (8 Mana), Forest Awareness (20 Mana); and
+  the Terraforming Spells Enchanted Bloom (15), Marching Winter (12) and the four Runesteles (5), a kind with no
+  sustained form. The other way, Sustained with no upkeep: Covenant of the Faith, Harvest Population, Transmute
+  Resources (City), Summon Avatar of the Cosmos and Bind Gold Ancient Wonder (World). The site shows each kind as the
+  dump writes it.
 - The Enchantments page is titled "Enchantments" (upstream: "Unit Enchantments").
 - Affected Unit Types are links (`SbRequisite`, `Data/spellbook.js`): most are abilities, which a name links wherever it
   stands, but Merfolk (Silver Seas: a race's Merfolk Transformation) and Fiend are only the game's concepts
@@ -416,9 +436,9 @@ scripts), and `all.json`'s size.
 
 `HTML/PantheonTree.html`, `HTML/DestinyTraits.html`, `HTML/FactionCreation.html` (Faction Traits) and `HTML/Artifacts.html` are Evolved's own pages, replacing upstream's (same URLs, `?type=<tab>`); the Empire Tree is its own (above). They share `Data/empire.js` and `Style/empire.css`, on the Heroes pages' cards (`HbCard`, `Data/heroes.js`) and the board (`WmBoard`), and have title icons made from their menu icons (above), as the Heroes pages' are.
 
-- The traits are the dump's (`Traits.json`): those in use (`enabled`), each once. Their pictures are the dump's `Icons/TraitIcons`. Ruler types, cultures and the prophecies' readings (their names and affinities) are `Data/GEN/FactionCreation.json`'s (upstream's), with all.json's texts; a reading's objectives, rewards and what they grant are the game's (`Data/GEN/Prophecies.json`, below); artifacts are `Relics.json` (`spells.py`).
+- The traits are the dump's (`Traits.json`): those in use (`enabled`), each once. Their pictures are the dump's `Icons/TraitIcons`. Ruler types, cultures and the prophecies' readings (their affinities; a reading's name is the game's since 2026-12-17, below) are `Data/GEN/FactionCreation.json`'s (upstream's), with all.json's texts; a reading's objectives, rewards and what they grant are the game's (`Data/GEN/Prophecies.json`, below); artifacts are `Relics.json` (`spells.py`).
 - Faction Traits: tabs Form Traits (by group: Offense, Defense, Utility, Mounts, Adaptations, Flaws; or by points), Society Traits (by affinity, the Pantheon's last), Prophecies, Ruler Types and Cultures. Affinity buttons work across the tabs (a trait's, a reading's, a culture's), and buttons for the Pantheon's traits and the good and evil ones. A card has the trait's effects, starting bonus (an empire skill or structure by name), what it can't be taken with, its units (`StructurePredictions.json`), and its points, alignment and affinities at its foot. The 16 society traits the faction creator doesn't show at first (`front_end` false) are the Pantheon's: `Pantheon_Tree.json` has every one.
-- Prophecies: each Vision's readings (6, 3 and 3) by affinity, under the Vision's name: starting bonus, objectives, defenders, rewards, what a reward grants, Rally units. The Visions (society traits) have no card of their own since 2026-12-17 (the maintainer's call): their lore and three effects told nothing the readings don't, and each took a place in its group, leaving the Vision of Destiny's seven cards a row with two gaps. A reading's card is the game's quest (`Data/GEN/Prophecies.json`, aow4_diff_tools' prophecies.py, 2026-12-16; `EmProphecies`, `EmProphecyLine`): its objectives as the quest screen words them ("0/500 Nature Flourished", "0/8 Increase Nature Affinity": the count the objective asks, its text the objective's, the intro event's or its kind's), its rewards the lines the quest's closing event shows, with the numbers that event passes (Cultivators' "All cities gain Mana income equal to 50% of their Food income", Ruin of Chaos' "Experience 50% faster": all.json fills such shared texts with one value, 20), and a block for each property or world crisis a reward gives, with its name and text (Mark of Nature, Age of Magic, Age of Death). Above its objectives, its Starting Bonus (2026-12-17, the maintainer's changes sheet had them and the site nowhere): the lines its button on the Vision's opening event and its quest's intro event show, those of the macros they run too (`start`): the affinity it gives (+2 for a Vision of Destiny's, +1 for the others'), Ruin of Astral's "Gain 10 Mana per turn.", Chaos' 20 Draft in the Throne City, Shadow's 5 Souls per turn, Promise of Materium's 10 City Stability per Magic Material, and Promise of Order's and Nature's unit, "You gain a Paladin of the {EventRace}." (a Glade Runner). The event's names stay as the site's event texts leave them, `{PlayerLeader}` and `{EventRace}` in event colour, not spaced as all.json's ("Player Leader", "You gain a Event Unit of the Event Race."). Not the Vision's offer of the path ("The Prophecy will set your {EventRace} on a path to Nature.") or why a button is unavailable. The game's Vision of Promise trait lists none of it in its three effects; its fourth text (`EFFECT_4`: "Order Affinity: Gain a Paladin", Materium's Stability, Nature's Glade Runner) is the game's but in no resource. Under the objectives, Promise of Nature's Defenders (`defenders`, `EmDefenders`): the three armies its intro event can spawn at the ruins, one by a roll of 0 to 2: a Fire Dragon, 3 Fire Wyverns and 2 Bone Wyverns; a Balor, a Nightmare, 2 Inferno Hounds and 2 Gremlins; a Horned God, an Entwined Scourge, an Entwined Protector, a Nymph and 2 Entwined Thralls. A row each, "or" between them, a count before a unit there is more than one of (`.em-count`), folded away as a long unit list is (a `details`, at the maintainer's word). Upstream's hand-written `objective`, `rewards` and `amount` (Cultivators had no Mana reward, Nature's objective no affinity) are gone from FactionCreation.json, and `showTraitSetup`'s old blocks for them from `Data/Builder.js`. Its tab's icon (`TabIcons/prophecy.png`) is the eye with a star for a pupil on the game's prophecy quests (`Parchment_Deco_ProphecyTraitQuest`, `[INTERFACEASSETS]TXA\8?218`): its almond alone (inside two circles through its corners and lids, as the rune ring crosses its corners), its 1-2px lines thickened (a 5px max filter) to read at a tab's size, in the spell tabs' bronze rows, 44px wide. The game has no prophecy icon of its own (no eye, nor any other); until 2026-11-14 the tab had the quest points' yellow star (`<questpoints>`), which still marks a destiny trait's card. A ruler type's card lists its dragon types, clans or bloodlines; a culture's its subcultures (Architect's and Mercantile's, which the data has no text for, by name on one line) and links its units page.
+- Prophecies: each Vision's readings (6, 3 and 3) by affinity, under the Vision's name: starting bonus, objectives, defenders, rewards, what a reward grants, Rally units. A reading's name is the game's, the title of its quest's first event, the only name the game gives it (its quest's Name is empty; `Prophecies.json`'s `name`, 2026-12-17, the maintainer: game data for all): Destiny of Nature..., Promise of Paradise (Order), Paradise, Lost (Nature), Foundations of Paradise (Materium), Desolations of Magic, of War, of Death. `AddExtraData` sets it on the reading's `FactionCreation.json` entry, so the faction creator's reading button and a unit's Vision icon ("Unit added by Faction Trait Vision of Destiny: Destiny of Order") say it too; upstream's names ("Visions of Destiny : Nature Affinity: Cultivators", "Visions of Promise : Nature") are in no game text. The Visions (society traits) have no card of their own since 2026-12-17 (the maintainer's call): their lore and three effects told nothing the readings don't, and each took a place in its group, leaving the Vision of Destiny's seven cards a row with two gaps. A reading's card is the game's quest (`Data/GEN/Prophecies.json`, aow4_diff_tools' prophecies.py, 2026-12-16; `EmProphecies`, `EmProphecyLine`): its objectives as the quest screen words them ("0/500 Nature Flourished", "0/8 Increase Nature Affinity": the count the objective asks, its text the objective's, the intro event's or its kind's), its rewards the lines the quest's closing event shows, with the numbers that event passes (Cultivators' "All cities gain Mana income equal to 50% of their Food income", Ruin of Chaos' "Experience 50% faster": all.json fills such shared texts with one value, 20), and a block for each property or world crisis a reward gives, with its name and text (Mark of Nature, Age of Magic, Age of Death). Above its objectives, its Starting Bonus (2026-12-17, the maintainer's changes sheet had them and the site nowhere): the lines its button on the Vision's opening event and its quest's intro event show, those of the macros they run too (`start`): the affinity it gives (+2 for a Vision of Destiny's, +1 for the others'), Ruin of Astral's "Gain 10 Mana per turn.", Chaos' 20 Draft in the Throne City, Shadow's 5 Souls per turn, Promise of Materium's 10 City Stability per Magic Material, and Promise of Order's and Nature's unit, "You gain a Paladin of the {EventRace}." (a Glade Runner). The event's names stay as the site's event texts leave them, `{PlayerLeader}` and `{EventRace}` in event colour, not spaced as all.json's ("Player Leader", "You gain a Event Unit of the Event Race."). Not the Vision's offer of the path ("The Prophecy will set your {EventRace} on a path to Nature.") or why a button is unavailable. The game's Vision of Promise trait lists none of it in its three effects; its fourth text (`EFFECT_4`: "Order Affinity: Gain a Paladin", Materium's Stability, Nature's Glade Runner) is the game's but in no resource. Under the objectives, Promise of Nature's Defenders (`defenders`, `EmDefenders`): the three armies its intro event can spawn at the ruins, one by a roll of 0 to 2: a Fire Dragon, 3 Fire Wyverns and 2 Bone Wyverns; a Balor, a Nightmare, 2 Inferno Hounds and 2 Gremlins; a Horned God, an Entwined Scourge, an Entwined Protector, a Nymph and 2 Entwined Thralls. A row each, "or" between them, a count before a unit there is more than one of (`.em-count`), folded away as a long unit list is (a `details`, at the maintainer's word). Upstream's hand-written `objective`, `rewards` and `amount` (Cultivators had no Mana reward, Nature's objective no affinity) are gone from FactionCreation.json, and `showTraitSetup`'s old blocks for them from `Data/Builder.js`. Its tab's icon (`TabIcons/prophecy.png`) is the eye with a star for a pupil on the game's prophecy quests (`Parchment_Deco_ProphecyTraitQuest`, `[INTERFACEASSETS]TXA\8?218`): its almond alone (inside two circles through its corners and lids, as the rune ring crosses its corners), its 1-2px lines thickened (a 5px max filter) to read at a tab's size, in the spell tabs' bronze rows, 44px wide. The game has no prophecy icon of its own (no eye, nor any other); until 2026-11-14 the tab had the quest points' yellow star (`<questpoints>`), which still marks a destiny trait's card. A ruler type's card lists its dragon types, clans or bloodlines; a culture's its subcultures (Architect's and Mercantile's, which the data has no text for, by name on one line) and links its units page.
 - Destiny Traits: the eight marks, each with the quest that gives it and what that asks (`DestinyTraits.json`; "Sons/Daughters of War" for the quest named with a placeholder).
 - Artifacts: a tab per DLC with its logo; the tab ids are the old page's (`Giants`, `Fractured`, `Secret`, `SilverSeas`), which a unit's origins link to (`ArtifactTab`). A secret scroll's text names its spell with a placeholder the game fills (`{GLOBAL.SPECIAL_OPERATIONS.…Hyperlink}`): the spell's name. A menhir's blessing is spelled out, then the spells (`SpellList`), units and lore. The menu links the page alone (was `?type=Giants&`).
 - Pantheon Tree: the two pages as tabs, each page's parts where `Pantheon_Tree.json` places them (upstream's headings "Page 1 Left" and the like are gone, but Realms and DLC Outfits), on the Empire Tree's panel, scrolling alone where the window is narrow. Every node, of whatever kind, is in the same round slot (`.em-pan-node`): lighter at its middle (a grey-blue radial gradient) with a ring in the lines' blue, so a dark weapon or outfit shows as well as a white banner or origin glyph. Until 2026-11-14 a node had upstream's frame for its kind, nine colours and pictures borrowed from elsewhere (a blue disc for an origin, a green one for a mount, a red square for an infusion, a black shield for a banner...), with a swatch of it on each kind button, and a weapon's and an outfit's were black discs their dark icons were lost on. Hovering one shows the thing's own card where the site has one: the society trait's, the Item Forge's infusion (by id among the Pantheon infusions of `HeroItemSources.json`, or by the name less "Passive Item Infusion": Innate Spell Jammer isn't in the dump), the mount's item; else its name and picture. The search and a kind's (text) button ring what they find in gold (`.em-pan-lit`) and fade the rest to 20% (no longer greyed too); the tabs count what is found.
@@ -564,6 +584,12 @@ Builder" is "Faction Creator", as its page.
     it has a gold frame as a row's (was bright green: the page's `background-color: green`, brightness 2). From 801px wide the list and its window don't scroll sideways: when a list's own
     scrollbar came, the browser added a sideways one that stayed after the window had widened for it, with nothing to
     scroll. A phone's lists are wider than its screen and keep theirs.
+  - A random build (a load with no link, and Randomise: `SetRandomStart`) takes its form traits from those that still
+    fit, by the points left and `checkCompatibilityTraits`, till it has 10; a set that can't reach 10 starts over
+    (2026-12-17). Upstream's drew from all the traits till one fitted, and at 9 points, with Sharp Eyes and a Flaw taken
+    and the Adaptations closed (a Primal culture, or one already taken), none could: the loop never ended and the tab
+    froze (the maintainer's report; 1 load in 25 in a test). Its first pick skipped the check, so a Primal build could
+    have an Adaptation.
   A build opened from the list (`?u=…&b=<id>`) counts a view and shows its name and facts on a line over the tabs, its
   notes folded under them (`#bdShown`); the visitor's own fills the form, another's leaves it empty, as what they
   publish is theirs. On a phone the columns are under each other. `RebuildFromParam` no longer posts a view to
@@ -743,11 +769,25 @@ pages do theirs (`FindUnitsWithSecondaryPassive("penguin")`): the Direcaster and
 Dire Penguin: the game gives it the type (its Penguin - Requisite) and the DataStoreTag PENGUIN, but the mod's copy of
 it (`Penguin - Unit`, made before the game added them, with 10 Hit Points more) lacked both, and the Secret Spell -
 Penguin Unlock structure property Nimue's Secret Scroll and secret spell give, in the Dec 10 dump the site has. The
-maintainer re-made the copy on 2026-12-17 (the game's, 10 Hit Points more), so the next dump lists it here and the
-Dire Queen's "per defending Penguin" link (`GLOBAL.UNITS.PENGUIN`), which opens the Penguin status till then, opens
-it. Its menu icon (`DropdownIcons/penguin.png`) and title icon (`Header/penguin.png`) are the game's type icon
+maintainer re-made the copy on 2026-12-17 (the game's, 10 Hit Points more), so the next dump lists it here. The
+Dire Queen's "per defending Penguin" link (`GLOBAL.UNITS.PENGUIN`) opens it already where the site writes the game's
+text itself (the Shrouded Arcanum's story, `AncientWonders.json`): `UnitExtras.json`, made from the re-made mod on
+2026-12-17, has its tag (`UnitByTag`). The Dire Queen status card's text is the dump's, which the game wrote with no unit
+of that tag: both its Penguin links are missing words ("+25 Hit Points per defending at the start of combat",
+"Whenever a defending dies"; the maintainer's screenshot), until the next dump. Its "the defending Colossal Penguin",
+plain in the game, linked Penguin, the status (the ability names linked wherever they stand): a unit's name that holds
+one is matched whole and left plain (`buildAbilityTagCache`, `abilityNamesRegex`; 2026-12-17, the maintainer), as the
+game links no word of it: 48 units, Fire Dragon's Dragon, Undead Titan's Undead, Celestial Griffon's Celestial, Weaver
+Spider's Weaver and Spider. A name standing alone ("a Spider", "Undead unit") is still linked. Its menu icon (`DropdownIcons/penguin.png`) and title icon (`Header/penguin.png`) are the game's type icon
 (`UnitIcons/0000049700003D60.png`), made as the others are: the title's a copy, the menu's art trimmed, 93px and
 centred in 128px.
+
+The Spider page (`HTML/SpiderUnits.html`, in the Types menu after Penguin since 2026-12-17, the maintainer's word) is
+the game's Spider type (Spider - Group, `FindUnitsWithSecondaryPassive("spider")`): the five spiders, their Matriarchs
+and the Primal Spider, 11. Its title icon is the game's type icon (`UnitIcons/000004150000025C.png`); its menu icon is
+the bronze one made for the Enchantments page's type buttons (`DropdownIcons/spider.png`). The game's other unit types
+have a page each, but Merfolk, which only a form transformation gives (Naga, Children of the Waves), so no unit has it
+as the dump writes units.
 
 The Demi-Giant and Tome Form pages, and a unit card's Form Unit badge and exotic mount marker, read the game with the
 mod too (2026-12-15): `UnitExtras.json`'s `groups`, `player_race`, `tome_unit`, `exotic_mount` and `no_subculture`
@@ -822,8 +862,8 @@ The rest of a unit card's game numbers and sources come from the game with the m
   text's `[hyperlink,GLOBAL.UNITS.PALADIN]` too, before abilities and kept whole from the ability names linked in
   plain text, `processConceptHyperlinks`, 2026-12-17: the Paladin's link opened Paladin, the status its aura gives, and
   so did the Reaper's, Longbow's and Totem of the Wild's; a unit link the site can't name by its tag, the Glade
-  Runner's, which has none, by its words; the Dire Queen's Penguin, the Dire Penguin's tag in the game, which the mod's
-  copy of the unit lacked till 2026-12-17, opens the Penguin status till the next dump); a link of the
+  Runner's, which has none, by its words; the Dire Queen's Penguin is the Dire Penguin's tag, which the mod's copy of the
+  unit lacked till 2026-12-17: it opened the Penguin status till `UnitExtras.json` was made from the re-made mod); a link of the
   dump's own by its words; and words that say the thing summons, spawns or raises the unit ("Spawns an Iron Golem",
   `SummonedInWords`; an infusion's name "Summon Primal Mammoth"). Upstream's checks for the name anywhere in the text,
   and their fixes for it (Guardian and Astra with a space, Fire Runestone as Runestone, the Architect skipped, the Titan
@@ -841,10 +881,37 @@ The rest of a unit card's game numbers and sources come from the game with the m
 
 A Units or Tomes page whose address names no entry opens on its list's first (`OpenFirstEntry`, from `SetLevelUpStuff`), and a subculture on its first unit, as the Tomes menu's links name a tome; upstream's Units menu links named a unit, which Evolved's left out, so those pages opened on all their cards. ☰ still shows them all. A card's images load once it shows (`LazyImages`, set in the same run of code as their `src`), as do a tome medallion's card's: the other cards are still built, but no longer download their pictures (Astral Tomes about 17 MB of them). Highlight Number (`highlightNumbersInDiv`) leaves numbers in tags and entities alone: it wrapped a unit link's `data-unit` id, and the link's tooltip failed (Blessed Soul's medallion).
 
+A culture page's sub-culture picker is the game's (2026-12-17, the maintainer: game data for all; `ShowSubcultureUnits`,
+`CreateParts`): the culture's sub-cultures (those its Unlock Settings list) in the order the game's faction creation
+shows them, highest Display Order first (the maintainer's screenshots of every culture, 2026-12-17), with their names
+and icons (`Data/GEN/Cultures.json`, aow4_diff_tools' unitextras.py; the icons `Icons/UnitIcons/<id>.png`, which the
+tool writes), the dump's `sub_culture_name`. Eight pages had them by hand. Mystic's said "School of Attunement" and
+Oathsworn's "Oath of Harmony", which no game text does; Dark's Cult of Tyranny, Oathsworn's Righteousness, Nomad's
+Scavengers, Mercantile's Cartel and Reaver's Imperial now come first, and Primal's seven start with the Mire Crocodile
+(Mire Crocodile, Storm Crow, Glacial Mammoth, Ash Sabertooth, Dune Serpent, Tunneling Spider, Sylvan Wolf), as in the
+game. The Unlock Settings' own list is in another order for Dark, Oathsworn, Nomad and Mercantile; the site used it for
+an hour. A unit card's sub-culture icon is the same picture,
+its tooltip the game's name ("Subculture Unit from Cult of Death": it said "Cult_of_death", from the picture's file
+name, upstream's copies in `Icons/Text`).
+
+The Faction Creator's sub-culture pick-list, the Faction Traits page's culture cards and the Builds List's small card
+have the same names and order (2026-12-17, the maintainer: "fix the order and make corrections"): `AddExtraData` gives
+each of FactionCreation.json's SubCulture entries its `name` and `order` from `Cultures.json`, found by its
+`extraLookup` (the name's msgid less `@NAME`, `Cultures.json`'s `msgid`) or, for the Architect's six, which have none,
+by name. Upstream's names were its own ("Mystic - School of Attunement", "Oathsworn - Oath of Strife", "Reaver -
+Federated"): the culture cards showed "School of Attunement", "Oath of Strife", "Federated", the Builds List the whole;
+the pick-list shows the game's text by `extraLookup` and was right. Its order was the file's: `GetAllSubCultureSetups`
+sorted by `a.id - b.id`, ids of words, which leaves them as they are. Picking a culture picks its first sub-culture as
+the game lists them (`GetAllSubCultureSetups()[0]`), not the file's last (Aristocracy, Harmony, Sylvan Wolf...). The
+overview's culture tome is the culture's whose name starts with the culture's and holds the sub-culture's ("Reaver -
+Federated" for Federate), or the culture's own (Architect): by the whole name, Oathsworn's three ("Oathsworn - Strife"
+is no "Oathsworn - Oath of Strife") and the Architect's six found none, and their culture skills were missing from it.
+The entries' affinities and DLCs agree with the game's (its sub-cultures' Hero Affinities, checked 2026-12-17).
+
 The Architect page has a subculture picker of the six starting affinities (2026-12-07), each with its versions of the
-units, whose attacks' damage types differ (`AffinityAttacks.json`, see [Game data](#game-data)): the dump's
-subcultures, "Architects of Order"..., built by `CreateParts`, whose buttons give the affinity alone (its `names` can be a
-function). Upstream's page has one list, which shows each unit's first version, Order's. An address that names a unit
+units, whose attacks' damage types differ (`AffinityAttacks.json`, see [Game data](#game-data)): the game's
+sub-cultures of the Architect, "Architects of Order"..., whose buttons give the affinity alone (`ShowSubcultureUnits`'
+`label`). Upstream's page has one list, which shows each unit's first version, Order's. An address that names a unit
 without its subculture, from before a page had them (`?type=surveyor&`), opens it in the first subculture
 (`SetLevelUpStuff`). Picking another subculture on any culture's page keeps the unit showing if that subculture has it
 too (every Architect unit, Feudal's Knight), or the ☰ list, else opens its first unit (`showSubDiv`; it always opened

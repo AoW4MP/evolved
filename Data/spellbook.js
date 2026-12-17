@@ -133,6 +133,8 @@ function SbSpellCard(s) {
     if (s.cost.length) facts.push("<b>Cost</b> " + SbAmounts(s.cost));
     if (s.op) facts.push(s.op + (s.tactical ? " <casttactical></casttactical>" : " <caststrategic></caststrategic>"));
     if (s.upkeep.length) facts.push("<b>Upkeep</b> " + SbAmounts(s.upkeep));
+    // a unit enchantment's: its upkeep is added to that of each unit it is on (the game's Unit Enchantment Upkeep)
+    if (s.unit_upkeep?.length) facts.push("<b>Upkeep per Unit</b> " + SbAmounts(s.unit_upkeep));
     card.append(SbFoot(s, facts));
     return card;
 }

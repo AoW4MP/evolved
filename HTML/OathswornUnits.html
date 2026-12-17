@@ -17,18 +17,12 @@
     <meta charset="UTF-8">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script> <script src="/evolved/Data/Init.js"></script>
         <script>
-    
-        function HandlePage() {
-               let unitarray =  GetCultureUnitsOf("Oathsworn", "Harmony");
-              let unitarray2 =  GetCultureUnitsOf("Oathsworn", "Righteousness");
-              let unitarray3 =  GetCultureUnitsOf("Oathsworn", "Strife");
-            SetButtonsAndDivs(unitarray, "buttonHolder1", "unit", "dataHolder1", "Harmony");
-            SetButtonsAndDivs(unitarray2, "buttonHolder2", "unit", "dataHolder2", "Righteousness");
-            SetButtonsAndDivs(unitarray3, "buttonHolder3", "unit", "dataHolder3", "Strife");
-            SetLevelUpStuff();
-        }
-
-    </script>
+            function HandlePage() {
+                // a tab per sub-culture, the game's (ShowSubcultureUnits)
+                ShowSubcultureUnits("Oathsworn");
+                SetLevelUpStuff();
+            }
+        </script>
 
 
     <title>Age of Wonders 4 Evolved - Oathsworn Units</title>
@@ -37,46 +31,9 @@
 <body>
     <div id="header"></div>
 
-    <div class="w3-container sidebarPage">
+    <div id="presetPoint" class="w3-container sidebarPage">
         <div class="textblocktitle">
             <img src="/evolved/Icons/Text/oathsworn.png" height="44px"> Oathsworn Culture Units <img src="/evolved/Icons/Text/oathsworn.png" height="44px">
-        </div>
-        <div class="pageHead">
-            <div class="subcultureHolder">
-                <button onclick="showSubDiv(event,'Harmony')" class="subscultureButton"><img src=/evolved/Icons/Text/harmony.png width="50px">
-                    <span class="subCultureName" id="subCultureNameHarmony">Oath of Harmony</span>
-                </button>
-                <button onclick="showSubDiv(event,'Righteousness')" class="subscultureButton"><img src=/evolved/Icons/Text/righteousness.png width="50px">
-                    <span class="subCultureName" id="subCultureNameRighteousness">Oath of Righteousness</span>
-                </button>
-                <button onclick="showSubDiv(event,'Strife')" class="subscultureButton"><img src=/evolved/Icons/Text/strife.png width="50px">
-                    <span class="subCultureName" id="subCultureNameStrife">Oath of Strife</span>
-                </button>
-            </div>
-        </div>
-        <div class="subDiv" id="Harmony">
-            <div class="w3-container">
-                <div id="buttonHolder1" class="w3-bar w3-black">
-                </div>
-                <div id="dataHolder1" class="dataholder">
-                </div>
-            </div>
-        </div>
-        <div class="subDiv" id="Righteousness">
-            <div class="w3-container">
-                <div id="buttonHolder2" class="w3-bar w3-black">
-                </div>
-                <div id="dataHolder2" class="dataholder">
-                </div>
-            </div>
-        </div>
-        <div class="subDiv" id="Strife">
-            <div class="w3-container">
-                <div id="buttonHolder3" class="w3-bar w3-black">
-                </div>
-                <div id="dataHolder3" class="dataholder">
-                </div>
-            </div>
         </div>
     </div>
 </body>

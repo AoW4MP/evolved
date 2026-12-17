@@ -139,6 +139,11 @@
     color: #d7c297;
     font-weight: normal;
 }
+/* the gold icon stands 3px right of its place (icons.css): another amount after it ("Upkeep per Unit 2 gold 3 mana")
+   lost the space between them */
+.sb-costs gold + .number-highlight {
+    margin-left: 3px;
+}
 .sb-single {
     display: block;
     max-width: 620px;

@@ -163,15 +163,20 @@ function SetRandomStart(overwriteParameter) {
                     currentCulture = randomEntry;
                     break;
                 case "FormTrait":
-                    currentFormTraitList = [];
-                    currentFormTraitList.push(randomEntry);
-
-                    while (getPoints() < 10) {
-                        randomEntry = GetRandomEntry(listofChoice[j]);
-                        if (getPoints() + randomEntry.point_cost < 11 && !isInArray(currentFormTraitList, randomEntry)) {
-                            if (checkCompatibilityTraits(randomEntry) == true) {
-                                currentFormTraitList.push(randomEntry);
-                            }
+                    // the 10 points, each pick from the traits that still fit; a set that can't reach 10 (9 points,
+                    // Sharp Eyes and a Flaw taken, the Adaptations blocked by a Primal culture or one taken) starts
+                    // over: picking on from it never ended, and froze the page
+                    for (let tries = 0; tries == 0 || (getPoints() != 10 && tries < 100); tries++) {
+                        currentFormTraitList = [];
+                        while (getPoints() < 10) {
+                            const fits = GetAllFormTraitsList().filter(
+                                (trait) =>
+                                    getPoints() + trait.point_cost < 11 &&
+                                    !isInArray(currentFormTraitList, trait) &&
+                                    checkCompatibilityTraits(trait)
+                            );
+                            if (fits.length == 0) break;
+                            currentFormTraitList.push(fits[Math.floor(Math.random() * fits.length)]);
                         }
                     }
 
@@ -379,19 +384,8 @@ function selectOrigin(origin, type) {
             if (!ListOfSubcultureHolders.includes(origin.name)) {
                 currentSubCulture = "";
             } else {
-                let newBit;
-                // load default class
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (
-                        jsonFactionCreation[index].type == "SubCulture" &&
-                        jsonFactionCreation[index].requirement == origin.name
-                    ) {
-                        newBit = jsonFactionCreation[index];
-                        continue;
-                    }
-                }
-
-                currentSubCulture = newBit;
+                // the first of its sub-cultures, as the game lists them (was the last in FactionCreation.json)
+                currentSubCulture = GetAllSubCultureSetups()[0];
             }
 
             selectOrigin(currentSubCulture, "SubCulture");
@@ -1267,7 +1261,8 @@ function createButtonText(origin, type) {
     }
 
     if (type == "SubSociety1" || type == "SubSociety2") {
-        span.innerHTML += origin.name.split(":")[1];
+        // a Vision's reading, by the game's name (AddExtraData): Destiny of Astral
+        span.innerHTML += origin.name;
     } else {
         span.innerHTML += originLoc;
     }
@@ -1678,7 +1673,10 @@ function CollectAllPartsForOverview(fromload) {
 
     for (let v = 0; v < jsonTomes.length; v++) {
         if (currentSubCulture != "") {
-            if (jsonTomes[v].name.indexOf(currentSubCulture.name) != -1) {
+            // the culture's tome: the sub-culture's ("Oathsworn - Strife", "Reaver - Federated" for Federate), or the
+            // culture's own where its sub-cultures have none (the Architect's)
+            const tome = jsonTomes[v].name;
+            if (tome === currentCulture.name || (tome.startsWith(currentCulture.name + " - ") && tome.includes(currentSubCulture.name))) {
                 // if subcutlure
                 ExtraTomelist.push(jsonTomes[v]);
             }
@@ -2629,7 +2627,9 @@ function GetAllSubCultureSetups() {
         }
     }
 
-    listOfAllSubCultTypes.sort((a, b) => a.id - b.id);
+    // as the game's faction creation lists them (AddExtraData's order, from Cultures.json): the ids, words, sorted as
+    // numbers left them in FactionCreation.json's order
+    listOfAllSubCultTypes.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     return listOfAllSubCultTypes;
 }
 

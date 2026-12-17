@@ -222,8 +222,18 @@
     font-size: 18px;
     background-image: linear-gradient(to right, var(--band, rgb(90, 80, 110)), rgb(0, 0, 0, 0) 70%);
 }
+/* a title's icon and its DLC's badge are 25px, the badge's size from AddDLCTag, as the Ancient Wonders' and Magic
+   Materials' cards have them too (the maintainer's call, 2026-12-17): a happening's icon and badge were 30px, a text
+   icon 20px */
 .wm-title img {
-    height: 30px;
+    height: 25px;
+}
+/* a text icon as a title's icon (a landmark's, an infestation's, a free city's) is centred on the title as the flex
+   places it, not 3px low as in text */
+.wm-title > :not(img, span, div) {
+    top: 0;
+    height: 25px;
+    max-height: 25px;
 }
 .wm-title-note {
     margin-left: auto;
@@ -476,6 +486,40 @@ a.wm-unit:hover {
 }
 .rt-exclusive-link:hover {
     color: #d7c297;
+}
+/* the Free Cities page (WmFreeCity): a set's upgrades of one kind, under their name in the labels' colour, plain */
+.wm-fc-group {
+    margin-top: 6px;
+}
+/* the free city tiers a thematic set's tier goes to, after the tier (FreeCities.html), as a card's text is written
+   (15px, its shadow): at 14px and with none it read smaller and harder (the maintainer's screenshot) */
+.wm-group-note {
+    margin-left: 10px;
+    color: #bbcdf6;
+    font-size: 15px;
+    text-shadow: 2px 2px 0 black;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.wm-fc-kind {
+    color: #d7c297;
+}
+.wm-fc-group .unitUnlocksList,
+.wm-fc-group .wm-units {
+    margin-top: 2px;
+}
+/* ?unit=: whose sets the page shows, over the tabs */
+.wm-fc-unit {
+    margin: 0 0 12px;
+    text-align: center;
+    color: #bbcdf6;
+}
+.wm-fc-unit .wm-unit {
+    display: inline-flex;
+}
+.wm-fc-unit > a:last-child {
+    color: white;
+    text-decoration: underline;
 }
 @media (max-width: 800px) {
     .wm-card,

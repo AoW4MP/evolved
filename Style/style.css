@@ -2248,12 +2248,14 @@ yellowText {
     flex-wrap: wrap;
     gap: 6px 14px;
 }
-/* GetUnitTierAndName lays a name out for a fixed-width table: here the tier follows the name */
+/* GetUnitTierAndName lays a name out for a fixed-width table: here the tier follows the name. A spell's or other
+   thing's name is a unit's size (a unit's name is a 15px paragraph), not a link's 14px */
 .unitUnlocksList a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     color: #bbcdf6;
+    font-size: 15px;
 }
 /* a spell's icon in an artifact's list of spells (SpellList) */
 .unitUnlocksIcon {

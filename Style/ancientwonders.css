@@ -32,6 +32,12 @@
     font-size: 18px;
     background-image: linear-gradient(to right, var(--tier), rgb(0, 0, 0, 0) 70%);
 }
+/* the tier's icon as big as the DLC's badge (25px) and centred on the title, not 3px low as in text (as .wm-title's) */
+.aw-title > :not(img, span, div) {
+    top: 0;
+    height: 25px;
+    max-height: 25px;
+}
 /* AddDLCTag's inline offsets suit other pages' titles, as on the Magic Materials page */
 .aw-title .mountToolTip {
     display: flex !important;

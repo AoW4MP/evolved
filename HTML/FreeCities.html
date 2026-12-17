@@ -1,61 +1,78 @@
 <!doctype html>
 <html lang="en">
     <head>
-                 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CC3NE8PT7K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-CC3NE8PT7K');
-</script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-CC3NE8PT7K"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", "G-CC3NE8PT7K");
+        </script>
         <link rel="shortcut icon" type="image/x-icon" href="/evolved/favicon.ico" />
         <link rel="stylesheet" type="text/css" href="/evolved/Style/style.css" />
+        <link rel="stylesheet" type="text/css" href="/evolved/Style/worldmap.css" />
+        <link rel="stylesheet" type="text/css" href="/evolved/Style/spellbook.css" />
         <meta charset="UTF-8" />
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-
-         <script src="/evolved/Data/Init.js"></script>
+        <script src="/evolved/Data/Init.js"></script>
+        <script src="/evolved/Data/worldmap.js"></script>
+        <!-- the spells' and structures' cards on hover -->
+        <script src="/evolved/Data/spellbook.js"></script>
         <script>
-            function HandlePage() {
-                showFreeCityUpgradeSets();
-
-                SetLevelUpStuff();
-                SetCollapsibleStuff();
-
-                $("#filterInput").on("change input", function () {
-                    ShowAllDivsWithFilters("mod_card");
-                    SetLevelUpStuff();
+            // Evolved's own Free Cities page: a tab for each kind of the game's free city upgrade sets, a card each, the
+            // thematic sets under their tiers and the city tiers those go to. All from Data/GEN/FreeCities.json, which aow4_diff_tools/freecities.py
+            // generates from the game and the mod. ?unit=<id> (a unit card's rally icon): the sets that rally that unit
+            async function HandlePage() {
+                const unit = jsonUnits.find((u) => u.id === new URLSearchParams(location.search).get("unit"));
+                const sets = unit ? CheckIfInFreeCitySets(unit.id) : jsonFreeCities;
+                const byName = (a, b) => FreeCityName(a).localeCompare(FreeCityName(b));
+                const entries = Object.entries(WM_FREE_CITY_KINDS).map(([id, [label, icon]]) => {
+                    const here = sets.filter((s) => s.kind === id).sort(byName);
+                    const panel = document.createElement("div");
+                    if (id === "thematic") {
+                        for (const tier of new Set([...WM_FREE_CITY_TIERS, ...here.map((s) => s.tier)])) {
+                            const tiered = here.filter((s) => s.tier === tier);
+                            if (!tiered.length) continue;
+                            // the tier as the game names it, and the free cities it goes to (the cards say neither)
+                            const head = WmElement("div", "wm-group", tier);
+                            const cities = WmFreeCityTiers(tiered[0].city_tiers);
+                            if (cities) head.append(WmElement("span", "wm-group-note", cities));
+                            panel.append(head);
+                            for (const s of tiered) panel.append(WmFreeCity(s));
+                        }
+                    } else {
+                        for (const s of here) panel.append(WmFreeCity(s));
+                    }
+                    return { id, label: icon + " " + label, count: here.length, panel };
                 });
+                if (unit) {
+                    const note = WmElement("div", "wm-fc-unit", "The free cities that can offer the ");
+                    note.append(WmUnit(unit.id), " in the Rally of the Lieges · ");
+                    note.append(WmElement("a", "", "Show all"));
+                    note.lastChild.href = "/evolved/HTML/FreeCities.html";
+                    document.getElementById("tabs").before(note);
+                }
+                WmTabs(unit ? entries.filter((e) => e.count) : entries);
+                WmTabsSearch("Search all free cities", ".wm-group");
             }
         </script>
 
-        <title>Age of Wonders 4 Evolved - Free City Sets</title>
+        <title>Age of Wonders 4 Evolved - Free Cities</title>
     </head>
 
     <body>
         <div id="header"></div>
 
-        <div class="w3-container sidebarPage">
-            <div class="textblocktitle">Free City Upgrade Sets WIP</div>
-            <div class="pageHead">
-                <div style="height: auto; color: white; text-align: center">
-                    <br />
-                    Filter<br />
-                    <div style="margin-right: auto; margin-left: auto; width: 500px">
-                        <input type="text" class="searchbar" id="filterInput" />
-                    </div>
-                </div>
-                <div style="display: table; margin: 5px; margin-left: auto; margin-right: auto">
-                    <button class="sortingButton" id="name-button" onclick="sortDivs('name')">Name</button>
-                </div>
+        <div class="wm-page">
+            <div class="textblocktitle">
+                <img src="/evolved/Icons/TML/minorcity.png" height="40px" alt="" /> Free Cities
+                <img src="/evolved/Icons/TML/minorcity.png" height="40px" alt="" />
             </div>
-            <div class="w3-bar w3-black" id="buttonHolder"></div>
-            <div id="dataHolder"></div>
+            <div id="tabs" class="wm-tabs"></div>
+            <div id="panels"></div>
         </div>
     </body>
 </html>
-<footer>
-    <br />
-    <br />
-</footer>

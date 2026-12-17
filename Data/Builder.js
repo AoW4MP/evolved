@@ -790,35 +790,6 @@ function GetUnitTierAndName(id, subcultureCheck) {
     }
 }
 
-function makeNameTag(content) {
-    return `<p style="width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:none;">${content}</p>`;
-}
-function GetSpellTierAndName(spell) {
-    const s = findBy(jsonSpells, "id", spell);
-    if (!s) return "";
-    return makeNameTag(findBy(jsonSpellsLocalized, "resid", s.resid)?.name ?? "");
-}
-
-function GetStructureTierAndName(spell) {
-    for (let i = 0; i < jsonStructureUpgradesLocalized.length; i++) {
-        let unit = jsonStructureUpgradesLocalized[i];
-
-        // Check if the ID matches
-        if (unit.id.indexOf(spell) == -1) {
-            continue;
-        }
-
-        // Prepare the unit's name
-        let name = unit.name;
-
-        // Return the formatted name and tier
-        return `
-            <p style="width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: none;">
-                ${name}
-            </p>`;
-    }
-}
-
 // a unit's groups: the game's Logic.RequisiteLogic.UnitType.Group tags it holds, by its own tags, its type's and its
 // requisites' (UnitExtras.json's groups, aow4_diff_tools' unitextras.py): Giant, DemiGiant, Undead...
 function UnitGroups(unit) {
@@ -1241,9 +1212,6 @@ function SetCollapsibleButtonsAndDivs(overwrite, list, cardType) {
     switch (cardType) {
         case "spell":
             showSpellFromList(list, overwrite);
-            break;
-        case "freeCity":
-            showFreeCityUpgradeSetFromList(list, overwrite);
             break;
         case "searchSiege":
             showSiegeProjects(list, overwrite);
@@ -2345,21 +2313,6 @@ async function showSpellFromList(list, divID) {
         showSpell(list[i], true, listOfNewDivs[i]);
     }
 }
-async function showFreeCityUpgradeSetFromList(list, divID) {
-    let cards = await spawnSpellCards(list, divID);
-
-    for (let i = 0; i < list.length; i++) {
-        showFreeCityUpgrade(list[i].id, cards[i]);
-    }
-}
-
-// the Free Cities page: a tab for each kind of set, as the game separates them
-async function showFreeCityUpgradeSets() {
-    for (const [kind, label] of [["thematic", "Thematic"], ["culture", "Culture"], ["dwelling", "Dwellings"]]) {
-        SetCollapsibleButtonsAndDivs(label, jsonFreeCities.filter((set) => set.kind === kind), "freeCity");
-    }
-}
-
 async function showSpellsWithArgument(argument, argumentType, overwritetext) {
     let list = [];
     list = findSpellsWithArgument(argument, argumentType);
@@ -3313,7 +3266,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         }
         const imgSrc = `/evolved/Icons/Text/free_city.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
-        const link = `/evolved/HTML/FreeCities.html`;
+        const link = `/evolved/HTML/FreeCities.html?unit=${unitData.id}`;
         const miniIcon = document.createElement("div");
         miniIcon.className = "MiniIconCheck";
         miniIcon.innerHTML = "<rally></rally>";
@@ -5150,51 +5103,10 @@ function showTrait(a, divOrigin) {
     }
 }
 
-// a free city's upgrade set as a card (Data/GEN/FreeCities.json, aow4_diff_tools' freecities.py): its name and
-// description, its tier and the Recruitment Points it adds to the Rally of the Lieges, what it always has (the game
-// picks one of each of those lists) and what it can gain, by kind
-const FREE_CITY_PARTS = {
-    units: ["Units", (id) => `<a href="/evolved/HTML/Units.html?unit=${id}" target="_blank">${GetUnitTierAndName(id)}</a>`],
-    spells: ["Spells", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
-    enchantments: ["Enchantments", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
-    transformations: ["Transformations", (id) => `<a href="/evolved/HTML/Spells.html?spell=${id}" target="_blank">${GetSpellTierAndName(id)}</a>`],
-    buildings: ["Buildings", (id) => `<a href="/evolved/HTML/Spells.html?structure=${id}" target="_blank">${GetStructureTierAndName(id) ?? id}</a>`],
-    heroes: ["Hero Class", (id) => `<p>${PoText(id)}</p>`],
-};
-
+// a free city's name (Data/GEN/FreeCities.json, aow4_diff_tools' freecities.py), with its affinity for the sets the
+// game names alike: the dwellings' personalities. The Free Cities page builds the cards (worldmap.js' WmFreeCity)
 function FreeCityName(set) {
     return PoText(set.name) + (set.affinity ? " (" + set.affinity + ")" : "");
-}
-
-function showFreeCityUpgrade(a, divOrigin) {
-    const set = jsonFreeCities.find((entry) => entry.id === a);
-    divOrigin.querySelector("#modname").innerHTML = FreeCityName(set).toUpperCase();
-    divOrigin.querySelector("#modtier").innerHTML = set.tier ?? "";
-    let description = AddTagIconsForStatusEffects(PoText(set.description));
-    if (set.rally) {
-        description += `<br><br>Adds ${set.rally} <recruitmentPoints></recruitmentPoints> Recruitment Points to the Rally of the Lieges.`;
-    }
-    divOrigin.querySelector("#moddescription").innerHTML = description;
-    const typesDiv = divOrigin.querySelector("#affectUnitTypes");
-    typesDiv.style.display = "block";
-    typesDiv.style.float = "none";
-    let html = "Mandatory: <hr>";
-    for (const entry of set.mandatory) {
-        const items = Object.entries(entry).flatMap(([key, ids]) => FreeCityItems(key, ids));
-        html += (items.length > 1 ? "One of: <br>" : "") + items.join("") + "<br>";
-    }
-    html += "Upgrades: <hr>";
-    for (const entry of set.upgrades) {
-        for (const [key, ids] of Object.entries(entry)) {
-            html += FREE_CITY_PARTS[key][0] + ": <br>" + FreeCityItems(key, ids).join("") + "<br>";
-        }
-    }
-    typesDiv.innerHTML = html;
-}
-
-// the links of a list of a set's ids, of one kind
-function FreeCityItems(key, ids) {
-    return ids.split(", ").map((id) => `<div style="margin-right: 20px;">${FREE_CITY_PARTS[key][1](id)}</div>`);
 }
 
 function showHeroTrait(a, divOrigin) {

@@ -3,14 +3,16 @@
 // Wonders uses too (Magic Materials, the tabs). Search shows the same cards.
 // Style/worldmap.css goes with it.
 
-// entries: {id, label (HTML), count, panel}. A tab's own address is ?type=<id>&; returns the function that opens a tab
+// entries: {id, label (HTML), count, panel}. A tab's own address is ?type=<id>&, with what else the address asks (the
+// Free Cities page's unit=); returns the function that opens a tab
 function WmTabs(entries) {
     const tabs = document.getElementById("tabs");
     const page = document.getElementById("panels");
+    const rest = [...new URLSearchParams(location.search)].filter(([k]) => k !== "type").map(([k, v]) => k + "=" + encodeURIComponent(v) + "&").join("");
     const open = (id, keepAddress) => {
         tabs.querySelectorAll(".wm-tab").forEach((t) => t.classList.toggle("selected", t.dataset.id === id));
         for (const e of entries) e.panel.hidden = e.id !== id;
-        if (!keepAddress) history.replaceState(null, "", "?type=" + id + "&");
+        if (!keepAddress) history.replaceState(null, "", "?type=" + id + "&" + rest);
     };
     for (const e of entries) {
         const tab = WmTab(e.id, e.label, e.count);
@@ -459,4 +461,103 @@ function WmRealmTrait(t, exclusiveLabel, { category } = {}) {
         );
     }
     return card;
+}
+
+// ------------------------------------------------------------------------------------------------------------- Free Cities
+
+// The Free Cities page: the game's free city upgrade sets (Data/GEN/FreeCities.json, aow4_diff_tools' freecities.py), a
+// tab for each kind as the game separates them, the thematic sets under their tiers
+const WM_FREE_CITY_KINDS = {
+    thematic: ["Thematic", "<minorcity></minorcity>"],
+    culture: ["Culture", '<img src="/evolved/Icons/Interface/TabIcons/culture.png" alt="" />'],
+    dwelling: ["Dwellings", '<img src="/evolved/Icons/TML/rs_crystal.png" alt="" />']
+};
+const WM_FREE_CITY_TIERS = ["Initiate", "Initiate or Follower", "Follower", "Follower or Master", "Master"];
+// the kinds of upgrade, in freecities.py's order: their names, many and one
+const WM_FREE_CITY_PARTS = {
+    units: ["Units", "Unit"],
+    spells: ["Tactical Spells", "Tactical Spell"],
+    enchantments: ["Unit Enchantments", "Unit Enchantment"],
+    transformations: ["Transformations", "Transformation"],
+    buildings: ["Structures", "Structure"],
+    heroes: ["Hero Classes", "Hero Class"]
+};
+
+// a set's card: its name (a Pirate Dwelling's with its affinity, FreeCityName), tier and description, the Recruitment
+// Points it adds to the Rally of the Lieges, what it always has (each of the game's Mandatory entries, one of its list:
+// the game picks) and the upgrades it can gain (its Upgrades), by kind. id "fc-<set id>"
+// the tiers of free city a set of a tier can be given to (FreeCities.json's city_tiers), as a tier heading says them:
+// "City Tier II–IV"
+function WmFreeCityTiers(tiers) {
+    if (!tiers?.length) return "";
+    const run = tiers.every((t, i) => !i || t === tiers[i - 1] + 1);
+    return "City Tier " + (tiers.length > 1 && run ? romanize(tiers[0]) + "–" + romanize(tiers.at(-1)) : tiers.map(romanize).join(", "));
+}
+
+function WmFreeCity(set) {
+    // a pirate dwelling's name starts with its personality's icon, which stands in the free city icon's place
+    const named = FreeCityName(set).match(/^\s*(<([a-z0-9]+)><\/\2>)?\s*([\s\S]*)$/i);
+    const card = WmCard(named[3], { icon: named[1] || "<minorcity></minorcity>", dlc: set.DLC });
+    card.id = "fc-" + set.id;
+    const about = WmElement("div", "wm-about");
+    // a culture's lore, which its free cities' sets show, starts with a line break (for the faction creation screen)
+    const description = PoText(set.description).replace(/^(\s*<br>(<\/br>)?)+/, "");
+    if (description) about.append(WmElement("div", "", WmMarkup(description)));
+    if (set.rally) {
+        about.append(
+            WmElement(
+                "div",
+                "wm-facts",
+                WmMarkup(
+                    "<span>Adds " + set.rally + " <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points" +
+                        "[/hyperlink] to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]</span>"
+                )
+            )
+        );
+    }
+    const columns = WmElement("div", "wm-columns");
+    const always = WmElement("div", "wm-part", '<div class="wm-label">Always</div>');
+    for (const entry of set.mandatory) for (const [key, ids] of Object.entries(entry)) always.append(WmFreeCityGroup(key, ids.split(", "), true));
+    const upgrades = WmElement("div", "wm-part", '<div class="wm-label">Upgrades</div>');
+    for (const entry of set.upgrades) for (const [key, ids] of Object.entries(entry)) upgrades.append(WmFreeCityGroup(key, ids.split(", ")));
+    columns.append(always, upgrades);
+    about.append(columns);
+    card.append(about);
+    // the units it has, for a unit's link to the sets that rally it (FreeCities.html?unit=)
+    card.dataset.units = [...set.mandatory, ...set.upgrades].flatMap((e) => (e.units ? e.units.split(", ") : [])).join(" ");
+    return card;
+}
+
+// a set's upgrades of one kind under their name: one of them, an entry of what it always has, or all it can gain.
+// Units are their links; a spell's, enchantment's or transformation's card on hover is the spell book's (SbSpellCard), else
+// the dump's (Raise Zombies, which no player gets); a structure's the Spells pages' (SbStructureCard); a hero class its name
+function WmFreeCityGroup(key, ids, oneOf) {
+    const [many, one] = WM_FREE_CITY_PARTS[key];
+    const group = WmElement("div", "wm-fc-group", '<div class="wm-fc-kind">' + (!oneOf ? many : ids.length > 1 ? one + ", one of" : one) + "</div>");
+    if (key === "units") {
+        group.append(WmUnits(ids));
+    } else if (key === "heroes") {
+        group.append(WmElement("div", "", ids.map((id) => WmMarkup(PoText(id))).join(", ")));
+    } else {
+        const things = ids.map((id) => (key === "buildings" ? WmFreeCityStructure(id) : WmFreeCitySpell(id))).filter(Boolean);
+        group.append(WmThingList("", things, { sorted: false, fold: false }).querySelector(".unitUnlocksList"));
+    }
+    return group;
+}
+
+function WmFreeCitySpell(id) {
+    const spell = jsonSpellBook.spells.find((s) => s.id === id);
+    if (spell) return { name: spell.name, icon: "/evolved/Icons/" + spell.icon, card: () => SbSpellCard(spell) };
+    const dump = findBy(jsonSpellsLocalized, "resid", findBy(jsonSpells, "id", id)?.resid);
+    if (!dump) return null;
+    const icon = "/evolved/Icons/SpellIcons/" + dump.icon + ".png";
+    return { name: dump.name, icon, card: () => SbCard(dump, dump.spellType, icon) };
+}
+
+function WmFreeCityStructure(id) {
+    const structure = jsonStructureUpgrades.find((s) => s.id === id && (s.description || s.prediction_description));
+    const loc = structure && findBy(jsonStructureUpgradesLocalized, "resid", structure.resid);
+    if (!loc) return null;
+    // without the icon of its kind ("<conduit></conduit> Channeling Tower"): it has its own
+    return { name: loc.name.replace(/<br>/g, " ").replace(/<[^>]+>/g, "").trim(), icon: "/evolved/Icons/UpgradeIcons/" + loc.icon + ".png", card: () => SbStructureCard({ upgrade_slug: id }) };
 }

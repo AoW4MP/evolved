@@ -783,11 +783,10 @@ function GetUnitTierAndName(id, subcultureCheck) {
             name += " <mountSpecial></mountSpecial>";
         }
 
-        // Add subculture tags if available
-        if ("sub_culture_name" in unit) {
-            let subculture = unit.sub_culture_name.toLowerCase().replaceAll(" ", "_");
-            name += `<${subculture}></${subculture}>`;
-        }
+        // its sub-culture's icon, the game's, as on its card: a list has a sub-culture's unit once for each of its
+        // sub-cultures (Immortal: Cult of Tyranny, Cult of Death), which the icon tells apart
+        const subculture = SubcultureOf(unit);
+        if (subculture) name += `<img class="subcultureIcon" src="/evolved/Icons/UnitIcons/${subculture.icon}.png" alt="" />`;
 
         // Return the formatted name and tier (the name's width: .unitListName in style.css)
         return `
@@ -822,6 +821,12 @@ function TakesExoticMount(unit) {
 // affinities ("Architects of Order"...), which give units nothing (UnitExtras.json's no_subculture)
 function HasSubculture(unit) {
     return "sub_culture_name" in unit && !(jsonUnitExtras[unit.resid] || {}).no_subculture;
+}
+
+// its sub-culture as the game has it, its name and icon (Cultures.json, as the culture pages' tabs): none for a unit
+// of no sub-culture
+function SubcultureOf(unit) {
+    return HasSubculture(unit) ? (jsonCultures[unit.culture_name] || []).find((s) => s.name == unit.sub_culture_name) : undefined;
 }
 
 function GetTomeTierAndNameTome(id) {
@@ -3075,7 +3080,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
     }
 
     // its sub-culture, by the game's name and icon (Cultures.json, as the culture pages' tabs)
-    const subculture = HasSubculture(unitData) && (jsonCultures[unitData.culture_name] || []).find((s) => s.name == unitData.sub_culture_name);
+    const subculture = SubcultureOf(unitData);
     if (subculture) {
         const tooltipText = `Subculture Unit from <hyperlink>${subculture.name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/UnitIcons/${subculture.icon}.png`;

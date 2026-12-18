@@ -894,7 +894,13 @@ Scavengers, Mercantile's Cartel and Reaver's Imperial now come first, and Primal
 game. The Unlock Settings' own list is in another order for Dark, Oathsworn, Nomad and Mercantile; the site used it for
 an hour. A unit card's sub-culture icon is the same picture,
 its tooltip the game's name ("Subculture Unit from Cult of Death": it said "Cult_of_death", from the picture's file
-name, upstream's copies in `Icons/Text`).
+name, upstream's copies in `Icons/Text`). So is the icon after a unit's name in a unit list (2026-12-18, the maintainer:
+"take the list icons from Cultures.json"; `GetUnitTierAndName`, `SubcultureOf`, `img.subcultureIcon` in
+`Style/icons.css`): upstream's were a CSS rule for each sub-culture's name, 15 of them, and the eight sub-cultures
+added since had none: Imperial, Federate, Cartel, Barony, Scavengers, Conquerors, Cult of Tyranny and Cult of Death
+units showed no icon. A class or type page lists such a unit once for each of its sub-cultures, so its copies looked
+the same: the Shock page's two Immortals (Cult of Tyranny, Cult of Death). The pictures are the same art as
+upstream's; the Architect's starting affinities still show none.
 
 The Faction Creator's sub-culture pick-list, the Faction Traits page's culture cards and the Builds List's small card
 have the same names and order (2026-12-17, the maintainer: "fix the order and make corrections"): `AddExtraData` gives

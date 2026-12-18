@@ -74,7 +74,7 @@ const SEARCH_WORDS = {
     heroSkills: (e) => [e.name, e.description, e.heading, e.className, e.ruler, SearchAbilities(e.abilities), e.from.map((f) => f.name)],
     heroItems: (e) => [e.name, e.description, HB_SLOTS[e.slot], SearchAbilities(e.ability_slugs), HbItemSourceLines(e)],
     infusions: (e) => [e.name, e.description, e.kind, SearchAbilities(e.abilities), (e.unlock_requirements || []).map((r) => r.token_name)],
-    ambitions: (e) => [e.name, e.screen_description, e.ambitions.map((g) => [g.screen_description, g.reward_properties.map((r) => [r.name, r.screen_description])])],
+    ambitions: (e) => [e.name, e.screen_description, e.ambitions.map((g) => [g.screen_description, g.reward_properties.map((r) => [r.name, AmbitionRewardText(r)])])],
     governors: (e) => [e.name, e.variant, e.tab, e.level_data.map((l) => l.effect_description)],
     artifacts: (e) => [e.name, e.description, e.lore, EmText(e.property)?.description, e.spells.map((id) => jsonSpellBook.spells.find((x) => x.id === id)?.name), e.units],
     factionTraits: (e) => EmFactionWords(e),

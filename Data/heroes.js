@@ -590,7 +590,7 @@ function HbAmbitionCard(a) {
         for (const r of goal.reward_properties) {
             const reward = WmElement("div", "hb-passive hb-reward-skill");
             reward.append(WmElement("div", "hb-passive-name", '<img src="/evolved/Icons/AmbitionIcons/' + r.icon + '.png" alt="" onerror="this.remove()" />' + r.name));
-            reward.append(WmElement("div", "", WmMarkup(r.screen_description)));
+            reward.append(WmElement("div", "", WmMarkup(AmbitionRewardText(r))));
             part.append(reward);
         }
         card.append(part);

@@ -5139,6 +5139,13 @@ function FreeCityName(set) {
     return PoText(set.name) + (set.affinity ? " (" + set.affinity + ")" : "");
 }
 
+// an ambition's reward trait's text: the game's, with what it gives where the dump has only its general "Unit has:"
+// (HeroSkillSources.json's ambition_rewards, aow4_diff_tools' heroskills.py: Demolitionist's Summon Devastator Sphere,
+// Intimidating's Intimidating Aura and Vicious Killer; the maintainer, 2026-12-18: "Demolitionist has no text")
+function AmbitionRewardText(reward) {
+    return jsonHeroSkillSources?.ambition_rewards?.[reward.name] ?? reward.screen_description;
+}
+
 function showHeroTrait(a, divOrigin) {
     let modName,
         description,
@@ -5187,7 +5194,8 @@ function showHeroTrait(a, divOrigin) {
                     '<span style="color:#deb887" >' +
                     thisAmbitionLoc.ambitions[j].reward_properties[f].name.toUpperCase() +
                     "</span><hr><span>" +
-                    thisAmbitionLoc.ambitions[j].reward_properties[f].screen_description +
+                    // with its links made, as the game's ("Summon Devastator Sphere" opens the ability)
+                    AddTagIconsForStatusEffects(AmbitionRewardText(thisAmbitionLoc.ambitions[j].reward_properties[f])) +
                     "</span>";
             }
 

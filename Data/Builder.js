@@ -4950,8 +4950,9 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
 
     // build up description:
 
+    // under the name with no rule between them, as the site's cards have it (a bronze <hr> until 2026-12-18)
     if ("lore_description" in currentTrait) {
-        descriptionDiv.innerHTML += '<hr> <span class="loreText">' + currentTrait.lore_description + "</span>";
+        descriptionDiv.innerHTML += '<span class="loreText">' + currentTrait.lore_description + "</span>";
     }
 
     if ("effect_descriptions" in currentTrait) {
@@ -5155,12 +5156,12 @@ function showHeroTrait(a, divOrigin) {
 
     let descriptionDiv = divOrigin.querySelector("#moddescription");
 
+    // under the name with no rule between them, as the site's cards have it (a bronze <hr> until 2026-12-18)
     descriptionDiv.innerHTML = "";
     if (thisAmbition.available_to_rulers == false) {
-        descriptionDiv.innerHTML =
-            "<hr>" + "<helpText>Only Available to Heroes</helpText><br><br>" + thisAmbitionLoc.screen_description;
+        descriptionDiv.innerHTML = "<helpText>Only Available to Heroes</helpText><br><br>" + thisAmbitionLoc.screen_description;
     } else {
-        descriptionDiv.innerHTML = "<hr>" + thisAmbitionLoc.screen_description;
+        descriptionDiv.innerHTML = thisAmbitionLoc.screen_description;
     }
 
     tier = divOrigin.querySelector("#modtier");

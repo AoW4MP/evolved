@@ -1594,22 +1594,15 @@ tab {
     );
 }
 
+/* the head of upstream's card templates (templates.html: the Faction Creator's tooltips, the old spell card's): its
+   name and type on the card's own background, as the site's other cards have them; until 2026-12-18 on a purple-blue
+   band with a faint line along its top and foot, which no other card has (the maintainer) */
 .spellStatsHighLighter {
     margin-top: -15px;
     margin-bottom: -20px;
     padding-bottom: 8px;
     padding-top: 10px;
     position: relative;
-    border-top: 1px solid rgb(47 134 162 / 20%);
-    border-bottom: 1px solid rgb(11 13 2 / 20%);
-    background-image: linear-gradient(
-        to right,
-        rgb(72 67 238 / 0%),
-        rgb(77 65 149 / 20%),
-        rgb(47 102 162 / 30%),
-        rgb(40 42 162 / 20%),
-        rgba(47, 162, 100, 0)
-    );
     width: auto;
     justify-content: space-between;
     align-content: center;

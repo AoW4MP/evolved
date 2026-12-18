@@ -560,7 +560,7 @@ Builder" is "Faction Creator", as its page.
     the maintainer: "the Faction Creator follows those cards"): its bio, its lore as a paragraph of its own, its bullets;
     it had the lore first and the bio run on after it ("…arcane prowess.They have integrated…"). The game shows no bio.
     A sub-culture's tooltip has the card's text too: its full one (Nomad's Scavengers and Conquerors had the two-line
-    faction-creation text), the faction creation's where it has no other (Mercantile's). Names lose the caption's prefix ("Hero
+    faction-creation text), the faction creation's where it has no other (Mercantile's). A tooltip's name and type stand on its own background, with the text right under them (2026-12-18, the maintainer: no other card has them): upstream's template set them on a purple-blue band with a faint line along its top and foot (`.spellStatsHighLighter`, which the old spell card's tooltips share), and a trait's lore and an ambition's text began with a bronze rule. Names lose the caption's prefix ("Hero
     Class: ", "Ascension: "); a dragon type is its own name (the claw ability's text gave it "✦ … - Dragon Claw"); a
     form trait's points are a ring at its end (a flaw's red). A choice that follows from another (a dragon type, a
     culture's sub-choice, a Vision's reading) is a step in, with a line from the one above. A traits group or an

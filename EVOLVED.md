@@ -811,9 +811,10 @@ eight skeletons, the Swashbuckler and the Great Bombard; not the Trade Route. Th
 faction mount) can mount, by its requisite filter: Cavalry Requisite or Can Be Cavalry Requisite, not Has Flying
 Mount. It was the list's units and the Optional Cavalry passive's; the Aspirant Knight, Dunerider, Peacebringer, Rose
 Knight and Wayfarer, cavalry the list lacked, have it now. A list button's unit name is as wide as the button leaves
-beside its tier, 186px (`.unitListName`), as the mount and subculture icons take some of it: at 160px "Aspirant
-Knight" was cut short once its mount icon came; a tome page's button, whose tome icon stands before the name, keeps
-160px. The Architect's units are one card each on the type and class pages and in Search, with no subculture on their
+beside its tier, 190px (`.unitListName`; 186px until 2026-12-18, when the icons grew), as the mount and subculture
+icons take some of it: at 160px "Aspirant Knight" was cut short once its mount icon came; a tome page's button, whose
+tome icon stands before the name, keeps 160px (Silver Seas' Flowbinder Archer, the one there with a mount icon, is cut
+short: it needs 174px). The Architect's units are one card each on the type and class pages and in Search, with no subculture on their
 card (`HasSubculture`), as they were by the list: the dump's "Architects of Order"... are its six starting affinities,
 sub-cultures that give units no requisite, appearance or research, as every other sub-culture does.
 
@@ -901,7 +902,11 @@ added since had none: Imperial, Federate, Cartel, Barony, Scavengers, Conquerors
 units showed no icon. A class or type page lists such a unit once for each of its sub-cultures, so its copies looked
 the same: the Shock page's two Immortals (Cult of Tyranny, Cult of Death). The pictures are the same art as
 upstream's, a space after the name as the mount icon has (upstream's had none, the maintainer's screenshot: too close);
-the Architect's starting affinities still show none.
+the Architect's starting affinities still show none. In a list button both icons are larger than in text, centred on
+the name (2026-12-18, the maintainer: hard to read beside the button's 16px name and class icon): the mount's 24px, the
+sub-culture's 26px, as their pictures are framed (`style.css`, `button.tablink > .unitListName`); 28px cut "Aspirant
+Knight" short. A card's unit list (Free Cities, a spell's summons) keeps them at 20px, with the same 4px before the
+sub-culture's, which touched the name there too (`.wm-unit`, `Style/worldmap.css`).
 
 The Faction Creator's sub-culture pick-list, the Faction Traits page's culture cards and the Builds List's small card
 have the same names and order (2026-12-17, the maintainer: "fix the order and make corrections"): `AddExtraData` gives

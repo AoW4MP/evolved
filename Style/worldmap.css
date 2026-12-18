@@ -332,13 +332,13 @@
     overflow: visible !important;
 }
 /* the name's icons and words as flex items, which drops the spaces between them: the link's underline ran under the
-   space before the name and before an exotic mount's tag after it. A margin takes each space's place, none before a
-   subculture's tag, which had none (most draw nothing) */
+   space before the name and before an exotic mount's icon and a sub-culture's after it. A margin takes each space's
+   place */
 .wm-unit > p:first-child {
     display: flex;
     align-items: baseline;
 }
-.wm-unit mountSpecial {
+.wm-unit :is(mountSpecial, img.subcultureIcon) {
     margin-left: 4px !important;
 }
 /* and 2px lower than in text, as in an enchantment's chips (.sb-chips): 20px beside 15px underlined words */

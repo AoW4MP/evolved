@@ -335,6 +335,8 @@ function EmCultures() {
             icon: "/evolved/Icons/FactionCreation/" + e.icon + ".png",
             affinities: EM_AFFINITIES.filter(([, , empire]) => (e.affinity || "").includes("<" + empire + ">")),
             description: EmCreatorText(e),
+            // the culture's word for them, the game's (Cultures.json): "School", "Oath"
+            heading: CultureHeading(e.name),
             // in the game's order, by its names (AddExtraData, from Cultures.json)
             subcultures: jsonFactionCreation
                 .filter((s) => s.type === "SubCulture" && s.requirement === e.name)
@@ -348,11 +350,13 @@ function EmCultureCard(c) {
     const card = HbCard(c.name, type, c.icon, { dlc: c.dlc, description: c.description });
     card.classList.add("em-card");
     if (c.subcultures.length) {
-        const part = HbPart("Subcultures");
-        // those the data has no text for (Architect's six, Mercantile's two) are named on one line
+        const part = HbPart(c.heading || "Subcultures");
+        // the full text (description); Mercantile's two have only the faction creation's (fpg_description), which for
+        // Nomad's two is a shorter one. Those the data has no text for (Architect's six) are named on one line
         const bare = [];
         for (const s of c.subcultures) {
-            const text = EmText(s.extraLookup)?.description || s.description;
+            const own = EmText(s.extraLookup);
+            const text = own?.description || own?.fpg_description || s.description;
             const name = s.name;
             if (!text) bare.push(name);
             else part.append(EmPassive(name, text, s.icon ? "/evolved/Icons/FactionCreation/" + s.icon + ".png" : ""));
@@ -389,7 +393,7 @@ function EmFactionCard(e) {
 function EmFactionWords(e) {
     const texts = (list) => list.map((s) => {
         const t = EmText(s.extraLookup);
-        return [s.name, t?.description, t?.lore, s.description];
+        return [s.name, t?.description, t?.fpg_description, t?.lore, s.description];
     });
     return [
         e.name, e.group, e.vision, e.pantheon && "Pantheon", e.lore, e.description, e.effects, (e.bonuses || []).map(EmBonus), e.incompatible,

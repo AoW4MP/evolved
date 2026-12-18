@@ -379,6 +379,18 @@ function RestoreDumpLinks(dumps, allFromPO) {
     dumps.forEach((dump) => dump.forEach((e) => Walk(e, true)));
 }
 
+// a culture's sub-cultures, as its faction creation lists them, with their names and icons (Data/GEN/Cultures.json,
+// aow4_diff_tools' unitextras.py): none for a culture of one (High, Barbarian, Industrious)
+function CultureSubcultures(culture) {
+    return jsonCultures[culture]?.subcultures || [];
+}
+
+// a culture's word for its sub-cultures, the game's, over its faction creation's list of them (the culture's SubCulture
+// Name, Cultures.json): "School", "Oath", "Leading Cult", "Starting Affinity", "Primal Animal"
+function CultureHeading(culture) {
+    return jsonCultures[culture]?.heading || "";
+}
+
 function AddExtraData() {
     const dumps = [
         "jsonHeroItems",
@@ -489,7 +501,7 @@ function AddExtraData() {
     // upstream's FactionCreation.json named them "Mystic - School of Attunement", "Reaver - Federated", in its own order
     for (const entry of jsonFactionCreation) {
         if (entry.type !== "SubCulture") continue;
-        const subcultures = jsonCultures[entry.requirement] || [];
+        const subcultures = CultureSubcultures(entry.requirement);
         const order = subcultures.findIndex((s) => s.msgid === entry.extraLookup + "@NAME" || s.name === entry.name);
         if (order < 0) continue;
         entry.name = subcultures[order].name;

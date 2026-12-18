@@ -392,7 +392,7 @@ function OfferedChances(weights, n) {
 // unitextras.py), which are the dump's sub_culture_name. label gives a tab's words from the name (the Architect's
 // "Order" for "Architects of Order")
 function ShowSubcultureUnits(culture, label = (name) => name) {
-    const subcultures = jsonCultures[culture] || [];
+    const subcultures = CultureSubcultures(culture);
     CreateParts(subcultures, label);
     subcultures.forEach(({ name }, i) => {
         SetButtonsAndDivs(GetCultureUnitsOf(culture, name), "buttonHolder" + i, "unit", "dataHolder" + i, name);

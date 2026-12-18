@@ -37,7 +37,7 @@
                 general = jsonTomes.find((t) => TomeExtra(t).kind === "General");
                 const tomes = jsonTomes.filter((t) => TomeExtra(t).kind === "Culture");
                 cultures = [...new Set(tomes.map((t) => TomeExtra(t).culture))].sort().map((name) => {
-                    const subs = jsonCultures[name] || [];
+                    const subs = CultureSubcultures(name);
                     const own = tomes
                         .filter((t) => TomeExtra(t).culture === name)
                         .map((t) => ({ ...t, sub: subs.find((s) => s.name === TomeExtra(t).sub_culture) }))

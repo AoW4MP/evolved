@@ -771,8 +771,6 @@
             // claw's damage icon and "- Dragon Claw". The pick-lists' entries are left as they are
             const FC_CAPTIONS = { Origin: "Ruler", Class: "Hero Class", Tome: "Starting Tome", Ascension: "Ascension", Ambition: "Ambition", Form: "Physical Form", Culture: "Culture" };
             const FC_SUBTYPES = { "Dragon Lord": "Dragon Type", "Giant King": "Giant Type", "Elder Vampire": "Vampire Type" };
-            // the game's (CULTURE_MYSTIC@SUBCULTURE@NAME...); the Architect's and Primal's have none
-            const FC_SUBCULTURES = { Architect: "Affinity", Dark: "Leading Cult", Feudal: "Authority", Mercantile: "Organization", Mystic: "School", Nomad: "Tradition", Oathsworn: "Oath", Primal: "Primal Spirit", Reaver: "Government" };
 
             function FcRows() {
                 const draw = SetButtonInfo;
@@ -788,7 +786,9 @@
 
             function FcCaption(type) {
                 if (type === "SubType") return FC_SUBTYPES[currentOrigin.name] || "Type";
-                if (type === "SubCulture") return FC_SUBCULTURES[currentCulture.name] || "";
+                // the culture's own word, the game's (Cultures.json): "Starting Affinity" and "Primal Animal", which were
+                // typed in as "Affinity" and "Primal Spirit" until 2026-12-18
+                if (type === "SubCulture") return CultureHeading(currentCulture.name);
                 return FC_CAPTIONS[type] || "";
             }
 

@@ -826,7 +826,7 @@ function HasSubculture(unit) {
 // its sub-culture as the game has it, its name and icon (Cultures.json, as the culture pages' tabs): none for a unit
 // of no sub-culture
 function SubcultureOf(unit) {
-    return HasSubculture(unit) ? (jsonCultures[unit.culture_name] || []).find((s) => s.name == unit.sub_culture_name) : undefined;
+    return HasSubculture(unit) ? CultureSubcultures(unit.culture_name).find((s) => s.name == unit.sub_culture_name) : undefined;
 }
 
 function GetTomeTierAndNameTome(id) {
@@ -4985,35 +4985,46 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
             } else if ("name" in valueLookup) {
                 modName.innerHTML = RemoveHyperLinks(valueLookup.name).toUpperCase();
             }
-            if ("description_short" in valueLookup) {
-                descriptionDiv.innerHTML += "<br>" + valueLookup.description_short;
-            }
-            if ("lore" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.lore;
-            }
-            if ("bio" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.bio;
-            }
-            if ("fpg_description" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.fpg_description;
-            } else if ("description" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.description;
-            }
-
-            if ("extraLookup2" in currentTrait) {
-                const valueLookup2 = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2);
+            const valueLookup2 = "extraLookup2" in currentTrait ? findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2) : undefined;
+            if (valueLookup2) {
                 if ("hyperlink" in valueLookup2) {
                     modName.innerHTML = RemoveHyperLinks(valueLookup2.hyperlink).toUpperCase();
                 } else if ("name" in valueLookup2) {
                     modName.innerHTML = RemoveHyperLinks(valueLookup2.name).toUpperCase();
                 }
-                if ("lore" in valueLookup2) {
-                    descriptionDiv.innerHTML += valueLookup2.lore;
+            }
+            // a culture's and a sub-culture's texts as the Faction Traits page's culture card has them (empire.js; the
+            // maintainer, 2026-12-18): a culture's bio, then its lore as a paragraph of its own, then its bullets (here the
+            // lore came first and the bio ran on after it: "…arcane prowess.They have integrated…"; the game shows no bio);
+            // a sub-culture's full text, the faction creation's shorter one only where there is no other (Mercantile's)
+            if (typeof EmCreatorText === "function" && originalTrait.type === "Culture") {
+                descriptionDiv.innerHTML += EmCreatorText(originalTrait);
+            } else if (originalTrait.type === "SubCulture") {
+                descriptionDiv.innerHTML += valueLookup.description || valueLookup.fpg_description || "";
+            } else {
+                if ("description_short" in valueLookup) {
+                    descriptionDiv.innerHTML += "<br>" + valueLookup.description_short;
                 }
-                if ("fpg_description" in valueLookup2) {
-                    descriptionDiv.innerHTML += valueLookup2.fpg_description;
-                } else if ("description" in valueLookup2) {
-                    descriptionDiv.innerHTML += valueLookup2.description;
+                if ("lore" in valueLookup) {
+                    descriptionDiv.innerHTML += valueLookup.lore;
+                }
+                if ("bio" in valueLookup) {
+                    descriptionDiv.innerHTML += valueLookup.bio;
+                }
+                if ("fpg_description" in valueLookup) {
+                    descriptionDiv.innerHTML += valueLookup.fpg_description;
+                } else if ("description" in valueLookup) {
+                    descriptionDiv.innerHTML += valueLookup.description;
+                }
+                if (valueLookup2) {
+                    if ("lore" in valueLookup2) {
+                        descriptionDiv.innerHTML += valueLookup2.lore;
+                    }
+                    if ("fpg_description" in valueLookup2) {
+                        descriptionDiv.innerHTML += valueLookup2.fpg_description;
+                    } else if ("description" in valueLookup2) {
+                        descriptionDiv.innerHTML += valueLookup2.description;
+                    }
                 }
             }
         } else {

@@ -357,6 +357,11 @@ a:hover {
         margin-left: auto;
         margin-right: auto;
     }
+    /* a page with a sidebar: its middle column as wide as when the sidebar was 240px (1600px in all), so the cards stand
+       as far from the list (122px beside a unit's card) */
+    .w3-container.sidebarPage {
+        max-width: calc(1120px + 2 * var(--sidebar-width));
+    }
     #menu > li {
         float: none;
     }
@@ -724,14 +729,20 @@ p {
    and the sidebar on the left, level with the first card. On desktop an empty column as wide as the sidebar on the
    right keeps the middle column, and so the title, filters and cards, centred on the page. A subculture page has a
    sidebar and cards per subculture (.subDiv), which take the same places. */
+/* the sidebar's width: 285px, where every unit's name fits beside its numeral and icons when the list scrolls (a tome
+   page's "Thorned Skeleton Warrior" needs 192px of the 196 it leaves); at 240px 28 were cut short (the maintainer,
+   2026-12-18) */
+:root {
+    --sidebar-width: 285px;
+}
 .sidebarPage {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     column-gap: 16px;
     align-items: start;
 }
 @media (min-width: 801px) {
     .sidebarPage {
-        grid-template-columns: 240px minmax(0, 1fr) 240px;
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
     }
 }
 .sidebarPage > *,
@@ -773,7 +784,7 @@ p {
 
 .w3-bar {
     overflow-y: auto;
-    width: 240px;
+    width: var(--sidebar-width);
     max-height: 800px;
     display: grid;
     grid-auto-columns: auto;
@@ -1786,11 +1797,11 @@ hr {
 }
 
 /* a unit's name beside its tier numeral (GetUnitTierAndName): 160px in a card's lists (a spell's summons, what a
-   structure unlocks); in a Units page's list button, the width the button leaves beside the numeral (190px of 218, 11px
-   clear of the widest, III and IV), as its icons (the exotic mount's, a subculture's) take some of it: at 160px
-   "Aspirant Knight" was cut short once the mount icon came to it, and with both icons at their list size it needs 186px.
-   A tome page's button floats the tome's icon before it, and its numeral stands 25px further in, so its name keeps the
-   160px it had */
+   structure unlocks); in a Units page's list button, the width the button leaves beside the numeral (235px of 263 in the
+   285px sidebar, 225 when the list scrolls and its scrollbar takes 10px; 11px clear of the widest, III and IV), as its
+   icons (the exotic mount's, a subculture's) take some of it: "Aspirant Knight" with both icons at their list size needs
+   186px, "Animated Lightning Sword" 198. A tome page's button floats the tome's icon before it, and its numeral stands
+   25px further in: 206px (196), where "Thorned Skeleton Warrior" needs 192 */
 .unitListName {
     width: 160px;
 }

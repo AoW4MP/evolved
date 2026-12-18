@@ -127,9 +127,14 @@ and Settings and Donate are at the foot of the ☰ menu, a drawer on the cards' 
 `Style/style.css`: on desktop (wider than 800px) the menu bar wraps onto a second line when the window is too narrow
 for it (a second stone bar), and the header grows to fit, instead of the menu forcing a page-wide scrollbar. Its items are centred. The empty `#menuExtras` item (Settings and Donate's place in the ☰ menu) is hidden on desktop.
 The page body (`.w3-container`: sidebar and content) is at most 1600px wide and centred, so on an ultrawide screen
-the sidebar stays beside the content. Phones keep the ☰ menu.
+the sidebar stays beside the content; a page with a sidebar 1690px (`calc(1120px + 2 * var(--sidebar-width))`), so
+its middle column is as wide as at 1600px with the 240px sidebar and a unit's card stands as far from the list as
+before (122px, from a 1690px window up). Phones keep the ☰ menu.
 
-The left sidebar (`#buttonHolder`) is 240px wide on every page (upstream: 200px, 240px on the Tome Units pages). A
+The left sidebar (`#buttonHolder`) is 285px wide on every page (`--sidebar-width` in `Style/style.css`; upstream: 200px,
+240px on the Tome Units pages; Evolved's 240px until 2026-12-18, the maintainer: 28 unit names were cut short when a
+list scrolled, its 10px scrollbar taking that much from every name, and in the Tomes menu 52 tome names ran onto a
+second line, 7 now). The tome page's book, centred under the page's title, follows it (`Style/spellbook.css`). A
 page with a sidebar has `class="w3-container sidebarPage"`, a grid: the title (`.textblocktitle`, as high as its text or icons, 16px above what follows)
 across the top, then in the middle column any filter box, sort buttons, subculture picker or Search form (`.pageHead`)
 above the cards (`#dataHolder`), and the sidebar on the left, level with the first card. On desktop an empty column as
@@ -811,10 +816,12 @@ eight skeletons, the Swashbuckler and the Great Bombard; not the Trade Route. Th
 faction mount) can mount, by its requisite filter: Cavalry Requisite or Can Be Cavalry Requisite, not Has Flying
 Mount. It was the list's units and the Optional Cavalry passive's; the Aspirant Knight, Dunerider, Peacebringer, Rose
 Knight and Wayfarer, cavalry the list lacked, have it now. A list button's unit name is as wide as the button leaves
-beside its tier, 190px (`.unitListName`; 186px until 2026-12-18, when the icons grew), as the mount and subculture
-icons take some of it: at 160px "Aspirant Knight" was cut short once its mount icon came; a tome page's button, whose
-tome icon stands before the name, keeps 160px (Silver Seas' Flowbinder Archer, the one there with a mount icon, is cut
-short: it needs 174px). The Architect's units are one card each on the type and class pages and in Search, with no subculture on their
+beside its tier, 235px in the 285px sidebar, 225 when the list scrolls (`.unitListName`; 160px at first, 186 and 190
+in the 240px sidebar until 2026-12-18), as the mount and subculture icons take some of it: at 160px "Aspirant Knight"
+was cut short once its mount icon came, and with both icons at their list size it needs 186px. A tome page's button,
+whose tome icon stands before the name, leaves 206px (196): "Thorned Skeleton Warrior" needs 192, Silver Seas'
+Flowbinder Archer with its mount icon 174. Every name on the Units menu's pages fits, measured with the list's
+scrollbar showing (Playwright's headless browser hides scrollbars unless told not to). The Architect's units are one card each on the type and class pages and in Search, with no subculture on their
 card (`HasSubculture`), as they were by the list: the dump's "Architects of Order"... are its six starting affinities,
 sub-cultures that give units no requisite, appearance or research, as every other sub-culture does.
 

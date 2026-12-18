@@ -900,7 +900,8 @@ name, upstream's copies in `Icons/Text`). So is the icon after a unit's name in 
 added since had none: Imperial, Federate, Cartel, Barony, Scavengers, Conquerors, Cult of Tyranny and Cult of Death
 units showed no icon. A class or type page lists such a unit once for each of its sub-cultures, so its copies looked
 the same: the Shock page's two Immortals (Cult of Tyranny, Cult of Death). The pictures are the same art as
-upstream's; the Architect's starting affinities still show none.
+upstream's, a space after the name as the mount icon has (upstream's had none, the maintainer's screenshot: too close);
+the Architect's starting affinities still show none.
 
 The Faction Creator's sub-culture pick-list, the Faction Traits page's culture cards and the Builds List's small card
 have the same names and order (2026-12-17, the maintainer: "fix the order and make corrections"): `AddExtraData` gives

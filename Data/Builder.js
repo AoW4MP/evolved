@@ -786,7 +786,7 @@ function GetUnitTierAndName(id, subcultureCheck) {
         // its sub-culture's icon, the game's, as on its card: a list has a sub-culture's unit once for each of its
         // sub-cultures (Immortal: Cult of Tyranny, Cult of Death), which the icon tells apart
         const subculture = SubcultureOf(unit);
-        if (subculture) name += `<img class="subcultureIcon" src="/evolved/Icons/UnitIcons/${subculture.icon}.png" alt="" />`;
+        if (subculture) name += ` <img class="subcultureIcon" src="/evolved/Icons/UnitIcons/${subculture.icon}.png" alt="" />`;
 
         // Return the formatted name and tier (the name's width: .unitListName in style.css)
         return `

@@ -123,6 +123,7 @@ function SbSpellCard(s) {
         // a long list folds away, or it stretches the row of cards it is on
         card.append(WmUnitList(s.type.includes("Summon") ? "Summons" : "Units", s.units));
     }
+    if (s.captain || s.trade) card.append(...SbCaptain(s));
     const chances = SpellSpawnChances(s.id, s.spawns, s.offers);
     if (chances) {
         const details = WmElement("details", "wm-story sb-chances", "<summary>Spawn chances</summary>");
@@ -137,6 +138,49 @@ function SbSpellCard(s) {
     if (s.unit_upkeep?.length) facts.push("<b>Upkeep per Unit</b> " + SbAmounts(s.unit_upkeep));
     card.append(SbFoot(s, facts));
     return card;
+}
+
+// a Pirate Dwelling's captain spell: the captain it conjures and the House Trade that unlocks it with that captain's
+// dwelling (SpellBook.json's captain and trade, aow4_diff_tools' spells.py: house_trade). The captain: its dwelling, a
+// link to the dwelling's card on the Free Cities page; the trait it has, with the game's text (the Gold-Cursed has none);
+// the hero classes it can be. The trade: the bond it takes and its cost. What else it takes, the Pirate Bond's Conjure
+// Pirate Captain, is the spell's source
+function SbCaptain(s) {
+    const parts = [];
+    const set = s.trade && jsonFreeCities.find((c) => c.id === s.trade.dwelling);
+    if (s.captain) {
+        const part = WmElement("div", "wm-part", '<div class="wm-label">Captain</div>');
+        if (set) {
+            // its name starts with its personality's icon, outside the link as in a unit's
+            const named = FreeCityName(set).match(/^\s*(<([a-z0-9]+)><\/\2>)?\s*([\s\S]*)$/i);
+            const line = WmElement("div", "", WmMarkup(named[1] || ""));
+            const link = WmElement("a", "", named[3]);
+            link.href = "/evolved/HTML/FreeCities.html#fc-" + set.id;
+            link.target = "_blank";
+            line.append(" ", link);
+            part.append(line);
+        }
+        // the trait's name over its text, which can be the game's general "Unit has:" and a list (Intimidating)
+        for (const t of s.captain.traits) {
+            part.append(WmElement("div", "", '<span class="wm-fc-kind">Trait</span> ' + t.name));
+            part.append(WmElement("div", "", WmMarkup(t.text)));
+        }
+        if (s.captain.classes.length) {
+            part.append(WmElement("div", "wm-fc-kind", s.captain.classes.length > 1 ? "Hero Class, one of" : "Hero Class"));
+            part.append(WmElement("div", "sb-chips", s.captain.classes.map((c) => "<span>" + WmMarkup(c) + "</span>").join("")));
+        }
+        parts.push(part);
+    }
+    if (s.trade) {
+        const part = WmElement("div", "wm-part", '<div class="wm-label">House Trade</div>');
+        if (!s.captain && set) part.append(WmElement("div", "", WmMarkup(FreeCityName(set))));
+        const facts = [];
+        if (s.trade.state) facts.push('<span class="wm-fc-kind">Requires</span> ' + s.trade.state);
+        if (s.trade.cost.length) facts.push('<span class="wm-fc-kind">Cost</span> ' + SbAmounts(s.trade.cost));
+        part.append(WmElement("div", "", WmMarkup(facts.join(" · "))));
+        parts.push(part);
+    }
+    return parts;
 }
 
 function SbSiegeCard(p) {

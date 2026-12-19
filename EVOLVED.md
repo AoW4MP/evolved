@@ -1126,6 +1126,15 @@ The DLC as Evolved shows it, not upstream's pages (2026-11-03):
 - A tome skill with no spell of its own that stands for several (Pirate Bond's Conjure Pirate Captain: a Conjure …
   Captain per captain) shows them on one medallion (`family` in `SbTomeSkills`). `spells.py` gives those six spells
   Pirate Bond as their source: a skill outside a tome's grid that requires a property one of the tome's skills gives.
+- Each of those six cards has the captain it conjures and the House Trade that unlocks it (2026-12-19, the maintainer:
+  "add the captain and House Trade to the cards"): SpellBook.json's `captain` and `trade`, by `spells.py`'s
+  `house_trade` from the Pirate Dwelling's upgrade set, whose Mandatory entries hold its captain's hero definitions
+  and its trade options. Under Captain: the dwelling (its name, a link to its card on the Free Cities page:
+  `FreeCities.html#fc-<set id>` opens the card's tab and scrolls to it), the captain's trait with the game's text
+  (Lucky, Cunning, Intimidating, Vicious Killer, Hero of the Meek; the Gold-Cursed has none), and the hero classes
+  it can be, the game's names (Archetype - Mage is Elementalist). Under House Trade: the bond it takes (Life Bond)
+  and its cost (500 Gold). The tome skill it also takes, Conjure Pirate Captain, stays the source line. Drawn by
+  `SbCaptain` (`Data/spellbook.js`), on the Tactical Spells page, the Pirate Bond page's medallion and in Search.
 - Pictures upstream made by hand are upstream's (unit previews, unlock icons, relics, structures, culture emblems).
   `UnitUnlockIcons/wavemaster.png`, which upstream lacks, is cut from its preview in the others' purple ring.
   `Data/GEN/Relics.json` got upstream's eight new relics so `spells.py` keeps them; `WorldStructures.json`,

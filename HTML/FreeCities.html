@@ -24,7 +24,8 @@
         <script>
             // Evolved's own Free Cities page: a tab for each kind of the game's free city upgrade sets, a card each, the
             // thematic sets under their tiers and the city tiers those go to. All from Data/GEN/FreeCities.json, which aow4_diff_tools/freecities.py
-            // generates from the game and the mod. ?unit=<id> (a unit card's rally icon): the sets that rally that unit
+            // generates from the game and the mod. ?unit=<id> (a unit card's rally icon): the sets that rally that unit.
+            // #fc-<set id> (a Pirate Dwelling captain spell's card): that set's card, its tab opened
             async function HandlePage() {
                 const unit = jsonUnits.find((u) => u.id === new URLSearchParams(location.search).get("unit"));
                 const sets = unit ? CheckIfInFreeCitySets(unit.id) : jsonFreeCities;
@@ -55,8 +56,14 @@
                     note.lastChild.href = "/evolved/HTML/FreeCities.html";
                     document.getElementById("tabs").before(note);
                 }
-                WmTabs(unit ? entries.filter((e) => e.count) : entries);
+                const open = WmTabs(unit ? entries.filter((e) => e.count) : entries);
                 WmTabsSearch("Search all free cities", ".wm-group");
+                const card = location.hash.startsWith("#fc-") && document.getElementById(location.hash.slice(1));
+                const tab = card && entries.find((e) => e.panel.contains(card));
+                if (tab) {
+                    open(tab.id, true);
+                    card.scrollIntoView();
+                }
             }
         </script>
 

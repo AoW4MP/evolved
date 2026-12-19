@@ -1511,27 +1511,7 @@ function SetTomePreview(span, origin) {
                 // can be summon as well
                 if ("spell_slug" in origin.skills[index]) {
                     const spell = findBy(jsonSpellsLocalized, "id", locOrigin.skills[index].spell_slug);
-                    let iconLink = "";
-                    if ("icon" in spell) {
-                        iconLink = spell.icon;
-                    }
-
-                    if (iconLink == undefined || incorrectIconOverrideList.includes(spell.spell_slug)) {
-                        iconLink = spell.id;
-                        span.innerHTML +=
-                            '<bullet> <img width="20px" src="/evolved/Icons/SummonIcons/' +
-                            iconLink +
-                            '.png">' +
-                            spell.name +
-                            "</bullet>";
-                    } else {
-                        span.innerHTML +=
-                            '<bullet> <img width="20px" src="/evolved/Icons/SpellIcons/' +
-                            iconLink +
-                            '.png">' +
-                            spell.name +
-                            "</bullet>";
-                    }
+                    span.innerHTML += '<bullet> <img width="20px" src="' + SpellIconSrc(spell) + '">' + spell.name + "</bullet>";
                 } else {
                     span.innerHTML +=
                         '<bullet> <img width="20px" src="/evolved/Icons/UnitUnlockIcons/' +
@@ -1608,27 +1588,7 @@ function SetTomePreview(span, origin) {
                 }
                 const spellEN = findBy(jsonSpells, "id", origin.skills[index].spell_slug);
                 const spell = findBy(jsonSpellsLocalized, "resid", spellEN.resid);
-                let iconLink = undefined;
-                if ("icon" in spell) {
-                    iconLink = spell.icon;
-                }
-
-                if (iconLink == undefined || incorrectIconOverrideList.includes(spell.spell_slug)) {
-                    iconLink = spell.id;
-                    span.innerHTML +=
-                        '<bullet> <img width="20px" src="/evolved/Icons/SummonIcons/' +
-                        iconLink +
-                        '.png">' +
-                        spell.name +
-                        "</bullet>";
-                } else {
-                    span.innerHTML +=
-                        '<bullet> <img width="20px" src="/evolved/Icons/SpellIcons/' +
-                        iconLink +
-                        '.png">' +
-                        spell.name +
-                        "</bullet>";
-                }
+                span.innerHTML += '<bullet> <img width="20px" src="' + SpellIconSrc(spell) + '">' + spell.name + "</bullet>";
             }
             //
         }
@@ -1888,18 +1848,7 @@ function CreateSpellIcon(listEntry, colorEntry) {
     text.innerHTML = " " + listEntryLoc.name;
 
     var smallIcon = document.createElement("img");
-
-    let imageSRC;
-    let imageLinkName = spellData.id;
-    if (spellData.icon != undefined && !incorrectIconOverrideList.includes(spellData.id)) {
-        imageLinkName = spellData.icon;
-
-        imageSRC = "/evolved/Icons/SpellIcons/" + imageLinkName + ".png";
-    } else {
-        imageLinkName = spellData.id;
-        imageSRC = "/evolved/Icons/SummonIcons/" + imageLinkName + ".png";
-    }
-    smallIcon.setAttribute("src", imageSRC);
+    smallIcon.setAttribute("src", SpellIconSrc(spellData));
     smallIcon.setAttribute("width", "25px");
     smallIcon.setAttribute("height", "25px");
     spell.appendChild(tier);

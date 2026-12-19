@@ -412,6 +412,22 @@ scripts), and `all.json`'s size.
   sustained form. The other way, Sustained with no upkeep: Covenant of the Faith, Harvest Population, Transmute
   Resources (City), Summon Avatar of the Cosmos and Bind Gold Ancient Wonder (World). The site shows each kind as the
   dump writes it.
+- A spell's icon is `SpellBook.json`'s, which `spells.py` chooses (2026-12-19, the maintainer: "go through the Spells
+  menu, starting with the icons"), and every page reads it: the spell pages, Search, and through `SpellIconSrc`
+  (`Data/src/dataloader.js`) the Faction Creator's tome lists and spell buttons and the old spell card (`showSpell`). It is
+  the dump's, the game's own, except where the game draws the unit a spell summons in its place: a summon spell with one
+  unit (the maintainer checked in game: Summon Zealot, Balor, Banshee and Lesser Tide Spirit show their unit; a choice,
+  Flame Incarnate or Sprite, its icon). No game file holds that picture, as the game draws it from the unit's model; the
+  site's are captures of it in `Icons/SummonIcons/<id>.png`, upstream's, a few added with each DLC. The capture is shown
+  where the spell's own icon isn't art made for it, which `spells.py` tells by the image's name (`art_for`): 17 have no
+  image, most of the others an unset one, Summon Zealot's and Conjure Divine Beacon's is the Pantheon's Berserker's
+  Greataxe, Summon Balor's Summon Irregulars' art, Summon Banshee's RaiseZombie; 71 spells. Art made for the spell stays,
+  though the game draws the unit (the maintainer prefers it): Summon Lesser Tide Spirit, Animate Flora, Call Militia,
+  Conjure Astral Ward, Conjure Elemental, Conjure Orb of Desire, Conjure Weaver Spiders, Vine Prison. `spells.py` warns
+  of a spell that wants a capture it doesn't have (a new DLC's summons). Until 2026-12-19 an upstream list of 11 ids
+  chose (`incorrectIconOverrideList`; `WRONG_ICON` in `spells.py`), the choice copied in four places: Summon Banshee, not
+  on it, showed Raise Zombie's art though its capture was there, and the Faction Creator's tome lists, whose check never
+  matched, showed the dump's (Summon Zealot the greataxe).
 - The Enchantments page is titled "Enchantments" (upstream: "Unit Enchantments").
 - Affected Unit Types are links (`SbRequisite`, `Data/spellbook.js`): most are abilities, which a name links wherever it
   stands, but Merfolk (Silver Seas: a race's Merfolk Transformation) and Fiend are only the game's concepts

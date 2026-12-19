@@ -4665,18 +4665,7 @@ function showSpell(a, showOrigin, divOrigin) {
         }
 
         let imagelink = modCard.querySelector("#modicon");
-
-        let imageLinkName = "";
-        let imageSRC;
-        if (spellFound.icon != undefined && !incorrectIconOverrideList.includes(spellFoundEN.id)) {
-            imageLinkName = spellFound.icon;
-            imageSRC = "/evolved/Icons/SpellIcons/" + imageLinkName + ".png";
-        } else {
-            imageLinkName = spellFound.id;
-            imageSRC = "/evolved/Icons/SummonIcons/" + imageLinkName + ".png";
-        }
-
-        imagelink.setAttribute("src", imageSRC);
+        imagelink.setAttribute("src", SpellIconSrc(spellFound));
         let tierSpell = backtraceTomeOriginAndTier(spellFoundEN, showOrigin, modCard);
 
         if (tierSpell != undefined) {

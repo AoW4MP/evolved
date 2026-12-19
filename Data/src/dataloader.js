@@ -12,19 +12,19 @@ function cleanTranslation(text) {
     );
 }
 
-const incorrectIconOverrideList = [
-    "summon_zealot",
-    "summon_lightbringer",
-    "conjure_divine_beacon",
-    "summon_lesser_snow_spirit",
-    "summon_wind_rager",
-    "summon_balor",
-    "summon_lesser_magma_spirit",
-    "summon_horned_god",
-    "summon_corrupt_soul",
-    "summon_lesser_light_spirit",
-    "summon_blessed_soul"
-];
+// a spell's icon (a dump entry: Spells.json's, either language), as aow4_diff_tools' spells.py chose it in SpellBook.json:
+// the game's, or a capture in Icons/SummonIcons of the unit the game draws in its place (a summon spell with one unit,
+// whose icon isn't art made for it: Summon Zealot's is the Pantheon's Berserker's Greataxe). Spells sharing an id have one
+// icon. One the book leaves out has the dump's icon, else a capture under its id. Upstream's hand list of the dump icons
+// to pass over (incorrectIconOverrideList, 11 spells; the Faction Creator's tome lists never matched it) gave way to it
+// on 2026-12-19
+let spellIconsById;
+function SpellIconSrc(spell) {
+    if (!spellIconsById && window.jsonSpellBook) spellIconsById = new Map(jsonSpellBook.spells.map((s) => [s.id, s.icon]));
+    const icon = spellIconsById?.get(spell.id);
+    if (icon) return "/evolved/Icons/" + icon;
+    return spell.icon ? "/evolved/Icons/SpellIcons/" + spell.icon + ".png" : "/evolved/Icons/SummonIcons/" + spell.id + ".png";
+}
 
 const extraAbilities = [];
 

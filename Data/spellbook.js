@@ -313,7 +313,13 @@ function SbTomeMedallions(skills, holder) {
                 '<span class="tome-skill-name">' + skill.name + "</span>"
         );
         const tip = document.createElement("span");
-        tip.append(...skill.cards);
+        // several cards side by side, three to a row (.sb-tip-grid): Pirate Bond's six captains and the Architect's six
+        // Conjure Elementals, one under another, ran past the screen (the maintainer, 2026-12-20)
+        if (skill.cards.length > 2) {
+            const grid = WmElement("div", "sb-tip-grid");
+            grid.append(...skill.cards);
+            tip.append(grid);
+        } else tip.append(...skill.cards);
         LazyImages(tip);
         addTooltipListeners(medallion, tip);
         holder.append(medallion);

@@ -136,10 +136,28 @@ function removeToolTipListeners(tooltip) {
     tooltip.removeEventListener("mouseleave", tooltip);
 }
 
+// a tooltip that grows after it is placed, as its pictures load, back on the screen where it now runs off it: a tome
+// medallion's six cards grew 64px and ran past the window's foot. Not the phone's sheet, which CSS pins
+const tooltipGrowth = new ResizeObserver((entries) => {
+    if (window.matchMedia("(max-width: 800px), (hover: none)").matches) return;
+    for (const { target } of entries) {
+        if (!target.open) continue;
+        const box = target.getBoundingClientRect();
+        const view = ViewportSize();
+        if (box.bottom > view.height - 8 || box.right > view.width - 8) clampToViewport(target, box.left, box.top);
+    }
+});
+
 function TurnOnTooltip(spa, secondary) {
     // Configuration of the observer: observe changes to child nodes
     let hoverDiv2 = document.getElementById("hoverDiv2");
     let hoverDiv = document.getElementById("hoverDiv");
+    for (const div of [hoverDiv, hoverDiv2]) {
+        if (div && !div.watched) {
+            tooltipGrowth.observe(div);
+            div.watched = true;
+        }
+    }
     if (secondary != undefined) {
         if (spa != null) {
             hoverDiv2.innerHTML = spa.innerHTML;
@@ -229,10 +247,17 @@ function PlaceBelow(dialog, el, gap = -2) {
     clampToViewport(dialog, word.left, top);
 }
 
+// the window less its scroll bars (innerWidth counts them: a tooltip at the right edge went under the page's scroll bar
+// and the page scrolled sideways)
+function ViewportSize() {
+    return { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
+}
+
 function clampToViewport(el, viewportLeft, viewportTop, margin = 8) {
     const rect = el.getBoundingClientRect(); // just need width/height
-    const maxLeft = window.innerWidth - rect.width - margin;
-    const maxTop = window.innerHeight - rect.height - margin;
+    const view = ViewportSize();
+    const maxLeft = view.width - rect.width - margin;
+    const maxTop = view.height - rect.height - margin;
 
     const clampedLeft = Math.min(Math.max(viewportLeft, margin), Math.max(maxLeft, margin));
     const clampedTop = Math.min(Math.max(viewportTop, margin), Math.max(maxTop, margin));

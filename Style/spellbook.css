@@ -490,6 +490,38 @@
 .tooltiptextnew .sb-card + .sb-card {
     margin-top: 12px;
 }
+/* a medallion's several cards three to a row (SbTomeMedallions), each as wide as a tooltip's one card; two to a row in
+   a window too narrow for three, one where the tooltip is the phone's full-width sheet. As tall as the window, less its
+   8px margins and the tooltip's 30px of padding and border: Pirate Bond's captains are 883px, over the 80vh (864px) of a
+   1080px one, and a scroll bar made the tooltip wider */
+.tooltiptextnew:has(> .sb-tip-grid) {
+    max-width: none;
+    max-height: calc(100vh - 46px);
+}
+.sb-tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    gap: 16px 32px;
+}
+.tooltiptextnew .sb-tip-grid .sb-card + .sb-card {
+    margin-top: 0;
+}
+@media (max-width: 1340px) {
+    .sb-tip-grid {
+        grid-template-columns: repeat(2, 400px);
+    }
+}
+@media (max-width: 900px), (hover: none) {
+    .sb-tip-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* the phone's sheet keeps its height (style.css) */
+@media (hover: none), (max-width: 800px) {
+    .tooltiptextnew:has(> .sb-tip-grid) {
+        max-height: 45vh;
+    }
+}
 .sb-card .structure-help {
     margin-top: 6px;
 }

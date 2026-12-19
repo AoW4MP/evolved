@@ -272,6 +272,13 @@ the mouse down to it across a list (a unit's abilities) crossed the next entry i
 went below that entry. A spell card in a tooltip (an artifact's spells, the Faction Creator's traits) loses the
 template's empty affected-types row, whose -6px margin made the text 6px too tall and gave every trait a scroll bar,
 and its 500px name and cost rows take the tooltip's width (`style.css`, `.tooltiptextnew`).
+A tooltip that grows after it is placed, as its pictures load, is moved back where it now runs off the screen
+(`tooltipGrowth`, a ResizeObserver on the two base tooltips; 2026-12-20: a tome medallion's six cards grew 64px and ran
+past the window's foot), and the screen is the window less its scroll bars (`ViewportSize`: `innerWidth` counts the
+page's, so a tooltip at the right edge went under it and the page scrolled sideways). A tome medallion with more than
+two cards (Pirate Bond's Conjure Pirate Captain, the Architect's Conjure Elemental: six each) shows them three to a
+row, two in a window under 1340px, one on a phone (`.sb-tip-grid`, `SbTomeMedallions`; the maintainer, 2026-12-20),
+as tall as the window: one under another they ran far past it.
 
 Secret spells are always shown: the Show Secret Spells setting, its blur ("Click to reveal") and the "???" unit names
 are removed (`checkSecretSpell`, `secretSpellsList`).

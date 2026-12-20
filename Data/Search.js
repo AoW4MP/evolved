@@ -107,15 +107,6 @@ function ShowFromBook(title, list, makeCard, grid) {
     }
 }
 
-const excludeListStructures = [
-    "shadow_focus_crystal",
-    "nature_focus_crystal",
-    "materium_focus_crystal",
-    "chaos_focus_crystal",
-    "order_focus_crystal",
-    "astral_focus_crystal"
-];
-
 // the switches, by their code in a search's address (?f=): one per section of the menu (Units, Tomes, Spells, World Map,
 // Heroes, Empire, Abilities), each for all its tabs of results, and what a unit is found by
 const filterMap = {
@@ -386,23 +377,27 @@ function Sanitize(string) {
     return string;
 }
 
+// the structures found, by resid: one for each of the dump's ids, which aren't unique (the Outpost Teleporter, which nothing
+// builds, has the Teleporter improvement's id, and showStructure shows the first of an id), the first a search finds.
+// What no player can get is left out: StructurePredictions.json's unobtainable, from aow4_diff_tools' citytree.py (the
+// Focus Crystals, Rooms of Recall and Wood Conjurer the game switches off, the Hero Cap buildings, the Woodworker...)
 function returnStructure(fieldToSearch) {
     if (!fieldToSearch) return [];
 
     const search = fieldToSearch.replaceAll("_", " ").toUpperCase();
-    const results = new Set();
-    const excludeSet = new Set(excludeListStructures);
+    const unobtainable = jsonStructurePredictions?.unobtainable || {};
+    const results = new Map();
+    const add = (structEN) => {
+        if (structEN && !(String(structEN.resid) in unobtainable) && !results.has(structEN.id)) results.set(structEN.id, structEN.resid);
+    };
 
     if (DLCCheck(fieldToSearch)) {
-        return DLCAdd(jsonStructureUpgrades, fieldToSearch, "id", true);
+        DLCAdd(jsonStructureUpgrades, fieldToSearch, null, true).forEach(add);
+        return Array.from(results.values());
     }
 
     const checkAndAdd = (struct, text) => {
-        if (text && text.toUpperCase().includes(search) && !excludeSet.has(struct.id)) {
-            const structEN = findBy(jsonStructureUpgrades, "resid", struct.resid);
-
-            results.add(structEN.id);
-        }
+        if (text && text.toUpperCase().includes(search)) add(findBy(jsonStructureUpgrades, "resid", struct.resid));
     };
 
     for (const struct of jsonStructureUpgradesLocalized) {
@@ -411,7 +406,7 @@ function returnStructure(fieldToSearch) {
         checkAndAdd(struct, Sanitize(struct.description || ""));
         checkAndAdd(struct, Sanitize(struct.prediction_description || ""));
     }
-    return Array.from(results);
+    return Array.from(results.values());
 }
 
 function searchAll(keyword) {

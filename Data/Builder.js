@@ -3168,7 +3168,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
     for (const relic of CheckIfInArtifacts(unitData.id)) {
         const tooltipText = `Unit production unlocked by Artifact <hyperlink>${relic.name}</hyperlink>`;
         const imgSrc = `/evolved/Icons/RelicIcons/${relic.icon}.png`;
-        const link = `/evolved/HTML/Artifacts.html?type=${ArtifactTab(relic)}&`;
+        const link = `/evolved/HTML/Artifacts.html?type=${ArtifactTab(relic)}&#ar-${relic.id}`;
         createFoundUnitInHereIcon(holderOrigin, imgSrc, null, link, tooltipText);
     }
 

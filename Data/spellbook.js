@@ -43,8 +43,12 @@ const SB_SOURCE_PAGE = {
     Landmark: () => "Landmarks.html",
     "Cosmic Happening": (s) => "CosmicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
     "Oceanic Happening": (s) => "OceanicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
-    Artifact: () => "Artifacts.html",
-    "Secret Spell": () => "Artifacts.html",
+    // an artifact's tab of the Artifacts page, its card in view (EmArtifactsPage)
+    Artifact: (s) => {
+        const relic = jsonRelics.find((r) => r.name === s.name);
+        return "Artifacts.html" + (relic ? "?type=" + ArtifactTab(relic) + "&#ar-" + relic.id : "");
+    },
+    "Secret Spell": () => "Artifacts.html?type=Secret&",
     "Hero Skill": () => "HeroSkillsList.html",
     "City Structure": () => "CityTrees.html"
 };

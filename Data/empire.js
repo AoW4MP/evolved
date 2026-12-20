@@ -61,6 +61,7 @@ function EmArtifactCard(a) {
         description: a.description
     });
     card.classList.add("em-card");
+    card.id = "ar-" + a.id;
     // a menhir's blessing: the unit property its text links to, spelled out
     if (a.property) {
         const property = EmText(a.property);
@@ -88,6 +89,9 @@ function EmArtifactsPage() {
         artifacts,
         { tabsOf: (a) => [a.tab], makeCard: EmArtifactCard, sorts: [{ id: "name", label: "Name", order: (a, b) => a.name.localeCompare(b.name) }] }
     );
+    // a link to one artifact (a spell's source, a unit's origin): its tab is open (?type=), its card in view
+    const card = location.hash.startsWith("#ar-") && document.getElementById(location.hash.slice(1));
+    if (card) card.scrollIntoView();
 }
 
 // ------------------------------------------------------------------------------------------------------------- Traits

@@ -85,9 +85,15 @@ function SbCard(e, type, icon) {
     return card;
 }
 
+// where a spell comes from, a line each. Not through WmMarkup: a name holding a status's would link it ("Tome of the
+// Reaper", "Tome of Zeal", "Pirate Bond", "Wizard Tower": 22 until 2026-12-20, with the status's icon in the name)
+function SbSourceList(sources) {
+    return WmElement("div", "sb-sources", sources.map((s) => '<div class="sb-source">' + SbSource(s) + "</div>").join(""));
+}
+
 function SbFoot(e, facts) {
     const foot = WmElement("div", "sb-foot");
-    if (e.sources.length) foot.append(WmElement("div", "sb-sources", WmMarkup(e.sources.map((s) => '<div class="sb-source">' + SbSource(s) + "</div>").join(""))));
+    if (e.sources.length) foot.append(SbSourceList(e.sources));
     foot.append(WmElement("div", "sb-costs", WmMarkup(facts.map((f) => "<span>" + f + "</span>").join(""))));
     return foot;
 }
@@ -131,6 +137,7 @@ function SbSpellCard(s) {
         details.append(...chances);
         card.append(details);
     }
+    if (s.requires) card.append(SbRequires(s));
     const facts = [];
     if (s.cost.length) facts.push("<b>Cost</b> " + SbAmounts(s.cost));
     if (s.op) facts.push(s.op + (s.tactical ? " <casttactical></casttactical>" : " <caststrategic></caststrategic>"));
@@ -184,8 +191,24 @@ function SbCaptain(s) {
     return parts;
 }
 
+// what else a spell needs besides what its sources give (SpellBook.json's requires, aow4_diff_tools' spells.py: a spell
+// needs all its unlock properties): a resource and what gives it, Souls for Soul Drain Ritual and Thrall Effigy (the
+// maintainer, 2026-12-20: an Eldritch Sovereign has them only with a Souls tome), or with none one of some tomes, an Age
+// of's Tier V tome. Each giver written as a source
+function SbRequires(e) {
+    const part = WmElement("div", "wm-part", '<div class="wm-label">Requires</div>');
+    for (const r of e.requires) {
+        const many = r.sources.length > 1;
+        const head = r.name ? (r.icon ? "<" + r.icon + "></" + r.icon + "> " : "") + r.name + (many ? ", from one of:" : ", from:") : many ? "One of:" : "";
+        if (head) part.append(WmElement("div", "", WmMarkup(head)));
+        part.append(SbSourceList(r.sources));
+    }
+    return part;
+}
+
 function SbSiegeCard(p) {
     const card = SbCard(p, "<garrison></garrison> Siege Project", "/evolved/Icons/SiegeProjectIcons/" + p.icon);
+    if (p.requires) card.append(SbRequires(p));
     const facts = [];
     if (p.damage) facts.push("<b>Fortification Damage</b> +" + p.damage + " <siegehealthdamage></siegehealthdamage>");
     facts.push(p.cost.length ? "<b>Cost</b> " + SbAmounts(p.cost) : "<b>No cost</b>");

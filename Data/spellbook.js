@@ -3,20 +3,20 @@
 // the mod. Style/spellbook.css and Data/worldmap.js go with it.
 
 const SB_AFFINITIES = { Order: "empireorder", Chaos: "empirechaos", Nature: "empirenature", Materium: "empirematter", Astral: "empirearcana", Shadow: "empireshadow" };
-// the unit classes an enchantment names among its Affected Unit Types (the Enchantments page's buttons), melee first:
-// their icon tag, and their bronze icon in Icons/Interface/DropdownIcons, as the Units menu shows them
-const SB_UNIT_CLASSES = {
-    Fighter: ["unitFighter", "fighter_unit"],
-    Shield: ["unitShield", "shield_unit"],
-    Polearm: ["unitPolearm", "polearm_unit"],
-    Shock: ["unitShock", "shock_unit"],
-    "Magic Fighter": ["unitMagicFighter", "magic_fighter"],
-    Skirmisher: ["unitSkirmisher", "skirmisher_unit"],
-    Ranged: ["unitRanged", "ranged_unit"],
-    "Battle Mage": ["unitBattleMage", "battle_mage_unit"],
-    Support: ["unitSupport", "support_unit"],
-    Scout: ["unitScout", "scout_unit"],
-    Mythic: ["unitMythic", "mythic_unit"]
+// a unit class's bronze icon in Icons/Interface/DropdownIcons, as the Units menu shows it, by its icon tag. Which classes
+// the Enchantments page has buttons for, and their order, are the game's (SbBoard, SpellBook.json's unit_classes)
+const SB_CLASS_ICONS = {
+    unitFighter: "fighter_unit",
+    unitShield: "shield_unit",
+    unitPolearm: "polearm_unit",
+    unitShock: "shock_unit",
+    unitMagicFighter: "magic_fighter",
+    unitSkirmisher: "skirmisher_unit",
+    unitRanged: "ranged_unit",
+    unitBattleMage: "battle_mage_unit",
+    unitSupport: "support_unit",
+    unitScout: "scout_unit",
+    unitMythic: "mythic_unit"
 };
 // a unit type's bronze icon there, by its icon tag. Cavalry and Merfolk aren't in the Units menu: their icons are the
 // game's white ones (Icons/TML) in that bronze, as Spider's was before its page took it up. One with none shows its tag's icon
@@ -403,7 +403,7 @@ function SbTypes(e) {
 // tabs: [[id, label (HTML)]]. tabsOf: the tabs a thing is on. A thing on two tabs has a card on each. The search and the
 // affinity buttons work across all tabs, whose counts follow (WmBoard). units: a button per unit class (in #classes) and
 // per unit type the things name (in #types), each keeping what names it among its Affected Unit Types: Empowered Beasts
-// is under Animal, not under a class
+// is under Animal, not under a class. The classes in the game's army order (unit_classes: Mythic, Shield, Shock...)
 function SbBoard(tabs, items, tabsOf, makeCard, { units = false } = {}) {
     const byName = (a, b) => a.name.localeCompare(b.name);
     const icon = (tag) => "<" + tag + "></" + tag + ">";
@@ -415,13 +415,16 @@ function SbBoard(tabs, items, tabsOf, makeCard, { units = false } = {}) {
     }));
     const choices = [{ holder: "affinities", buttons: affinities }];
     if (units) {
+        const classes = new Set(items.flatMap(SbClasses));
         choices.push({
             holder: "classes",
-            buttons: Object.entries(SB_UNIT_CLASSES).map(([name, [tag, file]]) => ({
-                label: bronze(file),
-                title: name + " Units",
-                test: (e) => SbClasses(e).includes(tag)
-            }))
+            buttons: jsonSpellBook.unit_classes
+                .filter((c) => classes.has(c.tag))
+                .map(({ tag, name }) => ({
+                    label: SB_CLASS_ICONS[tag] ? bronze(SB_CLASS_ICONS[tag]) : icon(tag),
+                    title: name + "s",
+                    test: (e) => SbClasses(e).includes(tag)
+                }))
         });
         const types = new Map(items.flatMap(SbTypes));
         choices.push({

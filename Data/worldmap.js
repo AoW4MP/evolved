@@ -256,7 +256,7 @@ function WmUnits(units, others) {
 
 // things under a label, as an artifact's spells are listed (SpellList): icon and name, its card or cards on hover (made
 // when first wanted), folded away past UNIT_LIST_FOLD of them unless fold: false. things: [{name, icon, card: () =>
-// element or [elements]}]; by name, unless sorted: false keeps their order. What gives an ability (Data/abilities.js), a
+// element or [elements], href (a link, if it has one)}]; by name, unless sorted: false keeps their order. What gives an ability (Data/abilities.js), a
 // tome's skills (SbTomeCard: by tier, never folded, as they are what the card is for)
 function WmThingList(label, things, { sorted = true, fold: folding = true } = {}) {
     const fold = folding && things.length > UNIT_LIST_FOLD;
@@ -266,6 +266,10 @@ function WmThingList(label, things, { sorted = true, fold: folding = true } = {}
     if (sorted) things = [...things].sort((a, b) => plain(a.name).localeCompare(plain(b.name)));
     for (const t of things) {
         const entry = WmElement("a", "", (t.icon ? '<img class="unitUnlocksIcon" src="' + t.icon + '" alt="" onerror="this.remove()" />' : "") + t.name);
+        if (t.href) {
+            entry.href = t.href;
+            entry.target = "_blank";
+        }
         const tip = document.createElement("span");
         entry.addEventListener(
             "mouseenter",
@@ -418,6 +422,13 @@ function WmChoice(o) {
         units.append(WmUnits(o.units));
         row.append(units);
     }
+    // the spells it unlocks (Rays of Winter's Call Arctic Blizzards), their cards on hover: the page loads spellbook.js
+    const spells = (o.spells || []).map(WmSpell).filter(Boolean);
+    if (spells.length) {
+        const part = WmElement("div", "wm-notes", '<span class="wm-reward">Unlocks</span>');
+        part.append(WmThingList("", spells, { sorted: false, fold: false }).querySelector(".unitUnlocksList"));
+        row.append(part);
+    }
     return row;
 }
 
@@ -539,15 +550,17 @@ function WmFreeCityGroup(key, ids, oneOf) {
     } else if (key === "heroes") {
         group.append(WmElement("div", "", ids.map((id) => WmMarkup(PoText(id))).join(", ")));
     } else {
-        const things = ids.map((id) => (key === "buildings" ? WmFreeCityStructure(id) : WmFreeCitySpell(id))).filter(Boolean);
+        const things = ids.map((id) => (key === "buildings" ? WmFreeCityStructure(id) : WmSpell(id))).filter(Boolean);
         group.append(WmThingList("", things, { sorted: false, fold: false }).querySelector(".unitUnlocksList"));
     }
     return group;
 }
 
-function WmFreeCitySpell(id) {
+// a spell in a list (WmThingList): the spell book's card on hover and its page, else the dump's card (Raise Zombies, which
+// no player gets). A free city's House Trade, a happening's choice
+function WmSpell(id) {
     const spell = jsonSpellBook.spells.find((s) => s.id === id);
-    if (spell) return { name: spell.name, icon: "/evolved/Icons/" + spell.icon, card: () => SbSpellCard(spell) };
+    if (spell) return { name: spell.name, icon: "/evolved/Icons/" + spell.icon, card: () => SbSpellCard(spell), href: "/evolved/HTML/Spells.html?spell=" + id };
     const dump = findBy(jsonSpellsLocalized, "resid", findBy(jsonSpells, "id", id)?.resid);
     if (!dump) return null;
     const icon = "/evolved/Icons/SpellIcons/" + dump.icon + ".png";

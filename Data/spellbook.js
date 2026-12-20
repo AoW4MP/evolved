@@ -37,20 +37,39 @@ const SB_UNIT_TYPE_ICONS = {
     unitUmbral: "umbral_demon",
     unitUndead: "undead"
 };
-// where a spell's source is listed
+// where a spell's source is listed: the page, the tab and the card, which the page opens and scrolls to (AnchorId)
+const SB_TAB = (s) => (s.tab ? "?type=" + s.tab + "&" : "");
 const SB_SOURCE_PAGE = {
-    "Ancient Wonder": (s) => "AncientWonders.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
-    Landmark: () => "Landmarks.html",
-    "Cosmic Happening": (s) => "CosmicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
-    "Oceanic Happening": (s) => "OceanicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
-    // an artifact's tab of the Artifacts page, its card in view (EmArtifactsPage)
+    "Ancient Wonder": (s) => "AncientWonders.html" + SB_TAB(s) + "#" + AnchorId("aw", s.name),
+    Landmark: (s) => "Landmarks.html#" + AnchorId("lm", s.name),
+    "Cosmic Happening": (s) => "CosmicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
+    "Oceanic Happening": (s) => "OceanicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
     Artifact: (s) => {
         const relic = jsonRelics.find((r) => r.name === s.name);
         return "Artifacts.html" + (relic ? "?type=" + ArtifactTab(relic) + "&#ar-" + relic.id : "");
     },
     "Secret Spell": () => "Artifacts.html?type=Secret&",
-    "Hero Skill": () => "HeroSkillsList.html",
-    "City Structure": () => "CityTrees.html"
+    // an Ascension skill's page is Ascension's, by where the skill comes from (HeroSkillSources.json)
+    "Hero Skill": (s) => {
+        const skill = jsonHeroSkillsLocalized.find((h) => h.name === s.name && !jsonHeroSkillSources?.left_out?.some((o) => o.id === h.id));
+        const ascension = (jsonHeroSkillSources?.skills?.[skill?.id] || []).some((f) => f.kind === "Ascension");
+        return (ascension ? "HeroSkills.html" : "HeroSkillsList.html") + "#" + AnchorId("hs", s.name);
+    },
+    // the City Tree the building is on: the Vampire Castle's with Elder Vampire ticked (CityTrees.html's BuildingSettings)
+    "City Structure": (s) => {
+        const building = jsonStructureUpgrades.find((b) => b.name === s.name);
+        return "CityTrees.html" + (building ? "#building=" + building.id : "");
+    },
+    // the Faction Traits page's card: a sub-culture's in its culture's ("Primal: Ash Sabertooth"), a clan's in its ruler
+    // type's ("Storm Giant King"); a destiny trait's the Destiny Traits page's
+    Culture: (s) => "FactionCreation.html?type=Cultures&#" + AnchorId("ft", s.name),
+    Ruler: (s) => "FactionCreation.html?type=Rulers&#" + AnchorId("ft", s.name),
+    Trait: (s) => {
+        const plain = (t) => (t || "").replace(/<[^>]+>/g, "").trim();
+        const trait = jsonFactionCreation2Localized.find((t) => plain(t.name) === plain(s.name));
+        const tab = { form: "Form", society: "Society" }[trait?.type];
+        return (trait?.type === "destiny" ? "DestinyTraits.html" : "FactionCreation.html" + (tab ? "?type=" + tab + "&" : "")) + "#" + AnchorId("ft", s.name);
+    }
 };
 
 async function SbLoad() {

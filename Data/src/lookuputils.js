@@ -446,3 +446,42 @@ function CreateParts(subcultures, label) {
         presetPoint.append(div);
     });
 }
+
+// ---- a link to a place on a page ----
+
+// a card's id on its page, made of its kind and name, so a link writes the same id the page gives the card: "hp" a
+// happening, "lm" a landmark, "if" an infestation, "aw" an Ancient Wonder, "ft" a Faction Traits card or a part of one
+// (a ruler type's clan, a culture's sub-culture). Others are by id: "ar-" an artifact, "fc-" a free city set, "hs-" a
+// hero skill; "rt-" a realm trait (WmRealmSlug). A link to one opens its tab and scrolls to it (ShowAnchor)
+function AnchorId(prefix, name) {
+    return prefix + "-" + (name || "").replace(/<[^>]+>/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// what the address's #id names, in view: open(element) opens what holds it (WmTabs: its panel's tab), then ScrollToAnchor;
+// again when only the #id changes, which loads no page (a link to another card of the same page). A hash of settings (the
+// City Tree's "culture=feudal&vampire=1") names none
+function ShowAnchor(open) {
+    const show = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id && !id.includes("=") && document.getElementById(id);
+        if (!target) return;
+        open?.(target);
+        ScrollToAnchor(target);
+    };
+    window.addEventListener("hashchange", show);
+    show();
+}
+
+// an element scrolled to, the folds holding it opened: centred if it fits the window, else its top under the pinned strip
+// (html's scroll-padding-top), and lit a moment (.anchor-flash), as the Realm Traits page's cards
+function ScrollToAnchor(target) {
+    for (let fold = target.closest("details"); fold; fold = fold.parentElement?.closest("details")) fold.open = true;
+    // once laid out: a tab just opened has no size before
+    requestAnimationFrame(() => {
+        const fits = target.getBoundingClientRect().height < window.innerHeight * 0.8;
+        target.scrollIntoView({ block: fits ? "center" : "start" });
+        target.classList.remove("anchor-flash");
+        void target.offsetWidth;
+        target.classList.add("anchor-flash");
+    });
+}

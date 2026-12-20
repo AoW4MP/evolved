@@ -235,7 +235,7 @@ function HbItemSourceLines(item) {
         else if (kind === "Quest") text = names.includes("Hero quest") && names.length === 1 ? "Hero quest" : "Quest";
         else if (kind === "Starting Loadout") text = names.includes("Starting loadout") ? label : label + " (Pantheon unlock)";
         else if (kind === "Blueprint") text = label + " (Pantheon: " + names.join(", ") + ")";
-        else if (kind === "Ancient Wonder") text = label + ": " + names.map((n) => '<a href="/evolved/HTML/AncientWonders.html" target="_blank">' + n + "</a>").join(", ");
+        else if (kind === "Ancient Wonder") text = label + ": " + names.map(HbWonderLinks).join(", ");
         else if (kind === "Culture Default") text = label + ": " + names.join(", ") + " culture";
         else text = label + ": " + names.join(", ");
         lines.push('<div class="sb-source" title="' + title + '">' + text + "</div>");
@@ -496,8 +496,17 @@ function HbSkillType(s) {
     return "Hero Skill";
 }
 
+// a wonder's name as a link to its card on the Ancient Wonders page; a story two wonders tell is "<one> or <other>"
+// (aow4_diff_tools' heroskills.Named.wonder: Fractured Tower or Lost Wizard Tower), each its own link
+function HbWonderLinks(names) {
+    return names
+        .split(" or ")
+        .map((n) => '<a href="/evolved/HTML/AncientWonders.html#' + AnchorId("aw", n) + '" target="_blank">' + n + "</a>")
+        .join(" or ");
+}
+
 function HbSkillSourceText(f) {
-    if (f.kind === "Ancient Wonder") return 'Ancient Wonder: <a href="/evolved/HTML/AncientWonders.html" target="_blank">' + f.name + "</a>";
+    if (f.kind === "Ancient Wonder") return "Ancient Wonder: " + HbWonderLinks(f.name);
     if (f.kind.endsWith("Happening")) return f.kind + ": " + f.name;
     if (f.kind === "Quest") return f.name.charAt(0).toUpperCase() + f.name.slice(1);
     if (f.kind === "Ruler Background") return "Ruler background: " + f.name;
@@ -689,7 +698,7 @@ async function HbInfusionsPage() {
         infusions,
         {
             tabsOf: (u) => [u.kind],
-            makeCard: HbInfusionCard,
+            makeCard: HbAnchoredCard(HbInfusionCard, "in"),
             choices: [
                 { holder: "materials", buttons: materials },
                 {
@@ -720,7 +729,7 @@ async function HbAscensionPage() {
     WmBoard(
         HB_AFFINITIES.map((a) => [a, "<" + icons[a] + "></" + icons[a] + "> " + a]),
         skills,
-        { tabsOf: (s) => s.affinities, makeCard: HbSkillCard, sorts: [{ id: "name", label: "Name", order: HB_BY_NAME }] }
+        { tabsOf: (s) => s.affinities, makeCard: HbAnchoredCard(), sorts: [{ id: "name", label: "Name", order: HB_BY_NAME }] }
     );
 }
 
@@ -741,6 +750,22 @@ function HbGovernancePage() {
         HbGovernors(),
         { tabsOf: (g) => [g.tab], makeCard: HbGovernorCard, sorts: [{ id: "name", label: "Name", order: HB_BY_NAME }] }
     );
+}
+
+// a page's cards, each with its id by its name, which a link names (AnchorId: "hs" a hero skill, a spell's source; "in" an
+// infusion, a unit's origin): the first of a name only, as an Ascension skill is in each of its affinities' tabs, a ruler's
+// skill in each of its trees and an infusion in a card for each kind of item its words differ for
+function HbAnchoredCard(make = HbSkillCard, prefix = "hs") {
+    const used = new Set();
+    return (s) => {
+        const card = make(s);
+        const id = AnchorId(prefix, s.name);
+        if (!used.has(id)) {
+            used.add(id);
+            card.id = id;
+        }
+        return card;
+    };
 }
 
 async function HbSkillListPage() {
@@ -771,7 +796,7 @@ async function HbSkillListPage() {
         skills,
         {
             tabsOf: (s) => [s.kind],
-            makeCard: HbSkillCard,
+            makeCard: HbAnchoredCard(),
             choices: [
                 {
                     holder: "classes",

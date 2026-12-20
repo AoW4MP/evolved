@@ -899,7 +899,7 @@ function ShowSpellFromLink() {
         {
             key: "wonder",
             title: "Wonder",
-            action: (id) => location.replace("/evolved/HTML/" + (jsonSpellBook.sites.find((s) => s.id === id)?.link || "AncientWonders.html"))
+            action: (id) => location.replace("/evolved/HTML/" + SiteLink(jsonSpellBook.sites.find((s) => s.id === id)))
         },
         {
             key: "tome",
@@ -3196,7 +3196,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         }
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
         const imgSrc = wonder[x].image ? `/evolved/Icons/${wonder[x].image}` : imgFallbackSrc;
-        const link = `/evolved/HTML/${wonder[x].link}`;
+        const link = `/evolved/HTML/${SiteLink(wonder[x])}`;
 
         createFoundUnitInHereIcon(holderOrigin, imgSrc, imgFallbackSrc, link, tooltipText, wonder[x]);
         holderOrigin.appendChild(miniIcon);
@@ -3228,7 +3228,7 @@ function backtrackUnitOrigins(unitData, name, holder) {
         const tooltipText = `Unit mentioned in Infusion <hyperlink>${infusion[x].name} </<hyperlink>`;
         const imgSrc = `/evolved/Icons/UnitIcons/` + infusion[x].icon + `.png`;
         const imgFallbackSrc = `/evolved/Icons/Text/mp.png`;
-        const link = `/evolved/HTML/Infusions.html`;
+        const link = `/evolved/HTML/Infusions.html#${AnchorId("in", infusion[x].name)}`;
         const miniIcon = document.createElement("div");
         miniIcon.className = "MiniIconCheck";
         miniIcon.innerHTML = "<bindingessence></bindingessence>";
@@ -3501,6 +3501,13 @@ function CheckIfInArtifacts(unitID) {
 function ArtifactTab(relic) {
     const tabs = { GIANTKINGS: "Giants", RISEFROMRUIN: "Fractured", SECRETSOFTHEARCHMAGES: "Secret", SILVERSEAS: "SilverSeas" };
     return tabs[(relic.DLC || "").trim()] || "Giants";
+}
+
+// a wonder's, landmark's or Oceanic happening's page (SpellBook.json's sites), at its card (AnchorId)
+function SiteLink(site) {
+    if (!site) return "AncientWonders.html";
+    const prefix = site.type === "Landmark" ? "lm" : site.type === "Oceanic Happening" ? "hp" : "aw";
+    return site.link + "#" + AnchorId(prefix, site.name);
 }
 
 function CheckIfInAncientWonder(unitID) {
@@ -5281,7 +5288,7 @@ function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
             const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
             tomeOriginIcon.setAttribute("src", "/evolved/Icons/RelicIcons/" + artifactSpells.icon + ".png");
             const wrap = tomeOriginName.innerHTML;
-            tomeOriginName.innerHTML = '<a href="/evolved/HTML/Artifacts.html">' + wrap + "</a>";
+            tomeOriginName.innerHTML = '<a href="/evolved/HTML/Artifacts.html?type=' + ArtifactTab(artifactSpells) + "&#ar-" + artifactSpells.id + '">' + wrap + "</a>";
 
             return " ," + artifactSpells.id;
         } else {
@@ -5301,7 +5308,7 @@ function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
             const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
             tomeOriginIcon.setAttribute("src", "/evolved/Icons/UnitIcons/" + ascendedSpellsName.icon + ".png");
             const wrap = tomeOriginName.innerHTML;
-            tomeOriginName.innerHTML = '<a href="/evolved/HTML/HeroSkills.html">' + wrap + "</a>";
+            tomeOriginName.innerHTML = '<a href="/evolved/HTML/HeroSkills.html#' + AnchorId("hs", ascendedSpellsName.name) + '">' + wrap + "</a>";
 
             return ascendedSpells.id;
         } else {

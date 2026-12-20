@@ -23,6 +23,11 @@ function WmTabs(entries) {
     const wanted = new URLSearchParams(location.search).get("type");
     open(entries.some((e) => e.id === wanted) ? wanted : entries[0].id, true);
     HandleExtraTooltips(page);
+    // a link to a card (#hp-the-great-flood): the tab holding it, the card in view (ShowAnchor, lookuputils.js)
+    ShowAnchor((card) => {
+        const holder = entries.find((e) => e.panel.contains(card));
+        if (holder) open(holder.id, true);
+    });
     return open;
 }
 
@@ -321,6 +326,7 @@ function WmInfestation(e) {
         dlc: e.dlc,
         picture: e.picture ? "/evolved/Icons/StructurePics/" + e.picture + ".png" : ""
     });
+    card.id = AnchorId("if", e.name);
     const about = WmElement("div", "wm-about");
     if (e.lore) about.append(WmElement("div", "wm-lore", WmMarkup(e.lore)));
     about.append(WmElement("div", "", WmMarkup(e.description)));
@@ -356,6 +362,7 @@ function WmLandmark(e) {
         picture: e.picture ? "/evolved/Icons/StructurePics/" + e.picture + ".png" : "",
         iconOnly: e.icon ? "/evolved/Icons/WorldStructures/" + e.icon : ""
     });
+    card.id = AnchorId("lm", e.name);
     const about = WmElement("div", "wm-about");
     if (e.lore) about.append(WmElement("div", "wm-lore", WmMarkup(e.lore)));
     const columns = WmElement("div", "wm-columns");
@@ -383,6 +390,7 @@ function WmHappening(e) {
         picture: e.image ? WM_HAPPENING_ICONS + e.image : "",
         iconOnly: e.icon ? WM_HAPPENING_ICONS + e.icon : ""
     });
+    card.id = AnchorId("hp", e.name);
     const about = WmElement("div", "wm-about");
     // the header repeats the effects on the cosmic ones; on the others it sets the scene
     if (!e.category || e.group === "Intrigue") about.append(WmElement("div", "wm-lore", WmMarkup(e.sub)));

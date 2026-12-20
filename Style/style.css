@@ -2358,6 +2358,21 @@ silver {
 html {
     scroll-padding-top: var(--sticky-top);
 }
+/* the card a link opened (ScrollToAnchor in lookuputils.js), lit a moment: an outline, which no card has of its own */
+.anchor-flash {
+    animation: anchor-flash 2s ease-out;
+}
+@keyframes anchor-flash {
+    0%,
+    40% {
+        outline: 2px solid rgba(215, 194, 151, 0.9);
+        outline-offset: 3px;
+    }
+    100% {
+        outline: 2px solid rgba(215, 194, 151, 0);
+        outline-offset: 3px;
+    }
+}
 .header-img {
     position: relative;
     width: 100%;

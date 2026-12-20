@@ -47,6 +47,8 @@ const AncientWondersPage = (() => {
         }
         OpenTier(first, true);
         HandleExtraTooltips(page);
+        // a link to a wonder (#aw-pearltide-dome): its tier, its card in view (ShowAnchor, lookuputils.js)
+        ShowAnchor((card) => OpenTier(card.closest(".aw-tier").dataset.tier, true));
         // the search bar over all tiers (worldmap.js)
         WmSearchBar([...tabs.children].map((tab) => [tab, page.querySelector('.aw-tier[data-tier="' + tab.dataset.id + '"]')]), ".aw-card", null, "Search all wonders");
     }
@@ -84,6 +86,7 @@ const AncientWondersPage = (() => {
     function WonderCard(w) {
         const card = document.createElement("div");
         card.className = "aw-card";
+        card.id = AnchorId("aw", w.name);
         card.style.setProperty("--tier", "var(--aw-" + w.tier.toLowerCase() + ")");
         // the stories' words for the search bar: a story is built only when opened
         const texts = (v) => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(texts) : []);

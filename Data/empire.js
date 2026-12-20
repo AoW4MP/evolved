@@ -61,6 +61,7 @@ function EmArtifactCard(a) {
         description: a.description
     });
     card.classList.add("em-card");
+    // what a link to it names (a spell's source, a unit's origin): WmTabs opens its tab and scrolls to it
     card.id = "ar-" + a.id;
     // a menhir's blessing: the unit property its text links to, spelled out
     if (a.property) {
@@ -89,9 +90,6 @@ function EmArtifactsPage() {
         artifacts,
         { tabsOf: (a) => [a.tab], makeCard: EmArtifactCard, sorts: [{ id: "name", label: "Name", order: (a, b) => a.name.localeCompare(b.name) }] }
     );
-    // a link to one artifact (a spell's source, a unit's origin): its tab is open (?type=), its card in view
-    const card = location.hash.startsWith("#ar-") && document.getElementById(location.hash.slice(1));
-    if (card) card.scrollIntoView();
 }
 
 // ------------------------------------------------------------------------------------------------------------- Traits
@@ -196,7 +194,7 @@ function EmDestinyPage() {
         .map((t) => ({ ...t, tab: "Destiny" }));
     WmBoard([["All", "Destiny Traits"]], traits, {
         tabsOf: () => ["All"],
-        makeCard: EmTraitCard,
+        makeCard: (t) => EmFactionCard(t, true),
         sorts: [{ id: "name", label: "Name", order: (a, b) => a.plain.localeCompare(b.plain) }]
     });
 }
@@ -313,7 +311,8 @@ function EmRulerTypes() {
         }));
 }
 
-function EmRulerCard(r) {
+// anchored: on the Faction Traits page, a clan has its id, which a spell's source links to ("Storm Giant King")
+function EmRulerCard(r, anchored) {
     const card = HbCard(r.name, "<unitruler></unitruler> Ruler Type", r.icon, { dlc: r.dlc, description: r.description });
     card.classList.add("em-card", "em-portrait");
     if (r.subtypes.length) {
@@ -321,7 +320,9 @@ function EmRulerCard(r) {
         for (const s of r.subtypes) {
             const text = EmText(s.extraLookup);
             const affinity = EM_AFFINITIES.find(([, , empire]) => (s.affinity || "").includes("<" + empire + ">"));
-            part.append(EmPassive((affinity ? EmIcon(affinity[1]) + " " : "") + s.name, text?.description || text?.lore || ""));
+            const block = EmPassive((affinity ? EmIcon(affinity[1]) + " " : "") + s.name, text?.description || text?.lore || "");
+            if (anchored) block.id = AnchorId("ft", s.name);
+            part.append(block);
         }
         card.append(part);
     }
@@ -349,7 +350,8 @@ function EmCultures() {
         }));
 }
 
-function EmCultureCard(c) {
+// anchored: on the Faction Traits page, a sub-culture has its id, which a spell's source links to ("Primal: Ash Sabertooth")
+function EmCultureCard(c, anchored) {
     const type = (c.affinities.map(([, tag]) => EmIcon(tag)).join("") || "<empiregeneral></empiregeneral>") + " Culture";
     const card = HbCard(c.name, type, c.icon, { dlc: c.dlc, description: c.description });
     card.classList.add("em-card");
@@ -363,7 +365,11 @@ function EmCultureCard(c) {
             const text = own?.description || own?.fpg_description || s.description;
             const name = s.name;
             if (!text) bare.push(name);
-            else part.append(EmPassive(name, text, s.icon ? "/evolved/Icons/FactionCreation/" + s.icon + ".png" : ""));
+            else {
+                const block = EmPassive(name, text, s.icon ? "/evolved/Icons/FactionCreation/" + s.icon + ".png" : "");
+                if (anchored) block.id = AnchorId("ft", c.name + ": " + name);
+                part.append(block);
+            }
         }
         if (bare.length) part.append(WmElement("div", "", bare.join(", ")));
         card.append(part);
@@ -386,11 +392,11 @@ function EmFactionThings() {
     ];
 }
 
-function EmFactionCard(e) {
-    if (e.tab === "Prophecy") return EmProphecyCard(e);
-    if (e.tab === "Rulers") return EmRulerCard(e);
-    if (e.tab === "Cultures") return EmCultureCard(e);
-    return EmTraitCard(e);
+// anchored: on its page, the card and its clans or sub-cultures have the ids a link names (AnchorId "ft": a spell's sources)
+function EmFactionCard(e, anchored) {
+    const card = e.tab === "Prophecy" ? EmProphecyCard(e) : e.tab === "Rulers" ? EmRulerCard(e, anchored) : e.tab === "Cultures" ? EmCultureCard(e, anchored) : EmTraitCard(e);
+    if (anchored) card.id = AnchorId("ft", e.name);
+    return card;
 }
 
 // a thing's words, for Search: its names and texts
@@ -409,7 +415,7 @@ function EmFactionWords(e) {
 
 function EmFactionPage() {
     const things = EmFactionThings().filter((e) => e.tab !== "Destiny");
-    const makeCard = EmFactionCard;
+    const makeCard = (e) => EmFactionCard(e, true);
     const byName = (a, b) => a.plain.localeCompare(b.plain);
     const groupOf = (e) => {
         if (e.tab === "Form") return { name: e.group };

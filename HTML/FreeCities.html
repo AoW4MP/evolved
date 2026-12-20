@@ -56,14 +56,9 @@
                     note.lastChild.href = "/evolved/HTML/FreeCities.html";
                     document.getElementById("tabs").before(note);
                 }
-                const open = WmTabs(unit ? entries.filter((e) => e.count) : entries);
+                // a link to a set (#fc-<id>, a captain spell's dwelling) opens its tab, its card in view (WmTabs)
+                WmTabs(unit ? entries.filter((e) => e.count) : entries);
                 WmTabsSearch("Search all free cities", ".wm-group");
-                const card = location.hash.startsWith("#fc-") && document.getElementById(location.hash.slice(1));
-                const tab = card && entries.find((e) => e.panel.contains(card));
-                if (tab) {
-                    open(tab.id, true);
-                    card.scrollIntoView();
-                }
             }
         </script>
 

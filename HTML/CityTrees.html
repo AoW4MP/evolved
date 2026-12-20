@@ -93,6 +93,9 @@
                 SetUpControls();
                 DrawTree();
                 new ResizeObserver(DrawConnectors).observe(document.getElementById("cityTree"));
+                // a link to a building (#building=vampire_castle_foundation, a spell's source): in view (lookuputils.js)
+                const node = picked.building && document.querySelector('.ct-node[data-building="' + picked.building + '"]');
+                if (node) ScrollToAnchor(node);
             }
 
             function GameText(msgid) {
@@ -113,8 +116,25 @@
 
             const picked = { culture: "feudal", sub: "" };
 
+            // the tree a building is on (#building=<its id in the dump>): the Vampire Castle's needs Elder Vampire ticked, a
+            // culture's building its culture (and sub-culture), a tome's the tome buildings shown
+            function BuildingSettings(hash) {
+                const info = jsonStructureUpgrades.find((s) => s.id === hash.get("building"));
+                const s = info && treeLinks.structures.find((t) => t.resid === String(info.resid));
+                if (!s) return;
+                picked.building = info.id;
+                if (s.variant) hash.set("vampire", s.variant === "vampire" ? "1" : "0");
+                if (s.section === "tome") hash.set("tomes", "1");
+                if (s.cultures && !s.cultures.some((k) => [hash.get("culture"), hash.get("sub")].includes(k))) {
+                    const culture = treeLinks.cultures.find((c) => c.key === s.cultures[0]);
+                    hash.set("culture", culture.parent || culture.key);
+                    hash.set("sub", culture.parent ? culture.key : "");
+                }
+            }
+
             function SetUpControls() {
                 const hash = new URLSearchParams(location.hash.slice(1));
+                BuildingSettings(hash);
                 const cultures = treeLinks.cultures.filter((c) => !c.parent);
                 if (cultures.some((c) => c.key === hash.get("culture"))) picked.culture = hash.get("culture");
 
@@ -477,6 +497,7 @@
                 const info = structureByResid.get(s.resid);
                 const name = NameOf(s);
                 const node = NodeShell(name, "/evolved/Icons/UpgradeIcons/" + info.icon + ".png", s.line);
+                node.dataset.building = info.id;
                 const box = node.firstElementChild;
                 const body = box.querySelector(".ct-body");
 

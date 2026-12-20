@@ -18,8 +18,8 @@ const SB_UNIT_CLASSES = {
     Scout: ["unitScout", "scout_unit"],
     Mythic: ["unitMythic", "mythic_unit"]
 };
-// a unit type's bronze icon there, by its icon tag. Cavalry, Merfolk and Spider aren't in the Units menu: their icons are
-// the game's white ones (Icons/TML) in that bronze. One with none shows its tag's icon
+// a unit type's bronze icon there, by its icon tag. Cavalry and Merfolk aren't in the Units menu: their icons are the
+// game's white ones (Icons/TML) in that bronze, as Spider's was before its page took it up. One with none shows its tag's icon
 const SB_UNIT_TYPE_ICONS = {
     unitAccursed: "accursed_fiend",
     unitAnimal: "animal",
@@ -42,6 +42,7 @@ const SB_SOURCE_PAGE = {
     "Ancient Wonder": (s) => "AncientWonders.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
     Landmark: () => "Landmarks.html",
     "Cosmic Happening": (s) => "CosmicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
+    "Oceanic Happening": (s) => "OceanicHappenings.html" + (s.tab ? "?type=" + s.tab + "&" : ""),
     Artifact: () => "Artifacts.html",
     "Secret Spell": () => "Artifacts.html",
     "Hero Skill": () => "HeroSkillsList.html",

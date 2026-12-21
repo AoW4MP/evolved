@@ -162,6 +162,16 @@ function HbItems() {
     );
 }
 
+// an item's name and tier, which its card's id is made of (HbAnchoredCard): items of a name differ by tier
+function HbItemName(item) {
+    return item.name + " " + (item.tier_numerals || "");
+}
+
+// the link to an item's card on the Hero Equipment page
+function HbItemPage(item) {
+    return "/evolved/HTML/HeroEquipment.html#" + AnchorId("hi", HbItemName(item));
+}
+
 // an item's tier as a number (the site's deromanize counts from 0)
 function HbTier(item) {
     return { I: 1, II: 2, III: 3, IV: 4, V: 5 }[item.tier_numerals] || 0;
@@ -658,7 +668,7 @@ async function HbEquipmentPage() {
         HbItems(),
         {
             tabsOf: (e) => [e.slot],
-            makeCard: HbItemCard,
+            makeCard: HbAnchoredCard(HbItemCard, "hi", HbItemName),
             choices: [
                 {
                     holder: "classes",
@@ -753,13 +763,14 @@ function HbGovernancePage() {
 }
 
 // a page's cards, each with its id by its name, which a link names (AnchorId: "hs" a hero skill, a spell's source; "in" an
-// infusion, a unit's origin): the first of a name only, as an Ascension skill is in each of its affinities' tabs, a ruler's
-// skill in each of its trees and an infusion in a card for each kind of item its words differ for
-function HbAnchoredCard(make = HbSkillCard, prefix = "hs") {
+// infusion, a unit's origin; "hi" an item by its name and tier, HbItemAnchor, a dwelling's House Trade): the first of a
+// name only, as an Ascension skill is in each of its affinities' tabs, a ruler's skill in each of its trees and an infusion
+// in a card for each kind of item its words differ for
+function HbAnchoredCard(make = HbSkillCard, prefix = "hs", nameOf = (s) => s.name) {
     const used = new Set();
     return (s) => {
         const card = make(s);
-        const id = AnchorId(prefix, s.name);
+        const id = AnchorId(prefix, nameOf(s));
         if (!used.has(id)) {
             used.add(id);
             card.id = id;

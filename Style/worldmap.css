@@ -512,6 +512,17 @@ a.wm-unit:hover {
 .wm-fc-group .wm-units {
     margin-top: 2px;
 }
+/* a House Trade (WmFreeCityTrades): what it gives, then its cost in white */
+.wm-fc-trade {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.wm-fc-cost {
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+}
 /* ?unit=: whose sets the page shows, over the tabs */
 .wm-fc-unit {
     margin: 0 0 12px;

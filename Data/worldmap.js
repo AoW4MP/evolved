@@ -541,10 +541,85 @@ function WmFreeCity(set) {
     for (const entry of set.upgrades) for (const [key, ids] of Object.entries(entry)) upgrades.append(WmFreeCityGroup(key, ids.split(", ")));
     columns.append(always, upgrades);
     about.append(columns);
+    if (set.trades) about.append(WmFreeCityTrades(set.trades));
     card.append(about);
     // the units it has, for a unit's link to the sets that rally it (FreeCities.html?unit=)
     card.dataset.units = [...set.mandatory, ...set.upgrades].flatMap((e) => (e.units ? e.units.split(", ") : [])).join(" ");
     return card;
+}
+
+// a dwelling's House Trades (FreeCities.json's trades, aow4_diff_tools' freecities.py: what its house offers and what its
+// set adds, a Pirate Dwelling personality's), under the bond each takes, in the bonds' order (the Umbral Dwelling's take
+// none). Each offer with its card on hover and a link to it, then its cost, and "once" for what can be bought once. The
+// page loads spellbook.js, heroes.js and empire.js for the cards
+function WmFreeCityTrades(trades) {
+    const part = WmElement("div", "wm-part", '<div class="wm-label">House Trades</div>');
+    for (const group of trades) {
+        const holder = WmElement("div", "wm-fc-group");
+        if (group.bond) holder.append(WmElement("div", "wm-fc-kind", WmMarkup(group.bond)));
+        const list = WmElement("div", "unitUnlocksList");
+        for (const offer of group.offers) {
+            const thing = offer.unit ? null : WmTradeThing(offer);
+            const shown = offer.unit ? WmUnit(offer.unit) : thing && WmThingList("", [thing], { sorted: false, fold: false }).querySelector("a");
+            if (!shown) continue;
+            const row = WmElement("span", "wm-fc-trade");
+            row.append(shown, WmElement("span", "wm-fc-cost", SbAmounts(offer.cost) + (offer.once ? " · once" : "")));
+            list.append(row);
+        }
+        holder.append(list);
+        part.append(holder);
+    }
+    return part;
+}
+
+// what a House Trade gives, as a thing in a list (WmThingList): a tome's skill with its card or cards (SbTomeSkills) and
+// its tome's page, a spell (a Pirate Dwelling's captain), a hero item, an artifact, or a random skill
+const wmTradeIcons = new Map();
+function WmTradeThing(offer) {
+    if (offer.tome) {
+        const tome = jsonTomes.find((t) => t.id === offer.tome);
+        const skill = () => tome && SbTomeSkills(tome).find((s) => s.name === offer.skill);
+        // its icon, its first card's: the tome's cards made once for it, made anew for its card on hover
+        const key = offer.tome + "/" + offer.skill;
+        if (!wmTradeIcons.has(key)) wmTradeIcons.set(key, skill()?.cards[0].querySelector(".sb-head > img")?.getAttribute("src"));
+        if (!tome) return null;
+        return { name: offer.skill, icon: wmTradeIcons.get(key), card: () => skill()?.cards || [], href: SbTomePage(tome) };
+    }
+    if (offer.spell) return WmSpell(offer.spell);
+    if (offer.item) {
+        const item = jsonHeroItemsLocalized.find((i) => i.id === offer.item);
+        if (!item) return null;
+        return { name: item.name + " " + (item.tier_numerals || ""), icon: "/evolved/Icons/UnitIcons/" + item.icon + ".png", card: () => HbItemCard(item), href: HbItemPage(item) };
+    }
+    if (offer.artifact) {
+        const artifact = EmArtifacts().find((a) => a.id === offer.artifact);
+        if (!artifact) return null;
+        return { name: artifact.name, icon: "/evolved/Icons/RelicIcons/" + artifact.icon + ".png", card: () => EmArtifactCard(artifact), href: "/evolved/HTML/Artifacts.html#ar-" + artifact.id };
+    }
+    if (offer.random) return WmTradeRandom(offer.random);
+    return null;
+}
+
+// a random skill: the skills it can be on hover, by tome, each tome with its tier. Its icon is its affinity's (the
+// pictures icons.css gives the affinity tags: Icons/Text/materium.png)
+function WmTradeRandom(random) {
+    const name = "Random " + (random.affinity ? random.affinity + " " : "") + "Skill";
+    const tag = SB_AFFINITIES[random.affinity];
+    const icon = tag ? "/evolved/Icons/Text/" + random.affinity.toLowerCase() + ".png" : "";
+    const card = () => {
+        const tomes = new Map();
+        for (const [id, skill] of random.skills) tomes.set(id, [...(tomes.get(id) || []), skill]);
+        const made = SbCard({ name, description: "One of these at random:" }, (tag ? "<" + tag + "></" + tag + "> " : "") + "House Trade", icon);
+        const part = WmElement("div", "wm-part");
+        for (const [id, skills] of tomes) {
+            const tome = jsonTomes.find((t) => t.id === id);
+            const head = tome ? '<img class="unitUnlocksIcon" src="/evolved/Icons/TomeIcons/' + tome.icon + '.png" alt="" /> ' + tome.name + (tome.tier ? " (Tier " + romanize(tome.tier) + ")" : "") : id;
+            part.append(WmElement("div", "wm-fc-random", '<span class="wm-fc-kind">' + head + ":</span> " + skills.join(", ")));
+        }
+        made.append(part);
+        return made;
+    };
+    return { name, icon, card };
 }
 
 // a set's upgrades of one kind under their name: one of them, an entry of what it always has, or all it can gain.

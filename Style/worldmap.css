@@ -520,6 +520,20 @@ a.wm-unit:hover {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 8px 24px;
 }
+/* a bond over its trades, a heading: larger than they are, its icon too (the maintainer: "the icons and text for the
+   Bonds is equal to the items listed, but should be slightly larger as it is a heading"), and further from the trades
+   above it than from its own */
+.wm-fc-bond {
+    margin-bottom: 4px;
+    font-size: 17px;
+}
+.wm-fc-group + .wm-fc-group > .wm-fc-bond {
+    margin-top: 10px;
+}
+.wm-fc-bond > :first-child {
+    height: 24px;
+    max-height: 24px;
+}
 /* a House Trade: what it gives, then its cost in white after the last word. A long name ("Bottled Ship of the
    Bloodthirsty Captain II") goes on under itself, its icon left of it */
 .wm-fc-trade {
@@ -535,6 +549,12 @@ a.wm-unit:hover {
 .wm-fc-trade > a > img.unitUnlocksIcon {
     vertical-align: middle;
     margin-right: 4px !important;
+}
+/* a random skill's affinity, a bright ring to its picture's edge that read larger than the portraits beside it (the
+   maintainer: "The Materium affinity icon is also too large"): 20px in their 24px */
+.wm-fc-trade > a > img.unitUnlocksIcon.wm-fc-affinity {
+    height: 20px;
+    margin: 0 6px 0 2px !important;
 }
 /* a unit (WmUnit) with its type's icon beside its name, not standing on its line: it put the name 5px under the others' */
 .wm-fc-trade > .wm-unit,

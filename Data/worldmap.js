@@ -556,12 +556,14 @@ function WmFreeCityTrades(trades) {
     const part = WmElement("div", "wm-part", '<div class="wm-label">House Trades</div>');
     for (const group of trades) {
         const holder = WmElement("div", "wm-fc-group");
-        if (group.bond) holder.append(WmElement("div", "wm-fc-kind", WmMarkup(group.bond)));
+        if (group.bond) holder.append(WmElement("div", "wm-fc-kind wm-fc-bond", WmMarkup(group.bond)));
         const list = WmElement("div", "unitUnlocksList wm-fc-trades");
         for (const offer of group.offers) {
             const thing = offer.unit ? null : WmTradeThing(offer);
             const shown = offer.unit ? WmUnit(offer.unit) : thing && WmThingList("", [thing], { sorted: false, fold: false }).querySelector("a");
             if (!shown) continue;
+            if (offer.item) WmTrimIcon(shown.querySelector("img"));
+            if (offer.random) shown.querySelector("img")?.classList.add("wm-fc-affinity");
             const row = WmElement("span", "wm-fc-trade");
             row.append(shown, WmElement("span", "wm-fc-cost", SbAmounts(offer.cost) + (offer.once ? " · once" : "")));
             list.append(row);
@@ -570,6 +572,41 @@ function WmFreeCityTrades(trades) {
         part.append(holder);
     }
     return part;
+}
+
+// a picture drawn small in its square, a hero item's (Water Orb's art fills 64% of it, Crystalrunner Mount's 53%), cut to
+// its art when it has loaded, so that its art fills the picture's place as the portraits beside it fill theirs (the
+// maintainer: "the Water Orb is too small"). Its art's middle stays in the middle
+function WmTrimIcon(img) {
+    if (!img) return;
+    const trim = () => {
+        if (img.dataset.trimmed || !img.naturalWidth) return;
+        img.dataset.trimmed = "1";
+        const [w, h] = [img.naturalWidth, img.naturalHeight];
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = [w, h];
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(img, 0, 0);
+        const alpha = context.getImageData(0, 0, w, h).data;
+        let [left, top, right, bottom] = [w, h, -1, -1];
+        for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+                if (alpha[(y * w + x) * 4 + 3] <= 40) continue;
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+                top = Math.min(top, y);
+                bottom = Math.max(bottom, y);
+            }
+        }
+        if (right < 0) return;
+        const side = Math.max(right - left, bottom - top) + 1;
+        const out = document.createElement("canvas");
+        out.width = out.height = 72; // three times its 24px, sharp on a high-density screen
+        out.getContext("2d").drawImage(img, (left + right + 1 - side) / 2, (top + bottom + 1 - side) / 2, side, side, 0, 0, 72, 72);
+        img.src = out.toDataURL();
+    };
+    if (img.complete) trim();
+    else img.addEventListener("load", trim, { once: true });
 }
 
 // what a House Trade gives, as a thing in a list (WmThingList): a tome's skill with its card or cards (SbTomeSkills) and

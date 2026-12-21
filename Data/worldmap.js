@@ -557,7 +557,7 @@ function WmFreeCityTrades(trades) {
     for (const group of trades) {
         const holder = WmElement("div", "wm-fc-group");
         if (group.bond) holder.append(WmElement("div", "wm-fc-kind", WmMarkup(group.bond)));
-        const list = WmElement("div", "unitUnlocksList");
+        const list = WmElement("div", "unitUnlocksList wm-fc-trades");
         for (const offer of group.offers) {
             const thing = offer.unit ? null : WmTradeThing(offer);
             const shown = offer.unit ? WmUnit(offer.unit) : thing && WmThingList("", [thing], { sorted: false, fold: false }).querySelector("a");
@@ -583,7 +583,9 @@ function WmTradeThing(offer) {
         const key = offer.tome + "/" + offer.skill;
         if (!wmTradeIcons.has(key)) wmTradeIcons.set(key, skill()?.cards[0].querySelector(".sb-head > img")?.getAttribute("src"));
         if (!tome) return null;
-        return { name: offer.skill, icon: wmTradeIcons.get(key), card: () => skill()?.cards || [], href: SbTomePage(tome) };
+        // without the icon of its kind ("<conduit></conduit> Altar of Marching Gloom"), as a free city's structure: it has its own
+        const name = offer.skill.replace(/<[^>]+>/g, "").trim();
+        return { name, icon: wmTradeIcons.get(key), card: () => skill()?.cards || [], href: SbTomePage(tome) };
     }
     if (offer.spell) return WmSpell(offer.spell);
     if (offer.item) {

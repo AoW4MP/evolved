@@ -512,13 +512,44 @@ a.wm-unit:hover {
 .wm-fc-group .wm-units {
     margin-top: 2px;
 }
-/* a House Trade (WmFreeCityTrades): what it gives, then its cost in white */
+/* a bond's House Trades (WmFreeCityTrades) in even columns, three to a card, each icon under the one above: in one
+   wrapping run they lined up with nothing and stood 14px apart (the maintainer: "the icons seem slightly unaligned and
+   too close together"). Over the list's flex (style.css, loaded after) */
+.unitUnlocksList.wm-fc-trades {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 8px 24px;
+}
+/* a House Trade: what it gives, then its cost in white after the last word. A long name ("Bottled Ship of the
+   Bloodthirsty Captain II") goes on under itself, its icon left of it */
 .wm-fc-trade {
-    display: inline-flex;
+    padding-left: 28px;
+    text-indent: -28px;
+}
+.wm-fc-trade * {
+    text-indent: 0;
+}
+.wm-fc-trade > a:not(.wm-unit) {
+    display: inline;
+}
+.wm-fc-trade > a > img.unitUnlocksIcon {
+    vertical-align: middle;
+    margin-right: 4px !important;
+}
+/* a unit (WmUnit) with its type's icon beside its name, not standing on its line: it put the name 5px under the others' */
+.wm-fc-trade > .wm-unit,
+.wm-fc-trade > .wm-unit > p:first-child {
     align-items: center;
-    gap: 6px;
+}
+.wm-fc-trade > .wm-unit {
+    vertical-align: middle;
+}
+/* its 18px icon in the others' 24px, its name where theirs start */
+.wm-fc-trade > .wm-unit > p:first-child > :first-child {
+    margin: 0 7px 0 3px !important;
 }
 .wm-fc-cost {
+    margin-left: 6px;
     color: white;
     font-size: 14px;
     white-space: nowrap;

@@ -683,6 +683,7 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
     span.innerHTML = image + effectplusColor + "<br>" + tag;
     // its bullets 27px apart, as an ability's (BulletStruts), the words after its name
     BulletStruts(span, span.querySelector(":scope > br"));
+    GlueTextIcons(span);
     addTooltipListeners(span, name.description, handlerType);
     return span.outerHTML;
 }
@@ -764,6 +765,7 @@ function HandleExtraTooltips(specificDiv) {
                         AddTagIconsForStatusEffects(concept.description.replaceAll("</bulletlist><br><br>", "</bulletlist><br>"));
                     // its bullets 27px apart, as an ability's (BulletStruts), the words after its name
                     BulletStruts(tip, tip.firstElementChild);
+                    GlueTextIcons(tip);
                     return tip.outerHTML;
                 },
                 "concept"
@@ -1595,6 +1597,7 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
         spa.innerHTML += '<div style="clear:both"> </div>' + "<br>";
         spa.innerHTML += AddTagIconsForStatusEffects(abilityLoc.description);
         BulletStruts(spa, spa.querySelector(":scope > br"));
+        GlueTextIcons(spa);
         dam.innerHTML = "";
     }
 
@@ -1865,6 +1868,8 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     if (Once != "") {
         cooldownDiv.innerHTML = "<once></once> Once per battle";
     }
+    GlueTextIcons(descript);
+    GlueTextIcons(modifierSpan);
     return element;
 }
 
@@ -1955,6 +1960,7 @@ function CreatePassiveSlotToolTip(abilityIcon, abilityName, abilityDescr) {
         AddTagIconsForStatusEffects(abilityDescr) +
         "</div>";
     BulletStruts(spa, spa.querySelector("hr"));
+    GlueTextIcons(spa);
 
     return spa;
 }
@@ -1971,6 +1977,49 @@ function BulletStruts(root, start) {
         else before.setStart(root, 0);
         before.setEndBefore(b);
         if (before.toString().trim()) b.insertAdjacentHTML("afterbegin", '<span class="bullet-strut"></span>');
+    }
+    // and the words straight after a list (City Stability's "It drops as the city's Domain grows"), 27px under its
+    // last bullet as a bullet under the one above (.list-after-strut): they stood a line under it, 19px; not after a
+    // blank line, which stands them farther
+    for (const list of root.querySelectorAll("bulletlist")) {
+        let next = list.nextSibling;
+        while (next?.nodeType === Node.TEXT_NODE && !next.data.trim()) next = next.nextSibling;
+        if (!next || ["BR", "BULLET", "BULLETLIST", "DIV", "P", "HR"].includes(next.nodeName)) continue;
+        list.insertAdjacentHTML("afterend", '<span class="list-after-strut"></span>');
+    }
+}
+
+// A text's icon on the line of the word before it, as the game's: it breaks Ghostfire's "Unit sustains 2 Fire Damage and
+// 2 Frost Damage each <hourglass>." before "each", where the site broke before the hourglass and left it alone at the
+// start of a line with its full stop (the maintainer: "a tooltip where it wraps just for an icon. The game seems to
+// wrap sooner"), and Sleet Storm's "for 3 <hourglass> Turns" after it. A browser may break on either side of a picture,
+// a space or none, so each icon is in a span that doesn't break (.icon-glue) with the word before it (and the space
+// between: "each ", "2", a highlighted "+2"), the punctuation after it, and a status effect's name after its icon (the
+// site's, in its link: "<Frozen's icon>Frozen"). A link or name in it breaks between its own words as before
+function GlueTextIcons(root) {
+    const inline = (n) => n && (n.nodeType === Node.TEXT_NODE || !["BR", "BULLET", "BULLETLIST", "DIV", "P", "HR", "IMG"].includes(n.nodeName));
+    const icons = [...root.querySelectorAll("*")].filter((e) => e instanceof HTMLUnknownElement && !e.firstChild && !e.closest(".icon-glue"));
+    for (const icon of icons) {
+        const parts = [icon];
+        let prev = icon.previousSibling;
+        if (prev?.nodeType === Node.TEXT_NODE) {
+            const word = prev.data.match(/\S+ ?$/);
+            if (word) parts.unshift(prev.splitText(prev.data.length - word[0].length));
+            else if (prev.data === " " && inline(prev.previousSibling) && /\S$/.test(prev.previousSibling.textContent)) parts.unshift(prev.previousSibling, prev);
+        } else if (inline(prev) && /\S$/.test(prev.textContent)) parts.unshift(prev);
+        const next = icon.nextSibling;
+        if (next?.nodeType === Node.TEXT_NODE) {
+            const after = next.data.match(/^[^\s]+/);
+            if (after) {
+                next.splitText(after[0].length);
+                parts.push(next);
+            }
+        } else if (inline(next) && /^\S/.test(next.textContent)) parts.push(next);
+        if (parts.length < 2) continue;
+        const glue = document.createElement("span");
+        glue.className = "icon-glue";
+        parts[0].before(glue);
+        glue.append(...parts);
     }
 }
 

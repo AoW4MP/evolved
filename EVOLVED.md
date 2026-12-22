@@ -262,6 +262,17 @@ Order's sun stood 32px wide, Shadow's eye 29.5 and Chaos's antlers 23, where Ast
 Order's two and a half times their size. Order and Shadow are now 22px by 14 or 15, Chaos 22 by 19, each with its middle
 where a 20px one's is (`top`). 20px was tried: Order's sun looked flattened. The empire affinities' icons (a tome's tier
 line's) are other tags, unchanged.
+An icon in a tooltip's text stays on the line of the word before it, as the game's (2026-12-22, the maintainer, on
+Ghostfire: "a tooltip where it wraps just for an icon. The game seems to wrap sooner"; "I don't want to remove any
+icons"): Ghostfire's "Unit sustains 2 Fire Damage and 2 Frost Damage each <hourglass>." broke before the hourglass, which
+stood alone at the start of the next line with its full stop; the game breaks before "each", and so does the site.
+A browser may break on either side of an icon, with a space or without, and a non-breaking space doesn't stop it, so
+`GlueTextIcons` (Builder.js) puts each icon in a span that doesn't break (`.icon-glue`) with the word before it and the
+space between ("each ", "2", a highlighted "+2"), the punctuation after it, and a status effect's name after its icon
+(the site's icons before a status's name, in its link: Sleet Storm's Chilled and Wet). The words of a link or name in
+it still break between them (`.icon-glue > *`), and a link in it opens its tooltip as before. In an ability's
+description and effects, a passive's, a status effect's and a concept's tooltip, and a Hero Builder skill's text
+(`SkillTooltipHtml`). Of 3,078 tooltips opened, none runs past its edge.
 A game link by a status's name has its icon only where it names the status (`StatusLinkNamesOther`, 2026-12-17), by
 the tags the game links it by (`StatusEffects.json`'s `tags`, aow4_diff_tools' statuseffects.py: its property's, those
 inside it and its descriptions', and those of a group that holds nothing it doesn't, Hyper-Awareness's passive):
@@ -441,16 +452,22 @@ scripts), and `all.json`'s size.
     under their opening words (the maintainer: "Match the passive tooltips' bullets to 27px too"; `BulletStruts` in
     `CreatePassiveSlotToolTip` and Defense Mode's tooltip): they stood 19px to 30px apart by their icons (Defense Mode:
     Warding's 21, Legion's 21 and 26, Affinity Incarnate's 26), each line its own height. On unit cards, the level-up
-    medals, the Faction Creator's and the Hero Builder's tooltips, over their own gaps (the Hero Builder's skill
-    tooltips' 5px stays for a skill's own list: a skill with a text of its own, Demonslayer's "This unit has:", its
-    first bullet 19px under it and the next 24px, or 31px with an icon). Not the Passives page's cards. A status
+    medals, the Faction Creator's and the Hero Builder's tooltips, over their own gaps. A Hero Builder skill's own list
+    (a skill with a text of its own, Demonslayer's "This unit has:", Sap Strength's "The caster gains:") the same 27px
+    (the maintainer: "Match the Hero Builder lists to 27px too"; `BulletStruts` over the skill's text in Hero.js's
+    `SkillTooltipHtml`): its first bullet stood 19px under its words and the next 24px, or 31px with an icon, by the
+    skill tooltips' own 5px (builds.css's `.hbb-tip bullet + bullet`). Not the Passives page's cards. A status
     effect's and a concept's tooltip's bullets the same 27px (the maintainer: "Match the status effect and concept
     tooltips to 27px too"; `BulletStruts` in `createStatusEffectTooltip` and the concept tooltip of
     `HandleExtraTooltips`): Afflicted's stood 26px apart and its first 30 under its words, Morale's 19 and 30, Tome's
     19 and 23, Oath of Harmony's 19 to 30. A bullet with no words before it, a list the text opens with (Feint, Dark
     Rites, the ability Gratitude, the status Chilled, the concept Oath of Harmony),
     has no strut: it stands where the text's first line would, 38px under a passive's name and 37px under an
-    ability's header (with a strut it stood 7px lower, Gratitude's since the strut came in);
+    ability's header (with a strut it stood 7px lower, Gratitude's since the strut came in). Words straight after a
+    list stand 27px under its last bullet, as a bullet under the one above (`BulletStruts` puts a `.list-after-strut`,
+    21px, before them, and the list loses its own bottom gap, `bulletlist:has(+ .list-after-strut)`): City Stability's
+    "It drops as the city's Domain grows" and Tome's "Tomes can contain:" stood a line under it, 19px (the maintainer,
+    on City Stability: "It sits too close to the bulletlist above it"). Words after a blank line keep it;
   - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the
     `.ability-foot` rules after an effect);
   - a list's first bullet under its opening words 27px (game 27px, Heavy Charge Strike: "A Heavy Charge attack:");

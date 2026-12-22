@@ -2195,6 +2195,26 @@ helpcolor {
 bullet:has(> .bullet-strut) {
     margin-top: 1px !important;
 }
+/* the words straight after a list 27px under its last bullet, as a bullet under the one above (BulletStruts; City
+   Stability's "It drops as the city's Domain grows" stood 19px under it, the maintainer: "It sits too close to the
+   bulletlist above it"): its first line's strut 1px taller, as it has no margin, and no list's own gap under it (the
+   Hero Builder's skill tooltips' 5px, builds.css .hbb-tip bulletlist) */
+.list-after-strut {
+    display: inline-block;
+    height: 21px;
+}
+bulletlist:has(+ .list-after-strut) {
+    margin-bottom: 0 !important;
+}
+/* an icon in a text on the line of the word before it, the punctuation after it, and a status effect's name after its
+   icon (Builder.js GlueTextIcons: Ghostfire's hourglass stood alone at a line's start, the maintainer: "a tooltip
+   where it wraps just for an icon. The game seems to wrap sooner"); a link or name in it breaks between its words */
+.icon-glue {
+    white-space: nowrap;
+}
+.icon-glue > * {
+    white-space: normal;
+}
 /* (by #abilityMods, over a card's own bullet gaps: worldmap.css's .itemAbility bullet + bullet took Assassin's Strike's
    on the Abilities page) */
 #abilityMods > .ability-mods > bullet:first-child {

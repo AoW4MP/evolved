@@ -462,7 +462,12 @@ function SkillTooltipHtml(skill, rulerSubType) {
         description = description.replaceAll("</bulletlist><br></br>", "</bulletlist>");
         description = description.replaceAll("<br></br>", "<br>");
         description = AddTagIconsForStatusEffects(description);
-        html += description + (unlocks ? "" : "<br>");
+        // its bullets 27px apart, as an ability's, and its icons on their words' lines (Builder.js)
+        const text = document.createElement("div");
+        text.innerHTML = description;
+        BulletStruts(text);
+        GlueTextIcons(text);
+        html += text.innerHTML + (unlocks ? "" : "<br>");
     }
     return '<div class="hbb-tip">' + html + unlocks + "</div>";
 }

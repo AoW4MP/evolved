@@ -2133,6 +2133,22 @@ helpcolor {
     padding-left: 9px;
     color: #a4a4a6;
     font-size: 15px;
+    /* their gap to the description, the game's 0.4 of a line (its Cosmic Bolts), and to an effect, 0.55 of one (its
+       Heat of the Revel; Blizzard Smash's cooldown has the same): the maintainer, 2026-12-22, "match both gaps to the
+       game's spacing". They had a blank line, and after an effect two (the effect's own line break and theirs) */
+    margin-top: 7px;
+}
+.ability-mods + .ability-notes {
+    margin-top: 10px;
+}
+/* an ability's bullets a third of a line apart, and none above the first, as the game's (its Rock Giant's Heavy Charge
+   Strike, measured: 11px more between two bullets at its 34px line, none between "A Heavy Charge attack:" and the
+   first; the cards' bullets have it already, .wm-card, .hbb-tip). They stood line under line, the first 4px down */
+#abilityDescription bullet:first-child {
+    margin-top: 0;
+}
+#abilityDescription bullet + bullet {
+    margin-top: 6px;
 }
 /* the tags, the game's last line ("Base, Magic, Single Shot"), and the cooldown ("Cooldown: 2", "Once per battle") at
    the right of their line, on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in
@@ -2151,6 +2167,15 @@ helpcolor {
 }
 #abilityCooldowns:empty {
     display: none;
+}
+/* its hourglass (or Once per battle's icon), 20px, not raising the line: the tags on its baseline stood 8px lower */
+#abilityCooldowns > :is(turn, once) {
+    margin-top: -8px;
+}
+/* the row's gap to an effect above it, the game's 0.55 of a line (Blizzard Smash's cooldown under its Frozen), as the
+   notes' (.ability-notes); to the notes, 8px (the game's 0.4 of a line) */
+div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot :is(.ability-tags, #abilityCooldowns) {
+    margin-top: 10px;
 }
 /* in the notes' colour and size, a little under them */
 .ability-tags {

@@ -1758,17 +1758,23 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     let abilityMod = "";
 
     if (Array.isArray(ability.modifiers)) {
+        const effects = [];
         for (const modifier of ability.modifiers) {
             abilityName += "&#11049";
             // an enchantment's modifier (ApplyEnchantAttacks) with a purple bullet, as its diamond on the card
             // its name at the description's size, as the game's ("Frozen", "Insanity": .ability-mod-name)
-            abilityMod +=
+            effects.push(
                 (modifier.enchant ? '<bullet class="enchant_bullet">' : "<bullet>") +
-                '<span class="ability-mod-name">' +
-                AddTagIconsForStatusEffects(modifier.name) +
-                "</span><br>";
-            abilityMod += AddTagIconsForStatusEffects(modifier.description) + "</bullet><br>";
+                    '<span class="ability-mod-name">' +
+                    AddTagIconsForStatusEffects(modifier.name) +
+                    "</span><br>" +
+                    AddTagIconsForStatusEffects(modifier.description) +
+                    "</bullet>"
+            );
         }
+        // a blank line between two effects, as before; none after the last, whose gap to the notes or the tags is the
+        // game's (.ability-notes): it had one, and the notes another of their own
+        abilityMod = effects.join("<br>");
     }
 
     let championMedal = GetChampionMedalText(uniqueMedal, ability.name);
@@ -1799,7 +1805,7 @@ function GetAbilityToolTip(ability, uniqueMedal) {
                 } else if (ability.notes[l].note.indexOf("once per") != -1) {
                     Once = ability.notes[l].note;
                 } else {
-                    abilityNote += "<br>" + ability.notes[l].note;
+                    abilityNote += (abilityNote ? "<br>" : "") + ability.notes[l].note;
                 }
             }
         }
@@ -1807,8 +1813,9 @@ function GetAbilityToolTip(ability, uniqueMedal) {
 
     // with their links as the game's: "Line of Sight" and "Zone of Control" open their concepts (the dump writes
     // "<hyperlink>Line of Sight</hyperlink>", which showed as plain words); no other words linked (onlyGameLinks).
-    // Their size: .ability-notes
-    modifierSpan.innerHTML += '<span class="ability-notes">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
+    // Their size and their gap to the text above them, the game's: .ability-notes (they began with a blank line)
+    if (abilityNote)
+        modifierSpan.innerHTML += '<span class="ability-notes">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
 
     // its tags as the game's last line, "Base, Magic, Single Shot" (the maintainer's screenshots of the game's Skald,
     // Curse Peddler, Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the

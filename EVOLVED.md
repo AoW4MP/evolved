@@ -397,7 +397,24 @@ scripts), and `all.json`'s size.
   of `#abilityTags` and `#abilityCooldowns`). The notes and the tags stand 9px in from the description, as the game's
   always do (the maintainer: "The indents are always present it seems, we can copy that behaviour"; 12px at the game's
   556px on its Arcanist's Cosmic Bolts, Rock Giant's Heavy Charge Strike and Skald's Heat of the Revel): `.ability-notes`
-  is a block for it, its gap from the effects above 2px less than it was. The effects keep their green.
+  is a block for it. The effects keep their green.
+- The gaps in an ability's tooltip are the game's (2026-12-22, the maintainer: "match both gaps to the game's spacing"),
+  measured on the maintainer's screenshots, from the top of a line's capitals to the next line's, as a share of a line
+  (the game's 31px for the notes' text, 34.5px for the description's; the site's 18px and 19px):
+  - the notes 0.55 of a line under an effect (Heat of the Revel, 17px) and 0.4 under the description (Cosmic Bolts):
+    10px and 7px (`.ability-notes`, `.ability-mods + .ability-notes`). They had two blank lines under an effect, the
+    effect's own closing line break and the notes' opening one, and one under the description. `GetAbilityToolTip` no
+    longer ends the effects with a line break nor starts the notes with one; two effects keep the blank line between
+    them (no game screenshot of two), and an ability without notes has no empty notes block.
+  - the tags' row 0.55 of a line under an effect, as the game's Blizzard Smash has its cooldown under its Frozen: 10px;
+    under the notes 8px, the game's 0.4. The cooldown's hourglass (or Once per battle's icon, 20px) no longer raises the
+    row's line (`margin-top: -8px`): the tags on its baseline stood 8px lower.
+  - the description's bullets a third of a line apart, 6px, and none between the line before them and the first
+    (Heavy Charge Strike: 11px more between two bullets, none above the first), as the cards' (`.wm-card`, `.hbb-tip`);
+    they stood line under line, the first 4px down (`#abilityDescription bullet`).
+  Not copied: the game leaves about a line and a half between Heavy Charge Strike's last bullet and its tags (no notes,
+  no effect, no cooldown), as if an empty line stood there; the site leaves 8px. Checked in Edge: those four abilities,
+  Sleet Storm (two effects), Dagger of the Rite (Once per battle), an Abilities card and a hero card, no page errors.
 - A status effect's, a concept's and a passive's tooltip is as wide as its words, up to the width at which the game's
   wrap (2026-12-22, the maintainer, on screenshots of the game's Frost Giant: "I think they have a specific width before
   they wrap onto the next line. Shorter ones scale to the text length"): Fearless 382px, Demolisher 490px, Unstoppable

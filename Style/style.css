@@ -2105,17 +2105,37 @@ helpcolor {
     border-image-repeat: stretch;
 }
 
-/* an ability's tags, the game's last line ("Base, Magic, Single Shot", GetAbilityToolTip): in its notes' colour and
-   size, a little under them */
+/* an ability's effects, notes, cooldown and tags (GetAbilityToolTip) at the game's size for the tooltip's width,
+   15px, and an effect's name at the description's 16px, as the game's (the maintainer: "the tooltip text on the website
+   is a bit small for extra effects, sub-text, and tags"; measured on the maintainer's screenshots of the game's
+   Blizzard Smash and Heat of the Revel: an effect's name as tall as the description, its text, the notes and the tags
+   about 0.9 of it, at a box a third wider than the site's 440px). They were 14px, the cooldown 16px */
+.ability-mods {
+    color: #addd9e;
+    font-size: 15px;
+}
+.ability-mod-name {
+    font-size: 16px;
+}
+.ability-notes {
+    color: #a4a4a6;
+    font-size: 15px;
+}
+/* the cooldown ("Cooldown: 2", "Once per battle") on a line of its own above the tags, as the game's (the maintainer's
+   Blizzard Smash; it stood at the right of the tags' line) */
+#abilityCooldowns {
+    margin-top: 8px;
+    font-size: 15px;
+}
+#abilityCooldowns:empty {
+    display: none;
+}
+/* the tags, the game's last line ("Base, Magic, Single Shot"): in the notes' colour and size, a little under them */
 .ability-tags {
     display: block;
     margin-top: 8px;
     color: #a4a4a6;
-    font-size: 14px;
-}
-/* and on the cooldown's line where it has one ("Missile" stood 6px above "Cooldown: 2" on Line Shot) */
-div:has(> #abilityTags) {
-    align-items: baseline;
+    font-size: 15px;
 }
 
 .abilityLineSlot {

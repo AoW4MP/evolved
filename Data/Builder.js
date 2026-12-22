@@ -1755,7 +1755,12 @@ function GetAbilityToolTip(ability, uniqueMedal) {
         for (const modifier of ability.modifiers) {
             abilityName += "&#11049";
             // an enchantment's modifier (ApplyEnchantAttacks) with a purple bullet, as its diamond on the card
-            abilityMod += (modifier.enchant ? '<bullet class="enchant_bullet">' : "<bullet>") + AddTagIconsForStatusEffects(modifier.name) + "<br>";
+            // its name at the description's size, as the game's ("Frozen", "Insanity": .ability-mod-name)
+            abilityMod +=
+                (modifier.enchant ? '<bullet class="enchant_bullet">' : "<bullet>") +
+                '<span class="ability-mod-name">' +
+                AddTagIconsForStatusEffects(modifier.name) +
+                "</span><br>";
             abilityMod += AddTagIconsForStatusEffects(modifier.description) + "</bullet><br>";
         }
     }
@@ -1767,9 +1772,9 @@ function GetAbilityToolTip(ability, uniqueMedal) {
             championMedal +
             "</span><br>";
     }
-    // modifiers
+    // modifiers (.ability-mods: their size)
     if (abilityMod != "") {
-        modifierSpan.innerHTML += '<span style="color:#addd9e;font-size: 14px">' + abilityMod + "</span>";
+        modifierSpan.innerHTML += '<span class="ability-mods">' + abilityMod + "</span>";
     }
 
     // notes
@@ -1796,9 +1801,8 @@ function GetAbilityToolTip(ability, uniqueMedal) {
 
     // with their links as the game's: "Line of Sight" and "Zone of Control" open their concepts (the dump writes
     // "<hyperlink>Line of Sight</hyperlink>", which showed as plain words); no other words linked (onlyGameLinks).
-    // 14px (the maintainer, 2026-11-24: was 13)
-    modifierSpan.innerHTML +=
-        '<span style="color:#a4a4a6; font-size: 14px">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
+    // Their size: .ability-notes
+    modifierSpan.innerHTML += '<span class="ability-notes">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
 
     // its tags as the game's last line, "Base, Magic, Single Shot" (the maintainer's screenshots of the game's Skald,
     // Curse Peddler, Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the

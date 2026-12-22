@@ -375,7 +375,16 @@ scripts), and `all.json`'s size.
   dump writes a tag's words only (`<hyperlink>Single Shot</hyperlink>`); its concept is the one the game's text of those
   words links, all.json's hyperlinks (`AbilityTagLink`): one to each of the eleven tags, Single Shot's
   `EnchantingNonRepeatingConcept` and Missile's `RangedConcept` among them. A tag the dump writes without a link (Giant
-  Smash, Blood Drain: an ability's own, 11 abilities) stays words. On unit cards, the Abilities page and hero cards.
+  Smash, Blood Drain: an ability's own, 11 abilities) stays words, as in the game (the maintainer's Blizzard Smash). On
+  unit cards, the Abilities page and hero cards.
+- `Data/Builder.js`, `HTML/templates.html`: an ability's effects, notes, cooldown and tags are 15px and an effect's name
+  16px, the description's (2026-12-22, the maintainer: "the tooltip text on the website is a bit small for extra
+  effects, sub-text, and tags"; `.ability-mods`, `.ability-mod-name`, `.ability-notes`, `#abilityCooldowns`,
+  `.ability-tags`). They were 14px, the cooldown 16px. Measured on the maintainer's screenshots of the game's Blizzard
+  Smash and Heat of the Revel: an effect's name is as tall as the description, its text, the notes and the tags about
+  0.9 of it, in a box a third wider than the site's 440px, so at 14px they stood smaller for the box than the game's.
+  The cooldown ("Cooldown: 2", "Once per battle") is on a line of its own above the tags, as the game's; it stood at
+  the right of the tags' line.
 - A status effect's, a concept's and a passive's tooltip is at an ability tooltip's width, the game's (2026-12-22, the
   maintainer: "use the game's width"): 440px in all with 10px at the sides (`.game-tip`, which `createStatusEffectTooltip`,
   the concept links of `HandleExtraTooltips`, `CreatePassiveSlotToolTip` and `AddEnchantPassiveSlot` put round their

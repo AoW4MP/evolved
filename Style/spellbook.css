@@ -127,6 +127,13 @@
 .sb-tome-tier {
     color: #8d97ad;
 }
+/* a tome's affinity icons after its tier, their middle on the capitals' (Tier II): icons.css's 3px down is for a line
+   of text, and the row already centres them on the words' box, which has their descenders' room under the capitals;
+   they stood 5px low (the maintainer, 2026-12-22: "the affinity icon at the bottom of spell cards in Search is not
+   aligned horizontally"). -2px, not -2.5: the browser puts them on a whole pixel, and -3 stood them higher than low */
+.sb-source > :is(empirechaos, empirenature, empirearcana, empireastral, empireshadow, empirematter, empirematerium, empireorder) {
+    top: -2px;
+}
 .sb-costs {
     display: flex;
     flex-wrap: wrap;

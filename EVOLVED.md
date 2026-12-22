@@ -453,9 +453,11 @@ scripts), and `all.json`'s size.
     `CreatePassiveSlotToolTip` and Defense Mode's tooltip): they stood 19px to 30px apart by their icons (Defense Mode:
     Warding's 21, Legion's 21 and 26, Affinity Incarnate's 26), each line its own height. On unit cards, the level-up
     medals, the Faction Creator's and the Hero Builder's tooltips, over their own gaps. A Hero Builder skill's own list
-    (a skill with a text of its own, Demonslayer's "This unit has:", Sap Strength's "The caster gains:") the same 27px
-    (the maintainer: "Match the Hero Builder lists to 27px too"; `BulletStruts` over the skill's text in Hero.js's
-    `SkillTooltipHtml`): its first bullet stood 19px under its words and the next 24px, or 31px with an icon, by the
+    (a skill with a text of its own, Raise Undead's "Target:", the Pirate Ascension's) the same 27px (the maintainer:
+    "Match the Hero Builder lists to 27px too"; `BulletStruts` over the skill's text in Hero.js's `SkillTooltipHtml`;
+    measured on Demonslayer's "This unit has:" and Sap Strength's "The caster gains:", Pantheon hero skills the site
+    leaves out, as nothing gives them as skills: they come with an item's forge upgrade, on the Equipment page with
+    their values): its first bullet stood 19px under its words and the next 24px, or 31px with an icon, by the
     skill tooltips' own 5px (builds.css's `.hbb-tip bullet + bullet`). Not the Passives page's cards. A status
     effect's and a concept's tooltip's bullets the same 27px (the maintainer: "Match the status effect and concept
     tooltips to 27px too"; `BulletStruts` in `createStatusEffectTooltip` and the concept tooltip of
@@ -531,6 +533,12 @@ scripts), and `all.json`'s size.
 - A tab's words and count are one line of text (`WmTab`: `.wm-tab-words`, the count `.wm-count`, which the searches and buttons update; in the Number font of unit stats, 13px (15px was too large) and lighter, as Minion's old-style figures were small and dim at a glance), so the count stands on the words' baseline, and that line is centred beside the icon. Centred apart, the smaller count stood higher; on one baseline with the icon, the words stood above it.
 - Every spell page's tab has an icon. The game's spell type icons (`Icons/Text/spelltype_*.png`) are one flat dark bronze that hardly showed on the purple: the tabs' (`<summonspell>`, `<healingspell>`... in `Style/icons.css`, used nowhere else) are `Icons/Interface/TabIcons`, their shape filled with the Units menu's bronze gradient (the one Cavalry's icon has, see Enchantments). Enchantments: Knowledge's book for Tomes, the Units menu's Culture helmet without its ball and ring (`TabIcons/culture.png`, as Faction Traits' Cultures: cut from `Header/CultureUnitsIcon.png` inside the ring, its alpha from how much warmer than the grey ball a pixel is, red over blue, an edge pixel coloured as the nearest solid one, 85% of a square's height (filling it, it stood larger than the other tabs' icons); until 2026-11-12 both had the empire point's crown, `<empirepoint>`, which the game doesn't show for cultures), and the header menu's Dwelling and Cosmic Happenings icons; Siege Projects: the menu's Siege icon for Generic, the book for Tomes, and Hero Skills' Other icon (`<skillpoint>`). A menu picture (`Icons/Interface/DropdownIcons`) has wide empty edges: in a tab it is `wm-tab-pic`, 32px with a -4px margin, its art as large as a 24px text icon's without making the tab taller. Pantheon Tree (Page 1, Page 2) has none.
 - Realm Traits' tabs have the realm setup's own category buttons (`RealmTraitButton_Default_Geography`, `_Clime`, `_Inhabitants`, `_Presence`, `_Misc`: `[INTERFACEASSETS]TXA\6?619`, `618`, `620`, `622`, `621`, `hudimages.py export RealmTraitButton`), a map, a sun and snowflake, a helmet, three crowns and a cog, picked by the category's key (`CATEGORY_ICONS`); until 2026-11-14 they had none. `TabIcons/geography.png`... are cut as the Heroes menu's were: masked to their record's margins (fields 14 and 15), the parts crossing that edge (a neighbour's) dropped. The game draws them in a dark bronze at about half alpha, the helmet's horns and the worn spots fainter: opaque from alpha 48, a fainter part darker (to 60%), and filled with the spell tabs' bronze rows (`army.png`'s), 44px on their longer side as theirs.
+- A tome source's affinity icons stand with their middle on the capitals' of its name and tier (2026-12-22, the
+  maintainer: "the affinity icon at the bottom of spell cards in Search is not aligned horizontally"): they stood 5px
+  low, as `icons.css`'s 3px down for a line of text added to the source row's own centring, on the words' box with its
+  descenders' room (`.sb-source > :is(empire...)`, `top: -2px`, in `spellbook.css`; the browser puts them on a whole
+  pixel, and -3px stood them 0.7px high). On the Spells pages, Search and the Ascension Skills page's
+  tome sources, one to six icons (Tome of the Cosmos).
 - A spell's source is where its unlock property is given: a tome, a hero skill, an artifact, an adventure, a happening, a building...
 - A source has the game's name, read where the game shows it (2026-12-20, the maintainer: "proceed to Spells"). A
   happening is the one whose events give the property, by the happening's own name (`Sources.happening_of`, from

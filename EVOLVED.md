@@ -367,6 +367,22 @@ scripts), and `all.json`'s size.
   the maintainer): "Affected by Line of Sight rules" (445 abilities) and "Cannot be used when within an enemy Zone of
   Control" (710) open those concepts, which no page showed; the dump's `<hyperlink>Line of Sight</hyperlink>` showed
   as plain white words. Only the game's links: no other words in them are linked.
+- `Data/Builder.js`: an ability's tags are the game's last line, "Base, Magic, Single Shot" (2026-12-22, the
+  maintainer: "Link to the concepts"; as on the maintainer's screenshots of the game's Skald, Curse Peddler,
+  Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the game's order,
+  which the dump keeps ("Missile, Base" on Shoot Bow, "Melee, Base" on Melee Strike), on the cooldown's line where it
+  has one (`.ability-tags`). They were coloured boxes with a defence or resistance icon (`.requisiteSlot`, removed). The
+  dump writes a tag's words only (`<hyperlink>Single Shot</hyperlink>`); its concept is the one the game's text of those
+  words links, all.json's hyperlinks (`AbilityTagLink`): one to each of the eleven tags, Single Shot's
+  `EnchantingNonRepeatingConcept` and Missile's `RangedConcept` among them. A tag the dump writes without a link (Giant
+  Smash, Blood Drain: an ability's own, 11 abilities) stays words. On unit cards, the Abilities page and hero cards.
+- A status effect's, a concept's and a passive's tooltip is at an ability tooltip's width, the game's (2026-12-22, the
+  maintainer: "use the game's width"): 440px in all with 10px at the sides (`.game-tip`, which `createStatusEffectTooltip`,
+  the concept links of `HandleExtraTooltips`, `CreatePassiveSlotToolTip` and `AddEnchantPassiveSlot` put round their
+  text); they had 20px at the sides and shrank to their words, 360px for a short one (Fearless, Juggernaut) and 460px
+  for a long one. A phone's stays full width. Checked in Edge: the four abilities of the screenshots with the game's
+  tags and concepts, the tags opening their concept on the Abilities, Hero Equipment and Hero Skills pages, every kind
+  at 440px, no page errors.
 
 ### World Map pages
 

@@ -650,7 +650,8 @@ function lookupStatusEffect(name, slug) {
 
 function createStatusEffectTooltip(effectData, handlerType = "status") {
     const span = document.createElement("span");
-    span.className = "statusEffectHandler";
+    // game-tip: at an ability tooltip's width (style.css); it stays when WireTooltipLinks takes the handler off
+    span.className = "statusEffectHandler game-tip";
 
     let effect = effectData.name;
 
@@ -746,9 +747,11 @@ function HandleExtraTooltips(specificDiv) {
             LazyTooltip(
                 visibleSibling,
                 () =>
-                    `<p style="color:#d7c297"><span style="font-size:16px">${iconHtml}${concept.name.toUpperCase()}</span></p>` +
+                    // game-tip: at an ability tooltip's width (style.css)
+                    `<div class="game-tip"><p style="color:#d7c297"><span style="font-size:16px">${iconHtml}${concept.name.toUpperCase()}</span></p>` +
                     // a list already ends its line, so the game's blank line after one needs a single <br>
-                    AddTagIconsForStatusEffects(concept.description.replaceAll("</bulletlist><br><br>", "</bulletlist><br>")),
+                    AddTagIconsForStatusEffects(concept.description.replaceAll("</bulletlist><br><br>", "</bulletlist><br>")) +
+                    "</div>",
                 "concept"
             );
         }
@@ -1673,6 +1676,27 @@ function GetChampionMedalText(uniqueMedal, abilityName) {
     return section ?? null;
 }
 
+// An ability's tag as the game's link to its concept. The dump writes a tag's words only ("<hyperlink>Single
+// Shot</hyperlink>"); its concept is the one the game's text of those words links, which all.json holds as a hyperlink
+// (CONCEPT@MELEE_ABILITY "[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink]", ABILITYREQ@SINGLE_SHOT's
+// EnchantingNonRepeatingConcept, CONCEPT@RANGED_ABILITY's "Missile"): one concept to each of the eleven tags. A tag the
+// dump writes without a link (Giant Smash, Blood Drain: an ability's own) stays words
+let abilityTagLinks = null;
+function AbilityTagLink(text) {
+    const words = (text || "").replace(/<[^>]+>/g, "").trim();
+    if (!words || !/^<hyperlink>/.test(text.trim())) return words;
+    if (!abilityTagLinks) {
+        abilityTagLinks = new Map();
+        for (const entry of jsonAllFromPOLocalized) {
+            const link = (entry.hyperlink || "").match(/^\[hyperlink,([^\]]+)\]([\s\S]*?)\[\/hyperlink\]$/);
+            if (!link || !jsonConceptTooltipsLocalized?.[link[1]]) continue;
+            const said = link[2].replace(/<[^>]+>/g, "").trim();
+            if (!abilityTagLinks.has(said)) abilityTagLinks.set(said, link[0]);
+        }
+    }
+    return AddTagIconsForStatusEffects(abilityTagLinks.get(words) ?? text, true);
+}
+
 function GetAbilityToolTip(ability, uniqueMedal) {
     // get template
     const abiltyTemplate = ability_slot_template.content.cloneNode(true);
@@ -1776,51 +1800,13 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     modifierSpan.innerHTML +=
         '<span style="color:#a4a4a6; font-size: 14px">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
 
-    let reqs = element.querySelector("#abilityTags");
-    reqs.innerHTML = "";
-
-    // by their words: the dump writes "<hyperlink>Melee</hyperlink>", all.json "[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink]"
-    const words = (s) => (s || "").replace(/\[\/?hyperlink[^\]]*\]|<[^>]+>/g, "").trim();
-    const Melee = words(findBy(jsonAllFromPOLocalized, "id", "CONCEPT@MELEE_ABILITY").hyperlink);
-
-    const Magic = words(findBy(jsonAllFromPOLocalized, "id", "CONCEPT@MAGIC_ABILITY").hyperlink);
-    const PhysicalRanged = words(findBy(jsonAllFromPOLocalized, "id", "CONCEPT@RANGED_ABILITY").hyperlink);
-
-    if (Array.isArray(ability.requisites)) {
-        for (const requisite of ability.requisites) {
-            let newReq = document.createElement("DIV");
-            const req = words(requisite.requisite);
-
-            newReq.setAttribute("style", "background-color:#2e2e28");
-            if (req == "Support") {
-                newReq.setAttribute("style", "background-color:#263b38");
-            }
-            if (req == Melee) {
-                newReq.innerHTML += "<defense></defense>";
-                newReq.setAttribute("style", "background-color:#3b2826");
-            }
-            if (req == PhysicalRanged) {
-                newReq.innerHTML += "<defense></defense>";
-                newReq.setAttribute("style", "background-color:#383125");
-            }
-            if (req == Magic) {
-                newReq.innerHTML += "<resistance></resistance>";
-                newReq.setAttribute("style", "background-color:#262f42");
-            }
-            if (req == "Debuff") {
-                newReq.setAttribute("style", "background-color:#3c2642");
-            }
-            if (req == "Summoning") {
-                newReq.setAttribute("style", "background-color:#422631");
-            }
-            if (req == "Base") {
-                newReq.setAttribute("style", "background-color:#5d5d5c");
-            }
-            newReq.className = "requisiteSlot";
-            newReq.innerHTML += requisite.requisite;
-            reqs.appendChild(newReq);
-        }
-    }
+    // its tags as the game's last line, "Base, Magic, Single Shot" (the maintainer's screenshots of the game's Skald,
+    // Curse Peddler, Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the
+    // game's order, which the dump keeps ("Missile, Base" on Shoot Bow, "Base, Magic, Single Shot" on Heat of the Revel).
+    // They were coloured boxes with a defence or resistance icon (the maintainer, 2026-12-22: "Link to the concepts")
+    const reqs = element.querySelector("#abilityTags");
+    const tags = (ability.requisites || []).map((r) => AbilityTagLink(r.requisite)).filter(Boolean);
+    reqs.innerHTML = tags.length ? '<span class="ability-tags">' + tags.join(", ") + "</span>" : "";
 
     // cooldowns and once per battle
 
@@ -1909,16 +1895,17 @@ function CreatePassiveSlotToolTip(abilityIcon, abilityName, abilityDescr) {
     abilityDescr = abilityDescr.replaceAll("</bullet></bulletlist>", "</bullet></bullet></bulletlist>");
     abilityDescr = abilityDescr.replaceAll("<br></br>", "<br>");
 
+    // game-tip: at an ability tooltip's width (style.css)
     spa.innerHTML =
-        '<div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="/evolved/Icons/UnitIcons/' +
+        '<div class="game-tip"><div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="/evolved/Icons/UnitIcons/' +
         abilityIcon +
-        '.png"><p style="color: #d7c297;>' +
-        '<span style="font-size=20px;">' +
+        '.png"><p style="color: #d7c297;">' +
         abilityName.toUpperCase() +
         "</p>" +
         "</div>" +
         "<hr>" +
-        AddTagIconsForStatusEffects(abilityDescr);
+        AddTagIconsForStatusEffects(abilityDescr) +
+        "</div>";
 
     return spa;
 }
@@ -4100,13 +4087,15 @@ function AddEnchantPassiveSlot(enchant, name, text, holder) {
     tex.setAttribute("onclick", "");
     tex.innerHTML = name;
     const spa = document.createElement("SPAN");
+    // game-tip: at an ability tooltip's width (style.css)
     spa.innerHTML =
-        '<div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="/evolved/Icons/SpellIcons/' +
+        '<div class="game-tip"><div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="/evolved/Icons/SpellIcons/' +
         enchant.icon +
         '.png"><p style="color: #d7c297;">' +
         name.toUpperCase() +
         "</p></div><hr>" +
-        AddTagIconsForStatusEffects(text || "");
+        AddTagIconsForStatusEffects(text || "") +
+        "</div>";
     holder.appendChild(btn);
     btn.appendChild(imag);
     btn.append(tex);

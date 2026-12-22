@@ -1973,7 +1973,10 @@ button.tablink > .unitListName img.subcultureIcon {
 /* an ability's tooltip as wide as the game's for its text (about 28 times its size; 440px in all) and with less room at
    the sides (the maintainer, 2026-11-24, by the game's Peacebringer): its head line on one line, accuracy, range and
    crit chance as the action points beside them; at 300px "Single Action" broke in two. A phone's stays full width */
-.tooltiptextnew:has(#abilityAcc) {
+.tooltiptextnew:has(#abilityAcc),
+/* and a status effect's, a concept's and a passive's at the game's width too (the maintainer, 2026-12-22: "use the
+   game's width"): they had 20px at the sides and shrank to their words, 360px for a short one (Fearless) */
+.tooltiptextnew:has(> .game-tip) {
     width: 400px;
     max-width: 400px;
     padding-left: 10px;
@@ -2102,16 +2105,17 @@ helpcolor {
     border-image-repeat: stretch;
 }
 
-.requisiteSlot {
-    position: relative;
-    display: inline-block;
-    max-width: 1000px;
-    margin: 3px;
-    margin-bottom: 0;
-    padding: 4px;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 1 1 1 1;
+/* an ability's tags, the game's last line ("Base, Magic, Single Shot", GetAbilityToolTip): in its notes' colour and
+   size, a little under them */
+.ability-tags {
+    display: block;
+    margin-top: 8px;
+    color: #a4a4a6;
+    font-size: 14px;
+}
+/* and on the cooldown's line where it has one ("Missile" stood 6px above "Cooldown: 2" on Line Shot) */
+div:has(> #abilityTags) {
+    align-items: baseline;
 }
 
 .abilityLineSlot {

@@ -2156,7 +2156,7 @@ helpcolor {
    the game's 36: the site's words are smaller (0.8 of the game's at its width); at 36 they stood "much too spaced out",
    at 30 the maintainer asked for 27 (Heavy Charge Strike: "it is all plain text in that specific instance", where an
    effect's 30px is "text followed by a bullet and often carries icons"). Each bullet's first line has an icon's height
-   (.ability-line-strut), which the margins of 1px are on top of */
+   (.bullet-strut), which the margins of 1px are on top of */
 /* the notes and the tags a little in from the description, as the game's always are (its Arcanist's Cosmic Bolts, Rock
    Giant's Heavy Charge Strike, Skald's Heat of the Revel: 12px in, at its tooltip's 556px). The notes' lines 21px
    apart, not 18 (the maintainer, on Cosmic Bolts: "There should be a bit more spacing between "Affected by" and "Cannot
@@ -2181,12 +2181,19 @@ helpcolor {
     display: inline-block;
     height: 20px;
 }
-/* and a bullet's first line in the description, for its gap to the bullet above (Builder.js: Freezing Ray's "Has a
-   base 120% chance of becoming Frozen" stood 7px lower than a plain bullet, the maintainer: "The gap between these 2
-   lines of text is too large") */
-.ability-line-strut {
+/* and a bullet's first line in an ability's description or a passive's tooltip (Builder.js BulletStruts), for its gap
+   to the bullet above: Freezing Ray's "Has a base 120% chance of becoming Frozen" stood 7px lower than a plain bullet
+   (the maintainer: "The gap between these 2 lines of text is too large"); a passive's bullets stood 19px to 30px apart
+   by their icons (Defense Mode: Warding's 21, Legion's 21 and 26, Affinity Incarnate's 26). The bullet 1px above its
+   strut, 27px under the line above, wherever it stands (the maintainer: "Match the passive tooltips' bullets to 27px
+   too"): over a card's or tooltip's own gaps, the Hero Builder's skill tooltips' 5px (builds.css .hbb-tip bullet +
+   bullet), worldmap.css's on the Abilities page, style.css's 4px over a list's first */
+.bullet-strut {
     display: inline-block;
     height: 20px;
+}
+bullet:has(> .bullet-strut) {
+    margin-top: 1px !important;
 }
 /* (by #abilityMods, over a card's own bullet gaps: worldmap.css's .itemAbility bullet + bullet took Assassin's Strike's
    on the Abilities page) */
@@ -2195,12 +2202,6 @@ helpcolor {
 }
 #abilityMods > .ability-mods > bullet + bullet {
     margin-top: 5px;
-}
-#abilityDescription bullet:first-child {
-    margin-top: 1px;
-}
-#abilityDescription bullet + bullet {
-    margin-top: 1px;
 }
 /* the tags, a box each (AbilityTag), and the cooldown ("Cooldown: 2", "Once per battle") at the right of their line,
    on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in the bottom right again,

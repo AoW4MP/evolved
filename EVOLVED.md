@@ -422,16 +422,24 @@ scripts), and `all.json`'s size.
     under it (37px; `#abilityMods > .ability-mods > bullet:first-child`), the tags under the notes or a bullet (36px;
     `.ability-tags`);
   - the description's bullets 27px, as the first under its opening words, not the game's 36px
-    (`#abilityDescription bullet + bullet`): at 36px they were "much too spaced out" (the maintainer, on Heavy Charge
+    (`bullet:has(> .bullet-strut)`): at 36px they were "much too spaced out" (the maintainer, on Heavy Charge
     Strike, the first bullet's 27px "good"), as the site's words are smaller, about 0.8 of the game's at the same width;
     at 30px for a few hours, the effects' gap, the maintainer asked for 27 ("it is all plain text in that specific
     instance"; an effect is "text followed by a bullet and often carries icons", and 30px looks right there). Each
-    bullet's first line is as tall with a status effect's icon in it as without (`GetAbilityToolTip` puts an
-    `.ability-line-strut`, 20px above the line as an icon, at the start of each), so a bullet with an icon on its first
-    line stands as far from the one above as a plain one: Freezing Ray's "Has a base 120% chance of becoming Frozen"
-    stood 7px lower (the maintainer: "The gap between these 2 lines of text is too large, but if they had carried
-    icons it would likely be fine"). A bullet's later lines with an icon still stand lower than plain ones (26px to
-    19), so that the icon meets nothing above it. About 490 abilities have such a list;
+    bullet's first line is as tall with a status effect's icon in it as without (`BulletStruts` puts a `.bullet-strut`,
+    20px above the line as an icon, at the start of each), so a bullet with an icon on its first line stands as far
+    from the one above as a plain one: Freezing Ray's "Has a base 120% chance of becoming Frozen" stood 7px lower (the
+    maintainer: "The gap between these 2 lines of text is too large, but if they had carried icons it would likely be
+    fine"). A bullet's later lines with an icon still stand lower than plain ones (26px to 19), so that the icon meets
+    nothing above it. About 490 abilities have such a list. A passive's tooltip's bullets are the same 27px apart and
+    under their opening words (the maintainer: "Match the passive tooltips' bullets to 27px too"; `BulletStruts` in
+    `CreatePassiveSlotToolTip` and Defense Mode's tooltip): they stood 19px to 30px apart by their icons (Defense Mode:
+    Warding's 21, Legion's 21 and 26, Affinity Incarnate's 26), each line its own height. On unit cards, the level-up
+    medals, the Faction Creator's and the Hero Builder's tooltips, over their own gaps (the Hero Builder's skill
+    tooltips' 5px stays for a skill's own list). Not the Passives page's cards, nor status effects' and concepts'
+    tooltips. A bullet with no words before it, a list the text opens with (Feint, Dark Rites, the ability Gratitude),
+    has no strut: it stands where the text's first line would, 38px under a passive's name and 37px under an
+    ability's header (with a strut it stood 7px lower, Gratitude's since the strut came in);
   - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the
     `.ability-foot` rules after an effect);
   - a list's first bullet under its opening words 27px (game 27px, Heavy Charge Strike: "A Heavy Charge attack:");

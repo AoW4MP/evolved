@@ -1586,6 +1586,7 @@ function addAbilityslot(a, holder, list, enchant, uniqueMedal) {
             "</p>";
         spa.innerHTML += '<div style="clear:both"> </div>' + "<br>";
         spa.innerHTML += AddTagIconsForStatusEffects(abilityLoc.description);
+        BulletStruts(spa, spa.querySelector(":scope > br"));
         dam.innerHTML = "";
     }
 
@@ -1774,10 +1775,7 @@ function GetAbilityToolTip(ability, uniqueMedal) {
 
     let descript = element.querySelector("#abilityDescription");
     descript.innerHTML = AddTagIconsForStatusEffects(ability.description);
-    // each bullet's first line as tall with a status effect's icon in it as without (style.css .ability-line-strut), so
-    // that its gap to the bullet above is the same: Freezing Ray's second, its Frozen icon on its first line, stood 7px
-    // lower than a plain one
-    for (const b of descript.querySelectorAll("bullet")) b.insertAdjacentHTML("afterbegin", '<span class="ability-line-strut"></span>');
+    BulletStruts(descript);
 
     let modifierSpan = element.querySelector("#abilityMods");
 
@@ -1948,8 +1946,24 @@ function CreatePassiveSlotToolTip(abilityIcon, abilityName, abilityDescr) {
         "<hr>" +
         AddTagIconsForStatusEffects(abilityDescr) +
         "</div>";
+    BulletStruts(spa, spa.querySelector("hr"));
 
     return spa;
+}
+
+// each bullet's first line as tall with a status effect's icon in it as without (style.css .bullet-strut), so that its
+// gap to the bullet above is the same, 27px, in an ability's and a passive's tooltip: Freezing Ray's second, its Frozen
+// icon on its first line, stood 7px lower than a plain one; a passive's stood 19px to 30px apart by its icons. Not a
+// bullet with no words before it in the text (the text after `start`, or root's): a list the text opens with (Feint,
+// Gratitude) stands where its first line of words would, its first bullet 7px lower with a strut
+function BulletStruts(root, start) {
+    for (const b of root.querySelectorAll("bullet")) {
+        const before = document.createRange();
+        if (start) before.setStartAfter(start);
+        else before.setStart(root, 0);
+        before.setEndBefore(b);
+        if (before.toString().trim()) b.insertAdjacentHTML("afterbegin", '<span class="bullet-strut"></span>');
+    }
 }
 
 function combineDamageStrings(str1, str2) {

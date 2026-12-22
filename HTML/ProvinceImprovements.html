@@ -20,48 +20,43 @@
         <script src="/evolved/Data/Init.js"></script>
         <script src="/evolved/Data/worldmap.js"></script>
         <script>
-            // Evolved's own Province Improvements page: a tab per kind, and in it where each comes from: no tome, a culture's or
-            // other special tome, or a tome's tier. The search and the resources work across the tabs, whose counts follow. The texts are the dump's
-            // (Data/EN/StructureUpgrades.json), the units from Data/GEN/StructurePredictions.json.
+            // Evolved's own Province Improvements page: a tab per kind the game sorts them in, and in it where each comes from: no
+            // tome, a culture's or other special tome, or a tome's tier; what a choice starts stands under that choice (Monument I:
+            // Foundation's "Dedicate to Order Affinity": the Order Monument II, III and IV). The search and the resources work
+            // across the tabs, whose counts follow. The kinds, what is in them and the choices are Data/GEN/StructurePredictions.json's
+            // improvements (aow4_diff_tools' citytree.py, from the game with the mod: what a player can build, so no Magic Victory
+            // Seeds, Roots and Hearts, which are old mechanics, and no ruins), the units there too; the texts are the dump's
+            // (Data/EN/StructureUpgrades.json).
 
-            // tab, icon, what the id holds
-            const KINDS = [
-                ["Foresters", "forester", "forester"],
-                ["Conduits", "conduit", "conduit"],
-                ["Farms", "farm", "farm"],
-                ["Mines", "mine", "mine"],
-                ["Research", "researchpost", "research"],
-                ["Quarry", "quarry", "quarry"],
-                ["Teleport", "teleporter", "teleporter_"]
-            ];
-            const LABEL = { Research: "Research Posts", Quarry: "Quarries", Teleport: "Teleporters" };
             const RESOURCES = ["food", "structureprod", "gold", "unitprod", "knowledge", "mana", "influence", "happiness"];
 
             let wanted = { words: "", resource: null };
             const cards = [];
 
             function HandlePage() {
-                const entries = KINDS.map(([id, icon, key]) => {
-                    const here = jsonStructureUpgrades.filter(
-                        // an empty entry shares the Teleporter's id
-                        (s) => s.is_sector_upgrade && s.id.includes(key) && (s.description || s.prediction_description)
-                    );
+                const { kinds = [], lines = [] } = jsonStructurePredictions?.improvements || {};
+                // the improvements a choice starts: the choice, its place among them, and each one's step on it
+                const chosen = new Map();
+                lines.forEach((line, rank) => line.resids.forEach((resid, step) => chosen.set(resid, { line, rank, step })));
+                const entries = kinds.map((kind) => {
+                    const id = kind.key.replace(/\s+/g, "");
+                    const here = kind.resids.map((resid) => jsonStructureUpgrades.find((s) => String(s.resid) === resid)).filter(Boolean);
                     const panel = document.createElement("div");
                     const groups = new Map();
                     for (const s of here) {
-                        const made = Improvement(s, id);
-                        if (!groups.has(made.group)) groups.set(made.group, []);
-                        groups.get(made.group).push(made);
+                        const made = Improvement(s, id, chosen.get(String(s.resid)));
+                        if (!groups.has(made.group)) groups.set(made.group, { rank: made.rank, items: [] });
+                        groups.get(made.group).items.push(made);
                     }
-                    for (const group of [...groups.keys()].sort((a, b) => GroupRank(a) - GroupRank(b))) {
+                    for (const [group, { items }] of [...groups].sort((a, b) => a[1].rank - b[1].rank)) {
                         const head = WmElement("div", "wm-group", group);
                         const grid = WmElement("div", "pi-cards");
-                        for (const made of groups.get(group).sort((a, b) => a.name.localeCompare(b.name))) grid.append(made.card);
+                        for (const made of items.sort((a, b) => a.step - b.step || a.name.localeCompare(b.name))) grid.append(made.card);
                         panel.append(head, grid);
                     }
                     panel.append(WmElement("div", "pi-none", "Nothing here matches."));
                     panel.classList.add("pi-panel");
-                    return { id, label: "<" + icon + "></" + icon + "> " + (LABEL[id] || id), count: here.length, panel };
+                    return { id, label: KindLabel(kind, here), count: here.length, panel };
                 });
                 WmTabs(entries);
 
@@ -81,6 +76,18 @@
                 });
             }
 
+            // a kind's tab: the game's name for it with its icon, as more than one ("Research Posts"), and the game's text icon
+            // named as it when its name has none (Monument); a kind the game gives no name (Victory Structure) is named as what it
+            // holds when that is one (Beacon of Unity)
+            function KindLabel(kind, here) {
+                const name = PoText(kind.name);
+                if (!name && here.length === 1) return jsonStructureUpgradesLocalized.find((e) => e.resid == here[0].resid).name;
+                const tag = kind.key.toLowerCase().replace(/\s+/g, "");
+                const icon = (name.match(/<(\w+)><\/\1>/) || ["<" + tag + "></" + tag + ">"])[0];
+                const words = (name || kind.key).replace(/<(\w+)><\/\1>/g, "").trim();
+                return icon + " " + words.replace(/([^aeiou])y$/, "$1ie") + "s";
+            }
+
             const NO_TOME = "Without a tome";
             const SPECIAL_TOME = "Culture and special tomes";
 
@@ -90,12 +97,16 @@
                 return 2 + ["I", "II", "III", "IV", "V", "VI"].indexOf(group.split(" ")[1]);
             }
 
-            function Improvement(s, kind) {
+            // choice: the choice it follows, its place among them and the step it is on it, if a choice starts it; it is then under
+            // that choice's name, the choices after the tomes in the game's order, its steps in theirs
+            function Improvement(s, kind, choice) {
                 const loc = jsonStructureUpgradesLocalized.find((e) => e.resid == s.resid);
                 const name = loc.name.replace(/<[^>]+>/g, "").trim();
                 const tome = backtraceStructureToTomeNameAndTier(s.id);
                 const tomeName = tome ? tome[0].split("<br>").pop().trim() : "";
-                const group = !tome ? NO_TOME : tome[1] > 0 ? "Tier " + romanize(tome[1]) + " Tomes" : SPECIAL_TOME;
+                const byTome = !tome ? NO_TOME : tome[1] > 0 ? "Tier " + romanize(tome[1]) + " Tomes" : SPECIAL_TOME;
+                const group = choice ? WmMarkup(PoText(choice.line.name)) : byTome;
+                const rank = choice ? 10 + choice.rank : GroupRank(byTome);
 
                 const card = WmElement("div", "pi-card");
                 const head = WmElement("div", "pi-head");
@@ -107,7 +118,8 @@
                 if (s.DLC) head.append(AddDLCTag(s.DLC));
                 card.append(head);
 
-                const effects = StructureDescription(loc);
+                // its own text: each Monument has its card, under its Affinity
+                const effects = StructureDescription(loc, { alone: true });
                 card.append(WmElement("div", "pi-text", WmMarkup(effects) + StructureHelp(loc)));
                 const unlocks = jsonStructurePredictions?.units?.[String(s.resid)];
                 if (unlocks) card.append(WmUnitList("Unlocks", unlocks));
@@ -119,7 +131,7 @@
 
                 const entry = { card, kind, words: (name + " " + tomeName + " " + card.textContent).toLowerCase(), effects };
                 cards.push(entry);
-                return { card, group, name };
+                return { card, group, rank, name, step: choice ? choice.step : 0 };
             }
 
             // the search and resource across all tabs; a tab shows how many of its own are left
@@ -130,7 +142,8 @@
                     c.card.hidden = !shown;
                     if (shown) left[c.kind] = (left[c.kind] || 0) + 1;
                 }
-                document.querySelectorAll(".wm-tab").forEach((t) => (t.querySelector("span").textContent = left[t.dataset.id] || 0));
+                // its count alone: the tab's first span holds its words too (WmTab), which a search left as the count
+                document.querySelectorAll(".wm-tab").forEach((t) => (t.querySelector(".wm-count").textContent = left[t.dataset.id] || 0));
                 // a group with nothing left goes too
                 document.querySelectorAll(".pi-cards").forEach((grid) => {
                     const empty = ![...grid.children].some((c) => !c.hidden);

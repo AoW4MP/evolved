@@ -4390,7 +4390,8 @@ function populateGenericCard(divOrigin, { name, description, tier = "", cost = "
 // ("+15 Draft income" after "+15 Draft."), but some effects are only in it (a Town Hall's +1 Province Annex Range).
 // One text for the versions of a structure that differ in a few lines, one version per Affinity (an Architect's Monuments
 // III and IV): the lines they all have, then what each has besides. Lines are matched by their text, not their place:
-// a version can have one line fewer (the mod's Materium Zenith has no Protection). null for any other structure
+// a version can have one line fewer (the mod's Materium Zenith has no Protection). null for any other structure, and
+// where each version has a card of its own (alone: the Province Improvements page, a Monument's under its Affinity)
 function StructureVersions(structure) {
     const texts = [...new Set(jsonStructureUpgradesLocalized.filter((s) => s.id === structure.id && s.name === structure.name).map((s) => s.description))];
     if (texts.length < 2) return null;
@@ -4408,10 +4409,10 @@ function StructureVersions(structure) {
     );
 }
 
-function StructureDescription(structure) {
+function StructureDescription(structure, { alone = false } = {}) {
     // the dump writes a line break as "<br></br>", which a browser reads as two; and a list already ends its
     // line, so the game's blank line after one ("Mutually exclusive with …") needs a single <br>
-    const description = (StructureVersions(structure) || structure.description || "")
+    const description = ((!alone && StructureVersions(structure)) || structure.description || "")
         .replaceAll("<br></br>", "<br>")
         .replaceAll("</bulletlist><br><br>", "</bulletlist><br>");
     const hidden = jsonStructurePredictions?.hidden?.includes(String(structure.resid));

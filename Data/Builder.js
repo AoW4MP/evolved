@@ -64,18 +64,24 @@ function buildAbilityTagCache() {
 // name opens it: icons.css had rules for 40 names by hand, so Remorse stood bare beside Weakened in Willbreaker's list,
 // as 237 others did. A name that opens something else (the Fire Hex a hero casts) has none, as abilities and passives
 // have none in text. Put before icons.css, whose rules win (Dominated's mindcontrolled.png, Hyper-Awareness's badge).
-// A name that opens a status is marked (opensStatus), for the game's links by it to something else (StatusLinkNamesOther)
+// A name that opens a status is marked (opensStatus), for the game's links by it to something else (StatusLinkNamesOther).
+// A status whose picture is a bare emblem in the passives' gold or silver has no icon (StatusEffects.json's emblem,
+// aow4_diff_tools' statuseffects.py): Heavy Charge Strike's "Heavy Charges ignore Charge Resistance" had its gold shield,
+// large and loose on the line beside Frozen's and Burning's badges, a dark disc each (the maintainer, 2026-12-22: "Charge
+// Resistance does not show an icon in-game and it is too large on the website, which looks off"); so had Holy Aura's
+// wings, Control Loss Immunity's and Zeal's emblems. icons.css's own badges stay (Steadfast's, Regeneration's)
 function StatusIconRules() {
     if (typeof jsonStatusEffects === "undefined") return;
     const statuses = new Set(jsonStatusEffects.effects.map((e) => e.slug));
+    const emblems = new Set(jsonStatusEffects.effects.filter((e) => e.emblem).map((e) => e.slug));
     const icons = new Map();
     for (const slug of statuses) {
         const name = findBy(jsonUnitAbilitiesLocalized, "slug", slug)?.name.split("^")[0];
         const entry = abilityTagCache.get(name);
-        if (!entry || icons.has(entry.tag)) continue;
+        if (!entry || entry.opensStatus) continue;
         const opened = findBy(jsonUnitAbilitiesLocalized, "name", name);
         if (opened?.icon && statuses.has(opened.slug)) {
-            icons.set(entry.tag, opened.icon);
+            if (!emblems.has(opened.slug)) icons.set(entry.tag, opened.icon);
             entry.opensStatus = true;
         }
     }

@@ -248,6 +248,14 @@ beside Weakened in Willbreaker's list ("When this unit kills..."), Soulbound, Li
 one that opens an ability or passive of the same name (the Fire Hex a hero casts) has none, as abilities and passives have
 none in text; Life Steal and Sniper's Focus, two statuses each with other icons, have the icon of the one their tooltip shows.
 Static Charge's rule was `staticcharge`, a tag nothing makes: it is `static_charge`, so its icon shows again.
+A status whose picture is a bare emblem in the passives' gold or silver has no icon in text (2026-12-22, the maintainer:
+"Charge Resistance does not show an icon in-game and it is too large on the website, which looks off"): Heavy Charge
+Strike's "Heavy Charges ignore Charge Resistance" had its gold shield, large and loose on the line where Frozen's and
+Burning's badges have a dark disc each. `StatusEffects.json`'s `emblem` (aow4_diff_tools' statuseffects.py, by the
+picture's colours: under 3% of its pixels in another colour than its gold, where the badges' teal rings and coloured
+squares, hexagons and pictures have 4.5% and more) marks 73 statuses (62 pictures): Charge Resistance, Holy Aura, Control
+Loss Immunity, Zeal, Life Steal, Natural Regeneration, Aimed, the Spirit Summons, Elemental Infusion's gold coin...
+`icons.css`'s own badges stay (Steadfast's, Regeneration's, Hyper-Awareness's, each a dark disc).
 A game link by a status's name has its icon only where it names the status (`StatusLinkNamesOther`, 2026-12-17), by
 the tags the game links it by (`StatusEffects.json`'s `tags`, aow4_diff_tools' statuseffects.py: its property's, those
 inside it and its descriptions', and those of a group that holds nothing it doesn't, Hyper-Awareness's passive):
@@ -383,15 +391,25 @@ scripts), and `all.json`'s size.
   `.ability-tags`). They were 14px, the cooldown 16px. Measured on the maintainer's screenshots of the game's Blizzard
   Smash and Heat of the Revel: an effect's name is as tall as the description, its text, the notes and the tags about
   0.9 of it, in a box a third wider than the site's 440px, so at 14px they stood smaller for the box than the game's.
-  The cooldown ("Cooldown: 2", "Once per battle") is on a line of its own above the tags, as the game's; it stood at
-  the right of the tags' line.
-- A status effect's, a concept's and a passive's tooltip is at an ability tooltip's width, the game's (2026-12-22, the
-  maintainer: "use the game's width"): 440px in all with 10px at the sides (`.game-tip`, which `createStatusEffectTooltip`,
-  the concept links of `HandleExtraTooltips`, `CreatePassiveSlotToolTip` and `AddEnchantPassiveSlot` put round their
-  text); they had 20px at the sides and shrank to their words, 360px for a short one (Fearless, Juggernaut) and 460px
-  for a long one. A phone's stays full width. Checked in Edge: the four abilities of the screenshots with the game's
-  tags and concepts, the tags opening their concept on the Abilities, Hero Equipment and Hero Skills pages, every kind
-  at 440px, no page errors.
+  The cooldown ("Cooldown: 2", "Once per battle") had a line of its own above the tags for a while, as the game's
+  Blizzard Smash; it is at the right of the tags' line again, on their baseline (the maintainer, 2026-12-22: "I would
+  prefer the Cooldown text to be back in the bottom right again, it reads nicer"; `.ability-foot`, the template's row
+  of `#abilityTags` and `#abilityCooldowns`). The notes and the tags stand 9px in from the description, as the game's
+  always do (the maintainer: "The indents are always present it seems, we can copy that behaviour"; 12px at the game's
+  556px on its Arcanist's Cosmic Bolts, Rock Giant's Heavy Charge Strike and Skald's Heat of the Revel): `.ability-notes`
+  is a block for it, its gap from the effects above 2px less than it was. The effects keep their green.
+- A status effect's, a concept's and a passive's tooltip is as wide as its words, up to the width at which the game's
+  wrap (2026-12-22, the maintainer, on screenshots of the game's Frost Giant: "I think they have a specific width before
+  they wrap onto the next line. Shorter ones scale to the text length"): Fearless 382px, Demolisher 490px, Unstoppable
+  Juggernaut and Control Loss Immunity wrapped at 574px, where the game's ability tooltips are 556px; so 454px in all
+  here at most, at the site's ability tooltip's 440px, with 10px at the sides as an ability's (`.game-tip`, which
+  `createStatusEffectTooltip`, the concept links of `HandleExtraTooltips`, `CreatePassiveSlotToolTip` and
+  `AddEnchantPassiveSlot` put round their text; no 300px least width). Fearless is now 271px, Demolisher 333px, Gold
+  384px. They were 440px for a day (the maintainer: "use the game's width"), and before that 340px to 440px with 20px at
+  the sides. A phone's stays full width. Checked in Edge: the four abilities of the screenshots with the game's tags
+  and concepts, the tags opening their concept on the Abilities, Hero Equipment and Hero Skills pages, the Frost Giant's
+  six passives, concepts on the Free Cities page and statuses on the Combat Spells page as wide as their words up to
+  454px, ability tooltips 440px, the cooldown on the tags' baseline, no page errors.
 
 ### World Map pages
 

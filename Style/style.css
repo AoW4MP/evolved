@@ -1973,12 +1973,21 @@ button.tablink > .unitListName img.subcultureIcon {
 /* an ability's tooltip as wide as the game's for its text (about 28 times its size; 440px in all) and with less room at
    the sides (the maintainer, 2026-11-24, by the game's Peacebringer): its head line on one line, accuracy, range and
    crit chance as the action points beside them; at 300px "Single Action" broke in two. A phone's stays full width */
-.tooltiptextnew:has(#abilityAcc),
-/* and a status effect's, a concept's and a passive's at the game's width too (the maintainer, 2026-12-22: "use the
-   game's width"): they had 20px at the sides and shrank to their words, 360px for a short one (Fearless) */
-.tooltiptextnew:has(> .game-tip) {
+.tooltiptextnew:has(#abilityAcc) {
     width: 400px;
     max-width: 400px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+/* a status effect's, a concept's and a passive's as the game's: as wide as its words, up to the width at which the
+   game's wrap, a little wider than an ability's (the maintainer's Frost Giant, 2026-12-22: "I think they have a specific
+   width before they wrap onto the next line. Shorter ones scale to the text length"; Fearless 382px, Demolisher 490px,
+   Unstoppable Juggernaut and Control Loss Immunity wrapped at 574px, its abilities' 556px: 454px in all here, at the
+   abilities' 440px). With 10px at the sides, as an ability's; they were 440px, and before that 340px to 440px */
+.tooltiptextnew:has(> .game-tip) {
+    width: fit-content;
+    min-width: 0;
+    max-width: 414px;
     padding-left: 10px;
     padding-right: 10px;
 }
@@ -2117,23 +2126,37 @@ helpcolor {
 .ability-mod-name {
     font-size: 16px;
 }
+/* the notes and the tags a little in from the description, as the game's always are (its Arcanist's Cosmic Bolts, Rock
+   Giant's Heavy Charge Strike, Skald's Heat of the Revel: 12px in, at its tooltip's 556px) */
 .ability-notes {
+    display: block;
+    padding-left: 9px;
     color: #a4a4a6;
     font-size: 15px;
 }
-/* the cooldown ("Cooldown: 2", "Once per battle") on a line of its own above the tags, as the game's (the maintainer's
-   Blizzard Smash; it stood at the right of the tags' line) */
+/* the tags, the game's last line ("Base, Magic, Single Shot"), and the cooldown ("Cooldown: 2", "Once per battle") at
+   the right of their line, on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in
+   the bottom right again, it reads nicer"; it had a line of its own above the tags, as the game's Blizzard Smash) */
+.ability-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
 #abilityCooldowns {
     margin-top: 8px;
+    margin-left: auto;
     font-size: 15px;
+    white-space: nowrap;
 }
 #abilityCooldowns:empty {
     display: none;
 }
-/* the tags, the game's last line ("Base, Magic, Single Shot"): in the notes' colour and size, a little under them */
+/* in the notes' colour and size, a little under them */
 .ability-tags {
     display: block;
     margin-top: 8px;
+    padding-left: 9px;
     color: #a4a4a6;
     font-size: 15px;
 }

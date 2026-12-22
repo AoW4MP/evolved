@@ -681,6 +681,8 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
     let effectplusColor = '<span style="color:white; text-decoration:underline">' + effect + "</span>";
 
     span.innerHTML = image + effectplusColor + "<br>" + tag;
+    // its bullets 27px apart, as an ability's (BulletStruts), the words after its name
+    BulletStruts(span, span.querySelector(":scope > br"));
     addTooltipListeners(span, name.description, handlerType);
     return span.outerHTML;
 }
@@ -752,12 +754,18 @@ function HandleExtraTooltips(specificDiv) {
         if (visibleSibling) {
             LazyTooltip(
                 visibleSibling,
-                () =>
+                () => {
                     // game-tip: at an ability tooltip's width (style.css)
-                    `<div class="game-tip"><p style="color:#d7c297"><span style="font-size:16px">${iconHtml}${concept.name.toUpperCase()}</span></p>` +
-                    // a list already ends its line, so the game's blank line after one needs a single <br>
-                    AddTagIconsForStatusEffects(concept.description.replaceAll("</bulletlist><br><br>", "</bulletlist><br>")) +
-                    "</div>",
+                    const tip = document.createElement("div");
+                    tip.className = "game-tip";
+                    tip.innerHTML =
+                        `<p style="color:#d7c297"><span style="font-size:16px">${iconHtml}${concept.name.toUpperCase()}</span></p>` +
+                        // a list already ends its line, so the game's blank line after one needs a single <br>
+                        AddTagIconsForStatusEffects(concept.description.replaceAll("</bulletlist><br><br>", "</bulletlist><br>"));
+                    // its bullets 27px apart, as an ability's (BulletStruts), the words after its name
+                    BulletStruts(tip, tip.firstElementChild);
+                    return tip.outerHTML;
+                },
                 "concept"
             );
         }

@@ -256,6 +256,12 @@ picture's colours: under 3% of its pixels in another colour than its gold, where
 squares, hexagons and pictures have 4.5% and more) marks 73 statuses (62 pictures): Charge Resistance, Holy Aura, Control
 Loss Immunity, Zeal, Life Steal, Natural Regeneration, Aimed, the Spirit Summons, Elemental Infusion's gold coin...
 `icons.css`'s own badges stay (Steadfast's, Regeneration's, Hyper-Awareness's, each a dark disc).
+An affinity's icon in text (`<order>`, `<shadow>`, `<chaos>`...) is no wider than 22px (2026-12-22, the maintainer, on
+Affinity Incarnate: "the Order and Shadow icons are too large. Chaos is also slightly larger"): at their 20px height
+Order's sun stood 32px wide, Shadow's eye 29.5 and Chaos's antlers 23, where Astral, Materium and Nature stand 14 to 16,
+Order's two and a half times their size. Order and Shadow are now 22px by 14 or 15, Chaos 22 by 19, each with its middle
+where a 20px one's is (`top`). 20px was tried: Order's sun looked flattened. The empire affinities' icons (a tome's tier
+line's) are other tags, unchanged.
 A game link by a status's name has its icon only where it names the status (`StatusLinkNamesOther`, 2026-12-17), by
 the tags the game links it by (`StatusEffects.json`'s `tags`, aow4_diff_tools' statuseffects.py: its property's, those
 inside it and its descriptions', and those of a group that holds nothing it doesn't, Hyper-Awareness's passive):
@@ -436,8 +442,13 @@ scripts), and `all.json`'s size.
     `CreatePassiveSlotToolTip` and Defense Mode's tooltip): they stood 19px to 30px apart by their icons (Defense Mode:
     Warding's 21, Legion's 21 and 26, Affinity Incarnate's 26), each line its own height. On unit cards, the level-up
     medals, the Faction Creator's and the Hero Builder's tooltips, over their own gaps (the Hero Builder's skill
-    tooltips' 5px stays for a skill's own list). Not the Passives page's cards, nor status effects' and concepts'
-    tooltips. A bullet with no words before it, a list the text opens with (Feint, Dark Rites, the ability Gratitude),
+    tooltips' 5px stays for a skill's own list: a skill with a text of its own, Demonslayer's "This unit has:", its
+    first bullet 19px under it and the next 24px, or 31px with an icon). Not the Passives page's cards. A status
+    effect's and a concept's tooltip's bullets the same 27px (the maintainer: "Match the status effect and concept
+    tooltips to 27px too"; `BulletStruts` in `createStatusEffectTooltip` and the concept tooltip of
+    `HandleExtraTooltips`): Afflicted's stood 26px apart and its first 30 under its words, Morale's 19 and 30, Tome's
+    19 and 23, Oath of Harmony's 19 to 30. A bullet with no words before it, a list the text opens with (Feint, Dark
+    Rites, the ability Gratitude, the status Chilled, the concept Oath of Harmony),
     has no strut: it stands where the text's first line would, 38px under a passive's name and 37px under an
     ability's header (with a strut it stood 7px lower, Gratitude's since the strut came in);
   - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the

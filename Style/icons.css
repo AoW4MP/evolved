@@ -705,9 +705,15 @@ empireorderBig {
     position: relative;
 }
 
+/* an affinity's icon in text no wider than 22px, so that the wide three, Order's sun, Shadow's eye and Chaos's
+   antlers, are as large as the others (the maintainer, 2026-12-22, on Affinity Incarnate: "the Order and Shadow icons
+   are too large. Chaos is also slightly larger"): at 20px tall they stood 32, 29.5 and 23px wide, Astral, Materium and
+   Nature 14 to 16, Order's two and a half times their size. A shorter one 7px over the baseline in its middle, as a
+   20px one (top). Not the empire affinities' icons (empireorder...), a tome's tier line's */
 chaos {
     max-height: 20px;
-    top: 3px;
+    max-width: 22px;
+    top: 2.5px;
     content: url(/evolved/Icons/Text/chaosInv.png);
     position: relative;
 }
@@ -728,7 +734,8 @@ arcana {
 
 shadow {
     max-height: 20px;
-    top: 3px;
+    max-width: 22px;
+    top: 0.5px;
     content: url(/evolved/Icons/Text/shadowInv.png);
     position: relative;
 }
@@ -742,7 +749,8 @@ matter {
 
 order {
     max-height: 20px;
-    top: 3px;
+    max-width: 22px;
+    top: -0.2px;
     content: url(/evolved/Icons/Text/orderInv.png);
     position: relative;
 }

@@ -1342,6 +1342,14 @@ tab {
 .unit_stats > .stat_num.stat-starts-with-one {
     margin-left: -0.11em;
 }
+/* the model count's icon 2px nearer its number: its left 5px is only the thin point of its hex, its figures beyond it,
+   so that it stood off farther than the other icons by whatever number (the maintainer, 2026-12-22: "the unit model
+   count still looks too far spaced out compared to all the other icons on the card, even when looking at a larger number
+   such as 3 or 6"; each icon's ink stood 3.5 to 5px from its number, the figures 9 or 10). Its point now 2.5px off, a
+   little nearer than another icon's edge, as it is thinner: at 3px nearer it met a 1 */
+.unit_stats > #figures_tt {
+    margin-left: -2px;
+}
 
 .unit_types {
     min-height: 40px;
@@ -2144,18 +2152,25 @@ helpcolor {
    than the game's (19px to its 27px), so the gaps had been the game's share of a line, a third smaller than its
    distances. Two effects stand a little farther apart than the game's 26px (the maintainer, on Sleet Storm: "I think
    the gap between the underlined "Turns" and "Wet" is a little too small in-game. But ours is definitely too large as
-   well": they had a blank line, 37px) */
+   well": they had a blank line, 37px). A list's bullets stand 30px apart, not the game's 36: the site's words are
+   smaller (0.8 of the game's at its width), and at 36 they stood "much too spaced out" (the maintainer, on Heavy
+   Charge Strike, the first bullet's 27px "good"); 30 is the effects' gap, and 3px over the first bullet's as the game's
+   45 is over its 35 */
 /* the notes and the tags a little in from the description, as the game's always are (its Arcanist's Cosmic Bolts, Rock
-   Giant's Heavy Charge Strike, Skald's Heat of the Revel: 12px in, at its tooltip's 556px) */
+   Giant's Heavy Charge Strike, Skald's Heat of the Revel: 12px in, at its tooltip's 556px). The notes' lines 21px
+   apart, not 18 (the maintainer, on Cosmic Bolts: "There should be a bit more spacing between "Affected by" and "Cannot
+   be used""; the game's 31px is twice its notes' capitals, as 21 is the site's), the gaps above and below as they were */
 .ability-notes {
     display: block;
     padding-left: 9px;
     color: #a4a4a6;
     font-size: 15px;
-    margin-top: 16px;
+    line-height: 21px;
+    margin-top: 14.5px;
+    margin-bottom: -1.5px;
 }
 .ability-mods + .ability-notes {
-    margin-top: 22px;
+    margin-top: 20.5px;
 }
 /* an effect's name as tall with no status effect's icon as with one (StatusIconRules: 30px, 20px of it above the
    line), so that the gaps are the same: Assassin's Strike's Flanker and Fatal Strikes stood 7px closer than Sleet
@@ -2177,7 +2192,7 @@ helpcolor {
     margin-top: 8px;
 }
 #abilityDescription bullet + bullet {
-    margin-top: 17px;
+    margin-top: 11px;
 }
 /* the tags, a box each (AbilityTag), and the cooldown ("Cooldown: 2", "Once per battle") at the right of their line,
    on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in the bottom right again,
@@ -2196,39 +2211,48 @@ helpcolor {
 #abilityCooldowns:empty {
     display: none;
 }
-/* its hourglass (or Once per battle's icon), 20px, not raising the line: the tags on its baseline stood 8px lower */
+/* its hourglass (or Once per battle's icon), 20px, not raising the line: the tags on its baseline stood 8px lower; and
+   on the middle of the words' capitals, as the tags' icons (it stood 1.5px above) */
 #abilityCooldowns > :is(turn, once) {
     margin-top: -8px;
+}
+#abilityCooldowns > turn {
+    top: 4.5px;
 }
 .ability-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    margin-top: 15px;
+    margin-top: 13px;
 }
 /* the row under an effect a little lower, as the notes */
 div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot .ability-tags {
-    margin-top: 19px;
+    margin-top: 17px;
 }
 div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot #abilityCooldowns {
     margin-top: 21px;
 }
 /* a tag's box in its kind's colour (AbilityTag), smaller than the 33px tall ones it had until 2026-12-22 (the
    maintainer: "We can still make the squares smaller than before (and add spacing between the shield icon and
-   "Melee"). As they were previously a bit too big"), at the description's size */
+   "Melee"). As they were previously a bit too big"), at the description's size. Its words in its middle, as much
+   room above their capitals as below their line (6.5px), so that the cooldown on their baseline is in the boxes'
+   middle too (the maintainer: ""Cooldown" might also not be aligned with the tags": the words had 4.5px above and
+   8.75 below, a line's room for its descenders, and the cooldown stood 2px above the boxes' middle) */
 .ability-tag {
     display: inline-flex;
     align-items: baseline;
-    padding: 1px 6px;
+    padding: 4px 6px 0;
+    line-height: 17px;
     border: 2px solid;
     border-image: url(/evolved/Icons/9slicetooltip.png) 1;
     white-space: nowrap;
 }
-/* its icon centred on the words, not lowering them (Melee's stood 2px lower than Base's), and the words the box's
-   baseline, which the cooldown beside them stands on */
+/* its icon on the middle of the words' capitals (the maintainer: "The Magic icon seems to sit a bit lower than the text
+   itself, the same with Missile and Melee": centred on the box's line, it stood 2px lower), and not lowering the
+   words (Melee's stood 2px lower than Base's) */
 .ability-tag > :is(defense, resistance) {
     align-self: center;
-    top: 0;
+    top: -2px;
     margin-right: 4px;
 }
 /* one that opens its concept lights up under the pointer, as a unit's stat icon */

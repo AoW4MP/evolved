@@ -381,7 +381,10 @@ scripts), and `all.json`'s size.
   but have them still show the concepts on hover? ... We can still make the squares smaller than before (and add
   spacing between the shield icon and "Melee"). As they were previously a bit too big. Sometimes the website design is
   better than what's in-game"). The box is 25px tall at the description's 16px: it was 33px (`.requisiteSlot`, 3px of
-  frame and 4px of padding), the icon touched the word and lowered it 2px. The colours are the old ones, now by the
+  frame and 4px of padding), the icon touched the word and lowered it 2px. The words stand in the box's middle, 6.5px
+  above their capitals and below their line (they had 4.5 and 8.75, a line's room for descenders), and the icon on the
+  middle of their capitals: centred on the box's line it stood 2px lower (the maintainer: "The Magic icon seems to sit a
+  bit lower than the text itself, the same with Missile and Melee"). The colours are the old ones, now by the
   tag's concept rather than its English words. For a few hours of 2026-12-22 the tags were the game's last line of
   links, "Melee, Base, Single Shot", smaller and grey (the maintainer, "Link to the concepts", then: "one reason the
   text sizes bother me now is because the old labels were larger and more clear"). In the game's order, which the dump
@@ -400,7 +403,12 @@ scripts), and `all.json`'s size.
   maintainer, "the text "Cooldown" appears smaller"). The cooldown ("Cooldown: 2", "Once per battle") had a line of its
   own above the tags for a while, as the game's Blizzard Smash; it is at the right of the tags' line again, on their
   words' baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in the bottom right again,
-  it reads nicer"; `.ability-foot`, the template's row of `#abilityTags` and `#abilityCooldowns`). The notes stand 9px
+  it reads nicer"; `.ability-foot`, the template's row of `#abilityTags` and `#abilityCooldowns`). With the words in
+  the boxes' middle the cooldown is in it too, and its hourglass on the middle of its words' capitals, 1.5px lower than
+  in other text (the maintainer: ""Cooldown" might also not be aligned with the tags": it stood 2px above the boxes'
+  middle). The notes' lines stand 21px apart, not 18 (the maintainer, on Cosmic Bolts: "There should be a bit more
+  spacing between "Affected by" and "Cannot be used""; the game's 31px is twice its notes' capitals, as 21px is the
+  site's), the gaps above and below them as they were. The notes stand 9px
   in from the description, as the game's always do (the maintainer: "The indents are always present it seems, we can
   copy that behaviour"; 12px at the game's 556px on its Arcanist's Cosmic Bolts, Rock Giant's Heavy Charge Strike and
   Skald's Heat of the Revel): `.ability-notes` is a block for it. The tags' boxes start at the description's edge. The
@@ -412,7 +420,11 @@ scripts), and `all.json`'s size.
   (the game's ability tooltip is 554px wide), and the site's lines measured the same way:
   - one part under another about 36px: the notes under the description (game 35px; `.ability-notes`), an effect's list
     under it (37px; `#abilityMods > .ability-mods > bullet:first-child`), the tags under the notes or a bullet (36px;
-    `.ability-tags`), and the description's bullets (36px; `#abilityDescription bullet + bullet`);
+    `.ability-tags`);
+  - the description's bullets 30px, not the game's 36px (`#abilityDescription bullet + bullet`): at 36px they were
+    "much too spaced out" (the maintainer, on Heavy Charge Strike, the first bullet's 27px "good"), as the site's words
+    are smaller, about 0.8 of the game's at the same width. 30px is the effects' gap, and 3px over the first bullet's,
+    as the game's 45px is over its 35;
   - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the
     `.ability-foot` rules after an effect);
   - a list's first bullet under its opening words 27px (game 27px, Heavy Charge Strike: "A Heavy Charge attack:");
@@ -1118,7 +1130,11 @@ right, the spacing seems larger than between the other icons in that row"): the 
 wide at 18px, its 1 with 2.5px of space at its right and 2px at its left, so the model count's icon stood about 3px farther
 from its 1 than the others from their numbers, and the 1 as much farther from the Critical Hit icon before it.
 `Builder.js` marks such a number (`.stat-ends-in-one`, `.stat-starts-with-one`), which CSS draws that much closer; the
-font has no proportional figures for it. The name bar, the tier line and the stat row are centred on the panel under them
+font has no proportional figures for it. The model count's icon stands 2px nearer its number (`#figures_tt`; the
+maintainer, the same day: "the unit model count still looks too far spaced out compared to all the other icons on the
+card, even when looking at a larger number such as 3 or 6"): its left 5px is only the thin point of its hex, its figures
+beyond it, 9px or 10px from the number where another icon's ink stands 3.5px to 5px. Its point is now 2.5px off, a
+little nearer than another icon's edge as it is thinner; at 3px nearer it met a 1. The name bar, the tier line and the stat row are centred on the panel under them
 (2026-11-24): the name bar stood 4.5px right of it (`margin-right` 12.5px, was 8), the stat row's band 16px left of it and its
 stats 4px right (`left` -4px, was -16, and its stats without their 5% offset). The tier line reads "Tier: II  Upkeep: 12 gold", the game's words for each
 (`INTERFACE@TEXT` `tier`, `upkeep`), close together and centred on the panel: upstream spread Tier and the upkeep to the

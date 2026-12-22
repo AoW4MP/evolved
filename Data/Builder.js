@@ -1774,6 +1774,10 @@ function GetAbilityToolTip(ability, uniqueMedal) {
 
     let descript = element.querySelector("#abilityDescription");
     descript.innerHTML = AddTagIconsForStatusEffects(ability.description);
+    // each bullet's first line as tall with a status effect's icon in it as without (style.css .ability-line-strut), so
+    // that its gap to the bullet above is the same: Freezing Ray's second, its Frozen icon on its first line, stood 7px
+    // lower than a plain one
+    for (const b of descript.querySelectorAll("bullet")) b.insertAdjacentHTML("afterbegin", '<span class="ability-line-strut"></span>');
 
     let modifierSpan = element.querySelector("#abilityMods");
 

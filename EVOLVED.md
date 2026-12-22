@@ -421,10 +421,17 @@ scripts), and `all.json`'s size.
   - one part under another about 36px: the notes under the description (game 35px; `.ability-notes`), an effect's list
     under it (37px; `#abilityMods > .ability-mods > bullet:first-child`), the tags under the notes or a bullet (36px;
     `.ability-tags`);
-  - the description's bullets 30px, not the game's 36px (`#abilityDescription bullet + bullet`): at 36px they were
-    "much too spaced out" (the maintainer, on Heavy Charge Strike, the first bullet's 27px "good"), as the site's words
-    are smaller, about 0.8 of the game's at the same width. 30px is the effects' gap, and 3px over the first bullet's,
-    as the game's 45px is over its 35;
+  - the description's bullets 27px, as the first under its opening words, not the game's 36px
+    (`#abilityDescription bullet + bullet`): at 36px they were "much too spaced out" (the maintainer, on Heavy Charge
+    Strike, the first bullet's 27px "good"), as the site's words are smaller, about 0.8 of the game's at the same width;
+    at 30px for a few hours, the effects' gap, the maintainer asked for 27 ("it is all plain text in that specific
+    instance"; an effect is "text followed by a bullet and often carries icons", and 30px looks right there). Each
+    bullet's first line is as tall with a status effect's icon in it as without (`GetAbilityToolTip` puts an
+    `.ability-line-strut`, 20px above the line as an icon, at the start of each), so a bullet with an icon on its first
+    line stands as far from the one above as a plain one: Freezing Ray's "Has a base 120% chance of becoming Frozen"
+    stood 7px lower (the maintainer: "The gap between these 2 lines of text is too large, but if they had carried
+    icons it would likely be fine"). A bullet's later lines with an icon still stand lower than plain ones (26px to
+    19), so that the icon meets nothing above it. About 490 abilities have such a list;
   - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the
     `.ability-foot` rules after an effect);
   - a list's first bullet under its opening words 27px (game 27px, Heavy Charge Strike: "A Heavy Charge attack:");

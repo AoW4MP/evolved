@@ -106,10 +106,9 @@
             }
 
             function CultureIcon(culture) {
-                // the game gives Oathsworn's subcultures no icon; the site has them under their own names.
-                // A culture with none (new before its icon was added) falls back to its key.
-                const icon = culture.icon || (culture.parent ? culture.key.slice(culture.parent.length + 1) : culture.key);
-                return "/evolved/Icons/Text/" + icon + ".png";
+                // the game's, its giver's Icon (citytree.py writes it to Icons/UnitIcons, as the Units menu's sub-culture
+                // icons); the site's blank icon for one the game's libraries don't hold
+                return culture.icon ? "/evolved/Icons/UnitIcons/" + culture.icon + ".png" : "/evolved/Icons/Text/mp.png";
             }
 
             // ---- controls ----

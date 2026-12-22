@@ -1333,6 +1333,15 @@ tab {
 .unit_stats > .unit_stat_icon {
     left: 0;
 }
+/* a number's 1 as close to the icon beside it as another figure (Builder.js): the number font's 1 is as wide as its
+   other figures, with 2.5px of space at its right and 2px at its left at 18px, which a Rock Giant's model count, "1",
+   stood off by */
+.unit_stats > .stat_num.stat-ends-in-one {
+    margin-right: -0.14em;
+}
+.unit_stats > .stat_num.stat-starts-with-one {
+    margin-left: -0.11em;
+}
 
 .unit_types {
     min-height: 40px;
@@ -2126,6 +2135,16 @@ helpcolor {
 .ability-mod-name {
     font-size: 16px;
 }
+/* The gaps between the parts of an ability's tooltip: the game's, at the site's width (the maintainer, 2026-12-22:
+   "even for Cosmic Bolts you have far less spacing than the game does, making things look like they're too glued
+   together"). Measured on the maintainer's screenshots of the game's Cosmic Bolts, Heavy Charge Strike, Blizzard Smash
+   and Sleet Storm, from a line's capitals to the next's, times 440/554 (the game's tooltip is 554px wide): one part
+   under another (the description, the notes, an effect's list, a bullet, the tags) about 36px apart; the notes or the
+   tags under an effect about 40px; a list's first bullet under its opening words 27px. The site's lines stand closer
+   than the game's (19px to its 27px), so the gaps had been the game's share of a line, a third smaller than its
+   distances. Two effects stand a little farther apart than the game's 26px (the maintainer, on Sleet Storm: "I think
+   the gap between the underlined "Turns" and "Wet" is a little too small in-game. But ours is definitely too large as
+   well": they had a blank line, 37px) */
 /* the notes and the tags a little in from the description, as the game's always are (its Arcanist's Cosmic Bolts, Rock
    Giant's Heavy Charge Strike, Skald's Heat of the Revel: 12px in, at its tooltip's 556px) */
 .ability-notes {
@@ -2133,26 +2152,36 @@ helpcolor {
     padding-left: 9px;
     color: #a4a4a6;
     font-size: 15px;
-    /* their gap to the description, the game's 0.4 of a line (its Cosmic Bolts), and to an effect, 0.55 of one (its
-       Heat of the Revel; Blizzard Smash's cooldown has the same): the maintainer, 2026-12-22, "match both gaps to the
-       game's spacing". They had a blank line, and after an effect two (the effect's own line break and theirs) */
-    margin-top: 7px;
+    margin-top: 16px;
 }
 .ability-mods + .ability-notes {
-    margin-top: 10px;
+    margin-top: 22px;
 }
-/* an ability's bullets a third of a line apart, and none above the first, as the game's (its Rock Giant's Heavy Charge
-   Strike, measured: 11px more between two bullets at its 34px line, none between "A Heavy Charge attack:" and the
-   first; the cards' bullets have it already, .wm-card, .hbb-tip). They stood line under line, the first 4px down */
+/* an effect's name as tall with no status effect's icon as with one (StatusIconRules: 30px, 20px of it above the
+   line), so that the gaps are the same: Assassin's Strike's Flanker and Fatal Strikes stood 7px closer than Sleet
+   Storm's Chilled and Wet */
+.ability-mod-name::before {
+    content: "";
+    display: inline-block;
+    height: 20px;
+}
+/* (by #abilityMods, over a card's own bullet gaps: worldmap.css's .itemAbility bullet + bullet took Assassin's Strike's
+   on the Abilities page) */
+#abilityMods > .ability-mods > bullet:first-child {
+    margin-top: 11px;
+}
+#abilityMods > .ability-mods > bullet + bullet {
+    margin-top: 5px;
+}
 #abilityDescription bullet:first-child {
-    margin-top: 0;
+    margin-top: 8px;
 }
 #abilityDescription bullet + bullet {
-    margin-top: 6px;
+    margin-top: 17px;
 }
-/* the tags, the game's last line ("Base, Magic, Single Shot"), and the cooldown ("Cooldown: 2", "Once per battle") at
-   the right of their line, on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in
-   the bottom right again, it reads nicer"; it had a line of its own above the tags, as the game's Blizzard Smash) */
+/* the tags, a box each (AbilityTag), and the cooldown ("Cooldown: 2", "Once per battle") at the right of their line,
+   on its baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in the bottom right again,
+   it reads nicer") */
 .ability-foot {
     display: flex;
     justify-content: space-between;
@@ -2160,9 +2189,8 @@ helpcolor {
     gap: 12px;
 }
 #abilityCooldowns {
-    margin-top: 8px;
+    margin-top: 17px;
     margin-left: auto;
-    font-size: 15px;
     white-space: nowrap;
 }
 #abilityCooldowns:empty {
@@ -2172,18 +2200,40 @@ helpcolor {
 #abilityCooldowns > :is(turn, once) {
     margin-top: -8px;
 }
-/* the row's gap to an effect above it, the game's 0.55 of a line (Blizzard Smash's cooldown under its Frozen), as the
-   notes' (.ability-notes); to the notes, 8px (the game's 0.4 of a line) */
-div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot :is(.ability-tags, #abilityCooldowns) {
-    margin-top: 10px;
-}
-/* in the notes' colour and size, a little under them */
 .ability-tags {
-    display: block;
-    margin-top: 8px;
-    padding-left: 9px;
-    color: #a4a4a6;
-    font-size: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 15px;
+}
+/* the row under an effect a little lower, as the notes */
+div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot .ability-tags {
+    margin-top: 19px;
+}
+div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot #abilityCooldowns {
+    margin-top: 21px;
+}
+/* a tag's box in its kind's colour (AbilityTag), smaller than the 33px tall ones it had until 2026-12-22 (the
+   maintainer: "We can still make the squares smaller than before (and add spacing between the shield icon and
+   "Melee"). As they were previously a bit too big"), at the description's size */
+.ability-tag {
+    display: inline-flex;
+    align-items: baseline;
+    padding: 1px 6px;
+    border: 2px solid;
+    border-image: url(/evolved/Icons/9slicetooltip.png) 1;
+    white-space: nowrap;
+}
+/* its icon centred on the words, not lowering them (Melee's stood 2px lower than Base's), and the words the box's
+   baseline, which the cooldown beside them stands on */
+.ability-tag > :is(defense, resistance) {
+    align-self: center;
+    top: 0;
+    margin-right: 4px;
+}
+/* one that opens its concept lights up under the pointer, as a unit's stat icon */
+.ability-tag-link:hover {
+    filter: brightness(150%);
 }
 
 .abilityLineSlot {

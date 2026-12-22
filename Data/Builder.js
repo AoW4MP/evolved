@@ -1682,25 +1682,48 @@ function GetChampionMedalText(uniqueMedal, abilityName) {
     return section ?? null;
 }
 
-// An ability's tag as the game's link to its concept. The dump writes a tag's words only ("<hyperlink>Single
+// An ability's tag as a box in its kind's colour, Melee, Missile and Magic with the defence or resistance they go
+// against (.ability-tag), that opens the tag's concept on hover, as the game's link of it does (the maintainer,
+// 2026-12-22: "Can we return to the squares but have them still show the concepts on hover?"; for a few hours they were
+// the game's line of links, "Melee, Base, Single Shot"). The dump writes a tag's words only ("<hyperlink>Single
 // Shot</hyperlink>"); its concept is the one the game's text of those words links, which all.json holds as a hyperlink
 // (CONCEPT@MELEE_ABILITY "[hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink]", ABILITYREQ@SINGLE_SHOT's
 // EnchantingNonRepeatingConcept, CONCEPT@RANGED_ABILITY's "Missile"): one concept to each of the eleven tags. A tag the
-// dump writes without a link (Giant Smash, Blood Drain: an ability's own) stays words
-let abilityTagLinks = null;
-function AbilityTagLink(text) {
+// dump writes without a link (Giant Smash, Blood Drain: an ability's own) is a box that opens nothing
+const ABILITY_TAG_KINDS = {
+    "GLOBAL.MeleeConcept": ["#3b2826", "<defense></defense>"],
+    "GLOBAL.RangedConcept": ["#383125", "<defense></defense>"],
+    "GLOBAL.MagicConcept": ["#262f42", "<resistance></resistance>"],
+    "GLOBAL.SupportConcept": ["#263b38", ""],
+    "GLOBAL.DebuffConcept": ["#3c2642", ""],
+    "GLOBAL.SummoningAbilityConcept": ["#422631", ""],
+    "GLOBAL.BaseAbilityConcept": ["#5d5d5c", ""],
+};
+let abilityTagConcepts = null;
+function AbilityTag(text) {
     const words = (text || "").replace(/<[^>]+>/g, "").trim();
-    if (!words || !/^<hyperlink>/.test(text.trim())) return words;
-    if (!abilityTagLinks) {
-        abilityTagLinks = new Map();
-        for (const entry of jsonAllFromPOLocalized) {
-            const link = (entry.hyperlink || "").match(/^\[hyperlink,([^\]]+)\]([\s\S]*?)\[\/hyperlink\]$/);
-            if (!link || !jsonConceptTooltipsLocalized?.[link[1]]) continue;
-            const said = link[2].replace(/<[^>]+>/g, "").trim();
-            if (!abilityTagLinks.has(said)) abilityTagLinks.set(said, link[0]);
+    if (!words) return "";
+    let concept = null;
+    if (/^<hyperlink>/.test(text.trim())) {
+        if (!abilityTagConcepts) {
+            abilityTagConcepts = new Map();
+            for (const entry of jsonAllFromPOLocalized) {
+                const link = (entry.hyperlink || "").match(/^\[hyperlink,([^\]]+)\]([\s\S]*?)\[\/hyperlink\]$/);
+                if (!link || !jsonConceptTooltipsLocalized?.[link[1]]) continue;
+                const said = link[2].replace(/<[^>]+>/g, "").trim();
+                if (!abilityTagConcepts.has(said)) abilityTagConcepts.set(said, link[1]);
+            }
         }
+        concept = abilityTagConcepts.get(words) ?? null;
     }
-    return AddTagIconsForStatusEffects(abilityTagLinks.get(words) ?? text, true);
+    const [colour, icon] = ABILITY_TAG_KINDS[concept] ?? ["#2e2e28", ""];
+    const box =
+        `<span class="ability-tag${concept ? " ability-tag-link" : ""}" style="background-color:${colour}">` +
+        icon +
+        words +
+        "</span>";
+    // the hidden handler HandleExtraTooltips gives the box before it its concept's tooltip, as a link's
+    return concept ? box + `<span class="conceptTooltipHandler" data-global="${concept}" style="display:none"></span>` : box;
 }
 
 function GetAbilityToolTip(ability, uniqueMedal) {
@@ -1772,9 +1795,9 @@ function GetAbilityToolTip(ability, uniqueMedal) {
                     "</bullet>"
             );
         }
-        // a blank line between two effects, as before; none after the last, whose gap to the notes or the tags is the
-        // game's (.ability-notes): it had one, and the notes another of their own
-        abilityMod = effects.join("<br>");
+        // their gaps, to each other and to what is above and under them, style.css's (.ability-mods > bullet): two
+        // effects had a blank line between them, which the maintainer found "definitely too large"
+        abilityMod = effects.join("");
     }
 
     let championMedal = GetChampionMedalText(uniqueMedal, ability.name);
@@ -1817,13 +1840,11 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     if (abilityNote)
         modifierSpan.innerHTML += '<span class="ability-notes">' + AddTagIconsForStatusEffects(abilityNote, true) + "</span>";
 
-    // its tags as the game's last line, "Base, Magic, Single Shot" (the maintainer's screenshots of the game's Skald,
-    // Curse Peddler, Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the
-    // game's order, which the dump keeps ("Missile, Base" on Shoot Bow, "Base, Magic, Single Shot" on Heat of the Revel).
-    // They were coloured boxes with a defence or resistance icon (the maintainer, 2026-12-22: "Link to the concepts")
+    // its tags, a box each that opens its concept (AbilityTag), in the game's order, which the dump keeps ("Missile,
+    // Base" on Shoot Bow, "Base, Magic, Single Shot" on Heat of the Revel)
     const reqs = element.querySelector("#abilityTags");
-    const tags = (ability.requisites || []).map((r) => AbilityTagLink(r.requisite)).filter(Boolean);
-    reqs.innerHTML = tags.length ? '<span class="ability-tags">' + tags.join(", ") + "</span>" : "";
+    const tags = (ability.requisites || []).map((r) => AbilityTag(r.requisite)).filter(Boolean);
+    reqs.innerHTML = tags.length ? '<span class="ability-tags">' + tags.join("") + "</span>" : "";
 
     // cooldowns and once per battle
 
@@ -2805,6 +2826,15 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
     hp.innerHTML = enchanted(unitEN.hp, "hp");
     armor.innerHTML = enchanted(armorValue, "armor");
     shield.innerHTML = enchanted(shieldValue, "resistance");
+
+    // a 1 at a number's end or start as close to the icon beside it as another figure (style.css .stat-ends-in-one):
+    // the number font's 1 is as wide as its other figures, with 2.5px of space at its sides (the maintainer, 2026-12-22,
+    // of a Rock Giant's model count, "1": its icon "seems slightly more to the right, the spacing seems larger than
+    // between the other icons in that row")
+    for (const p of unitCard.querySelectorAll(".unit_stats > .stat_num")) {
+        p.classList.toggle("stat-ends-in-one", /1$/.test(p.textContent.trim()));
+        p.classList.toggle("stat-starts-with-one", /^1/.test(p.textContent.trim()));
+    }
 
     for (let k = 0; k < unitLoc.abilities.length; k++) {
         // check if its got a unique medal

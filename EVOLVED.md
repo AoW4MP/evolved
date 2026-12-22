@@ -375,46 +375,64 @@ scripts), and `all.json`'s size.
   the maintainer): "Affected by Line of Sight rules" (445 abilities) and "Cannot be used when within an enemy Zone of
   Control" (710) open those concepts, which no page showed; the dump's `<hyperlink>Line of Sight</hyperlink>` showed
   as plain white words. Only the game's links: no other words in them are linked.
-- `Data/Builder.js`: an ability's tags are the game's last line, "Base, Magic, Single Shot" (2026-12-22, the
-  maintainer: "Link to the concepts"; as on the maintainer's screenshots of the game's Skald, Curse Peddler,
-  Peacebringer and Kraken): each the game's link to its concept, in the notes' colour and size, in the game's order,
-  which the dump keeps ("Missile, Base" on Shoot Bow, "Melee, Base" on Melee Strike), on the cooldown's line where it
-  has one (`.ability-tags`). They were coloured boxes with a defence or resistance icon (`.requisiteSlot`, removed). The
-  dump writes a tag's words only (`<hyperlink>Single Shot</hyperlink>`); its concept is the one the game's text of those
-  words links, all.json's hyperlinks (`AbilityTagLink`): one to each of the eleven tags, Single Shot's
-  `EnchantingNonRepeatingConcept` and Missile's `RangedConcept` among them. A tag the dump writes without a link (Giant
-  Smash, Blood Drain: an ability's own, 11 abilities) stays words, as in the game (the maintainer's Blizzard Smash). On
-  unit cards, the Abilities page and hero cards.
-- `Data/Builder.js`, `HTML/templates.html`: an ability's effects, notes, cooldown and tags are 15px and an effect's name
-  16px, the description's (2026-12-22, the maintainer: "the tooltip text on the website is a bit small for extra
-  effects, sub-text, and tags"; `.ability-mods`, `.ability-mod-name`, `.ability-notes`, `#abilityCooldowns`,
-  `.ability-tags`). They were 14px, the cooldown 16px. Measured on the maintainer's screenshots of the game's Blizzard
-  Smash and Heat of the Revel: an effect's name is as tall as the description, its text, the notes and the tags about
-  0.9 of it, in a box a third wider than the site's 440px, so at 14px they stood smaller for the box than the game's.
-  The cooldown ("Cooldown: 2", "Once per battle") had a line of its own above the tags for a while, as the game's
-  Blizzard Smash; it is at the right of the tags' line again, on their baseline (the maintainer, 2026-12-22: "I would
-  prefer the Cooldown text to be back in the bottom right again, it reads nicer"; `.ability-foot`, the template's row
-  of `#abilityTags` and `#abilityCooldowns`). The notes and the tags stand 9px in from the description, as the game's
-  always do (the maintainer: "The indents are always present it seems, we can copy that behaviour"; 12px at the game's
-  556px on its Arcanist's Cosmic Bolts, Rock Giant's Heavy Charge Strike and Skald's Heat of the Revel): `.ability-notes`
-  is a block for it. The effects keep their green.
-- The gaps in an ability's tooltip are the game's (2026-12-22, the maintainer: "match both gaps to the game's spacing"),
-  measured on the maintainer's screenshots, from the top of a line's capitals to the next line's, as a share of a line
-  (the game's 31px for the notes' text, 34.5px for the description's; the site's 18px and 19px):
-  - the notes 0.55 of a line under an effect (Heat of the Revel, 17px) and 0.4 under the description (Cosmic Bolts):
-    10px and 7px (`.ability-notes`, `.ability-mods + .ability-notes`). They had two blank lines under an effect, the
-    effect's own closing line break and the notes' opening one, and one under the description. `GetAbilityToolTip` no
-    longer ends the effects with a line break nor starts the notes with one; two effects keep the blank line between
-    them (no game screenshot of two), and an ability without notes has no empty notes block.
-  - the tags' row 0.55 of a line under an effect, as the game's Blizzard Smash has its cooldown under its Frozen: 10px;
-    under the notes 8px, the game's 0.4. The cooldown's hourglass (or Once per battle's icon, 20px) no longer raises the
-    row's line (`margin-top: -8px`): the tags on its baseline stood 8px lower.
-  - the description's bullets a third of a line apart, 6px, and none between the line before them and the first
-    (Heavy Charge Strike: 11px more between two bullets, none above the first), as the cards' (`.wm-card`, `.hbb-tip`);
-    they stood line under line, the first 4px down (`#abilityDescription bullet`).
-  Not copied: the game leaves about a line and a half between Heavy Charge Strike's last bullet and its tags (no notes,
-  no effect, no cooldown), as if an empty line stood there; the site leaves 8px. Checked in Edge: those four abilities,
-  Sleet Storm (two effects), Dagger of the Rite (Once per battle), an Abilities card and a hero card, no page errors.
+- `Data/Builder.js`: an ability's tags are a box each in its kind's colour, Melee and Missile with the defence icon and
+  Magic with the resistance icon, 4px from its word, that opens the tag's concept on hover and lights up under the
+  pointer (`AbilityTag`, `.ability-tag`, `.ability-tag-link`; 2026-12-22, the maintainer: "Can we return to the squares
+  but have them still show the concepts on hover? ... We can still make the squares smaller than before (and add
+  spacing between the shield icon and "Melee"). As they were previously a bit too big. Sometimes the website design is
+  better than what's in-game"). The box is 25px tall at the description's 16px: it was 33px (`.requisiteSlot`, 3px of
+  frame and 4px of padding), the icon touched the word and lowered it 2px. The colours are the old ones, now by the
+  tag's concept rather than its English words. For a few hours of 2026-12-22 the tags were the game's last line of
+  links, "Melee, Base, Single Shot", smaller and grey (the maintainer, "Link to the concepts", then: "one reason the
+  text sizes bother me now is because the old labels were larger and more clear"). In the game's order, which the dump
+  keeps ("Missile, Base" on Shoot Bow, "Melee, Base" on Melee Strike). The dump writes a tag's words only
+  (`<hyperlink>Single Shot</hyperlink>`); its concept is the one the game's text of those words links, all.json's
+  hyperlinks: one to each of the eleven tags, Single Shot's `EnchantingNonRepeatingConcept` and Missile's
+  `RangedConcept` among them. A tag the dump writes without a link (Giant Smash, Blood Drain: an ability's own, 11
+  abilities) is a box that opens nothing, as the game's is words that open nothing. Inside a tooltip a box opens its
+  concept with Selectable Tooltips on, as a link there does. On unit cards, the Abilities page and hero cards.
+- `Data/Builder.js`, `HTML/templates.html`: an ability's effects and notes are 15px and an effect's name 16px, the
+  description's (2026-12-22, the maintainer: "the tooltip text on the website is a bit small for extra effects,
+  sub-text, and tags"; `.ability-mods`, `.ability-mod-name`, `.ability-notes`). They were 14px. Measured on the
+  maintainer's screenshots of the game's Blizzard Smash and Heat of the Revel: an effect's name is as tall as the
+  description, its text and the notes about 0.9 of it, in a box a third wider than the site's 440px, so at 14px they
+  stood smaller for the box than the game's. The cooldown is 16px, as it always was (it was 15px for a few hours: the
+  maintainer, "the text "Cooldown" appears smaller"). The cooldown ("Cooldown: 2", "Once per battle") had a line of its
+  own above the tags for a while, as the game's Blizzard Smash; it is at the right of the tags' line again, on their
+  words' baseline (the maintainer, 2026-12-22: "I would prefer the Cooldown text to be back in the bottom right again,
+  it reads nicer"; `.ability-foot`, the template's row of `#abilityTags` and `#abilityCooldowns`). The notes stand 9px
+  in from the description, as the game's always do (the maintainer: "The indents are always present it seems, we can
+  copy that behaviour"; 12px at the game's 556px on its Arcanist's Cosmic Bolts, Rock Giant's Heavy Charge Strike and
+  Skald's Heat of the Revel): `.ability-notes` is a block for it. The tags' boxes start at the description's edge. The
+  effects keep their green.
+- The gaps in an ability's tooltip are the game's distances at the site's width (2026-12-22, the maintainer: "match both
+  gaps to the game's spacing", then: "even for Cosmic Bolts you have far less spacing than the game does, making things
+  look like they're too glued together"). Measured on the maintainer's screenshots of the game's Cosmic Bolts, Heavy
+  Charge Strike, Blizzard Smash and Sleet Storm, from the top of a line's capitals to the next line's, times 440/554
+  (the game's ability tooltip is 554px wide), and the site's lines measured the same way:
+  - one part under another about 36px: the notes under the description (game 35px; `.ability-notes`), an effect's list
+    under it (37px; `#abilityMods > .ability-mods > bullet:first-child`), the tags under the notes or a bullet (36px;
+    `.ability-tags`), and the description's bullets (36px; `#abilityDescription bullet + bullet`);
+  - the notes or the tags' row under an effect 40px (game 40px to 41px; `.ability-mods + .ability-notes`, the
+    `.ability-foot` rules after an effect);
+  - a list's first bullet under its opening words 27px (game 27px, Heavy Charge Strike: "A Heavy Charge attack:");
+  - two effects 30px, a little more than the game's 26px (the maintainer, on Sleet Storm: "I think the gap between the
+    underlined "Turns" and "Wet" is a little too small in-game. But ours is definitely too large as well": they had a
+    blank line, 37px; `#abilityMods > .ability-mods > bullet + bullet`).
+
+  For a few hours the gaps were the game's as a share of a line (the notes 0.55 of a line under an effect, 0.4 under
+  the description; bullets a third of a line apart): the site's lines stand closer than the game's (19px to its 27px
+  at the same width), so those gaps were a third smaller than the game's distances. An effect's name has the height of
+  a status effect's icon with or without one (`.ability-mod-name::before`, 20px above the line), so that Assassin's
+  Strike's Flanker and Fatal Strikes, without icons, are as far apart as Sleet Storm's Chilled and Wet. The effects'
+  gaps are by `#abilityMods`, over a card's own (`worldmap.css`'s `.itemAbility bullet + bullet` set them to none on
+  the Abilities page). The cooldown's hourglass (or Once per battle's icon, 20px) does not raise the row's line
+  (`margin-top: -8px`). `GetAbilityToolTip` no longer puts line breaks between the effects, after them or before the
+  notes, and an ability without notes has no empty notes block. Not copied: the game leaves about a line and a half
+  between Heavy Charge Strike's last bullet and its tags (61px at the site's width), as if an empty line stood there.
+  Checked in Edge, beside the game's screenshots at its width: those four abilities, Earthquake Smash, Heat of the
+  Revel, Dagger of the Rite (Once per battle), Assassin's Strike and Shoot Bow on the Abilities and Hero Equipment
+  pages; the boxes opening their concepts on the Units and Abilities pages; no page errors on nine pages.
 - A status effect's, a concept's and a passive's tooltip is as wide as its words, up to the width at which the game's
   wrap (2026-12-22, the maintainer, on screenshots of the game's Frost Giant: "I think they have a specific width before
   they wrap onto the next line. Shorter ones scale to the text length"): Fearless 382px, Demolisher 490px, Unstoppable
@@ -1094,7 +1112,13 @@ resid, from `unitextras.py`; see Game data), not upstream's `figure` field: thei
 Daylight Spear from 7 figures and five units from 8), and the dump gave 4 for the 7 of "Special 4 3 staggered", which
 upstream corrected by hand. A faction mount or a transformation can change it in play (an exotic mount's 2 or 3, Angelize's
 Positions (Small)): the card shows the unit as it is drafted. The stat row is a centred flex row (`.unit_stats`), as six
-stats no longer fit the floats' fixed start. The name bar, the tier line and the stat row are centred on the panel under them
+stats no longer fit the floats' fixed start. A number's 1 at its end or start stands as close to the icon beside it as
+another figure (2026-12-22, the maintainer, of a Rock Giant's model count, "1": its icon "seems slightly more to the
+right, the spacing seems larger than between the other icons in that row"): the Number font's figures are all 11.5px
+wide at 18px, its 1 with 2.5px of space at its right and 2px at its left, so the model count's icon stood about 3px farther
+from its 1 than the others from their numbers, and the 1 as much farther from the Critical Hit icon before it.
+`Builder.js` marks such a number (`.stat-ends-in-one`, `.stat-starts-with-one`), which CSS draws that much closer; the
+font has no proportional figures for it. The name bar, the tier line and the stat row are centred on the panel under them
 (2026-11-24): the name bar stood 4.5px right of it (`margin-right` 12.5px, was 8), the stat row's band 16px left of it and its
 stats 4px right (`left` -4px, was -16, and its stats without their 5% offset). The tier line reads "Tier: II  Upkeep: 12 gold", the game's words for each
 (`INTERFACE@TEXT` `tier`, `upkeep`), close together and centred on the panel: upstream spread Tier and the upkeep to the

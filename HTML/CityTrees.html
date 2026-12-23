@@ -23,8 +23,9 @@
             // building (name, icon, cost, texts) comes from the dump, looked up by resid.
 
             // the city's rows after Town Hall and Special are the game's upgrade chains, in the game's order
-            // (CityTreeLinks.json's lines: the resources' Display Order, then Ocean, Lava, Trade); their words and
-            // colours are the site's, a row the game adds is named by its chain ("Tier 1 - <family>")
+            // (CityTreeLinks.json's lines: the resources' Display Order, then Ocean, Lava, Trade, keyed by the
+            // structure type the game tags them with); their words and colours are the site's, a row the game adds
+            // is named by the game's name of what it yields, else by its key
             const ROWS = {
                 city: ["townhall", "special"],
                 fortification: ["fortification"],
@@ -40,9 +41,9 @@
                 mana: "Mana",
                 knowledge: "Knowledge",
                 happiness: "Stability",
-                ocean: "Ocean",
+                coastal: "Ocean",
                 lava: "Lava",
-                trade_structure: "Trade",
+                trade_route_upgrade: "Trade",
                 fortification: "Defense",
                 tower: "Tower",
                 affinity: "Affinity"
@@ -56,10 +57,10 @@
                 food: "rgb(40, 144, 53)",
                 structureprod: "rgb(144, 80, 40)",
                 unitprod: "rgb(144, 40, 40)",
-                ocean: "rgb(40, 144, 141)",
+                coastal: "rgb(40, 144, 141)",
                 lava: "rgb(165, 160, 10)",
                 happiness: "rgb(160, 70, 120)",
-                trade_structure: "rgb(173, 151, 26)",
+                trade_route_upgrade: "rgb(173, 151, 26)",
                 fortification: "rgb(100, 100, 100)",
                 tower: "rgb(40, 120, 90)",
                 affinity: "rgb(170, 90, 160)"
@@ -77,7 +78,9 @@
             };
 
             function RowLabel(line) {
-                return ROW_LABELS[line] || treeLinks.lines.find((l) => l.key === line)?.family || line;
+                if (ROW_LABELS[line]) return ROW_LABELS[line];
+                const row = treeLinks.lines.find((l) => l.key === line);
+                return (row?.name && GameText(row.name).replace(/<[^>]*>/g, "").trim()) || line;
             }
 
             // an affinity's own short word, its Hyperlink - Short text without the icon and the link ("Astral")

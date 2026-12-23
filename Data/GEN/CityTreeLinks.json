@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 01:45",
+ "generated": "2026-12-23 18:10",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "roots": [
@@ -53,53 +53,53 @@
  "lines": [
   {
    "key": "food",
-   "family": "Food",
-   "resource": "food"
+   "resource": "food",
+   "name": "INTERFACE@RESOURCE_ITEM@FOOD"
   },
   {
    "key": "structureprod",
-   "family": "Structure Production",
-   "resource": "structureprod"
+   "resource": "structureprod",
+   "name": "INTERFACE@RESOURCES@BUILDING_PRODUCTION"
   },
   {
    "key": "unitprod",
-   "family": "Unit Production",
-   "resource": "unitprod"
+   "resource": "unitprod",
+   "name": "INTERFACE@RESOURCES@UNIT_PRODUCTION"
   },
   {
    "key": "gold",
-   "family": "Gold",
-   "resource": "gold"
+   "resource": "gold",
+   "name": "INTERFACE@RESOURCE_ITEM@GOLD"
   },
   {
    "key": "mana",
-   "family": "Mana",
-   "resource": "mana"
+   "resource": "mana",
+   "name": "INTERFACE@RESOURCE_ITEM@MANA"
   },
   {
    "key": "knowledge",
-   "family": "Research",
-   "resource": "knowledge"
+   "resource": "knowledge",
+   "name": "INTERFACE@RESOURCE_ITEM@KNOWLEDGE"
   },
   {
    "key": "happiness",
-   "family": "City Stability",
-   "resource": "happiness"
+   "resource": "happiness",
+   "name": "INTERFACE@RESOURCES@CITY_HAPPINESS"
   },
   {
-   "key": "ocean",
-   "family": "Ocean",
-   "resource": null
+   "key": "coastal",
+   "resource": null,
+   "name": null
   },
   {
    "key": "lava",
-   "family": "Lava",
-   "resource": null
+   "resource": null,
+   "name": null
   },
   {
-   "key": "trade_structure",
-   "family": "Trade Structure",
-   "resource": null
+   "key": "trade_route_upgrade",
+   "resource": null,
+   "name": null
   }
  ],
  "affinities": [
@@ -347,6 +347,42 @@
   }
  ],
  "structures": [
+  {
+   "resid": "4282082401520",
+   "section": "city",
+   "line": "coastal",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ]
+  },
+  {
+   "resid": "4578435138463",
+   "section": "city",
+   "line": "coastal",
+   "th": 2,
+   "parents": [
+    "4282082401520"
+   ]
+  },
+  {
+   "resid": "4282082401533",
+   "section": "city",
+   "line": "coastal",
+   "th": 3,
+   "parents": [
+    "4578435138463"
+   ]
+  },
+  {
+   "resid": "4282082401545",
+   "section": "city",
+   "line": "coastal",
+   "th": 4,
+   "parents": [
+    "4282082401533"
+   ]
+  },
   {
    "resid": "5003636904555",
    "section": "city",
@@ -940,42 +976,6 @@
    "parents": [
     "4578435140196",
     "4282082401300"
-   ]
-  },
-  {
-   "resid": "4282082401520",
-   "section": "city",
-   "line": "ocean",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ]
-  },
-  {
-   "resid": "4578435138463",
-   "section": "city",
-   "line": "ocean",
-   "th": 2,
-   "parents": [
-    "4282082401520"
-   ]
-  },
-  {
-   "resid": "4282082401533",
-   "section": "city",
-   "line": "ocean",
-   "th": 3,
-   "parents": [
-    "4578435138463"
-   ]
-  },
-  {
-   "resid": "4282082401545",
-   "section": "city",
-   "line": "ocean",
-   "th": 4,
-   "parents": [
-    "4282082401533"
    ]
   },
   {
@@ -2054,7 +2054,7 @@
   {
    "resid": "5003636908715",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908624"
@@ -2063,7 +2063,7 @@
   {
    "resid": "5003636908650",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908605"
@@ -2072,7 +2072,7 @@
   {
    "resid": "5003636908659",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908618"
@@ -2081,7 +2081,7 @@
   {
    "resid": "5003636908644",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908605"
@@ -2090,7 +2090,7 @@
   {
    "resid": "5003636908671",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908624"
@@ -2099,7 +2099,7 @@
   {
    "resid": "5003636908664",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": null,
    "parents": [
     "5003636908618"
@@ -2108,7 +2108,7 @@
   {
    "resid": "5003636908605",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": 2,
    "parents": [
     "5244155071716",
@@ -2128,7 +2128,7 @@
   {
    "resid": "5003636908618",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": 3,
    "parents": [
     "5003636908605"
@@ -2137,7 +2137,7 @@
   {
    "resid": "5003636908624",
    "section": "city",
-   "line": "trade_structure",
+   "line": "trade_route_upgrade",
    "th": 4,
    "parents": [
     "5003636908618"

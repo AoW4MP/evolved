@@ -380,8 +380,30 @@ a.wm-unit:hover {
     color: white;
     margin-top: 6px;
 }
+/* a pool whose den looks its own (a Mistwalker Camp's season): its picture, as the card's but smaller, beside its name
+   and units */
+.wm-pool {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 6px;
+}
+.wm-pool-picture {
+    flex: none;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #555;
+}
+.wm-pool-units {
+    flex: 1;
+    min-width: 0;
+}
+.wm-pool .wm-season {
+    margin-top: 0;
+}
 /* an infestation's next pool (a quest's or happening's units, a Mistwalker Camp's next season): the facts' line above it */
-.wm-season.wm-pool-next {
+:is(.wm-season, .wm-pool).wm-pool-next {
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid rgba(215, 194, 151, 0.25);

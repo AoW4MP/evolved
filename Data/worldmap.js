@@ -347,13 +347,27 @@ function WmInfestation(e) {
 
     // a pool per variant (a Mistwalker Camp's season) and per copy a quest or happening places (a Lost Soul's, "The
     // Blighted Village"), under its name, a line above each after the first; a happening's links to its card
-    // (Fiendish Takeover's, on the Intrigue tab)
+    // (Fiendish Takeover's, on the Intrigue tab). A pool whose den looks its own (a season's) has its picture beside it
     const units = WmElement("div", "wm-part", '<div class="wm-label">Defenders</div>');
     e.pools.forEach((p, i) => {
         const label = WM_HAPPENING_GROUPS[p.happening]
             ? '<a href="/evolved/HTML/CosmicHappenings.html?type=' + p.happening + "&#" + AnchorId("hp", p.label) + '" target="_blank">' + p.label + "</a>"
             : p.label;
-        if (label || i) units.append(WmElement("div", "wm-season" + (i ? " wm-pool-next" : ""), label));
+        const next = i ? " wm-pool-next" : "";
+        if (p.picture) {
+            const pool = WmElement("div", "wm-pool" + next);
+            const img = WmElement("img", "wm-pool-picture");
+            img.src = "/evolved/Icons/StructurePics/" + p.picture + ".png";
+            img.alt = "";
+            img.onerror = () => img.remove();
+            const side = WmElement("div", "wm-pool-units");
+            if (label) side.append(WmElement("div", "wm-season", label));
+            side.append(WmUnits(p.units, p.others));
+            pool.append(img, side);
+            units.append(pool);
+            return;
+        }
+        if (label || i) units.append(WmElement("div", "wm-season" + next, label));
         units.append(WmUnits(p.units, p.others));
     });
     about.append(units);

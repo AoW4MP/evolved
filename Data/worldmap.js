@@ -345,9 +345,14 @@ function WmInfestation(e) {
         )
     );
 
+    // a pool per variant (a Mistwalker Camp's season) and per copy a quest or happening places (a Lost Soul's, "The
+    // Blighted Village"), under its name; a happening's links to its card (Fiendish Takeover's, on the Intrigue tab)
     const units = WmElement("div", "wm-part", '<div class="wm-label">Defenders</div>');
     for (const p of e.pools) {
-        if (p.label) units.append(WmElement("div", "wm-season", p.label));
+        const label = WM_HAPPENING_GROUPS[p.happening]
+            ? '<a href="/evolved/HTML/CosmicHappenings.html?type=' + p.happening + "&#" + AnchorId("hp", p.label) + '" target="_blank">' + p.label + "</a>"
+            : p.label;
+        if (label) units.append(WmElement("div", "wm-season", label));
         units.append(WmUnits(p.units, p.others));
     }
     about.append(units);

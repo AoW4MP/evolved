@@ -239,8 +239,10 @@
                 const visible = VisibleStructures(sel);
                 const tree = document.getElementById("cityTree");
                 tree.innerHTML = "";
+                // the roots are keyed by their resids, as the buildings: Town Hall I is the city's
+                const cityRoot = treeLinks.roots.find((r) => r.section === "city");
                 tree.append(
-                    DrawSection("City", "city", "town_hall_i_town_center", visible),
+                    DrawSection("City", "city", cityRoot && cityRoot.key, visible),
                     DrawSection("Fortifications", "fortification", null, visible),
                     // the dump has nothing on the Throne itself, so this section has no root node
                     DrawSection(sel.vampire ? "Vampire Castle" : "Wizard's Tower", "throne", null, visible)

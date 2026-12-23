@@ -1,12 +1,13 @@
 {
- "generated": "2026-12-23 00:34",
+ "generated": "2026-12-23 01:14",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "roots": [
   {
-   "key": "town_hall_i_town_center",
+   "key": "4286377362398",
+   "section": "city",
    "name": "CITYUPGRADES_STRATEGIC@CITY_PROVINCE_BASE_1@NAME",
-   "icon": "ExtraIcons/town_hall_i_town_center",
+   "icon": "UpgradeIcons/000003AD00002DC7",
    "income": [
     [
      "Food",
@@ -28,9 +29,10 @@
    "help": "COLONYUPGRADES_STRATEGIC@HELPTEXT_TOWNHALL"
   },
   {
-   "key": "throne",
+   "key": "4045859194453",
+   "section": "throne",
    "name": "COLONYUPGRADES_STRATEGIC@HQ@NAME",
-   "icon": "Text/throne",
+   "icon": "UpgradeIcons/0000034C00000411",
    "income": [
     [
      "Gold",
@@ -362,7 +364,7 @@
    "line": "fish",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -398,7 +400,7 @@
    "line": "food",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "feudal_aristocracy"
@@ -413,7 +415,7 @@
    "line": "food",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "nomad_conquerers"
@@ -428,7 +430,7 @@
    "line": "food",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -437,7 +439,7 @@
    "line": "food",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "mercantile_barony"
@@ -452,7 +454,7 @@
    "line": "food",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "industrious"
@@ -578,7 +580,7 @@
    "line": "gold",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "mercantile_cartel"
@@ -593,7 +595,7 @@
    "line": "gold",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "oathsworn"
@@ -608,7 +610,7 @@
    "line": "gold",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -719,7 +721,7 @@
    "line": "knowledge",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -728,7 +730,7 @@
    "line": "knowledge",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "architect"
@@ -788,7 +790,7 @@
    "line": "lava",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -824,7 +826,7 @@
    "line": "mana",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "barbarian"
@@ -839,7 +841,7 @@
    "line": "mana",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "reaver_imperial",
@@ -855,7 +857,7 @@
    "line": "mana",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -964,7 +966,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "high"
@@ -979,7 +981,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "mystic"
@@ -994,7 +996,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "feudal_monarchy"
@@ -1009,7 +1011,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "nomad_scavengers"
@@ -1024,7 +1026,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal"
@@ -1039,7 +1041,7 @@
    "line": "production",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -1117,12 +1119,29 @@
    ]
   },
   {
+   "resid": "5003636905931",
+   "section": "city",
+   "line": "special",
+   "th": null,
+   "parents": [
+    "5003636905661",
+    "5003636905659",
+    "5003636905657",
+    "5003636905655",
+    "5003636905653",
+    "5003636905631"
+   ],
+   "cultures": [
+    "architect"
+   ]
+  },
+  {
    "resid": "5046586574433",
    "section": "city",
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_sabertooth"
@@ -1134,7 +1153,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_serpent"
@@ -1146,7 +1165,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_mammoth"
@@ -1158,7 +1177,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_crocodile"
@@ -1170,7 +1189,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_crow"
@@ -1182,7 +1201,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_wolf"
@@ -1194,7 +1213,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal_spider"
@@ -1206,7 +1225,7 @@
    "line": "special",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "reaver_imperial"
@@ -1499,7 +1518,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "high"
@@ -1514,7 +1533,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "industrious"
@@ -1529,7 +1548,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "feudal_monarchy",
@@ -1545,7 +1564,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "primal"
@@ -1560,7 +1579,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "barbarian"
@@ -1575,7 +1594,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "nomad_scavengers",
@@ -1591,7 +1610,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "dark_cult_of_death",
@@ -1607,7 +1626,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "architect"
@@ -1622,7 +1641,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "mystic"
@@ -1637,7 +1656,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "mercantile_barony",
@@ -1653,7 +1672,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "oathsworn"
@@ -1668,7 +1687,7 @@
    "line": "townhall",
    "th": 2,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ],
    "cultures": [
     "reaver_imperial",
@@ -2146,7 +2165,7 @@
    "line": "fortification",
    "th": null,
    "parents": [
-    "town_hall_i_town_center"
+    "4286377362398"
    ]
   },
   {
@@ -2420,7 +2439,7 @@
    "line": "tower",
    "th": null,
    "parents": [
-    "throne"
+    "4045859194453"
    ],
    "variant": "vampire"
   },

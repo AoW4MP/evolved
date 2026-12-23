@@ -22,24 +22,27 @@
             // which aow4_diff_tools/citytree.py generates from the game and the mod; everything shown about a
             // building (name, icon, cost, texts) comes from the dump, looked up by resid.
 
+            // the city's rows after Town Hall and Special are the game's upgrade chains, in the game's order
+            // (CityTreeLinks.json's lines: the resources' Display Order, then Ocean, Lava, Trade); their words and
+            // colours are the site's, a row the game adds is named by its chain ("Tier 1 - <family>")
             const ROWS = {
-                city: ["townhall", "special", "gold", "mana", "knowledge", "food", "production", "draft", "fish", "lava", "stability", "trade"],
+                city: ["townhall", "special"],
                 fortification: ["fortification"],
                 throne: ["tower", "affinity"]
             };
             const ROW_LABELS = {
                 townhall: "Town Hall",
                 special: "Special",
+                food: "Food",
+                structureprod: "Production",
+                unitprod: "Draft",
                 gold: "Gold",
                 mana: "Mana",
                 knowledge: "Knowledge",
-                food: "Food",
-                production: "Production",
-                draft: "Draft",
-                fish: "Ocean",
+                happiness: "Stability",
+                ocean: "Ocean",
                 lava: "Lava",
-                stability: "Stability",
-                trade: "Trade",
+                trade_structure: "Trade",
                 fortification: "Defense",
                 tower: "Tower",
                 affinity: "Affinity"
@@ -51,18 +54,19 @@
                 mana: "rgb(40, 85, 144)",
                 knowledge: "rgb(106, 40, 144)",
                 food: "rgb(40, 144, 53)",
-                production: "rgb(144, 80, 40)",
-                draft: "rgb(144, 40, 40)",
-                fish: "rgb(40, 144, 141)",
+                structureprod: "rgb(144, 80, 40)",
+                unitprod: "rgb(144, 40, 40)",
+                ocean: "rgb(40, 144, 141)",
                 lava: "rgb(165, 160, 10)",
-                stability: "rgb(160, 70, 120)",
-                trade: "rgb(173, 151, 26)",
+                happiness: "rgb(160, 70, 120)",
+                trade_structure: "rgb(173, 151, 26)",
                 fortification: "rgb(100, 100, 100)",
                 tower: "rgb(40, 120, 90)",
                 affinity: "rgb(170, 90, 160)"
             };
             const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
-            // tome cards are coloured by the tome's affinity, as written in the dump (<empirenature> ...)
+            // tome cards are coloured by the tome's affinity, as written in the dump (<empirenature> ...), and grouped
+            // in this order; the groups' words are the game's (CityTreeLinks.json's affinities)
             const AFFINITY_COLORS = {
                 arcana: "rgb(40, 110, 160)",
                 chaos: "rgb(150, 40, 30)",
@@ -71,15 +75,18 @@
                 order: "rgb(170, 150, 50)",
                 shadow: "rgb(100, 40, 140)"
             };
-            const AFFINITY_LABELS = {
-                arcana: "Astral",
-                chaos: "Chaos",
-                matter: "Materium",
-                nature: "Nature",
-                order: "Order",
-                shadow: "Shadow",
-                other: "Other"
-            };
+
+            function RowLabel(line) {
+                return ROW_LABELS[line] || treeLinks.lines.find((l) => l.key === line)?.family || line;
+            }
+
+            // an affinity's own short word, its Hyperlink - Short text without the icon and the link ("Astral")
+            function AffinityLabel(key) {
+                const affinity = treeLinks.affinities.find((a) => a.key === key);
+                if (!affinity) return "Other";
+                const text = GameText(affinity.name);
+                return text.replace(/<[^>]*>/g, "").replace(/\[\/?hyperlink[^\]]*\]/g, "").trim();
+            }
 
             let treeLinks = null;
             const structureByResid = new Map();
@@ -89,6 +96,7 @@
                 treeLinks = await fetch("/evolved/Data/GEN/CityTreeLinks.json").then((res) => res.json());
                 for (const s of jsonStructureUpgrades) structureByResid.set(String(s.resid), s);
                 for (const t of jsonTomes) tomeByResid.set(String(t.resid), t);
+                ROWS.city.push(...treeLinks.lines.map((l) => l.key));
 
                 SetUpControls();
                 DrawTree();
@@ -359,7 +367,7 @@
                     }
                     const label = document.createElement("div");
                     label.className = "ct-row-label";
-                    label.textContent = ROW_LABELS[line];
+                    label.textContent = RowLabel(line);
                     label.style.gridRow = gridRow + " / span " + rows;
                     label.style.borderColor = ROW_COLORS[line];
                     grid.append(label);
@@ -425,7 +433,7 @@
                     if (!members.length) continue;
                     const head = document.createElement("div");
                     head.className = "ct-tome-group";
-                    head.textContent = AFFINITY_LABELS[group];
+                    head.textContent = AffinityLabel(group);
                     head.style.borderColor = AFFINITY_COLORS[group] || ROW_COLORS.townhall;
                     const list = document.createElement("div");
                     list.className = "ct-tome-list";
@@ -441,8 +449,13 @@
                 return structureByResid.get(s.resid).name.replaceAll("<br>", " ").replaceAll("</br>", " ");
             }
 
+            // a tome's affinities, as its text writes them (an affinity's empire tag: <empirenature>), first one first
             function TomeAffinities(tome) {
-                return [...new Set([...(tome.affinities || "").matchAll(/<empire(\w+)>/g)].map((m) => m[1]))];
+                const text = tome.affinities || "";
+                return treeLinks.affinities
+                    .filter((a) => text.includes("<" + a.empire + ">"))
+                    .sort((a, b) => text.indexOf("<" + a.empire + ">") - text.indexOf("<" + b.empire + ">"))
+                    .map((a) => a.key);
             }
 
             function TomeName(s) {

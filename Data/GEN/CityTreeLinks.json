@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 01:14",
+ "generated": "2026-12-23 01:34",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "roots": [
@@ -48,6 +48,90 @@
     ]
    ],
    "description": "COLONYUPGRADES_STRATEGIC@HQ@DESCRIPTION"
+  }
+ ],
+ "lines": [
+  {
+   "key": "food",
+   "family": "Food",
+   "resource": "food"
+  },
+  {
+   "key": "structureprod",
+   "family": "Structure Production",
+   "resource": "structureprod"
+  },
+  {
+   "key": "unitprod",
+   "family": "Unit Production",
+   "resource": "unitprod"
+  },
+  {
+   "key": "gold",
+   "family": "Gold",
+   "resource": "gold"
+  },
+  {
+   "key": "mana",
+   "family": "Mana",
+   "resource": "mana"
+  },
+  {
+   "key": "knowledge",
+   "family": "Research",
+   "resource": "knowledge"
+  },
+  {
+   "key": "happiness",
+   "family": "City Stability",
+   "resource": "happiness"
+  },
+  {
+   "key": "ocean",
+   "family": "Ocean",
+   "resource": null
+  },
+  {
+   "key": "lava",
+   "family": "Lava",
+   "resource": null
+  },
+  {
+   "key": "trade_structure",
+   "family": "Trade Structure",
+   "resource": null
+  }
+ ],
+ "affinities": [
+  {
+   "key": "order",
+   "empire": "empireorder",
+   "name": "INTERFACE@TEXT@ORDER_HYPERLINK_SHORT"
+  },
+  {
+   "key": "chaos",
+   "empire": "empirechaos",
+   "name": "INTERFACE@TEXT@CHAOS_HYPERLINK_SHORT"
+  },
+  {
+   "key": "arcana",
+   "empire": "empirearcana",
+   "name": "INTERFACE@TEXT@ASTRAL_HYPERLINK_SHORT"
+  },
+  {
+   "key": "nature",
+   "empire": "empirenature",
+   "name": "INTERFACE@TEXT@NATURE_HYPERLINK_SHORT"
+  },
+  {
+   "key": "matter",
+   "empire": "empirematter",
+   "name": "INTERFACE@TEXT@MATERIUM_HYPERLINK_SHORT"
+  },
+  {
+   "key": "shadow",
+   "empire": "empireshadow",
+   "name": "INTERFACE@TEXT@SHADOW_HYPERLINK_SHORT"
   }
  ],
  "cultures": [
@@ -263,137 +347,6 @@
   }
  ],
  "structures": [
-  {
-   "resid": "4041564234659",
-   "section": "city",
-   "line": "draft",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "4578435139219",
-   "section": "city",
-   "line": "draft",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ],
-   "cultures": [
-    "high"
-   ],
-   "replaces": [
-    "4041564234659"
-   ]
-  },
-  {
-   "resid": "5003636907526",
-   "section": "city",
-   "line": "draft",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ],
-   "cultures": [
-    "nomad_scavengers"
-   ],
-   "replaces": [
-    "4041564234659"
-   ]
-  },
-  {
-   "resid": "4578435139189",
-   "section": "city",
-   "line": "draft",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ],
-   "cultures": [
-    "feudal_monarchy"
-   ],
-   "replaces": [
-    "4041564234659"
-   ]
-  },
-  {
-   "resid": "4041564233887",
-   "section": "city",
-   "line": "draft",
-   "th": 3,
-   "parents": [
-    "5003636907526",
-    "4578435139219",
-    "4578435139189",
-    "4041564234659"
-   ]
-  },
-  {
-   "resid": "4282082401254",
-   "section": "city",
-   "line": "draft",
-   "th": 4,
-   "parents": [
-    "4041564233887"
-   ]
-  },
-  {
-   "resid": "4282082401520",
-   "section": "city",
-   "line": "fish",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ]
-  },
-  {
-   "resid": "4578435138463",
-   "section": "city",
-   "line": "fish",
-   "th": 2,
-   "parents": [
-    "4282082401520"
-   ]
-  },
-  {
-   "resid": "4282082401533",
-   "section": "city",
-   "line": "fish",
-   "th": 3,
-   "parents": [
-    "4578435138463"
-   ]
-  },
-  {
-   "resid": "4282082401545",
-   "section": "city",
-   "line": "fish",
-   "th": 4,
-   "parents": [
-    "4282082401533"
-   ]
-  },
   {
    "resid": "5003636904555",
    "section": "city",
@@ -716,6 +669,35 @@
    ]
   },
   {
+   "resid": "4578435137610",
+   "section": "city",
+   "line": "happiness",
+   "th": 2,
+   "parents": [
+    "5244155071716",
+    "5046586576837",
+    "5016521807228",
+    "5016521802568",
+    "5003636908251",
+    "4986457030794",
+    "4578435138579",
+    "4578435138331",
+    "4578435138266",
+    "4578435138239",
+    "4578435138041",
+    "4282082401405"
+   ]
+  },
+  {
+   "resid": "4578435137616",
+   "section": "city",
+   "line": "happiness",
+   "th": 3,
+   "parents": [
+    "4578435137610"
+   ]
+  },
+  {
    "resid": "4286377362297",
    "section": "city",
    "line": "knowledge",
@@ -961,161 +943,39 @@
    ]
   },
   {
-   "resid": "4578435139204",
+   "resid": "4282082401520",
    "section": "city",
-   "line": "production",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ],
-   "cultures": [
-    "high"
-   ],
-   "replaces": [
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "4578435139257",
-   "section": "city",
-   "line": "production",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ],
-   "cultures": [
-    "mystic"
-   ],
-   "replaces": [
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "4578435139183",
-   "section": "city",
-   "line": "production",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ],
-   "cultures": [
-    "feudal_monarchy"
-   ],
-   "replaces": [
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "5003636907521",
-   "section": "city",
-   "line": "production",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ],
-   "cultures": [
-    "nomad_scavengers"
-   ],
-   "replaces": [
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "5016521802586",
-   "section": "city",
-   "line": "production",
-   "th": null,
-   "parents": [
-    "4286377362398"
-   ],
-   "cultures": [
-    "primal"
-   ],
-   "replaces": [
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "4488240824794",
-   "section": "city",
-   "line": "production",
+   "line": "ocean",
    "th": null,
    "parents": [
     "4286377362398"
    ]
   },
   {
-   "resid": "4578435139267",
+   "resid": "4578435138463",
    "section": "city",
-   "line": "production",
+   "line": "ocean",
    "th": 2,
    "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ],
-   "cultures": [
-    "mystic"
-   ],
-   "replaces": [
-    "4578435138479"
+    "4282082401520"
    ]
   },
   {
-   "resid": "4578435138479",
+   "resid": "4282082401533",
    "section": "city",
-   "line": "production",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ]
-  },
-  {
-   "resid": "5016521802591",
-   "section": "city",
-   "line": "production",
-   "th": 2,
-   "parents": [
-    "5016521802586",
-    "5003636907521",
-    "4578435139257",
-    "4578435139204",
-    "4578435139183",
-    "4488240824794"
-   ],
-   "cultures": [
-    "primal"
-   ],
-   "replaces": [
-    "4578435138479"
-   ]
-  },
-  {
-   "resid": "4282082401258",
-   "section": "city",
-   "line": "production",
+   "line": "ocean",
    "th": 3,
    "parents": [
-    "5016521802591",
-    "4578435139267",
-    "4578435138479"
+    "4578435138463"
    ]
   },
   {
-   "resid": "4282082401262",
+   "resid": "4282082401545",
    "section": "city",
-   "line": "production",
+   "line": "ocean",
    "th": 4,
    "parents": [
-    "4282082401258"
+    "4282082401533"
    ]
   },
   {
@@ -1484,32 +1344,161 @@
    ]
   },
   {
-   "resid": "4578435137610",
+   "resid": "4578435139204",
    "section": "city",
-   "line": "stability",
-   "th": 2,
+   "line": "structureprod",
+   "th": null,
    "parents": [
-    "5244155071716",
-    "5046586576837",
-    "5016521807228",
-    "5016521802568",
-    "5003636908251",
-    "4986457030794",
-    "4578435138579",
-    "4578435138331",
-    "4578435138266",
-    "4578435138239",
-    "4578435138041",
-    "4282082401405"
+    "4286377362398"
+   ],
+   "cultures": [
+    "high"
+   ],
+   "replaces": [
+    "4488240824794"
    ]
   },
   {
-   "resid": "4578435137616",
+   "resid": "4578435139257",
    "section": "city",
-   "line": "stability",
+   "line": "structureprod",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ],
+   "cultures": [
+    "mystic"
+   ],
+   "replaces": [
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "4578435139183",
+   "section": "city",
+   "line": "structureprod",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ],
+   "cultures": [
+    "feudal_monarchy"
+   ],
+   "replaces": [
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "5003636907521",
+   "section": "city",
+   "line": "structureprod",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ],
+   "cultures": [
+    "nomad_scavengers"
+   ],
+   "replaces": [
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "5016521802586",
+   "section": "city",
+   "line": "structureprod",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ],
+   "cultures": [
+    "primal"
+   ],
+   "replaces": [
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "4488240824794",
+   "section": "city",
+   "line": "structureprod",
+   "th": null,
+   "parents": [
+    "4286377362398"
+   ]
+  },
+  {
+   "resid": "4578435139267",
+   "section": "city",
+   "line": "structureprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ],
+   "cultures": [
+    "mystic"
+   ],
+   "replaces": [
+    "4578435138479"
+   ]
+  },
+  {
+   "resid": "4578435138479",
+   "section": "city",
+   "line": "structureprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "5016521802591",
+   "section": "city",
+   "line": "structureprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ],
+   "cultures": [
+    "primal"
+   ],
+   "replaces": [
+    "4578435138479"
+   ]
+  },
+  {
+   "resid": "4282082401258",
+   "section": "city",
+   "line": "structureprod",
    "th": 3,
    "parents": [
-    "4578435137610"
+    "5016521802591",
+    "4578435139267",
+    "4578435138479"
+   ]
+  },
+  {
+   "resid": "4282082401262",
+   "section": "city",
+   "line": "structureprod",
+   "th": 4,
+   "parents": [
+    "4282082401258"
    ]
   },
   {
@@ -2070,7 +2059,7 @@
   {
    "resid": "5003636908715",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908624"
@@ -2079,7 +2068,7 @@
   {
    "resid": "5003636908650",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908605"
@@ -2088,7 +2077,7 @@
   {
    "resid": "5003636908659",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908618"
@@ -2097,7 +2086,7 @@
   {
    "resid": "5003636908644",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908605"
@@ -2106,7 +2095,7 @@
   {
    "resid": "5003636908671",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908624"
@@ -2115,7 +2104,7 @@
   {
    "resid": "5003636908664",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": null,
    "parents": [
     "5003636908618"
@@ -2124,7 +2113,7 @@
   {
    "resid": "5003636908605",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": 2,
    "parents": [
     "5244155071716",
@@ -2144,7 +2133,7 @@
   {
    "resid": "5003636908618",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": 3,
    "parents": [
     "5003636908605"
@@ -2153,10 +2142,105 @@
   {
    "resid": "5003636908624",
    "section": "city",
-   "line": "trade",
+   "line": "trade_structure",
    "th": 4,
    "parents": [
     "5003636908618"
+   ]
+  },
+  {
+   "resid": "4041564234659",
+   "section": "city",
+   "line": "unitprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ]
+  },
+  {
+   "resid": "4578435139219",
+   "section": "city",
+   "line": "unitprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ],
+   "cultures": [
+    "high"
+   ],
+   "replaces": [
+    "4041564234659"
+   ]
+  },
+  {
+   "resid": "5003636907526",
+   "section": "city",
+   "line": "unitprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ],
+   "cultures": [
+    "nomad_scavengers"
+   ],
+   "replaces": [
+    "4041564234659"
+   ]
+  },
+  {
+   "resid": "4578435139189",
+   "section": "city",
+   "line": "unitprod",
+   "th": 2,
+   "parents": [
+    "5016521802586",
+    "5003636907521",
+    "4578435139257",
+    "4578435139204",
+    "4578435139183",
+    "4488240824794"
+   ],
+   "cultures": [
+    "feudal_monarchy"
+   ],
+   "replaces": [
+    "4041564234659"
+   ]
+  },
+  {
+   "resid": "4041564233887",
+   "section": "city",
+   "line": "unitprod",
+   "th": 3,
+   "parents": [
+    "5003636907526",
+    "4578435139219",
+    "4578435139189",
+    "4041564234659"
+   ]
+  },
+  {
+   "resid": "4282082401254",
+   "section": "city",
+   "line": "unitprod",
+   "th": 4,
+   "parents": [
+    "4041564233887"
    ]
   },
   {

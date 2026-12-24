@@ -3292,10 +3292,11 @@ function backtrackUnitOrigins(unitData, name, holder) {
             miniIcon.innerHTML = "<landmark></landmark>";
 
             tooltipText = `Unit unlocked from <landmark></landmark> <hyperlink>${wonder[x].type}</<hyperlink> : <hyperlink>${wonder[x].name}</<hyperlink>`;
-        } else if (wonder[x].type == "Oceanic Happening") {
-            // a choice at its end lets cities draft the unit (Mating Season's Seamare)
+        } else if (wonder[x].type == "Oceanic Happening" || wonder[x].type == "Cosmic Happening") {
+            // a choice in it lets cities draft the unit (Mating Season's Seamare; The Last Legion's Clay Defender, a Special one)
             miniIcon.innerHTML = "";
-            tooltipText = `Unit production unlocked by a choice in Oceanic Happening <hyperlink>${wonder[x].name}</hyperlink>`;
+            const kind = wonder[x].type == "Oceanic Happening" ? "Oceanic Happening" : "Happening";
+            tooltipText = `Unit production unlocked by a choice in ${kind} <hyperlink>${wonder[x].name}</hyperlink>`;
         } else {
             miniIcon.innerHTML = "<rally></rally>";
             tooltipText = `Rally Unit unlocked from <hyperlink>${wonder[x].type}</<hyperlink> : <hyperlink>${wonder[x].name}</<hyperlink>`;
@@ -3612,10 +3613,10 @@ function ArtifactTab(relic) {
     return tabs[(relic.DLC || "").trim()] || "Giants";
 }
 
-// a wonder's, landmark's or Oceanic happening's page (SpellBook.json's sites), at its card (AnchorId)
+// a wonder's, landmark's or happening's page (SpellBook.json's sites), at its card (AnchorId)
 function SiteLink(site) {
     if (!site) return "AncientWonders.html";
-    const prefix = site.type === "Landmark" ? "lm" : site.type === "Oceanic Happening" ? "hp" : "aw";
+    const prefix = site.type === "Landmark" ? "lm" : site.type.endsWith(" Happening") ? "hp" : "aw";
     return site.link + "#" + AnchorId(prefix, site.name);
 }
 

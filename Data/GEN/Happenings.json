@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 22:28",
+ "generated": "2026-12-24 17:50",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "happenings": [
@@ -1421,65 +1421,6 @@
    "units": []
   },
   {
-   "key": "toll_of_seasons",
-   "name": "Toll of Seasons",
-   "group": "Major",
-   "category": "Invasion",
-   "dlc": "ELDRITCHREALMS",
-   "sub": "Await the spreading mists.",
-   "description": "There are ill tales told on <eventColor>this realm</eventColor>, speaking of a thick mist that lays itself upon the land. When it dissipates, villages and entire cities disappear, leaving no trace of their former inhabitants.",
-   "duration": null,
-   "warning": null,
-   "image": "image_TollOfSeasons.png",
-   "icon": "category_icon_TollOfSeasons.png",
-   "events": [
-    {
-     "label": "Foreshadowing",
-     "text": [
-      "The city guards of <eventColor>your city</eventColor> bring before you a bedraggled man, accused of sowing panic with <eventColor>your</eventColor> stories of impending doom.",
-      "\"The mists will come, <eventColor>Leader</eventColor>!\" <eventColor>Your Hero</eventColor> speaks with terror in <eventColor>your</eventColor> eyes. \"They spread from the fields, creep through the cracks in your city walls... and then—swoosh—everyone is gone! Stolen by the Fey!\" The man stares into space until <eventColor>your Hero</eventColor> takes out a broken <eventColor>Hero Item</eventColor>. \"This,\" <eventColor>your Hero</eventColor> yells, shaking <eventColor>your</eventColor> fists, \"is all that's left of my <eventColor>Realm</eventColor>.\"",
-      "What will you do with this fool and <eventColor>your</eventColor> far-fetched claims about a <eventColor>Realm</eventColor> lost to the mists?"
-     ],
-     "options": [
-      {
-       "text": "Interrogate the man to learn more about the threat from the mists.",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "Better safe than sorry. Increase the recruitment <unitprod></unitprod> efforts!",
-       "costs": [],
-       "rewards": [
-        [
-         "Draft",
-         "Low"
-        ]
-       ],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "Jail the troublemaker for causing public unrest.",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "Banish the fool, but keep <eventColor>your</eventColor> <eventColor>Hero Item</eventColor> <item></item> after mending it.",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      }
-     ]
-    }
-   ],
-   "units": []
-  },
-  {
    "key": "dawn_of_calamity",
    "name": "Dawn of Calamity",
    "group": "Intrigue",
@@ -1642,6 +1583,21 @@
    "units": []
   },
   {
+   "key": "age_of_war",
+   "name": "Age of War",
+   "group": "Special",
+   "category": "",
+   "dlc": "ARCHONPROPHECY",
+   "sub": "The necessary work is done. The devastation of the realm is complete. And you were the architect of its destruction.",
+   "description": "<bulletlist><bullet>All [hyperlink,GLOBAL.PlayerConcept]Rulers[/hyperlink] that are not <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Allied[/hyperlink], have <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pacts[/hyperlink], or are <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other and unvassalized <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink].</bullet><bullet>All <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] that are not <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other.</bullet><bullet>Your units gain [hyperlink,GLOBAL.PROPERTIES.POWER_FROM_SLAUGHTER]Power from Slaughter[/hyperlink] and earn [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] 50% faster.</bullet></bulletlist>",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_age_of_war.png",
+   "events": [],
+   "units": []
+  },
+  {
    "key": "blood_moon",
    "name": "Blood Moon",
    "group": "Special",
@@ -1681,6 +1637,588 @@
      "options": [
       {
        "text": "Bid farewell to the red night.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": []
+  },
+  {
+   "key": "return_of_the_kj_rnoe",
+   "name": "Return of the Kjörnoe",
+   "group": "Special",
+   "category": "",
+   "dlc": "GIANTKINGS",
+   "sub": "A strange Cult approaches the Keeper of the Soulcursed Artifacts.",
+   "description": "The cult of the Sons of the Kjörnoe believe that you, the owner of the Soulcursed Artifacts, can reawaken their beloved Traitor Kings. For that to happen, a dark ritual needs to take place, which requires a powerful sacrifice...",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_return_of_the_kj_rnoe.png",
+   "events": [
+    {
+     "label": "Beginning",
+     "text": [
+      "You have collected the Soulcursed Cauldron, Soulcursed Mirror, and Soulcursed Grail. Now, a strange cultist approaches you. \"You hold the relics of the [hyperlink,GLOBAL.TraitorKingsLoreConcept]Kjörnoe[/hyperlink],\" the <eventColor>enemy</eventColor> whispers.",
+      "\"I am a Son of the Kjörnoe, destined to reawaken the [hyperlink,GLOBAL.GiantKingLoreConcept]Giant Kings[/hyperlink] who were so unfairly declared 'Traitors.' For long, we have followed the Artifacts you now possess, waiting for someone to aid us. With the Sins of Three, your powers as a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink], and an unwitting sacrifice, we can mend the Kjörnoe and return them to us!\"",
+      "\"Aid us, O <eventColor>Leader</eventColor>! Three Kjörnoe will merge for one to return! Riches, prosperity, and power will be our reward!\""
+     ],
+     "options": [
+      {
+       "text": "Initiate the ritual to bring back a Traitor King.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Use the Artifacts to rule the Sons of the Kjörnoe yourself.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Reject the cult of the Sons of the Kjörnoe. <goodact></goodact>",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": []
+  },
+  {
+   "key": "thagnokars_heir",
+   "name": "Thagnokar's Heir",
+   "group": "Special",
+   "category": "",
+   "dlc": "GIANTKINGS",
+   "sub": "The Giant Clans are preparing their assault.",
+   "description": "The Giant Clans believe that you, the owner of their Menhir Artifacts from Titan's Henge, are the spiritual Heir of Thagnokar, destined to unite Giant kin and lead them to new glory. To them, this glory may only be achieved through combat and the downfall of the empires of the smaller races.",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_thagnokars_heir.png",
+   "events": [
+    {
+     "label": "Beginning",
+     "text": [
+      "Studying the inscriptions on the Myrridan Menhirs you possess, you are interrupted by a delegation of the three major Giant clans.",
+      "The Rock Giant begins to speak: \"For long we have awaited the coming of one, who is like Thagnokar, the Enduring, who fell in defense of Titan's Henge.\"<br><br>\"One, who summons the storm that breaks the thrones of all Hastefolk,\" the Storm Giant continues, \"and hews the cornerstone of a new [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink].\"<br><br>\"You wrested the Menhir of Fire, Menhir of Storms, and Menhir of Rock from our clans, <eventColor>Leader</eventColor>,\" the Fire Giant concludes. \"You are the flame that can forge us into one. If only you ignite the spark...\"",
+      "The [hyperlink,GLOBAL.StormClanLoreConcept]Storm Clan[/hyperlink], [hyperlink,GLOBAL.FireClanLoreConcept]Fire Clan[/hyperlink], and [hyperlink,GLOBAL.StoneClanLoreConcept]Rock Clan[/hyperlink] regard you as the one to fulfill the Legend of Thagnokar and lead their clans to a war against the realm. Do you accept their fealty?"
+     ],
+     "options": [
+      {
+       "text": "\"The reign of the Giant kin shall be restored!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [
+        "butcher_ogre",
+        "brewer_ogre",
+        "river_troll",
+        "swamp_troll",
+        "karagh"
+       ],
+       "spells": []
+      },
+      {
+       "text": "\"I cannot lead you to war. But I can grant your kin sanctuary within my realm.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [
+        "butcher_ogre",
+        "brewer_ogre",
+        "river_troll",
+        "swamp_troll",
+        "karagh"
+       ],
+       "spells": []
+      },
+      {
+       "text": "\"Myrrida was built upon peace and equality, not bloodshed and slaughter!\" <influence></influence><goodact></goodact>",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "Foreshadowing",
+     "text": [
+      "Alarming rumors are reaching your empire, speaking of rallying armies of Giants all across the realm.",
+      "Indeed the earth has been trembling ever so slightly and the clouds darkened with thunder, instilling not only the people of your own empire with fear. Everywhere the word is spreading that the different Giant Clans are invoking the name of Thagnokar's Heir, a leader that has risen to unite their clans and return them their rightful place above all smaller races.",
+      "The Giant Clans are planning an assault upon the empires of this realm. How do you wish to prepare for their onslaught?"
+     ],
+     "options": [
+      {
+       "text": "Connect with the land <mana></mana> to discern their movements beneath the earth.",
+       "costs": [
+        [
+         "Mana",
+         "High"
+        ]
+       ],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Send heralds <influence></influence> to muster anyone willing to defend <unitprod></unitprod> their homes.",
+       "costs": [
+        [
+         "Imperium",
+         "High"
+        ]
+       ],
+       "rewards": [
+        [
+         "Draft",
+         "Low"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"We are well prepared to face any foe. Be it Demon, Dragon or Giant.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 3 Turns",
+     "text": [
+      "Tremors announce the invasion of the <eventColor>Clan</eventColor> army, their leader, the dreaded <eventColor>your Hero</eventColor>, towering above the <eventColor>land</eventColor> <eventColor>Direction</eventColor> <eventColor>your city</eventColor>.",
+      "Even from a great distance the shouts of <eventColor>your Hero</eventColor> can be heard: \"The Age of the Hastefolk has reached its abrupt ending,\" <eventColor>your Hero</eventColor> declares, swinging <eventColor>your</eventColor> <eventColor>Hero Item</eventColor>. \"For Thagnokar's Heir, <eventColor>Player</eventColor>, has returned our kin to unity. Now, we reclaim our rightful place as rulers of this realm!\"",
+      "The Giants and their monstrous troops are marching towards <eventColor>your city</eventColor>, determined to raze it to the ground."
+     ],
+     "options": [
+      {
+       "text": "\"<eventColor>Player</eventColor> will pay for this in time!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 3 Turns",
+     "text": [
+      "Tremors announce the invasions of the Giant Clans all throughout the realm. One of their leaders, <eventColor>your Hero</eventColor>, proudly approaches you.",
+      "\"So it begins, Heir of Thagnokar!\" <eventColor>your Hero</eventColor> says, pointing to a far distance invisible to you. \"We have raised armies worthy of even the mightiest [hyperlink,GLOBAL.GiantKingLoreConcept]Giant King[/hyperlink]. Walls will be breached; thrones will be shattered; and our kin shall rise as lords from the ashes!\"",
+      "\"I am chosen to be your general in this war that ends all, <eventColor>Leader</eventColor>,\" <eventColor>your Hero</eventColor> concludes. \"Which clan army do you wish me to command?\""
+     ],
+     "options": [
+      {
+       "text": "\"Lead the blazing legion <unit></unit> of the Fire Clan!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"Field the sturdy troops <unit></unit> of the Rock Clan!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"Command the tempestuous hordes <unit></unit> unleashed by the Storm Clan!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"Convoke the chilling host <unit></unit> of the Frost Clan!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": [
+    "butcher_ogre",
+    "brewer_ogre",
+    "river_troll",
+    "swamp_troll",
+    "karagh"
+   ]
+  },
+  {
+   "key": "the_cosmic_conclave",
+   "name": "The Cosmic Conclave",
+   "group": "Special",
+   "category": "",
+   "dlc": "GIANTKINGS",
+   "sub": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] initiates the Cosmic Conclave ritual.",
+   "description": "The [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] seek to commune with their kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. They've enlisted someone with the power of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink] to function as their Medium.",
+   "duration": 10,
+   "warning": null,
+   "image": null,
+   "icon": "icon_the_cosmic_conclave.png",
+   "events": [
+    {
+     "label": "Foreshadowing",
+     "text": [
+      "It has become a familiar sight: the formal greeting of the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] in their crystalline library in <eventColor>their House</eventColor>.",
+      "the <eventColor>House Lord</eventColor>'s droning voice explains: \"You have proven yourself a valuable ally to our cause, <eventColor>Leader</eventColor>. One last favor remains. We seek to reach out to our scattered kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. To commune and exchange our pooled knowledge from all realms and worlds. The ritual calls for an individual to act as a Medium. An individual with the powers of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink].\"",
+      "Will you accept the Eternal Sages' invitation to become a Medium for their ritual to commune with other [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink]?"
+     ],
+     "options": [
+      {
+       "text": "Agree to become their Medium. The Eternal Sages gratefully prepare their ritual.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Pretend to agree <evilact></evilact> with the intent of disrupting the Conclave ritual.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Politely decline. Request a private communion with the Dwelling <knowledge></knowledge> instead.",
+       "costs": [],
+       "rewards": [
+        [
+         "Knowledge",
+         "High"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 2 Turns",
+     "text": [
+      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
+      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium. At once, all strands have touched down in <eventColor>their House</eventColor>, causing energy to shoot back into the cosmos. The surges soon reach an equilibrium. The connections are stabilized. The Cosmic Conclave, a communion among [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink], has begun.",
+      "This is the Cosmic Conclave that <eventColor>their House</eventColor> manifested, with you at its center. All-knowing power from across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink] is coursing through your immortal body."
+     ],
+     "options": [
+      {
+       "text": "\"The secrets of the cosmos, laid out before me.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"We may learn much from this auspicious omen.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 2 Turns",
+     "text": [
+      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
+      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium: you. But they never find their mark. Your mages initiate the counter ritual, causing the strands to tangle and imminently strike into <eventColor>their House</eventColor> like thunderbolts. Its eternal structures crumble; its defenders disintegrate.",
+      "Having discovered your betrayal, <eventColor>House Lord</eventColor> of <eventColor>their House</eventColor> contacts you. \"You will pay for this desecration!\", the <eventColor>House Lord</eventColor> booms. But you already have your prize."
+     ],
+     "options": [
+      {
+       "text": "\"I have dominion over knowledge. <knowledge></knowledge> I will have dominion over you.\"",
+       "costs": [],
+       "rewards": [
+        [
+         "Knowledge",
+         "Low"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "End",
+     "text": [
+      "The Cosmic Conclave has ended. The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] has successfully communed with their kin across the cosmos.",
+      "The clarity with which you beheld the world and its secrets beyond is dulling. It is as if your mind is suddenly wrapped in cotton. But while the acuity has waned, the fruits of this Age of Knowledge remain. Already have the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] serenely withdrawn back into their crystal strongholds to resume their eternal studies.",
+      "Following the cosmic culmination of your partnership with <eventColor>their House</eventColor>, you celebrate your achievements in your research which contributed to your personal ambitions."
+     ],
+     "options": [
+      {
+       "text": "\"I now know how much more there remains to learn.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": []
+  },
+  {
+   "key": "the_devouring_winds",
+   "name": "The Devouring Winds",
+   "group": "Special",
+   "category": "",
+   "dlc": "RISEFROMRUIN",
+   "sub": "Continue your journey, beware the [hyperlink,GLOBAL.FracturingWindsConcept.Hyperlink]Winds[/hyperlink].",
+   "description": "The [hyperlink,GLOBAL.FracturingWindsConcept]Devouring Winds[/hyperlink] howl in the air and will bring about [hyperlink,GLOBAL.CataclysmConcept]Cataclysms[/hyperlink] when too many [hyperlink,GLOBAL.WorldMapSpellConcept]World Map Spells[/hyperlink] are cast. Perhaps by finding the origins of this phenomenon, you could shield yourself against it or even weaponize it.",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_the_devouring_winds.png",
+   "events": [],
+   "units": []
+  },
+  {
+   "key": "the_last_legion",
+   "name": "The Last Legion",
+   "group": "Special",
+   "category": "",
+   "dlc": "GIANTKINGS",
+   "sub": "The Last Legion is preparing its assault on the realm!",
+   "description": "Gaining hold of the three Flowrock Artifacts of old [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink], you have awakened the Last Legion, an army of Clay Soldiers and Animated Weapons dating back to the time when [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink] was besieged. Following their ancient orders, taking you for a [hyperlink,GLOBAL.GiantKingLoreConcept]Giant King[/hyperlink], the Last Legion now seeks to attack any \"invaders\" of the realm.",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_the_last_legion.png",
+   "events": [
+    {
+     "label": "Beginning",
+     "text": [
+      "Examining the Flowrock Artifacts you possess, they suddenly spark alive and within the triangle they form, a Clay Defender rises, pulled from the realm's depths.",
+      "\"You have summoned us to your aid, master?\" the Clay Defender asks, uttering with a mouthless voice. \"We have slumbered throughout the ages, lingering in wait below the earth. Is this the day that we finally rise, driving off all invaders that threaten [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink]?\" In your mind the images of endless lines of clay soldiers form, opening their lidless eyes within eternal tombs. Their flanks warded by levitating weapons of the old [hyperlink,GLOBAL.GiantKingLoreConcept]Giant Kings[/hyperlink] bound by an undying magic.",
+      "\"The Last Legion is awaiting its orders,\" the Clay Defender speaks. \"We are the defenders of [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink]. Speak the word and we will drive off any invaders.\""
+     ],
+     "options": [
+      {
+       "text": "Unleash the Last Legion on the realm!",
+       "costs": [],
+       "rewards": [],
+       "units": [
+        "animated_lightning_sword",
+        "animated_sword",
+        "animated_fire_sword",
+        "animated_frost_sword",
+        "animated_storm_glaive",
+        "animated_shield",
+        "animated_lava_hammer",
+        "animated_ice_bow",
+        "animated_lava_bow",
+        "animated_hammer",
+        "animated_storm_shield",
+        "animated_ice_glaive",
+        "clay_arbalest",
+        "clay_charger",
+        "clay_defender"
+       ],
+       "spells": []
+      },
+      {
+       "text": "Say that you will call upon the Last Legion one after one, as actual defenders.",
+       "costs": [],
+       "rewards": [],
+       "units": [
+        "animated_lightning_sword",
+        "animated_sword",
+        "animated_fire_sword",
+        "animated_frost_sword",
+        "animated_storm_glaive",
+        "animated_shield",
+        "animated_lava_hammer",
+        "animated_ice_bow",
+        "animated_lava_bow",
+        "animated_hammer",
+        "animated_storm_shield",
+        "animated_ice_glaive",
+        "clay_arbalest",
+        "clay_charger",
+        "clay_defender"
+       ],
+       "spells": []
+      },
+      {
+       "text": "Relieve the Last Legion from their eternal duty, absorbing the magical essence <mana></mana><bindingessence></bindingessence><bindingfragments></bindingfragments> that kept them alive.",
+       "costs": [],
+       "rewards": [
+        [
+         "Mana",
+         "High"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "Foreshadowing",
+     "text": [
+      "The realm is shaken by fear as doom-tales of a mythical Last Legion of [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink] run rampant.",
+      "Indeed the earth is in turmoil. You can feel its rippling tremors, hear its ancient murmurs. Villagers from all across the land are telling stories of clay-bound figures moving in the darkness of their fields. Smiths speak of weapons sparking alive and leaving the forges to join the ranks of the Last Legion. The truth of those stories remains to be judged, yet you sense immediate danger.",
+      "The Last Legion is rising from its buried chambers of old to assault the realm. How do you wish to prepare for their attack?"
+     ],
+     "options": [
+      {
+       "text": "\"Rally the lieges! <influence></influence> This is the time they shall honor our pacts.\"",
+       "costs": [
+        [
+         "Imperium",
+         "High"
+        ]
+       ],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"Let the heralds <influence></influence> muster any man or woman <unitprod></unitprod> willing to defend our cities!\"",
+       "costs": [
+        [
+         "Imperium",
+         "High"
+        ]
+       ],
+       "rewards": [
+        [
+         "Draft",
+         "Low"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"A Godir fears neither lumps of clay nor rusty weapons.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 3 Turns",
+     "text": [
+      "An unsettling silence falls over your cities as endless lines upon lines of Clay Soldiers rise from the earth.",
+      "They speak no word, nor do the enchanted weapons floating at their flanks. But it is clear that this Last Legion of Myrrida has only one purpose: to wipe anyone with a footing in their lost ancient kingdom off the realm—except within the lands of <eventColor>Player</eventColor>. In this moment of greatest peril the treachery of the <eventColor>Player</eventColor> of the <eventColor>race</eventColor> becomes clear. It was the <eventColor>Player</eventColor> who unleashed the Last Legion!",
+      "Armies of the Last Legion are marching on your cities. Repel their assaults, or all will be brought to naught!"
+     ],
+     "options": [
+      {
+       "text": "\"Once we have bested the storm, <eventColor>Player</eventColor> will pay for this!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 3 Turns",
+     "text": [
+      "The Last Legion arrives in terrible splendor as endless lines upon lines of Clay Soldiers rise from the earth.",
+      "\"The hour is nigh, master,\" a Clay Arbalest that manifested themselves within your throne room speaks. \"Today we climb from our deep chambers to defend the vestiges of [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink]. At last our purpose will be fulfilled!\" The countless armies of the Last Legion start their march against the other Godir of the realm. Realizing your treachery, they curse your name, yet it is too late.",
+      "\"One battalion is yours to command directly, master,\" the Clay Arbalest ends. \"May you lead us to victory!\""
+     ],
+     "options": [
+      {
+       "text": "\"And victory it shall be!\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": [
+    "animated_lightning_sword",
+    "animated_sword",
+    "animated_fire_sword",
+    "animated_frost_sword",
+    "animated_storm_glaive",
+    "animated_shield",
+    "animated_lava_hammer",
+    "animated_ice_bow",
+    "animated_lava_bow",
+    "animated_hammer",
+    "animated_storm_shield",
+    "animated_ice_glaive",
+    "clay_arbalest",
+    "clay_charger",
+    "clay_defender"
+   ]
+  },
+  {
+   "key": "toll_of_seasons",
+   "name": "Toll of Seasons",
+   "group": "Special",
+   "category": "",
+   "dlc": "ELDRITCHREALMS",
+   "sub": "Await the spreading mists.",
+   "description": "There are ill tales told on <eventColor>this realm</eventColor>, speaking of a thick mist that lays itself upon the land. When it dissipates, villages and entire cities disappear, leaving no trace of their former inhabitants.",
+   "duration": null,
+   "warning": null,
+   "image": "image_TollOfSeasons.png",
+   "icon": "category_icon_TollOfSeasons.png",
+   "events": [
+    {
+     "label": "Foreshadowing",
+     "text": [
+      "The city guards of <eventColor>your city</eventColor> bring before you a bedraggled man, accused of sowing panic with <eventColor>your</eventColor> stories of impending doom.",
+      "\"The mists will come, <eventColor>Leader</eventColor>!\" <eventColor>Your Hero</eventColor> speaks with terror in <eventColor>your</eventColor> eyes. \"They spread from the fields, creep through the cracks in your city walls... and then—swoosh—everyone is gone! Stolen by the Fey!\" The man stares into space until <eventColor>your Hero</eventColor> takes out a broken <eventColor>Hero Item</eventColor>. \"This,\" <eventColor>your Hero</eventColor> yells, shaking <eventColor>your</eventColor> fists, \"is all that's left of my <eventColor>Realm</eventColor>.\"",
+      "What will you do with this fool and <eventColor>your</eventColor> far-fetched claims about a <eventColor>Realm</eventColor> lost to the mists?"
+     ],
+     "options": [
+      {
+       "text": "Interrogate the man to learn more about the threat from the mists.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Better safe than sorry. Increase the recruitment <unitprod></unitprod> efforts!",
+       "costs": [],
+       "rewards": [
+        [
+         "Draft",
+         "Low"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Jail the troublemaker for causing public unrest.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Banish the fool, but keep <eventColor>your</eventColor> <eventColor>Hero Item</eventColor> <item></item> after mending it.",
        "costs": [],
        "rewards": [],
        "units": [],

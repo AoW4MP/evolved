@@ -3,11 +3,12 @@
 // generates from the game and the mod (the dump's own texts can carry another resource's numbers); pictures and infusions
 // are looked up by the material's key.
 const MagicMaterialsPage = (() => {
-    // the order and colour of the sets; one the list doesn't name goes last, in grey
-    const SET_STYLE = {
-        rings_of_binding: "rgb(150, 90, 40)",
-        cosmicflux_elixir: "rgb(40, 100, 160)",
+    // the colour of each set's title band; one the list doesn't name is grey. The sets come in the JSON's order, the game
+    // files' (Plants, Liquids, Ores, then Void Stones)
+    const SET_COLOUR = {
         imperial_essence: "rgb(50, 130, 50)",
+        cosmicflux_elixir: "rgb(40, 100, 160)",
+        rings_of_binding: "rgb(150, 90, 40)",
         void_ink: "rgb(100, 40, 140)"
     };
     // a local income resource as the site writes it: icon, concept, name
@@ -33,9 +34,7 @@ const MagicMaterialsPage = (() => {
         const tabs = document.getElementById("tabs");
         const page = document.getElementById("materials");
 
-        const order = Object.keys(SET_STYLE);
-        const rank = (s) => (order.includes(s.key) ? order.indexOf(s.key) : order.length);
-        const sets = [...materials.sets].sort((a, b) => rank(a) - rank(b));
+        const sets = materials.sets;
         const wanted = new URLSearchParams(location.search).get("type");
         for (const set of sets) {
             const members = set.materials.map((key) => ({ key, ...materials.materials[key] }));
@@ -59,7 +58,7 @@ const MagicMaterialsPage = (() => {
         const section = document.createElement("div");
         section.className = "mm-section";
         section.dataset.set = set.key;
-        section.style.setProperty("--set", SET_STYLE[set.key] || "rgb(100, 100, 100)");
+        section.style.setProperty("--set", SET_COLOUR[set.key] || "rgb(100, 100, 100)");
 
         // the game's rule: so many materials, different ones unless the set is a single material
         const needs = !set.unique

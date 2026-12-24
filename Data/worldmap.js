@@ -325,8 +325,8 @@ const WM_REWARD_ICON = { Production: "structureprod", Knowledge: "knowledge", Go
 // maintainer: one Happenings page; in the game only the Minor and Major Cosmic ones are Cosmic Happenings): id (its
 // ?type=, Happenings.json's tab, worldmap.py's happening_tab), label, icon, the cards' band, which happenings it holds
 const WM_HAPPENING_TABS = [
-    ["Minor", "Cosmic Minor", "category_icon_Constellation.png", "rgb(50, 110, 150)", (e) => e.group === "Minor"],
-    ["Major", "Cosmic Major", "category_icon_Major.png", "rgb(150, 90, 40)", (e) => e.group === "Major"],
+    ["Minor", "Cosmic Minor", "category_icon_cosmic_constellation_icon.png", "rgb(50, 110, 150)", (e) => e.group === "Minor"],
+    ["Major", "Cosmic Major", "category_icon_cosmic_major_icon.png", "rgb(150, 90, 40)", (e) => e.group === "Major"],
     // the game's icon for the Oceanic ones is one, its Major ones' too
     ["OceanicMinor", "Oceanic Minor", "category_icon_oceanic_minor_happening_icon.png", "rgb(30, 120, 140)", (e) => e.group === "Oceanic" && e.category === "Minor"],
     ["OceanicMajor", "Oceanic Major", "category_icon_oceanic_minor_happening_icon.png", "rgb(20, 70, 120)", (e) => e.group === "Oceanic" && e.category === "Major"],

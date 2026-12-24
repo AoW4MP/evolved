@@ -311,6 +311,8 @@ const WM_HAPPENING_GROUPS = {
     Minor: ["Minor", "category_icon_Constellation.png", "rgb(50, 110, 150)"],
     Major: ["Major", "category_icon_Major.png", "rgb(150, 90, 40)"],
     Intrigue: ["Intrigue", "icon_honor_and_intrigue.png", "rgb(120, 45, 70)"],
+    // those a realm trait starts, under their trait (the maintainer, 2026-12-24); the Realm Traits page's icon and colour
+    RealmTrait: ["Realm Traits", "/evolved/Icons/Interface/DropdownIcons/RealmTraits_Continents.png", "rgb(110, 140, 60)"],
     Special: ["Special", "icon_blood_moon.png", "rgb(100, 40, 140)"]
 };
 const WM_HAPPENING_ICONS = "/evolved/Icons/CosmicHappenings/";
@@ -405,7 +407,8 @@ function WmHappening(e) {
     const card = WmCard(WmMarkup(e.name).replace(/<[^>]+>/g, "").trim(), {
         band: e.group === "Oceanic" ? WM_OCEANIC_KINDS[e.category][1] : WM_HAPPENING_GROUPS[e.group][2],
         icon: '<img src="' + WM_HAPPENING_ICONS + e.icon + '" alt="" />',
-        note: e.group === "Oceanic" ? (e.category === "Major" ? "Major" : "") : e.group === "Minor" ? "" : e.category,
+        // the Minor ones' kind and the Realm Traits' trait are their tab's headings
+        note: e.group === "Oceanic" ? (e.category === "Major" ? "Major" : "") : e.group === "Minor" || e.group === "RealmTrait" ? "" : e.category,
         dlc: e.dlc,
         picture: e.image ? WM_HAPPENING_ICONS + e.image : "",
         iconOnly: e.icon ? WM_HAPPENING_ICONS + e.icon : ""
@@ -413,7 +416,7 @@ function WmHappening(e) {
     card.id = AnchorId("hp", e.name);
     const about = WmElement("div", "wm-about");
     // the header repeats the effects on the cosmic ones; on the others it sets the scene
-    if (!e.category || e.group === "Intrigue") about.append(WmElement("div", "wm-lore", WmMarkup(e.sub)));
+    if (!e.category || e.group === "Intrigue" || e.group === "RealmTrait") about.append(WmElement("div", "wm-lore", WmMarkup(e.sub)));
     about.append(WmElement("div", "", WmMarkup(e.description)));
     const facts = [];
     if (e.warning) facts.push("<span><b>Foreshadowed</b> " + e.warning + " <turn></turn> Turns ahead</span>");

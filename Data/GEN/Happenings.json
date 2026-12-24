@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 17:50",
+ "generated": "2026-12-24 21:42",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "happenings": [
@@ -1553,73 +1553,71 @@
    }
   },
   {
-   "key": "age_of_death",
-   "name": "Age of Death",
-   "group": "Special",
-   "category": "",
-   "dlc": "ARCHONPROPHECY",
-   "sub": "The Age of Death has arisen...",
-   "description": "<bulletlist><bullet>All non-[hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] receive 50% less [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] when healed.</bullet><bullet>In combat with the Prophet's armies, all non-friendly units gain [hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH_WIGHTBORN_CURSE_PROPERTY]Curse of Servitude[/hyperlink].</bullet><bullet>The Prophet gains +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per turn.</bullet></bulletlist>The ruler that foresaw the Vision of Ruin and brought about this age is the Prophet.",
-   "duration": null,
-   "warning": null,
-   "image": null,
-   "icon": "icon_age_of_death.png",
-   "events": [],
-   "units": []
-  },
-  {
-   "key": "age_of_magic",
-   "name": "Age of Magic",
-   "group": "Special",
-   "category": "",
-   "dlc": "ARCHONPROPHECY",
-   "sub": "The Age of Magic has dawned...",
-   "description": "<bulletlist><bullet>All rulers may cast an additional [hyperlink,GLOBAL.SpellConcept]Spell[/hyperlink] each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] in combat.</bullet><bullet>The ruler that foresaw the Vision of Ruin may cast [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink] for -50% less <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink] and <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink].</bullet></bulletlist>",
-   "duration": null,
-   "warning": null,
-   "image": null,
-   "icon": "icon_age_of_magic.png",
-   "events": [],
-   "units": []
-  },
-  {
-   "key": "age_of_war",
-   "name": "Age of War",
-   "group": "Special",
-   "category": "",
-   "dlc": "ARCHONPROPHECY",
-   "sub": "The necessary work is done. The devastation of the realm is complete. And you were the architect of its destruction.",
-   "description": "<bulletlist><bullet>All [hyperlink,GLOBAL.PlayerConcept]Rulers[/hyperlink] that are not <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Allied[/hyperlink], have <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pacts[/hyperlink], or are <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other and unvassalized <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink].</bullet><bullet>All <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] that are not <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other.</bullet><bullet>Your units gain [hyperlink,GLOBAL.PROPERTIES.POWER_FROM_SLAUGHTER]Power from Slaughter[/hyperlink] and earn [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] 50% faster.</bullet></bulletlist>",
-   "duration": null,
-   "warning": null,
-   "image": null,
-   "icon": "icon_age_of_war.png",
-   "events": [],
-   "units": []
-  },
-  {
-   "key": "blood_moon",
-   "name": "Blood Moon",
-   "group": "Special",
-   "category": "",
-   "dlc": "THRONESOFBLOOD",
-   "sub": "The sky darkens into scarlet. The Blood Moon eclipses the light of the sun.",
-   "description": "For the next 10 [hyperlink,GLOBAL.WorldMapConcept]World Map[/hyperlink] <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] Vampires:<bulletlist><bullet>Don't suffer from [hyperlink,GLOBAL.PROPERTIES.SUNLIGHT_WEAKNESS]Sunlight Weakness[/hyperlink].</bullet><bullet>+15 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Point[/hyperlink] regeneration on the World Map.</bullet><bullet>Gain +20% damage.</bullet><bullet>Gain +2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet></bulletlist>",
+   "key": "the_cosmic_conclave",
+   "name": "The Cosmic Conclave",
+   "group": "RealmTrait",
+   "category": "Crystal Dwelling",
+   "dlc": "GIANTKINGS",
+   "sub": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] initiates the Cosmic Conclave ritual.",
+   "description": "The [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] seek to commune with their kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. They've enlisted someone with the power of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink] to function as their Medium.",
    "duration": 10,
    "warning": null,
-   "image": "image_blood_moon.png",
-   "icon": "icon_blood_moon.png",
+   "image": null,
+   "icon": "icon_the_cosmic_conclave.png",
    "events": [
     {
-     "label": "Beginning",
+     "label": "Foreshadowing",
      "text": [
-      "The sky darkens into scarlet. The Blood Moon, summoned by <eventColor>Blood Moon Player</eventColor>, eclipses the light of the sun.",
-      "The moon bleeds through an open wound, staining the sky crimson. Animals flee to hide, villagers bar their doors, and the creatures of the dusk rejoice in its glow. For the night is red and ruled by horrors.",
-      "During its eclipse, the Blood Moon empowers all [hyperlink,GLOBAL.VampireLordConcept]Vampires[/hyperlink] and allows them to roam freely throughout the world."
+      "It has become a familiar sight: the formal greeting of the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] in their crystalline library in <eventColor>their House</eventColor>.",
+      "the <eventColor>House Lord</eventColor>'s droning voice explains: \"You have proven yourself a valuable ally to our cause, <eventColor>Leader</eventColor>. One last favor remains. We seek to reach out to our scattered kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. To commune and exchange our pooled knowledge from all realms and worlds. The ritual calls for an individual to act as a Medium. An individual with the powers of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink].\"",
+      "Will you accept the Eternal Sages' invitation to become a Medium for their ritual to commune with other [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink]?"
      ],
      "options": [
       {
-       "text": "Prepare for the red night.",
+       "text": "Agree to become their Medium. The Eternal Sages gratefully prepare their ritual.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Pretend to agree <evilact></evilact> with the intent of disrupting the Conclave ritual.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "Politely decline. Request a private communion with the Dwelling <knowledge></knowledge> instead.",
+       "costs": [],
+       "rewards": [
+        [
+         "Knowledge",
+         "High"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "After 2 Turns",
+     "text": [
+      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
+      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium. At once, all strands have touched down in <eventColor>their House</eventColor>, causing energy to shoot back into the cosmos. The surges soon reach an equilibrium. The connections are stabilized. The Cosmic Conclave, a communion among [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink], has begun.",
+      "This is the Cosmic Conclave that <eventColor>their House</eventColor> manifested, with you at its center. All-knowing power from across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink] is coursing through your immortal body."
+     ],
+     "options": [
+      {
+       "text": "\"The secrets of the cosmos, laid out before me.\"",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      },
+      {
+       "text": "\"We may learn much from this auspicious omen.\"",
        "costs": [],
        "rewards": [],
        "units": [],
@@ -1628,15 +1626,37 @@
      ]
     },
     {
-     "label": "End",
+     "label": "After 2 Turns",
      "text": [
-      "The Blood Moon wanes, and the fear of light returns to those who bask in darkness.",
-      "The sun rises behind the fading moon, restoring color to the world. Its rays breathe life into the meadows and kindle hope in weary hearts. The creatures of the dusk retreat to their lairs, sheltered by the shadows within them.",
-      "[hyperlink,GLOBAL.VampireLordConcept]Vampires[/hyperlink] are no longer empowered by the Blood Moon and once again suffer the consequences of walking in the light of day."
+      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
+      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium: you. But they never find their mark. Your mages initiate the counter ritual, causing the strands to tangle and imminently strike into <eventColor>their House</eventColor> like thunderbolts. Its eternal structures crumble; its defenders disintegrate.",
+      "Having discovered your betrayal, <eventColor>House Lord</eventColor> of <eventColor>their House</eventColor> contacts you. \"You will pay for this desecration!\", the <eventColor>House Lord</eventColor> booms. But you already have your prize."
      ],
      "options": [
       {
-       "text": "Bid farewell to the red night.",
+       "text": "\"I have dominion over knowledge. <knowledge></knowledge> I will have dominion over you.\"",
+       "costs": [],
+       "rewards": [
+        [
+         "Knowledge",
+         "Low"
+        ]
+       ],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "End",
+     "text": [
+      "The Cosmic Conclave has ended. The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] has successfully communed with their kin across the cosmos.",
+      "The clarity with which you beheld the world and its secrets beyond is dulling. It is as if your mind is suddenly wrapped in cotton. But while the acuity has waned, the fruits of this Age of Knowledge remain. Already have the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] serenely withdrawn back into their crystal strongholds to resume their eternal studies.",
+      "Following the cosmic culmination of your partnership with <eventColor>their House</eventColor>, you celebrate your achievements in your research which contributed to your personal ambitions."
+     ],
+     "options": [
+      {
+       "text": "\"I now know how much more there remains to learn.\"",
        "costs": [],
        "rewards": [],
        "units": [],
@@ -1648,10 +1668,25 @@
    "units": []
   },
   {
+   "key": "the_devouring_winds",
+   "name": "The Devouring Winds",
+   "group": "RealmTrait",
+   "category": "Echoes of The Fracturing",
+   "dlc": "RISEFROMRUIN",
+   "sub": "Continue your journey, beware the [hyperlink,GLOBAL.FracturingWindsConcept.Hyperlink]Winds[/hyperlink].",
+   "description": "The [hyperlink,GLOBAL.FracturingWindsConcept]Devouring Winds[/hyperlink] howl in the air and will bring about [hyperlink,GLOBAL.CataclysmConcept]Cataclysms[/hyperlink] when too many [hyperlink,GLOBAL.WorldMapSpellConcept]World Map Spells[/hyperlink] are cast. Perhaps by finding the origins of this phenomenon, you could shield yourself against it or even weaponize it.",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_the_devouring_winds.png",
+   "events": [],
+   "units": []
+  },
+  {
    "key": "return_of_the_kj_rnoe",
    "name": "Return of the Kjörnoe",
-   "group": "Special",
-   "category": "",
+   "group": "RealmTrait",
+   "category": "Legends of Myrrida",
    "dlc": "GIANTKINGS",
    "sub": "A strange Cult approaches the Keeper of the Soulcursed Artifacts.",
    "description": "The cult of the Sons of the Kjörnoe believe that you, the owner of the Soulcursed Artifacts, can reawaken their beloved Traitor Kings. For that to happen, a dark ritual needs to take place, which requires a powerful sacrifice...",
@@ -1697,8 +1732,8 @@
   {
    "key": "thagnokars_heir",
    "name": "Thagnokar's Heir",
-   "group": "Special",
-   "category": "",
+   "group": "RealmTrait",
+   "category": "Legends of Myrrida",
    "dlc": "GIANTKINGS",
    "sub": "The Giant Clans are preparing their assault.",
    "description": "The Giant Clans believe that you, the owner of their Menhir Artifacts from Titan's Henge, are the spiritual Heir of Thagnokar, destined to unite Giant kin and lead them to new glory. To them, this glory may only be achieved through combat and the downfall of the empires of the smaller races.",
@@ -1861,140 +1896,10 @@
    ]
   },
   {
-   "key": "the_cosmic_conclave",
-   "name": "The Cosmic Conclave",
-   "group": "Special",
-   "category": "",
-   "dlc": "GIANTKINGS",
-   "sub": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] initiates the Cosmic Conclave ritual.",
-   "description": "The [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] seek to commune with their kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. They've enlisted someone with the power of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink] to function as their Medium.",
-   "duration": 10,
-   "warning": null,
-   "image": null,
-   "icon": "icon_the_cosmic_conclave.png",
-   "events": [
-    {
-     "label": "Foreshadowing",
-     "text": [
-      "It has become a familiar sight: the formal greeting of the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] in their crystalline library in <eventColor>their House</eventColor>.",
-      "the <eventColor>House Lord</eventColor>'s droning voice explains: \"You have proven yourself a valuable ally to our cause, <eventColor>Leader</eventColor>. One last favor remains. We seek to reach out to our scattered kin across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. To commune and exchange our pooled knowledge from all realms and worlds. The ritual calls for an individual to act as a Medium. An individual with the powers of a [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink].\"",
-      "Will you accept the Eternal Sages' invitation to become a Medium for their ritual to commune with other [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink]?"
-     ],
-     "options": [
-      {
-       "text": "Agree to become their Medium. The Eternal Sages gratefully prepare their ritual.",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "Pretend to agree <evilact></evilact> with the intent of disrupting the Conclave ritual.",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "Politely decline. Request a private communion with the Dwelling <knowledge></knowledge> instead.",
-       "costs": [],
-       "rewards": [
-        [
-         "Knowledge",
-         "High"
-        ]
-       ],
-       "units": [],
-       "spells": []
-      }
-     ]
-    },
-    {
-     "label": "After 2 Turns",
-     "text": [
-      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
-      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium. At once, all strands have touched down in <eventColor>their House</eventColor>, causing energy to shoot back into the cosmos. The surges soon reach an equilibrium. The connections are stabilized. The Cosmic Conclave, a communion among [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink], has begun.",
-      "This is the Cosmic Conclave that <eventColor>their House</eventColor> manifested, with you at its center. All-knowing power from across the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink] is coursing through your immortal body."
-     ],
-     "options": [
-      {
-       "text": "\"The secrets of the cosmos, laid out before me.\"",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      },
-      {
-       "text": "\"We may learn much from this auspicious omen.\"",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      }
-     ]
-    },
-    {
-     "label": "After 2 Turns",
-     "text": [
-      "Stars suddenly appear in the sky, followed by droning hums that ripple through the ground. The air tastes like cherries.",
-      "Astral connections are drawn between [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwellings[/hyperlink] on other realms, appearing in the shape of an arcane whirlpool. Strands of purple energy emerge between the stars, reaching to connect with a Medium: you. But they never find their mark. Your mages initiate the counter ritual, causing the strands to tangle and imminently strike into <eventColor>their House</eventColor> like thunderbolts. Its eternal structures crumble; its defenders disintegrate.",
-      "Having discovered your betrayal, <eventColor>House Lord</eventColor> of <eventColor>their House</eventColor> contacts you. \"You will pay for this desecration!\", the <eventColor>House Lord</eventColor> booms. But you already have your prize."
-     ],
-     "options": [
-      {
-       "text": "\"I have dominion over knowledge. <knowledge></knowledge> I will have dominion over you.\"",
-       "costs": [],
-       "rewards": [
-        [
-         "Knowledge",
-         "Low"
-        ]
-       ],
-       "units": [],
-       "spells": []
-      }
-     ]
-    },
-    {
-     "label": "End",
-     "text": [
-      "The Cosmic Conclave has ended. The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] has successfully communed with their kin across the cosmos.",
-      "The clarity with which you beheld the world and its secrets beyond is dulling. It is as if your mind is suddenly wrapped in cotton. But while the acuity has waned, the fruits of this Age of Knowledge remain. Already have the [hyperlink,GLOBAL.EternalSagesLoreConcept]Eternal Sages[/hyperlink] serenely withdrawn back into their crystal strongholds to resume their eternal studies.",
-      "Following the cosmic culmination of your partnership with <eventColor>their House</eventColor>, you celebrate your achievements in your research which contributed to your personal ambitions."
-     ],
-     "options": [
-      {
-       "text": "\"I now know how much more there remains to learn.\"",
-       "costs": [],
-       "rewards": [],
-       "units": [],
-       "spells": []
-      }
-     ]
-    }
-   ],
-   "units": []
-  },
-  {
-   "key": "the_devouring_winds",
-   "name": "The Devouring Winds",
-   "group": "Special",
-   "category": "",
-   "dlc": "RISEFROMRUIN",
-   "sub": "Continue your journey, beware the [hyperlink,GLOBAL.FracturingWindsConcept.Hyperlink]Winds[/hyperlink].",
-   "description": "The [hyperlink,GLOBAL.FracturingWindsConcept]Devouring Winds[/hyperlink] howl in the air and will bring about [hyperlink,GLOBAL.CataclysmConcept]Cataclysms[/hyperlink] when too many [hyperlink,GLOBAL.WorldMapSpellConcept]World Map Spells[/hyperlink] are cast. Perhaps by finding the origins of this phenomenon, you could shield yourself against it or even weaponize it.",
-   "duration": null,
-   "warning": null,
-   "image": null,
-   "icon": "icon_the_devouring_winds.png",
-   "events": [],
-   "units": []
-  },
-  {
    "key": "the_last_legion",
    "name": "The Last Legion",
-   "group": "Special",
-   "category": "",
+   "group": "RealmTrait",
+   "category": "Legends of Myrrida",
    "dlc": "GIANTKINGS",
    "sub": "The Last Legion is preparing its assault on the realm!",
    "description": "Gaining hold of the three Flowrock Artifacts of old [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink], you have awakened the Last Legion, an army of Clay Soldiers and Animated Weapons dating back to the time when [hyperlink,GLOBAL.MyrridaLoreConcept]Myrrida[/hyperlink] was besieged. Following their ancient orders, taking you for a [hyperlink,GLOBAL.GiantKingLoreConcept]Giant King[/hyperlink], the Last Legion now seeks to attack any \"invaders\" of the realm.",
@@ -2171,6 +2076,116 @@
    ]
   },
   {
+   "key": "warped_seasons",
+   "name": "Warped Seasons",
+   "group": "RealmTrait",
+   "category": "Warped Seasons",
+   "dlc": "SECRETSOFTHEARCHMAGES",
+   "sub": "It is spring time. During this season:",
+   "description": "The seasons are unusually potent on this realm, causing constant change and turmoil.",
+   "duration": null,
+   "warning": null,
+   "image": "image_warped_seasons.png",
+   "icon": "icon_warped_seasons.png",
+   "events": [],
+   "units": []
+  },
+  {
+   "key": "age_of_death",
+   "name": "Age of Death",
+   "group": "Special",
+   "category": "",
+   "dlc": "ARCHONPROPHECY",
+   "sub": "The Age of Death has arisen...",
+   "description": "<bulletlist><bullet>All non-[hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] receive 50% less [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] when healed.</bullet><bullet>In combat with the Prophet's armies, all non-friendly units gain [hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH_WIGHTBORN_CURSE_PROPERTY]Curse of Servitude[/hyperlink].</bullet><bullet>The Prophet gains +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per turn.</bullet></bulletlist>The ruler that foresaw the Vision of Ruin and brought about this age is the Prophet.",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_age_of_death.png",
+   "events": [],
+   "units": []
+  },
+  {
+   "key": "age_of_magic",
+   "name": "Age of Magic",
+   "group": "Special",
+   "category": "",
+   "dlc": "ARCHONPROPHECY",
+   "sub": "The Age of Magic has dawned...",
+   "description": "<bulletlist><bullet>All rulers may cast an additional [hyperlink,GLOBAL.SpellConcept]Spell[/hyperlink] each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] in combat.</bullet><bullet>The ruler that foresaw the Vision of Ruin may cast [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink] for -50% less <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink] and <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink].</bullet></bulletlist>",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_age_of_magic.png",
+   "events": [],
+   "units": []
+  },
+  {
+   "key": "age_of_war",
+   "name": "Age of War",
+   "group": "Special",
+   "category": "",
+   "dlc": "ARCHONPROPHECY",
+   "sub": "The necessary work is done. The devastation of the realm is complete. And you were the architect of its destruction.",
+   "description": "<bulletlist><bullet>All [hyperlink,GLOBAL.PlayerConcept]Rulers[/hyperlink] that are not <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Allied[/hyperlink], have <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pacts[/hyperlink], or are <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other and unvassalized <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink].</bullet><bullet>All <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] that are not <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other.</bullet><bullet>Your units gain [hyperlink,GLOBAL.PROPERTIES.POWER_FROM_SLAUGHTER]Power from Slaughter[/hyperlink] and earn [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] 50% faster.</bullet></bulletlist>",
+   "duration": null,
+   "warning": null,
+   "image": null,
+   "icon": "icon_age_of_war.png",
+   "events": [],
+   "units": []
+  },
+  {
+   "key": "blood_moon",
+   "name": "Blood Moon",
+   "group": "Special",
+   "category": "",
+   "dlc": "THRONESOFBLOOD",
+   "sub": "The sky darkens into scarlet. The Blood Moon eclipses the light of the sun.",
+   "description": "For the next 10 [hyperlink,GLOBAL.WorldMapConcept]World Map[/hyperlink] <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink] Vampires:<bulletlist><bullet>Don't suffer from [hyperlink,GLOBAL.PROPERTIES.SUNLIGHT_WEAKNESS]Sunlight Weakness[/hyperlink].</bullet><bullet>+15 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Point[/hyperlink] regeneration on the World Map.</bullet><bullet>Gain +20% damage.</bullet><bullet>Gain +2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet></bulletlist>",
+   "duration": 10,
+   "warning": null,
+   "image": "image_blood_moon.png",
+   "icon": "icon_blood_moon.png",
+   "events": [
+    {
+     "label": "Beginning",
+     "text": [
+      "The sky darkens into scarlet. The Blood Moon, summoned by <eventColor>Blood Moon Player</eventColor>, eclipses the light of the sun.",
+      "The moon bleeds through an open wound, staining the sky crimson. Animals flee to hide, villagers bar their doors, and the creatures of the dusk rejoice in its glow. For the night is red and ruled by horrors.",
+      "During its eclipse, the Blood Moon empowers all [hyperlink,GLOBAL.VampireLordConcept]Vampires[/hyperlink] and allows them to roam freely throughout the world."
+     ],
+     "options": [
+      {
+       "text": "Prepare for the red night.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    },
+    {
+     "label": "End",
+     "text": [
+      "The Blood Moon wanes, and the fear of light returns to those who bask in darkness.",
+      "The sun rises behind the fading moon, restoring color to the world. Its rays breathe life into the meadows and kindle hope in weary hearts. The creatures of the dusk retreat to their lairs, sheltered by the shadows within them.",
+      "[hyperlink,GLOBAL.VampireLordConcept]Vampires[/hyperlink] are no longer empowered by the Blood Moon and once again suffer the consequences of walking in the light of day."
+     ],
+     "options": [
+      {
+       "text": "Bid farewell to the red night.",
+       "costs": [],
+       "rewards": [],
+       "units": [],
+       "spells": []
+      }
+     ]
+    }
+   ],
+   "units": []
+  },
+  {
    "key": "toll_of_seasons",
    "name": "Toll of Seasons",
    "group": "Special",
@@ -2227,21 +2242,6 @@
      ]
     }
    ],
-   "units": []
-  },
-  {
-   "key": "warped_seasons",
-   "name": "Warped Seasons",
-   "group": "Special",
-   "category": "",
-   "dlc": "SECRETSOFTHEARCHMAGES",
-   "sub": "It is spring time. During this season:",
-   "description": "The seasons are unusually potent on this realm, causing constant change and turmoil.",
-   "duration": null,
-   "warning": null,
-   "image": "image_warped_seasons.png",
-   "icon": "icon_warped_seasons.png",
-   "events": [],
    "units": []
   },
   {

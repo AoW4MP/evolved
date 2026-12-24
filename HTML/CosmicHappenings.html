@@ -34,13 +34,14 @@
                     Object.entries(WM_HAPPENING_GROUPS).map(([id, [label, icon]]) => {
                         const here = data.happenings.filter((e) => e.group === id);
                         const panel = document.createElement("div");
-                        // the Minor ones under their kinds
+                        // the Minor ones under their kinds, the Realm Traits' under their trait
                         let category = null;
                         for (const e of here) {
-                            if (id === "Minor" && e.category !== category) panel.append(WmElement("div", "wm-group", (category = e.category)));
+                            if ((id === "Minor" || id === "RealmTrait") && e.category !== category) panel.append(WmElement("div", "wm-group", (category = e.category)));
                             panel.append(WmHappening(e));
                         }
-                        return { id, label: '<img src="' + WM_HAPPENING_ICONS + icon + '" alt="" /> ' + label, count: here.length, panel };
+                        const src = icon.startsWith("/") ? icon : WM_HAPPENING_ICONS + icon;
+                        return { id, label: '<img src="' + src + '" alt="" /> ' + label, count: here.length, panel };
                     })
                 );
                 WmTabsSearch("Search all cosmic happenings", ".wm-group");

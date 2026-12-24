@@ -43,7 +43,7 @@ const SB_SOURCE_PAGE = {
     "Ancient Wonder": (s) => "AncientWonders.html" + SB_TAB(s) + "#" + AnchorId("aw", s.name),
     Landmark: (s) => "Landmarks.html#" + AnchorId("lm", s.name),
     "Cosmic Happening": (s) => "CosmicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
-    "Oceanic Happening": (s) => "OceanicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
+    "Oceanic Happening": (s) => "CosmicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
     Artifact: (s) => {
         const relic = jsonRelics.find((r) => r.name === s.name);
         return "Artifacts.html" + (relic ? "?type=" + ArtifactTab(relic) + "&#ar-" + relic.id : "");

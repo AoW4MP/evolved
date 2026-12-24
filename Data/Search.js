@@ -459,9 +459,7 @@ function searchAll(keyword) {
         ShowFromBook("Magic Materials", returnFromBook("materials", fields[0]), MagicMaterialsPage.Card);
     }
     if (worldMapChecked.checked) {
-        const found = returnFromBook("happenings", fields[0]);
-        ShowFromBook("Cosmic Happenings", found.filter((e) => e.group !== "Oceanic"), WmHappening);
-        ShowFromBook("Oceanic Happenings", found.filter((e) => e.group === "Oceanic"), WmHappening);
+        ShowFromBook("Happenings", returnFromBook("happenings", fields[0]), WmHappening);
     }
     if (worldMapChecked.checked) {
         ShowFromBook("Realm Traits", returnFromBook("realmTraits", fields[0]), (t) => WmRealmTrait(t, t.exclusiveLabel, { category: t.categoryEntry }), true);

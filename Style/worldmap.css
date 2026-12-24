@@ -1,4 +1,4 @@
-/* The World Map pages made from the game's data (Infestations, Landmarks, Cosmic Happenings, Province Improvements):
+/* The World Map pages made from the game's data (Infestations, Landmarks, Happenings, Province Improvements):
    a tab per group and large cards, as on Ancient Wonders and Magic Materials */
 .wm-page {
     padding: 0 16px 40px;
@@ -17,6 +17,14 @@
     justify-content: center;
     gap: 8px;
     margin: 6px 0 20px;
+}
+/* a row of tabs (WmTabRows: Province Improvements, Happenings), the tab bar's own spacing */
+.wm-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    flex-basis: 100%;
 }
 /* its icon and its line of words and count (WmTabs) centred beside each other */
 .wm-tab {

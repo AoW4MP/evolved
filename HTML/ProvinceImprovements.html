@@ -59,16 +59,8 @@
                     return { id, label: KindLabel(kind, here), count: here.length, panel };
                 });
                 WmTabs(entries);
-                // the tabs in two rows, the first the larger half (2026-12-23, the maintainer: "rows of 5 and 4, since the last 4 also
-                // have longer names"; nine in one row were "a bit cumbersome to navigate"); each row wraps on its own in a narrow window
-                const bar = document.getElementById("tabs");
-                const tabs = [...bar.querySelectorAll(".wm-tab")];
-                const half = Math.ceil(tabs.length / 2);
-                for (const row of [tabs.slice(0, half), tabs.slice(half)]) {
-                    const line = WmElement("div", "pi-tab-row");
-                    line.append(...row);
-                    bar.append(line);
-                }
+                // the tabs in two rows (the maintainer: "rows of 5 and 4, since the last 4 also have longer names")
+                WmTabRows();
 
                 const row = document.getElementById("resources");
                 for (const r of RESOURCES) {
@@ -189,14 +181,6 @@
 <style>
     .wm-page {
         max-width: 1500px;
-    }
-    /* a row of tabs (HandlePage), the tab bar's own spacing */
-    .pi-tab-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        flex-basis: 100%;
     }
     .pi-cards {
         display: grid;

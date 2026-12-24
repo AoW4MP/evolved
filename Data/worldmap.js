@@ -1,4 +1,4 @@
-// What the World Map pages made from the game's data share (Infestations, Landmarks, Cosmic and Oceanic Happenings,
+// What the World Map pages made from the game's data share (Infestations, Landmarks, Happenings,
 // Province Improvements, Realm Traits): their tabs, cards and unit links, and the tabs (WmTab) and search bar Ancient
 // Wonders uses too (Magic Materials, the tabs). Search shows the same cards.
 // Style/worldmap.css goes with it.
@@ -29,6 +29,20 @@ function WmTabs(entries) {
         if (holder) open(holder.id, true);
     });
     return open;
+}
+
+// a page's tabs in two rows (.wm-tab-row), the first the larger half, each wrapping on its own in a narrow window: Province
+// Improvements' nine (2026-12-23, the maintainer: "rows of 5 and 4"; nine in one row were "a bit cumbersome to navigate"),
+// the Happenings page's seven (2026-12-24)
+function WmTabRows() {
+    const bar = document.getElementById("tabs");
+    const tabs = [...bar.querySelectorAll(".wm-tab")];
+    const half = Math.ceil(tabs.length / 2);
+    for (const row of [tabs.slice(0, half), tabs.slice(half)]) {
+        const line = WmElement("div", "wm-tab-row");
+        line.append(...row);
+        bar.append(line);
+    }
 }
 
 // a tab (.wm-tab, its id in data-id), for WmTabs and the pages that open their tabs themselves (Ancient Wonders, Magic
@@ -304,20 +318,28 @@ function WmEnchantment(e) {
     return div;
 }
 
-// the cards of the Infestations, Landmarks and Cosmic Happenings pages, which Search shows too
+// the cards of the Infestations, Landmarks and Happenings pages, which Search shows too
 const WM_TIER_BAND = { Bronze: "rgb(150, 90, 40)", Silver: "rgb(120, 130, 145)", Gold: "rgb(165, 130, 40)" };
 const WM_REWARD_ICON = { Production: "structureprod", Knowledge: "knowledge", Gold: "gold", Food: "food", Mana: "mana" };
-const WM_HAPPENING_GROUPS = {
-    Minor: ["Minor", "category_icon_Constellation.png", "rgb(50, 110, 150)"],
-    Major: ["Major", "category_icon_Major.png", "rgb(150, 90, 40)"],
-    Intrigue: ["Intrigue", "icon_honor_and_intrigue.png", "rgb(120, 45, 70)"],
+// the Happenings page's tabs, in its order (HTML/CosmicHappenings.html, the Oceanic ones' too since 2026-12-24, the
+// maintainer: one Happenings page; in the game only the Minor and Major Cosmic ones are Cosmic Happenings): id (its
+// ?type=, Happenings.json's tab, worldmap.py's happening_tab), label, icon, the cards' band, which happenings it holds
+const WM_HAPPENING_TABS = [
+    ["Minor", "Cosmic Minor", "category_icon_Constellation.png", "rgb(50, 110, 150)", (e) => e.group === "Minor"],
+    ["Major", "Cosmic Major", "category_icon_Major.png", "rgb(150, 90, 40)", (e) => e.group === "Major"],
+    // the game's icon for the Oceanic ones is one, its Major ones' too
+    ["OceanicMinor", "Oceanic Minor", "category_icon_oceanic_minor_happening_icon.png", "rgb(30, 120, 140)", (e) => e.group === "Oceanic" && e.category === "Minor"],
+    ["OceanicMajor", "Oceanic Major", "category_icon_oceanic_minor_happening_icon.png", "rgb(20, 70, 120)", (e) => e.group === "Oceanic" && e.category === "Major"],
+    ["Intrigue", "Intrigue", "icon_honor_and_intrigue.png", "rgb(120, 45, 70)", (e) => e.group === "Intrigue"],
     // those a realm trait starts, under their trait (the maintainer, 2026-12-24); the Realm Traits page's icon and colour
-    RealmTrait: ["Realm Traits", "/evolved/Icons/Interface/DropdownIcons/RealmTraits_Continents.png", "rgb(110, 140, 60)"],
-    Special: ["Special", "icon_blood_moon.png", "rgb(100, 40, 140)"]
-};
+    ["RealmTrait", "Realm Traits", "/evolved/Icons/Interface/DropdownIcons/RealmTraits_Continents.png", "rgb(110, 140, 60)", (e) => e.group === "RealmTrait"],
+    ["Special", "Special", "icon_blood_moon.png", "rgb(100, 40, 140)", (e) => e.group === "Special"]
+];
 const WM_HAPPENING_ICONS = "/evolved/Icons/CosmicHappenings/";
-// the Oceanic Happenings page's tabs: label, the cards' band
-const WM_OCEANIC_KINDS = { Minor: ["Minor", "rgb(30, 120, 140)"], Major: ["Major", "rgb(20, 70, 120)"] };
+// the tab a happening is on
+function WmHappeningTab(e) {
+    return WM_HAPPENING_TABS.find((t) => t[4](e));
+}
 
 function WmInfestation(e) {
     const tag = "infestation" + e.tier.toLowerCase();
@@ -352,7 +374,7 @@ function WmInfestation(e) {
     // (Fiendish Takeover's, on the Intrigue tab). A pool whose den looks its own (a season's) has its picture beside it
     const units = WmElement("div", "wm-part", '<div class="wm-label">Defenders</div>');
     e.pools.forEach((p, i) => {
-        const label = WM_HAPPENING_GROUPS[p.happening]
+        const label = WM_HAPPENING_TABS.some((t) => t[0] === p.happening)
             ? '<a href="/evolved/HTML/CosmicHappenings.html?type=' + p.happening + "&#" + AnchorId("hp", p.label) + '" target="_blank">' + p.label + "</a>"
             : p.label;
         const next = i ? " wm-pool-next" : "";
@@ -405,7 +427,7 @@ function WmLandmark(e) {
 
 function WmHappening(e) {
     const card = WmCard(WmMarkup(e.name).replace(/<[^>]+>/g, "").trim(), {
-        band: e.group === "Oceanic" ? WM_OCEANIC_KINDS[e.category][1] : WM_HAPPENING_GROUPS[e.group][2],
+        band: WmHappeningTab(e)?.[3],
         icon: '<img src="' + WM_HAPPENING_ICONS + e.icon + '" alt="" />',
         // the Minor ones' kind and the Realm Traits' trait are their tab's headings
         note: e.group === "Oceanic" ? (e.category === "Major" ? "Major" : "") : e.group === "Minor" || e.group === "RealmTrait" ? "" : e.category,

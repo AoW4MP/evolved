@@ -25,30 +25,36 @@
         <!-- a choice's spells, their cards on hover (SbSpellCard) -->
         <script src="/evolved/Data/spellbook.js"></script>
         <script>
-            // Evolved's own Cosmic Happenings page: a tab per kind, a card per happening. Everything but the pictures comes
-            // from Data/GEN/Happenings.json, which aow4_diff_tools/worldmap.py generates from the game and the mod.
+            // Evolved's own Happenings page (the URL upstream's Cosmic Happenings page had): a tab per kind, a card per
+            // happening. Since 2026-12-24 the Oceanic ones are here too (the maintainer: one Happenings page; in the game
+            // only the Minor and Major Cosmic ones are Cosmic Happenings), OceanicHappenings.html opens their tabs.
+            // Everything but the pictures comes from Data/GEN/Happenings.json, which aow4_diff_tools/worldmap.py generates
+            // from the game and the mod.
 
             async function HandlePage() {
                 const data = await fetch("/evolved/Data/GEN/Happenings.json").then((res) => res.json());
                 WmTabs(
-                    Object.entries(WM_HAPPENING_GROUPS).map(([id, [label, icon]]) => {
-                        const here = data.happenings.filter((e) => e.group === id);
+                    WM_HAPPENING_TABS.map(([id, label, icon, band, holds]) => {
+                        const here = data.happenings.filter(holds);
                         const panel = document.createElement("div");
-                        // the Minor ones under their kinds, the Realm Traits' under their trait
+                        // the Cosmic Minor ones under their kinds, the Realm Traits' under their trait
                         let category = null;
                         for (const e of here) {
                             if ((id === "Minor" || id === "RealmTrait") && e.category !== category) panel.append(WmElement("div", "wm-group", (category = e.category)));
                             panel.append(WmHappening(e));
                         }
-                        const src = icon.startsWith("/") ? icon : WM_HAPPENING_ICONS + icon;
-                        return { id, label: '<img src="' + src + '" alt="" /> ' + label, count: here.length, panel };
+                        // a menu picture (the Realm Traits page's) has wide empty edges: drawn larger, as on other pages' tabs
+                        const pic = icon.startsWith("/") ? '<img class="wm-tab-pic" src="' + icon : '<img src="' + WM_HAPPENING_ICONS + icon;
+                        return { id, label: pic + '" alt="" /> ' + label, count: here.length, panel };
                     })
                 );
-                WmTabsSearch("Search all cosmic happenings", ".wm-group");
+                // seven tabs: Cosmic and Oceanic, then the others
+                WmTabRows();
+                WmTabsSearch("Search all happenings", ".wm-group");
             }
         </script>
 
-        <title>Age of Wonders 4 Evolved - Cosmic Happenings</title>
+        <title>Age of Wonders 4 Evolved - Happenings</title>
     </head>
 
     <body>
@@ -56,7 +62,7 @@
 
         <div class="wm-page">
             <div class="textblocktitle">
-                <img src="/evolved/Icons/Interface/TitleIcons/category_icon_Asteroid.png" height="40px" alt="" /> Cosmic Happenings
+                <img src="/evolved/Icons/Interface/TitleIcons/category_icon_Asteroid.png" height="40px" alt="" /> Happenings
                 <img src="/evolved/Icons/Interface/TitleIcons/category_icon_Asteroid.png" height="40px" alt="" />
             </div>
             <div id="tabs" class="wm-tabs"></div>

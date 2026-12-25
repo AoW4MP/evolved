@@ -190,7 +190,8 @@ Moon and Shadow's "Gain 3 Evasion" is stacks of the status, which the game links
 `alltexts.py` links it to the status (`GLOBAL.PROPERTIES.EVASION`, as Observe's).
 
 `Data/GEN/LinkedAbilities.json` (`abilities.py` in aow4_diff_tools) holds the abilities the game's texts link to that
-the dump leaves out, as no unit has them from the start (Infernal Blaze, Sprint, Fire Bomb: 68), in `Abilities.json`'s
+the dump leaves out, as no unit has them from the start (Infernal Blaze, Sprint, Fire Bomb: 68), and two unit
+enchantments give that it has no copy of (Staves of Mending's Mending Touch, Tuning Kits' Overcharge), in `Abilities.json`'s
 format, with the DataStoreTags texts link them by (`tags`); their icons are in `Icons/UnitIcons`. `dataloader.js` adds them to the abilities. The dump's texts lose their
 links ("The Fire Bomb ability"), so they are linked wherever their name stands, as the dump's abilities are, except
 those the game's own texts use as everyday words ("Renew your oath", "Priceless Possession"), marked `linkedOnly`:
@@ -659,7 +660,7 @@ scripts), and `all.json`'s size.
 
 `HTML/Abilities.html` (Active Abilities), `HTML/Passives.html` and `HTML/StatusEffects.html` are Evolved's own pages, replacing upstream's lists (same URLs, `?type=<tab>`; 2026-11-18). They share `Data/abilities.js` and `Style/abilities.css`, on the Heroes pages' cards (`HbCard`) and the board (`WmBoard`), with title icons made from their menu icons (above). Upstream's Abilities page had no header.
 
-- The abilities are the dump's (`Abilities.json`) and the 68 of `LinkedAbilities.json` (no unit has them from the start: Fire Bomb, Sprint), each once; not upstream's hand-made `ExtraToolTips.json`, the unit card's resistance lines (an entry per level, "Frost Protection" with no text, which a unit's `resistances` name) or the deprecated unit's placeholder.
+- The abilities are the dump's (`Abilities.json`) and the 70 of `LinkedAbilities.json` (no unit has them from the start: Fire Bomb, Sprint), each once; not upstream's hand-made `ExtraToolTips.json`, the unit card's resistance lines (an entry per level, "Frost Protection" with no text, which a unit's `resistances` name) or the deprecated unit's placeholder.
 - Only what a player meets in the game, not what is only in its files (2026-11-18): what a unit in play has (not a deprecated one), a hero skill the Hero Skills page lists, a hero item (one with a tier, or a base item the Item Forge makes: the Eldritch Relics' Mind Spike, the Grimoires' Steel Spike), an infusion, or a unit's medal; else what the game gives in play by other means, which `inplay.py` in aow4_diff_tools traces (`Data/GEN/AbilitiesInPlay.json`, its `left_out` with why). It follows what holds an ability's or a status effect's id up to something the site judges (a unit, skill, item, infusion, spell of the spell book, tome, structure) or to the top: a status effect through its descriptions, a unit's dynamic property data through the group it names, an ability an in-play plugin shows by its name (the Puppeteer signature skill turns Enthrall into Puppeteer's Domination) or whose tag an in-play skill names (the Eldritch Sovereign's Forbidden Tome skills give Fire Hex, Mass Plague, Renew... by tag). A reference under a filter, an immunity, a requisite or an opposing status effect only names a thing. It is left out when every way up ends in a hero skill or spell no one can get, a deprecated unit, a story realm (a `StoryRealm` or `Base_<Affinity>Realm` pack; the handcrafted regions' `TSR_` packs are normal realms'), a resource named DISABLED, Invalid, DEPRECATED, Test or Cheat Script, or in a part nothing holds; an event, happening, map site or trigger at the top is a way into the game ("Dummy" is no sign of unused: the Forgotten Temple's Doomed is a "Dummy Property"). Copies on one card count if one of them is in play.
 - Every card says what has the ability: units (folded past 4), hero skills, hero items and infusions (those a player can get, as the Heroes pages list them: icon and name, its card on hover), and for a medal's the units whose medal it is. The list is `WmThingList` in `worldmap.js` (was `AbThingList` here; a tome's skills in Search use it too). The map of what has each ability (`AbUsers`, about 90ms) is made when a card first wants it: `AbLoad` reads only what the lists need, which Search waits for.
 - Active Abilities: a tab per kind, by the game's requisites (Melee, Ranged for Missile, Magic, Support, Debuff, Summoning, Movement or Teleport; Other has none), as the game's concepts name them (Debuff, Summoning, Movement Ability). A card is the ability as on a unit's card (`GetAbilityToolTip`). The dump has an ability once per unit or item that has it (Melee Strike 312 times): copies the same but for what their owner adds are one card, which shows the effects all of them have, the icon most have, and the damage when all deal the same, else from the least to the most of any kind with the kinds' icons ("14–33" and six for Charge Strike; "Some units and items add more effects to it"). Damage and action buttons; sorted by name, most damage or range. Left out: the abilities of old hero skills nothing gives (HS - Artillerist, HS - Mage - Channel Power and Temporal Plague, HS - Sanctify, the old Ritualist's Conjure Astral Ward, Conjure Wildgrowth and Undying Loyalty, the old signature skills' Draining Blade, Mass Rejuvenation, Restoration and Summon Elemental: spells of those names are on the Spells pages), Inspiring Resistance (a hero trait nothing gives), the Battlesaint's old Bless and Empowering Bond (skills Hero Skills leaves out) and Magic Rebuke (the Fracture's).
@@ -1300,6 +1301,24 @@ says they are increased for Single Shot attacks, and a unit's card shows those (
 for "Single Shot attacks" (the maintainer: drop them). A fold's group headings are gold (`.sb-chances .Test`, a
 summon's lands too: in white the fold was a wall of text). Upstream's hand-made `Data/GEN/EnchantmentTables.json` (90 enchantments, the
 game's numbers before the mod) and the commented-out code that read it are gone; the card hadn't used them.
+
+An enchanted unit's passives stand in the order of their names, the enchantments' among the unit's own, as the game's
+unit panel has them (2026-12-25, the maintainer: "The 4 unit card and enchantment issues should also be fixed"; the
+dump has all 407 units with more than one passive in that order): a Lesser Light Spirit with Staves of Mending lists
+Control Loss Immunity, Inspiring Killer, Status Effect Immunity: Blinded, Staves of Mending, Zeal (they came after the
+unit's own, in the order picked). Abilities keep the game's order, which isn't by name. The same day the card got the
+four abilities enchantments give that it lacked: the Dormant Enchantment's Awaken and Bounty Hunter's Writ's Assign
+Bounty, which the dump has under its name slugs (`enchantments.py` maps those to the game's ability), and Staves of
+Mending's Mending Touch (+15 Temporary Hit Points) and Tuning Kits' Overcharge (a Construct, range 1), the enchantments'
+own copies, which the dump lacks: its abilities of those names are the hero skills' (+25; any non-hero unit, range 2).
+`abilities.py` writes them to `LinkedAbilities.json` (70 now), with their tags, as a link by the tag opens them in the
+game (the lowest id): Staves of Mending's and Tuning Kits' texts open their own. They are cards of their own on the
+Abilities page. An item's ability has the critical hit chance the item's own ability modifiers give it (`ability_crit`):
+Bloody Edge's Charge Strike 50% (its Ability Modifier, the Item Forge's Charge Strike being shared), Parley's Blast Shot
+and Melee Strike 20%, Deadwater Trident's Melee Strike and Monster Slayer's Shoot Bow 10% (their Critical Chance: Base
+Attack properties). The game forbids no combination of enchantments (checked 2026-12-25): no side property's Disable
+Upgrade Filter or upgrade's Tag Filter is set, and no upgrade's requisites name one another enchantment gives (the
+Dormant traits, For the Monarch); 24 have a Stack Requirement, by culture or tome (the Pledges, Primal Communions).
 
 ### Old lists
 

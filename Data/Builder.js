@@ -3033,6 +3033,14 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         }
         for (const row of rows) AddEnchantRemover(row, enchant, unitCard, unitEN);
     }
+    // a unit's passives stand in the order of their names, as the game's unit panel has them (the dump's are, on all 407
+    // units with more than one): an enchantment's go in among the unit's own (2026-12-25, the maintainer: "The 4 unit
+    // card and enchantment issues should also be fixed"). Abilities keep the game's order, which isn't by name
+    if (enchantEffects.upgrades.length) {
+        const key = (row) => (row.querySelector(".tooltip")?.textContent || "").toLowerCase();
+        const rows = [...unitTabHolder.children].filter((row) => row.classList.contains("unit_passiveslot"));
+        rows.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)).forEach((row) => unitTabHolder.append(row));
+    }
 
     y = "";
 

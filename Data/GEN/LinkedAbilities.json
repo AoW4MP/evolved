@@ -1186,6 +1186,33 @@
   ]
  },
  {
+  "name": "Mending Touch",
+  "slug": "000003E30000625E",
+  "description": "Target heals +15 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].",
+  "damage": "",
+  "accuracy": "Always Hits",
+  "range": "1",
+  "actionPoints": "<freeaction></freeaction>",
+  "requisites": [
+   {
+    "requisite": "<hyperlink>Support</hyperlink>"
+   }
+  ],
+  "notes": [
+   {
+    "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
+   },
+   {
+    "note": "Cooldown: 2 <turn></turn>"
+   }
+  ],
+  "modifiers": [],
+  "icon": "000003E30000625F",
+  "tags": [
+   "MENDING_TOUCH"
+  ]
+ },
+ {
   "name": "Mind Shattering Truth",
   "slug": "0000049700000A78",
   "description": "Target unit has a base 70% chance of being inflicted with [hyperlink,GLOBAL.PROPERTIES.MADNESS]Madness[/hyperlink] until the end of combat. If unsuccessful, inflicts [hyperlink,GLOBAL.PROPERTIES.INSANITY]Insanity[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].",
@@ -1243,6 +1270,30 @@
   "icon": "0000049700000B3C",
   "tags": [
    "NECRO_HEX"
+  ]
+ },
+ {
+  "name": "Overcharge",
+  "slug": "0000048D000000A3",
+  "description": "Target friendly [hyperlink,GLOBAL.PROPERTIES.CONSTRUCT]Construct[/hyperlink] unit:<bulletlist><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.OVERCHARGED]Overcharged[/hyperlink] until end of combat.</bullet><bullet>Heals 20 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].</bullet></bulletlist>",
+  "damage": "",
+  "accuracy": "Always Hits",
+  "range": "1",
+  "actionPoints": "<freeaction></freeaction>",
+  "requisites": [
+   {
+    "requisite": "<hyperlink>Support</hyperlink>"
+   }
+  ],
+  "notes": [
+   {
+    "note": "Can only be used once per battle."
+   }
+  ],
+  "modifiers": [],
+  "icon": "0000048D000000C2",
+  "tags": [
+   "OVERCHARGE_ABILITY"
   ]
  },
  {

@@ -1,12 +1,12 @@
 // What the Abilities pages share (Active Abilities, Passives, Status Effects): the Spells pages' cards and board (SbCard,
 // WmBoard), with the Heroes pages' cards for what gives an ability (Data/heroes.js). The abilities are the dump's
-// (Data/EN/Abilities.json), with the 68 the game's texts link to that no unit has from the start
-// (Data/GEN/LinkedAbilities.json, aow4_diff_tools/abilities.py); each the same thing once, and only what a player meets in
-// the game: what a unit in play, a hero skill, item or infusion a player can get, or a unit's medal has, or what the game
-// gives otherwise, not what is only in its files (Data/GEN/AbilitiesInPlay.json, aow4_diff_tools/inplay.py). Which are
-// status effects, and what the game says of each (negative or positive, stacks, counters, dispellable), is
-// Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py). Style/abilities.css, Data/worldmap.js, Data/spellbook.js
-// and Data/heroes.js go with it.
+// (Data/EN/Abilities.json), with the 68 the game's texts link to that no unit has from the start and two unit
+// enchantments' own (Data/GEN/LinkedAbilities.json, aow4_diff_tools/abilities.py); each the same thing once, and only
+// what a player meets in the game: what a unit in play, a hero skill, item or infusion a player can get, or a unit's
+// medal has, or what the game gives otherwise, not what is only in its files (Data/GEN/AbilitiesInPlay.json,
+// aow4_diff_tools/inplay.py). Which are status effects, and what the game says of each (negative or positive, stacks,
+// counters, dispellable), is Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py). Style/abilities.css,
+// Data/worldmap.js, Data/spellbook.js and Data/heroes.js go with it.
 
 // the damage an attack deals, by its icon tag in the dump, in the game's order
 const AB_DAMAGE = [

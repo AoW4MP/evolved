@@ -87,10 +87,12 @@ game's world-map HUD (its sheet is `Icons/Interface/TopBar.png`), in three bands
   so the discs, already made smaller here, stood smallest of all. The cultures' medallions (and Tome Form's) are 38px
   there, as their dark rims fade into the card and their figures are dark: at 32px they stood smaller than the rest.
   Since 2026-12-25 (the maintainer: "there's room to increase the icon and text size a bit more, as things are
-  sometimes hard to read or click on", the menu cards only) 38px and the medallions 45px, the names 19px (were 16), the
-  headings 19px with 84px icons (16, 70), 8px between rows (5); the grid is up to 1400px wide (1200) with columns of at
-  least 291px, a card 281px, where Secrets of the Archmages still fits on one line: four cards to a row from 1240px,
-  three from about 940, two from about 610 (checked in Edge from 400 to 1700px: no name wraps, nothing scrolls sideways).
+  sometimes hard to read or click on", the menu cards only) 35px and the medallions 41px, the names 17.5px (were 16),
+  the headings 17.5px with 77px icons (16, 70), 6.5px between rows (5); the grid is up to 1300px wide (1200) with
+  columns of at least 267px, a card 257px, where Secrets of the Archmages still fits on one line: four cards to a row
+  from about 1150px, three from about 860, two from about 570 (checked in Edge from 360 to 1720px: no name wraps,
+  nothing scrolls sideways). The same day they were 19px with 38px icons (45px medallions, 84px heading icons, 8px
+  between rows), which was too much (the maintainer: "let's go with roughly half of it instead").
   `ItemForge.png` is the HUD's own button, `TopBar_ItemForge_DEFAULT`. The rest of the Heroes menu is the game's own
   art for each kind of page, not one item's or skill's icon (were the TML item chest, Ascended Artificer, Challenger,
   Eldritch Governor and Piercing Shot):

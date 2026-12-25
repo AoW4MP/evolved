@@ -496,7 +496,7 @@
                         }).join("") + "</bulletlist>";
                 }
                 if (root.description) text += GameText(root.description);
-                if (text) tip.innerHTML += "<br>" + RebuildBulletLists(AddTagIconsForStatusEffects(text));
+                if (text) tip.innerHTML += "<br>" + RebuildBulletLists(AddTagIconsForStatusEffects(text, true));
                 // its income icons on the node, as the other buildings show theirs
                 const resources = findResources(text);
                 if (resources.length) {
@@ -535,14 +535,16 @@
 
                 const tip = document.createElement("span");
                 tip.innerHTML = '<span style="color: #d7c297">' + name.toUpperCase() + "</span><br>";
-                // the description and what the game predicts beyond it, as on every structure card
+                // the description and what the game predicts beyond it, as on every structure card. Its texts, as a
+                // root's, keep only the game's links, as on the World Map pages: the plain-text step linked words inside
+                // names ("Bolstering" in the Bolstering Matrix, "Spider" in the Tunneling Spider Den)
                 const description = StructureDescription(info);
                 // a list already ends its line; plain text ("+20 Gold income") needs one before Requirements
-                if (description) tip.innerHTML += AddTagIconsForStatusEffects(description) + (description.endsWith("</bulletlist>") ? "" : "<br>");
+                if (description) tip.innerHTML += AddTagIconsForStatusEffects(description, true) + (description.endsWith("</bulletlist>") ? "" : "<br>");
                 tip.innerHTML += StructureHelp(info);
                 // a single requirement often comes without a list: AsBulletList gives it its bullet
-                if (info.requirement_description) tip.innerHTML += "<br>Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.requirement_description));
-                if (info.boost_requirements) tip.innerHTML += "<br>Boost Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.boost_requirements));
+                if (info.requirement_description) tip.innerHTML += "<br>Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.requirement_description), true);
+                if (info.boost_requirements) tip.innerHTML += "<br>Boost Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.boost_requirements), true);
 
                 // whose building it is: the culture's emblem or the tome's icon
                 if (s.cultures) {

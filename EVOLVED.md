@@ -247,8 +247,10 @@ with no link in the game ("Undead units", "Mana Starved creatures", "the Gorgon'
 else in a text changes. Kept linked: a name the site lists (`WmNameLink`): an Ancient Wonders choice's "Gains Stunned"
 (8 names), a Free City's hero class. Not changed: `WmMarkup`, which the Spells, Heroes, Empire, Abilities and Builds
 pages use, so the other menus' cards on a World Map page keep their links (Conjure Pirate Captain's class chips, a House
-Trade's tome skill card); the City Tree's tooltips, the page's own code (two: "Bolstering Matrix", "Undead units
-drafted in this city").
+Trade's tome skill card). The City Tree's tooltips (the page's own code, `HTML/CityTrees.html`) keep the game's links
+only too (2026-12-25, the maintainer: "Yes, the City Tree's two links should be fixed as well"): with every culture and
+sub-culture, Elder Vampire on, three were the plain-text step's, "Bolstering" in the Bolstering Matrix and "Spider" in
+the Tunneling Spider Den (wrong), and "Undead units drafted in this city" (no link in the game).
 A status effect's icon by its name in a text is its tag's rule in `Style/icons.css` (`<bleeding></bleeding>`). Chilled
 had none, so it stood bare wherever it's named, as in Afflicted's list among five with icons:
 `Icons/StatusEffects/chilled.png` is its ability icon (`0000049700004447`), as upstream's there are (2026-11-09).

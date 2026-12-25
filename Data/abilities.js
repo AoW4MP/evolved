@@ -135,6 +135,8 @@ function AbOnce(list, key) {
 let abUsers = null;
 // what nothing in play holds and the game gives nowhere a player meets it: by slug (aow4_diff_tools/inplay.py)
 let abLeftOut = new Set();
+// of the abilities no unit has from the start, what gives them in play, by slug: [{kind, id}] (inplay.py's given_by)
+let abGivenBy = {};
 let abSources = null;
 // what the lists need: the Heroes pages' hero skill sources and what is left out of play. Search waits for this alone,
 // the map of what has an ability (AbUsers, about 90ms) being made when a card first wants it
@@ -147,6 +149,7 @@ async function AbLoad() {
         fetch("/evolved/Data/GEN/AbilitiesInPlay.json").then((res) => res.json())
     ]);
     abLeftOut = new Set(inPlay.left_out.map((e) => e.slug));
+    abGivenBy = inPlay.given_by || {};
     abSources = sources;
 }
 
@@ -157,12 +160,16 @@ async function AbLoadUsers() {
 
 // for each ability slug, what has it: units in play (as one of their abilities or passives, or a medal's reward), hero
 // skills, items and infusions. Heroes' things are those a player can get (the Heroes pages' lists, and the Item Forge's
-// base items: the Eldritch Relics' Mind Spike), each copy, as copies with another slug for the same ability are one card there
+// base items: the Eldritch Relics' Mind Spike), each copy, as copies with another slug for the same ability are one card there.
+// And what gives it in play: the unit enchantments whose upgrades give it (UnitEnchantments.json: Tuning Kits'
+// Overcharge, the Dormant Enchantment's Awaken), and of what no unit has from the start, what inplay.py traces up to (a
+// Forbidden Tome signature skill's Fire Hex, the units gaining one in play: the Peacebringer's Arrow of Harmony as a Sworn
+// Paragon; the medal reward that gives Sprint, by its units' medals)
 function AbUsers() {
     if (abUsers) return abUsers;
     abUsers = new Map();
     const get = (slug) => {
-        if (!abUsers.has(slug)) abUsers.set(slug, { units: [], lists: new Set(), medals: [], skills: [], items: [], infusions: [] });
+        if (!abUsers.has(slug)) abUsers.set(slug, { units: [], lists: new Set(), medals: [], skills: [], items: [], infusions: [], spells: new Set(), gained: [] });
         return abUsers.get(slug);
     };
     for (const u of jsonUnits) {
@@ -183,27 +190,68 @@ function AbUsers() {
         for (const a of i.ability_slugs) get(a.slug).items.push(i);
     }
     for (const u of HbInfusions()) for (const a of u.abilities || []) get(a.slug).infusions.push(u);
+    const book = new Set(jsonSpellBook.spells.map((s) => s.id));
+    for (const [spell, upgrades] of Object.entries(jsonUnitEnchantments.enchantments)) {
+        if (book.has(spell)) for (const up of upgrades) for (const a of up.abilities || []) get(a.slug).spells.add(spell);
+    }
+    const byId = (list) => new Map(list.map((x) => [x.id, x]));
+    const skills = byId(HbSkills(abSources, { all: true }));
+    const items = byId(jsonHeroItemsLocalized);
+    const infusions = byId(HbInfusions());
+    for (const [slug, givers] of Object.entries(abGivenBy)) {
+        const u = get(slug);
+        for (const g of givers) {
+            if (g.kind === "Spell" && book.has(g.id)) u.spells.add(g.id);
+            else if (g.kind === "Hero Skill" && skills.has(g.id)) u.skills.push(skills.get(g.id));
+            else if (g.kind === "Hero Item" && items.has(g.id)) u.items.push(items.get(g.id));
+            else if (g.kind === "Infusion" && infusions.has(g.id)) u.infusions.push(infusions.get(g.id));
+            else if (g.kind === "Unit") u.gained.push(g.id);
+            else if (g.kind === "Medal") {
+                u.medals.push(...(abUsers.get(g.id)?.medals || []));
+                u.byMedal = true;
+            }
+        }
+    }
     return abUsers;
 }
 
-// what has any of an ability's copies, each once
+let abSkillHeadings = null;
+// a hero skill's name, with its heading (its class, ruler or signature's) where skills a player can get share the name
+// and not the heading: the Death Knight's and the Warlock's Curse
+function AbSkillName(s) {
+    if (!abSkillHeadings) {
+        abSkillHeadings = new Map();
+        for (const x of HbSkills(abSources, { all: true })) {
+            if (!abSkillHeadings.has(x.name)) abSkillHeadings.set(x.name, new Set());
+            abSkillHeadings.get(x.name).add(x.heading);
+        }
+    }
+    return abSkillHeadings.get(s.name)?.size > 1 && s.heading ? s.name + ' <span class="ab-of">(' + s.heading + ")</span>" : s.name;
+}
+
+// what has any of an ability's copies, each once; a hero skill by its name and heading (the Death Knight's and the
+// Warlock's Raise Undead are two)
 function AbUsersOf(slugs) {
-    const all = { units: new Set(), medals: new Map(), skills: new Map(), items: new Map(), infusions: new Map() };
+    const all = { units: new Set(), medals: new Map(), skills: new Map(), items: new Map(), infusions: new Map(), spells: new Set(), gained: new Set() };
     for (const slug of slugs) {
         const u = AbUsers().get(slug);
         if (!u) continue;
         u.units.forEach((id) => all.units.add(id));
         u.medals.forEach(([id, rank]) => all.medals.set(id, rank));
-        u.skills.forEach((s) => all.skills.has(s.name) || all.skills.set(s.name, s));
+        u.skills.forEach((s) => all.skills.has(s.name + "|" + s.heading) || all.skills.set(s.name + "|" + s.heading, s));
         u.items.forEach((i) => all.items.has(i.name) || all.items.set(i.name, i));
         u.infusions.forEach((i) => all.infusions.has(i.name) || all.infusions.set(i.name, i));
+        u.spells.forEach((id) => all.spells.add(id));
+        u.gained.forEach((id) => all.gained.add(id));
+        all.byMedal ||= u.byMedal;
     }
     return all;
 }
 
-// whether a unit in play, a hero skill, item or infusion a player can get, or a medal has it
+// whether a unit in play, a hero skill, item or infusion a player can get, or a medal has it, or a unit enchantment or a
+// unit in play gives it
 function AbHeld(users) {
-    return users.units.size + users.medals.size + users.skills.size + users.items.size + users.infusions.size > 0;
+    return users.units.size + users.medals.size + users.skills.size + users.items.size + users.infusions.size + users.spells.size + users.gained.size > 0;
 }
 
 // whether a player meets a thing nothing of the dump in play holds: what the game gives otherwise (a linked ability, a
@@ -212,23 +260,32 @@ function AbGiven(e) {
     return e.slugs.some((s) => !abLeftOut.has(s));
 }
 
-// the parts of a card that say what has the ability: units (a medal's: the units whose medal it is), hero skills, items,
-// infusions. A folded list is in the card's text too, so its names are searched
+// the parts of a card that say what has the ability: units (a medal's: the units whose medal it is), the units that gain
+// it in play, hero skills, items, infusions; and the unit enchantments (or other spells) that give it. A folded list is
+// in the card's text too, so its names are searched. An active ability's card shows a medal too where one gives it (Sprint)
 function AbUsersParts(card, slugs, { medal = false } = {}) {
     const users = AbUsersOf(slugs);
     const units = [...users.units];
     if (units.length) card.append(WmUnitList("Units", units));
-    if (users.medals.size && medal) {
+    const gained = [...users.gained].filter((id) => !users.units.has(id));
+    if (gained.length) card.append(WmUnitList("Gained in play by", gained));
+    if (users.medals.size && (medal || users.byMedal)) {
         const ranks = new Set(users.medals.values());
         card.append(WmUnitList(ranks.size === 1 ? [...ranks][0] + " medal of" : "Medal of", [...users.medals.keys()]));
     }
     const icon = (folder, name) => "/evolved/Icons/" + folder + "/" + name + ".png";
-    const skills = [...users.skills.values()].map((s) => ({ name: s.name, icon: icon("UnitIcons", s.icon), card: () => HbSkillCard(s) }));
+    const skills = [...users.skills.values()].map((s) => ({ name: AbSkillName(s), icon: icon("UnitIcons", s.icon), card: () => HbSkillCard(s) }));
     if (skills.length) card.append(WmThingList("Hero Skills", skills));
     const items = [...users.items.values()].map((i) => ({ name: i.name, icon: icon("UnitIcons", i.icon), card: () => HbItemCard(i) }));
     if (items.length) card.append(WmThingList("Hero Items", items));
     const infusions = [...users.infusions.values()].map((u) => ({ name: u.name, icon: icon("UnitIcons", u.icon), card: () => HbInfusionCard(u) }));
     if (infusions.length) card.append(WmThingList("Infusions", infusions));
+    const spellName = (id) => jsonSpellBook.spells.find((x) => x.id === id)?.name || id;
+    const spells = [...users.spells].sort((a, b) => spellName(a).localeCompare(spellName(b)));
+    const enchantments = spells.filter((id) => id in jsonUnitEnchantments.enchantments);
+    if (enchantments.length) card.append(SpellList(enchantments, "Unit Enchantments"));
+    const others = spells.filter((id) => !(id in jsonUnitEnchantments.enchantments));
+    if (others.length) card.append(SpellList(others, "Spells"));
     return users;
 }
 

@@ -24,3 +24,17 @@
 .ab-of {
     color: #8d97ad;
 }
+/* what gives an ability that the site shows as a spell's source ("Trait: Herbivore"), as the card's other lists: their
+   names' size and colour, not a spell card's foot */
+.ab-card .sb-sources {
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.ab-card .sb-source a {
+    color: #bbcdf6;
+}
+.ab-card .sb-source a:hover {
+    color: white;
+}

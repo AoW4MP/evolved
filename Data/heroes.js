@@ -746,7 +746,7 @@ async function HbAscensionPage() {
 function HbAmbitionsPage() {
     WmBoard([["All", "Ambitions"]], HbAmbitions(), {
         tabsOf: () => ["All"],
-        makeCard: HbAmbitionCard,
+        makeCard: HbAnchoredCard(HbAmbitionCard, "ha"),
         sorts: [{ id: "name", label: "Name", order: HB_BY_NAME }]
     });
 }
@@ -763,9 +763,10 @@ function HbGovernancePage() {
 }
 
 // a page's cards, each with its id by its name, which a link names (AnchorId: "hs" a hero skill, a spell's source; "in" an
-// infusion, a unit's origin; "hi" an item by its name and tier, HbItemAnchor, a dwelling's House Trade): the first of a
-// name only, as an Ascension skill is in each of its affinities' tabs, a ruler's skill in each of its trees and an infusion
-// in a card for each kind of item its words differ for
+// infusion, a unit's origin; "hi" an item by its name and tier, HbItemAnchor, a dwelling's House Trade; "ha" an ambition,
+// an ability's source: Conqueror for Summon Devastator Sphere): the first of a name only, as an Ascension skill is in each
+// of its affinities' tabs, a ruler's skill in each of its trees and an infusion in a card for each kind of item its words
+// differ for
 function HbAnchoredCard(make = HbSkillCard, prefix = "hs", nameOf = (s) => s.name) {
     const used = new Set();
     return (s) => {

@@ -164,12 +164,14 @@ async function AbLoadUsers() {
 // And what gives it in play: the unit enchantments whose upgrades give it (UnitEnchantments.json: Tuning Kits'
 // Overcharge, the Dormant Enchantment's Awaken), and of what no unit has from the start, what inplay.py traces up to (a
 // Forbidden Tome signature skill's Fire Hex, the units gaining one in play: the Peacebringer's Arrow of Harmony as a Sworn
-// Paragon; the medal reward that gives Sprint, by its units' medals)
+// Paragon; the medal reward that gives Sprint, by its units' medals; and what the site shows as a source as a spell's are,
+// {kind, name}: the Herbivore form trait's Consume Flora, The Ashen War's Reshaper dragons' gifts, the Archon
+// Observatory's Free Their Souls)
 function AbUsers() {
     if (abUsers) return abUsers;
     abUsers = new Map();
     const get = (slug) => {
-        if (!abUsers.has(slug)) abUsers.set(slug, { units: [], lists: new Set(), medals: [], skills: [], items: [], infusions: [], spells: new Set(), gained: [] });
+        if (!abUsers.has(slug)) abUsers.set(slug, { units: [], lists: new Set(), medals: [], skills: [], items: [], infusions: [], spells: new Set(), gained: [], named: [] });
         return abUsers.get(slug);
     };
     for (const u of jsonUnits) {
@@ -201,7 +203,8 @@ function AbUsers() {
     for (const [slug, givers] of Object.entries(abGivenBy)) {
         const u = get(slug);
         for (const g of givers) {
-            if (g.kind === "Spell" && book.has(g.id)) u.spells.add(g.id);
+            if (g.name) u.named.push(g);
+            else if (g.kind === "Spell" && book.has(g.id)) u.spells.add(g.id);
             else if (g.kind === "Hero Skill" && skills.has(g.id)) u.skills.push(skills.get(g.id));
             else if (g.kind === "Hero Item" && items.has(g.id)) u.items.push(items.get(g.id));
             else if (g.kind === "Infusion" && infusions.has(g.id)) u.infusions.push(infusions.get(g.id));
@@ -232,7 +235,7 @@ function AbSkillName(s) {
 // what has any of an ability's copies, each once; a hero skill by its name and heading (the Death Knight's and the
 // Warlock's Raise Undead are two)
 function AbUsersOf(slugs) {
-    const all = { units: new Set(), medals: new Map(), skills: new Map(), items: new Map(), infusions: new Map(), spells: new Set(), gained: new Set() };
+    const all = { units: new Set(), medals: new Map(), skills: new Map(), items: new Map(), infusions: new Map(), spells: new Set(), gained: new Set(), named: new Map() };
     for (const slug of slugs) {
         const u = AbUsers().get(slug);
         if (!u) continue;
@@ -243,15 +246,16 @@ function AbUsersOf(slugs) {
         u.infusions.forEach((i) => all.infusions.has(i.name) || all.infusions.set(i.name, i));
         u.spells.forEach((id) => all.spells.add(id));
         u.gained.forEach((id) => all.gained.add(id));
+        u.named.forEach((s) => all.named.set(s.kind + "|" + s.name, s));
         all.byMedal ||= u.byMedal;
     }
     return all;
 }
 
-// whether a unit in play, a hero skill, item or infusion a player can get, or a medal has it, or a unit enchantment or a
-// unit in play gives it
+// whether a unit in play, a hero skill, item or infusion a player can get, or a medal has it, or a unit enchantment, a
+// unit in play or another source the site shows gives it
 function AbHeld(users) {
-    return users.units.size + users.medals.size + users.skills.size + users.items.size + users.infusions.size + users.spells.size + users.gained.size > 0;
+    return users.units.size + users.medals.size + users.skills.size + users.items.size + users.infusions.size + users.spells.size + users.gained.size + users.named.size > 0;
 }
 
 // whether a player meets a thing nothing of the dump in play holds: what the game gives otherwise (a linked ability, a
@@ -261,7 +265,8 @@ function AbGiven(e) {
 }
 
 // the parts of a card that say what has the ability: units (a medal's: the units whose medal it is), the units that gain
-// it in play, hero skills, items, infusions; and the unit enchantments (or other spells) that give it. A folded list is
+// it in play, hero skills, items, infusions; and the unit enchantments (or other spells) and other sources that give it,
+// a line each as a spell's (SbSource: "Trait: Herbivore", "Realm Trait: The Ashen War"). A folded list is
 // in the card's text too, so its names are searched. An active ability's card shows a medal too where one gives it (Sprint)
 function AbUsersParts(card, slugs, { medal = false } = {}) {
     const users = AbUsersOf(slugs);
@@ -286,6 +291,11 @@ function AbUsersParts(card, slugs, { medal = false } = {}) {
     if (enchantments.length) card.append(SpellList(enchantments, "Unit Enchantments"));
     const others = spells.filter((id) => !(id in jsonUnitEnchantments.enchantments));
     if (others.length) card.append(SpellList(others, "Spells"));
+    if (users.named.size) {
+        const part = WmElement("div", "unitUnlocks", '<div class="unitUnlocksLabel">Given by</div>');
+        part.append(SbSourceList([...users.named.values()]));
+        card.append(part);
+    }
     return users;
 }
 

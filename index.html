@@ -63,7 +63,7 @@
                             }
 
                             const img = titleLink2.querySelector("img");
-                            img.setAttribute("width", "70px");
+                            img.setAttribute("width", "84px");
                             h2.prepend(img);
                             const card2 = document.createElement("div");
                             card2.appendChild(h2);
@@ -97,7 +97,7 @@
                         }
                          h2.className = "header";
                         const img = titleLink.querySelector("img");
-                         img.setAttribute("width", "70px");
+                         img.setAttribute("width", "84px");
                         h2.prepend(img);
                         card.appendChild(h2);
 
@@ -128,11 +128,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Age of Wonders 4 Evolved</title>
         <style>
+            /* the menu cards' names and icons at a size easy to read and click (the maintainer, 2026-12-25: "there's room
+               to increase the icon and text size a bit more"): 19px names (were 16), 38px icons (32), headings 19px with
+               84px icons (16, 70); the grid up to 1400px (1200); columns at least 291px, a card 281px, where the longest name
+               (Secrets of the Archmages) fits on its line: four cards to a row from 1240px */
             .grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(291px, 1fr));
                 gap: 20px;
-                max-width: 1200px;
+                max-width: 1400px;
                 margin: 0 auto;
             }
             
@@ -147,7 +151,7 @@
             }
 
             .header a {
-                font-size: 16px;
+                font-size: 19px;
             }
 
             .card ul {
@@ -158,26 +162,26 @@
             }
 
             .list {
-                padding-bottom: 5px;
+                padding-bottom: 8px;
                 font-size: large;
             }
 
             /* style.css sets every link to 14px */
             .list a {
-                font-size: 16px;
+                font-size: 19px;
             }
 
             /* every menu picture has about the same empty edges (its art 66-80% of its square): one size for all. The
                affinity icons, DLC logos, Siege Projects' and Province Impr.'s were 23-24px, as if they filled theirs,
                and stood smallest */
             .list img {
-                width: 32px;
-                margin-right: 4px;
+                width: 38px;
+                margin-right: 5px;
                 vertical-align: middle;
             }
 
             /* a culture's medallion (and Tome Form's, a race's): its dark rim fades into the card and its figure is dark and detailed, so at the
-               others' size it stood smaller. 38px, its rows as tall as the others' */
+               others' size it stood smaller. 45px, its rows as tall as the others' */
             .list img[src$="/feudal.png"],
             .list img[src$="/high.png"],
             .list img[src$="/barbarian.png"],
@@ -191,8 +195,8 @@
             .list img[src$="/nomad.png"],
             .list img[src$="/mercantile.png"],
             .list img[src$="/elfkin.png"] {
-                width: 38px;
-                margin: -3px 1px -3px -3px;
+                width: 45px;
+                margin: -3px 2px -3px -3px;
             }
 
             .card {

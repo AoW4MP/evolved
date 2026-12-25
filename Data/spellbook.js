@@ -42,6 +42,8 @@ const SB_TAB = (s) => (s.tab ? "?type=" + s.tab + "&" : "");
 const SB_SOURCE_PAGE = {
     "Ancient Wonder": (s) => "AncientWonders.html" + SB_TAB(s) + "#" + AnchorId("aw", s.name),
     Landmark: (s) => "Landmarks.html#" + AnchorId("lm", s.name),
+    "Realm Trait": (s) => "RealmTraits.html#" + WmRealmSlug(s.name),
+    "Hero Ambition": (s) => "HeroAmbitions.html#" + AnchorId("ha", s.name),
     "Cosmic Happening": (s) => "CosmicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
     "Oceanic Happening": (s) => "CosmicHappenings.html" + SB_TAB(s) + "#" + AnchorId("hp", s.name),
     Artifact: (s) => {

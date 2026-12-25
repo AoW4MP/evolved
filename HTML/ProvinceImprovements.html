@@ -107,7 +107,7 @@
                 const tome = backtraceStructureToTomeNameAndTier(s.id);
                 const tomeName = tome ? tome[0].split("<br>").pop().trim() : "";
                 const byTome = !tome ? NO_TOME : tome[1] > 0 ? "Tier " + romanize(tome[1]) + " Tomes" : SPECIAL_TOME;
-                const group = choice ? WmMarkup(PoText(choice.line.name)) : byTome;
+                const group = choice ? WmGameText(PoText(choice.line.name)) : byTome;
                 const rank = choice ? 10 + choice.rank : GroupRank(byTome);
 
                 const card = WmElement("div", "pi-card");
@@ -122,14 +122,14 @@
 
                 // its own text: each Monument has its card, under its Affinity
                 const effects = StructureDescription(loc, { alone: true });
-                card.append(WmElement("div", "pi-text", WmMarkup(effects) + StructureHelp(loc)));
+                card.append(WmElement("div", "pi-text", WmGameText(effects) + StructureHelp(loc)));
                 const unlocks = jsonStructurePredictions?.units?.[String(s.resid)];
                 if (unlocks) card.append(WmUnitList("Unlocks", unlocks));
                 if (loc.requirement_description) {
-                    const part = WmElement("div", "pi-requires", '<div class="wm-label">Requires</div>' + WmMarkup(AsBulletList(loc.requirement_description)));
+                    const part = WmElement("div", "pi-requires", '<div class="wm-label">Requires</div>' + WmGameText(AsBulletList(loc.requirement_description)));
                     card.append(part);
                 }
-                card.append(WmElement("div", "pi-cost", WmMarkup(loc.cost)));
+                card.append(WmElement("div", "pi-cost", WmGameText(loc.cost)));
 
                 const entry = { card, kind, words: (name + " " + tomeName + " " + card.textContent).toLowerCase(), effects };
                 cards.push(entry);

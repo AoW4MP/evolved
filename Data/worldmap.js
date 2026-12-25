@@ -221,6 +221,20 @@ function WmMarkup(text) {
     return AddTagIconsForStatusEffects(text || "");
 }
 
+// a game text on a World Map page: the links in it are the game's own, so an ability's name in plain words stays a word
+// ("the Last Legion", "the Fractured Tower", "the Withered Tree": Legion, Tower and Withered are abilities; 112 of the
+// 152 names WmMarkup linked on these pages were such words) (the maintainer, 2026-12-25: "Yes, make that change and
+// keep the name lists linked"); WmMarkup, which links them, stays for the other menus' texts
+function WmGameText(text) {
+    return AddTagIconsForStatusEffects(text || "", true);
+}
+
+// a name the site lists (an Ancient Wonders choice's "Gains Stunned"; a Free City's hero class), linked
+// by the name, as no game text holds it
+function WmNameLink(name) {
+    return AddTagIconsForStatusEffects(name || "");
+}
+
 // a card: the title's band and icon (HTML), and its picture, the icon alone if it has none
 function WmCard(name, { band, icon, note, dlc, picture, iconOnly }) {
     const card = WmElement("div", "wm-card");
@@ -314,7 +328,7 @@ function WmEnchantment(e) {
         img.alt = "";
         div.append(img);
     }
-    div.append(WmElement("div", "", '<div class="wm-ench-name">' + e.name + "</div>" + WmMarkup(e.description)));
+    div.append(WmElement("div", "", '<div class="wm-ench-name">' + e.name + "</div>" + WmGameText(e.description)));
     return div;
 }
 
@@ -352,8 +366,8 @@ function WmInfestation(e) {
     });
     card.id = AnchorId("if", e.name);
     const about = WmElement("div", "wm-about");
-    if (e.lore) about.append(WmElement("div", "wm-lore", WmMarkup(e.lore)));
-    about.append(WmElement("div", "", WmMarkup(e.description)));
+    if (e.lore) about.append(WmElement("div", "wm-lore", WmGameText(e.lore)));
+    about.append(WmElement("div", "", WmGameText(e.description)));
 
     const reward = e.reward.resource
         ? "<span><b>Reward:</b> Tier " + e.reward.tier + ", <" + WM_REWARD_ICON[e.reward.resource] + "></" + WM_REWARD_ICON[e.reward.resource] + "> " + e.reward.resource + " and an Item</span>"
@@ -408,10 +422,10 @@ function WmLandmark(e) {
     });
     card.id = AnchorId("lm", e.name);
     const about = WmElement("div", "wm-about");
-    if (e.lore) about.append(WmElement("div", "wm-lore", WmMarkup(e.lore)));
+    if (e.lore) about.append(WmElement("div", "wm-lore", WmGameText(e.lore)));
     const columns = WmElement("div", "wm-columns");
-    columns.append(WmElement("div", "", WmMarkup(e.adjacent)));
-    if (e.city) columns.append(WmElement("div", "", WmMarkup(e.city)));
+    columns.append(WmElement("div", "", WmGameText(e.adjacent)));
+    if (e.city) columns.append(WmElement("div", "", WmGameText(e.city)));
     about.append(columns);
     if (e.enchantments.length) {
         const part = WmElement("div", "wm-part", '<div class="wm-label">Combat Enchantment</div>');
@@ -426,7 +440,7 @@ function WmLandmark(e) {
 }
 
 function WmHappening(e) {
-    const card = WmCard(WmMarkup(e.name).replace(/<[^>]+>/g, "").trim(), {
+    const card = WmCard(WmGameText(e.name).replace(/<[^>]+>/g, "").trim(), {
         band: WmHappeningTab(e)?.[3],
         icon: '<img src="' + WM_HAPPENING_ICONS + e.icon + '" alt="" />',
         // the Minor ones' kind and the Realm Traits' trait are their tab's headings
@@ -438,21 +452,21 @@ function WmHappening(e) {
     card.id = AnchorId("hp", e.name);
     const about = WmElement("div", "wm-about");
     // the header repeats the effects on the cosmic ones; on the others it sets the scene
-    if (!e.category || e.group === "Intrigue" || e.group === "RealmTrait") about.append(WmElement("div", "wm-lore", WmMarkup(e.sub)));
-    about.append(WmElement("div", "", WmMarkup(e.description)));
+    if (!e.category || e.group === "Intrigue" || e.group === "RealmTrait") about.append(WmElement("div", "wm-lore", WmGameText(e.sub)));
+    about.append(WmElement("div", "", WmGameText(e.description)));
     const facts = [];
     if (e.warning) facts.push("<span><b>Foreshadowed</b> " + e.warning + " <turn></turn> Turns ahead</span>");
     if (e.duration) facts.push("<span><b>Lasts</b> " + e.duration + " <turn></turn> Turns</span>");
     if (facts.length) about.append(WmElement("div", "wm-facts", facts.join("")));
     if (e.story) {
-        const story = WmElement("details", "wm-story", "<summary>The event</summary>" + e.story.text.map((t) => "<p>" + WmMarkup(t) + "</p>").join(""));
-        for (const o of e.story.options) story.append(WmElement("div", "wm-story-option", WmMarkup(o)));
+        const story = WmElement("details", "wm-story", "<summary>The event</summary>" + e.story.text.map((t) => "<p>" + WmGameText(t) + "</p>").join(""));
+        for (const o of e.story.options) story.append(WmElement("div", "wm-story-option", WmGameText(o)));
         about.append(story);
     }
     // an Oceanic one: the units its choices unlock, then its events, each a fold with its choices
     if (e.units?.length) about.append(WmUnitList("Unlocks", e.units));
     for (const ev of e.events || []) {
-        const story = WmElement("details", "wm-story", "<summary>" + ev.label + "</summary>" + ev.text.map((t) => "<p>" + WmMarkup(t) + "</p>").join(""));
+        const story = WmElement("details", "wm-story", "<summary>" + ev.label + "</summary>" + ev.text.map((t) => "<p>" + WmGameText(t) + "</p>").join(""));
         for (const o of ev.options) story.append(WmChoice(o));
         about.append(story);
     }
@@ -462,8 +476,8 @@ function WmHappening(e) {
 
 // an event's choice: its text, then what it costs and gives (in the Ancient Wonders' words) and the units it unlocks
 function WmChoice(o) {
-    const row = WmElement("div", "wm-story-option", WmMarkup(o.text));
-    const resource = (r) => WmMarkup(AncientWondersPage.Resource(r));
+    const row = WmElement("div", "wm-story-option", WmGameText(o.text));
+    const resource = (r) => WmGameText(AncientWondersPage.Resource(r));
     const once = (pairs) => [...new Map(pairs.map((p) => [p.join(" "), p])).values()];    // a reward for each case: once
     const notes = [
         ...once(o.costs).map(([r, level]) => '<span class="wm-cost">Costs ' + level + " " + resource(r) + "</span>"),
@@ -512,7 +526,7 @@ function WmRealmTrait(t, exclusiveLabel, { category } = {}) {
     );
     if (t.dlc) head.append(AddDLCTag(t.dlc));
     card.append(head);
-    card.append(WmElement("div", "rt-text", WmMarkup(t.description)));
+    card.append(WmElement("div", "rt-text", WmGameText(t.description)));
     if (t.exclusive.length) {
         const href = (n) => (category ? "/evolved/HTML/RealmTraits.html" : "") + "#" + WmRealmSlug(n);
         card.append(
@@ -566,13 +580,13 @@ function WmFreeCity(set) {
     const about = WmElement("div", "wm-about");
     // a culture's lore, which its free cities' sets show, starts with a line break (for the faction creation screen)
     const description = PoText(set.description).replace(/^(\s*<br>(<\/br>)?)+/, "");
-    if (description) about.append(WmElement("div", "", WmMarkup(description)));
+    if (description) about.append(WmElement("div", "", WmGameText(description)));
     if (set.rally) {
         about.append(
             WmElement(
                 "div",
                 "wm-facts",
-                WmMarkup(
+                WmGameText(
                     "<span>Adds " + set.rally + " <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points" +
                         "[/hyperlink] to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]</span>"
                 )
@@ -601,7 +615,7 @@ function WmFreeCityTrades(trades) {
     const part = WmElement("div", "wm-part", '<div class="wm-label">House Trades</div>');
     for (const group of trades) {
         const holder = WmElement("div", "wm-fc-group");
-        if (group.bond) holder.append(WmElement("div", "wm-fc-kind wm-fc-bond", WmMarkup(group.bond)));
+        if (group.bond) holder.append(WmElement("div", "wm-fc-kind wm-fc-bond", WmGameText(group.bond)));
         const list = WmElement("div", "unitUnlocksList wm-fc-trades");
         for (const offer of group.offers) {
             const thing = offer.unit ? null : WmTradeThing(offer);
@@ -715,7 +729,7 @@ function WmFreeCityGroup(key, ids, oneOf) {
     if (key === "units") {
         group.append(WmUnits(ids));
     } else if (key === "heroes") {
-        group.append(WmElement("div", "", ids.map((id) => WmMarkup(PoText(id))).join(", ")));
+        group.append(WmElement("div", "", ids.map((id) => WmNameLink(PoText(id))).join(", ")));
     } else {
         const things = ids.map((id) => (key === "buildings" ? WmFreeCityStructure(id) : WmSpell(id))).filter(Boolean);
         group.append(WmThingList("", things, { sorted: false, fold: false }).querySelector(".unitUnlocksList"));

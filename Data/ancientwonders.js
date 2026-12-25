@@ -59,8 +59,9 @@ const AncientWondersPage = (() => {
         if (!keepAddress) history.replaceState(null, "", "?type=" + tier + "&");
     }
 
+    // a game text: the game's links only (worldmap.js's WmGameText: "the Fractured Tower" is no link to Tower)
     function Markup(text) {
-        return AddTagIconsForStatusEffects(text || "");
+        return WmGameText(text);
     }
 
     function Resource(resource) {
@@ -280,7 +281,7 @@ const AncientWondersPage = (() => {
         for (const [r, level] of o.rewards) note(level + " " + Markup(Resource(r)), "aw-reward");
         for (const k of o.adds) notes.append(EnchantmentChip(k));
         for (const k of o.removes) notes.append(EnchantmentChip(k, true));
-        for (const g of o.gains) note("Gains " + Markup(g), "aw-reward");
+        for (const g of o.gains) note("Gains " + WmNameLink(g), "aw-reward");    // a name: linked by it
         if (notes.children.length) row.append(notes);
 
         if (o.check && (o.check.success || o.check.failure)) {

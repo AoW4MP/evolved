@@ -237,6 +237,18 @@ spells rely on it); Fire Hex, Necro Hex, Arcfire Weapons and Volatile Summon the
 the Tooltip concept's tutorial text links itself ("you can string together tooltips endlessly").
 `checktooltips.py` in aow4_diff_tools runs every text the site holds through this in Edge and lists the links whose
 tooltip still repeats its text: none on 2026-11-04 (121 before).
+The World Map pages' game texts keep the game's links only (`WmGameText` in `Data/worldmap.js`, `onlyGameLinks`;
+2026-12-25, the maintainer: "Yes, make that change and keep the name lists linked"): their links are all in the text, so
+an ability's name in plain words stays a word. Rendering every text on those pages with and without the plain-text step
+(Edge, every tab, every Ancient Wonders story opened) found 152 names linked only by it: 112 wrong, a word in a name or
+an ordinary word ("Tower" in the Fractured Tower and the Lost Wizard Tower, 23; "Legion" in The Last Legion, 14; the
+Withered Tree, 13; "Fey", 11; the Entwined Thralls, 9; "Dragon", "Empower", "Rally"...), 23 meaning what they link but
+with no link in the game ("Undead units", "Mana Starved creatures", "the Gorgon's Curse"), and 17 lists of names. Nothing
+else in a text changes. Kept linked: a name the site lists (`WmNameLink`): an Ancient Wonders choice's "Gains Stunned"
+(8 names), a Free City's hero class. Not changed: `WmMarkup`, which the Spells, Heroes, Empire, Abilities and Builds
+pages use, so the other menus' cards on a World Map page keep their links (Conjure Pirate Captain's class chips, a House
+Trade's tome skill card); the City Tree's tooltips, the page's own code (two: "Bolstering Matrix", "Undead units
+drafted in this city").
 A status effect's icon by its name in a text is its tag's rule in `Style/icons.css` (`<bleeding></bleeding>`). Chilled
 had none, so it stood bare wherever it's named, as in Afflicted's list among five with icons:
 `Icons/StatusEffects/chilled.png` is its ability icon (`0000049700004447`), as upstream's there are (2026-11-09).

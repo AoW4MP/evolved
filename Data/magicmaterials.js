@@ -72,7 +72,7 @@ const MagicMaterialsPage = (() => {
             '<div class="mm-title"><span>' + set.name.toUpperCase() + "</span></div>" +
             '<div class="mm-bonus-parts">' +
             '<div><div class="mm-label">Set Bonus</div><div>' +
-            AddTagIconsForStatusEffects(set.description.split(/(?:<br>)*Requires:/)[0].replace(/(<br>)+$/, "")) +
+            WmGameText(set.description.split(/(?:<br>)*Requires:/)[0].replace(/(<br>)+$/, "")) +
             "</div></div>" +
             '<div><div class="mm-label">Requires</div><div>' + needs + "</div></div>" +
             "</div>";
@@ -105,7 +105,7 @@ const MagicMaterialsPage = (() => {
         if (m.lore) {
             const lore = document.createElement("div");
             lore.className = "mm-lore";
-            lore.innerHTML = AddTagIconsForStatusEffects(m.lore);
+            lore.innerHTML = WmGameText(m.lore);
             about.append(lore);
         }
 
@@ -114,9 +114,9 @@ const MagicMaterialsPage = (() => {
         const left = document.createElement("div");
         left.innerHTML =
             '<div class="mm-label">Global Effect</div>' +
-            AddTagIconsForStatusEffects(m.description.replace(/^Unique global effect:\s*/, ""));
+            WmGameText(m.description.replace(/^Unique global effect:\s*/, ""));
         if (m.income.length) {
-            left.innerHTML += '<div class="mm-label mm-next">Local Income</div>' + AddTagIconsForStatusEffects(Income(m.income));
+            left.innerHTML += '<div class="mm-label mm-next">Local Income</div>' + WmGameText(Income(m.income));
         }
         columns.append(left);
         if (m.combat) columns.append(Enchantment(m.combat));
@@ -164,7 +164,7 @@ const MagicMaterialsPage = (() => {
         words.innerHTML =
             '<div class="mm-label">Combat Enchantment</div>' +
             '<div class="mm-ench-name">' + combat.name + "</div>" +
-            '<div class="mm-ench-text">' + AddTagIconsForStatusEffects(combat.description) + "</div>";
+            '<div class="mm-ench-text">' + WmGameText(combat.description) + "</div>";
         div.append(words);
         return div;
     }

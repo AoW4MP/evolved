@@ -106,7 +106,8 @@ function SbCard(e, type, icon) {
         '<div class="sb-type">' + type + (e.tier ? " · Tier " + romanize(e.tier) : "") + "</div></div>";
     if (e.dlc) head.append(AddDLCTag(e.dlc));
     card.append(head);
-    card.append(WmElement("div", "sb-text", WmMarkup((e.description || "").replaceAll("<bulletlist></bullet>", "<bulletlist>"))));
+    // its text with the game's links alone where the site has the game's (WmCardText)
+    card.append(WmElement("div", "sb-text", WmCardText(e.description, (e.description || "").replaceAll("<bulletlist></bullet>", "<bulletlist>"))));
     return card;
 }
 

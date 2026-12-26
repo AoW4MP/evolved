@@ -59,6 +59,9 @@ var abilityLinkSlugs = new Map();
 // Mistress's Surrender, "Disables <hyperlink>Fury</hyperlink> and ...", links GLOBAL.PROPERTIES.FURY, her Fury ability,
 // not the Fury unit (MentionsUnit)
 var gameLinkTargets = new Map();
+// the dump's texts whose own version in the game the site has (the same words as a text of all.json, with links or
+// without), as RestoreDumpLinks leaves them: every link such a text has is the game's (WmCardText)
+var knownGameTexts = new Set();
 function LinkWordsKey(words) {
     return words.replace(/<[^>]*>|\[\/?bullet[^\]]*\]|\s+/g, "").toLowerCase();
 }
@@ -268,7 +271,8 @@ async function GetAllData(selectedLang) {
 // name something else: Overcharge Cast's "Grant your Spells [hyperlink,GLOBAL.SpellOverchargeConcept]Overcharge" is
 // '<hyperlink data-global="GLOBAL.SpellOverchargeConcept">Overcharge</hyperlink>', not the Overcharge ability. A link to
 // a unit names it by its DataStoreTag: '<hyperlink data-unit="ARCHON_TITAN">Titan</hyperlink>' (UnitByTag, MentionsUnit).
-// So is a link the dump has already. Where each of a text's links points is kept in gameLinkTargets
+// So is a link the dump has already. Where each of a text's links points is kept in gameLinkTargets; a text the game has,
+// with links or without, in knownGameTexts
 const relinkedBy = new WeakMap();
 function RestoreDumpLinks(dumps, allFromPO) {
     const HYPERLINK = /\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/g;
@@ -278,18 +282,23 @@ function RestoreDumpLinks(dumps, allFromPO) {
     const openTag = (slug, global, unit) =>
         "<hyperlink" + (slug ? ` data-slug="${slug}"` : "") + (global ? ` data-global="${global}"` : "") + (unit ? ` data-unit="${unit}"` : "") + ">";
 
-    // the texts of all.json with links, by their words; of two with the same words, the one with more links. Made once
-    // for an all.json (AddExtraData's three calls read the same one in English), with the texts relinked by it: the
-    // two sets of dumps hold the same texts, and many texts more than once (Melee Strike 312 times)
+    // the texts of all.json with links, by their words; of two with the same words, the one with more links; and the
+    // words of those without ("Single Melee Strike."). Made once for an all.json (AddExtraData's three calls read the
+    // same one in English), with the texts relinked by it: the two sets of dumps hold the same texts, and many texts
+    // more than once (Melee Strike 312 times)
     let made = relinkedBy.get(allFromPO);
     if (!made) {
-        made = { linked: new Map(), relinked: new Map() };
+        made = { linked: new Map(), unlinked: new Set(), relinked: new Map() };
         relinkedBy.set(allFromPO, made);
     }
-    const { linked, relinked } = made;
+    const { linked, unlinked, relinked } = made;
     for (const entry of linked.size ? [] : allFromPO) {
         for (const [key, text] of Object.entries(entry)) {
-            if (key === "id" || typeof text !== "string" || !text.includes("[hyperlink,")) continue;
+            if (key === "id" || typeof text !== "string") continue;
+            if (!text.includes("[hyperlink,")) {
+                unlinked.add(words(text));
+                continue;
+            }
             const links = [...text.matchAll(HYPERLINK)].map((m) => ({ words: m[2].trim(), key: m[1], slug: abilityLinkSlugs.get(m[1]), global: concept(m[1]), unit: unitTag(m[1]) }));
             const k = words(text.replace(HYPERLINK, "$2"));
             // a text that is a link and nothing else ("Defense Mode") is a name: the dump's names stay unlinked
@@ -299,8 +308,12 @@ function RestoreDumpLinks(dumps, allFromPO) {
     }
 
     function Relink(text) {
-        const links = linked.get(words(text.replace(/<\/?hyperlink>/g, "")));
-        if (!links) return text;
+        const k = words(text.replace(/<\/?hyperlink>/g, ""));
+        const links = linked.get(k);
+        if (!links) {
+            if (unlinked.has(k)) knownGameTexts.add(text);
+            return text;
+        }
 
         // the text without its tags, each tag one "\0", with where each character stands in the text and the link of
         // the dump that holds it: {start, end (of its opening tag), close (where its closing tag starts)}
@@ -330,6 +343,8 @@ function RestoreDumpLinks(dumps, allFromPO) {
         // if it is that link's words and nothing else. Edits in the text's order: [start, end, new text]
         const edits = [];
         let from = 0;
+        // whether a link's words aren't where the game has them: the text is known, but not all its links (knownGameTexts)
+        let missed = false;
         for (const { words: link, slug, global, unit } of links) {
             const icon = link.match(/^(?:<(\w+)><\/\1>\s*)+/)?.[0].replace(/\s+/g, "") ?? "";
             const name = link.replace(/<[^>]*>/g, "").trim();
@@ -337,7 +352,10 @@ function RestoreDumpLinks(dumps, allFromPO) {
             const found = new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, "g");
             found.lastIndex = from;
             const m = found.exec(plain);
-            if (!m) continue;
+            if (!m) {
+                missed = true;
+                continue;
+            }
             from = m.index + name.length;
             const holders = new Set(inLink.slice(m.index, from));
             if (holders.size > 1 || !holders.has(null)) {
@@ -356,6 +374,7 @@ function RestoreDumpLinks(dumps, allFromPO) {
         // from the last, so each edit's place stands: a link's end before the next link's start at the same place
         for (const [start, end, insert] of edits.reverse()) text = text.slice(0, start) + insert + text.slice(end);
         gameLinkTargets.set(text, new Map(links.map((l) => [LinkWordsKey(l.words), l.key])));
+        if (!missed) knownGameTexts.add(text);
         return text;
     }
 

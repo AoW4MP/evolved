@@ -76,13 +76,14 @@ function HbAbilityKey(slug) {
 // an ability a skill, item or infusion gives: an active one as on a unit's card (damage, accuracy, range, actions); a
 // passive one's text, under its name when it isn't the card's. Not a passive whose text is the card's own, word for word:
 // 33 infusions (Caretaker, Army Trainer, Blood Sigil...) say what their passive says, which showed twice. One whose text
-// says more stays (Aura of Disease's passive gives the 60% its card leaves out)
-function HbAbility(slug, cardName, cardText) {
+// says more stays (Aura of Disease's passive gives the 60% its card leaves out). GameText: its texts with the game's links
+// alone where the site has the game's (WmCardText), an item's and a skill's
+function HbAbility(slug, cardName, cardText, gameText = false) {
     const ability = HbAbilityOf(slug);
     if (!ability) return null;
     if ("accuracy" in ability) {
         const block = WmElement("div", "hb-ability");
-        block.append(GetAbilityToolTip(ability));
+        block.append(GetAbilityToolTip(ability, undefined, { gameText }));
         return block;
     }
     if (cardText && TextWords(ability.description) === TextWords(cardText)) return null;
@@ -90,19 +91,21 @@ function HbAbility(slug, cardName, cardText) {
     if (ability.name && ability.name.toLowerCase() !== (cardName || "").toLowerCase()) {
         block.append(WmElement("div", "hb-passive-name", '<img src="/evolved/Icons/UnitIcons/' + ability.icon + '.png" alt="" onerror="this.remove()" />' + ability.name));
     }
-    block.append(WmElement("div", "", WmMarkup(ability.description)));
+    block.append(WmElement("div", "", gameText ? WmCardText(ability.description) : WmMarkup(ability.description)));
     return block;
 }
 
-// a card as the Spells pages' (SbCard), its text left out when it has none
-function HbCard(name, type, icon, { tier, dlc, description, variant } = {}) {
+// a card as the Spells pages' (SbCard), its text left out when it has none; gameText: its text with the game's links alone
+// where the site has the game's (WmCardText), an item's and a skill's
+function HbCard(name, type, icon, { tier, dlc, description, variant, gameText = false } = {}) {
     const card = SbCard({ name, tier, dlc, variant, description: "" }, type, icon);
     card.classList.add("hb-card");
     const text = card.querySelector(".sb-text");
     // the dump writes a line break as "<br></br>", which a browser reads as two (AddTagIconsForStatusEffects makes it
     // one); and a list already ends its line, so the game's blank line after one (Madcaster's "Increases unit upkeep")
     // needs a single <br>
-    if (description) text.innerHTML = WmMarkup(description.replaceAll("</bulletlist><br></br>", "</bulletlist>"));
+    const shown = (description || "").replaceAll("</bulletlist><br></br>", "</bulletlist>");
+    if (description) text.innerHTML = gameText ? WmCardText(description, shown) : WmMarkup(shown);
     else text.remove();
     return card;
 }
@@ -113,11 +116,12 @@ function HbPart(label, html, className) {
     return part;
 }
 
-// the foot of a card: what is said of where it comes from on the left, the facts on the right
-function HbFoot(left, facts) {
+// the foot of a card: what is said of where it comes from on the left, the facts on the right, linked by name (markup), or
+// not where a name holds an ability's ("Dragon Lord only": WmGameText)
+function HbFoot(left, facts, markup = WmMarkup) {
     const foot = WmElement("div", "sb-foot");
     foot.append(WmElement("div", "sb-sources", left || ""));
-    if (facts.length) foot.append(WmElement("div", "sb-costs", WmMarkup(facts.map((f) => "<span>" + f + "</span>").join(""))));
+    if (facts.length) foot.append(WmElement("div", "sb-costs", markup(facts.map((f) => "<span>" + f + "</span>").join(""))));
     return foot;
 }
 
@@ -188,10 +192,11 @@ function HbItemCard(item) {
     const card = HbCard(item.name, HB_SLOTS[item.slot] || item.slot, "/evolved/Icons/UnitIcons/" + item.icon + ".png", {
         tier: HbTier(item),
         dlc: item.DLC,
-        description: item.description
+        description: item.description,
+        gameText: true
     });
     for (const a of item.ability_slugs) {
-        const block = HbAbility(a.slug, item.name, item.description);
+        const block = HbAbility(a.slug, item.name, item.description, true);
         if (block) card.append(block);
     }
     if (item.disabled_slots.length) {
@@ -204,7 +209,9 @@ function HbItemCard(item) {
     card.append(
         HbFoot(
             classes.length ? '<div class="hb-classes">' + classes.map(HbClassIcon).join("") + "</div>" : "",
-            wearers ? ["<unitruler></unitruler> " + wearers + " only"] : []
+            wearers ? ["<unitruler></unitruler> " + wearers + " only"] : [],
+            // who wears it, names of kinds of ruler: not "Dragon", an ability, linked in "Dragon Lord only"
+            WmGameText
         )
     );
     return card;
@@ -237,7 +244,7 @@ function HbItemSourceLines(item) {
         if (!names.length) continue;
         let text;
         if (kind === "Loot" || kind === "Event") text = label;
-        else if (kind === "Quest") text = names.includes("Hero quest") && names.length === 1 ? "Hero quest" : "Quest";
+        else if (kind === "Quest") text = HbQuestText(all.filter((s) => s.kind === kind));
         else if (kind === "Starting Loadout") text = names.includes("Starting loadout") ? label : label + " (Pantheon unlock)";
         else if (kind === "Blueprint") text = label + " (Pantheon: " + names.join(", ") + ")";
         else if (kind === "Ancient Wonder") text = label + ": " + names.map(HbWonderLinks).join(", ");
@@ -246,6 +253,20 @@ function HbItemSourceLines(item) {
         lines.push('<div class="sb-source" title="' + title + '">' + text + "</div>");
     }
     return lines;
+}
+
+// quests by the names the game gives them, their Intro events' titles (aow4_diff_tools' heroskills.Named.quest_of): "Quest:
+// Astral Beamforming" (a Free City's), "Hero quest: Ride for Vengeance"; a quest whose title is filled in in play has no
+// name ("Hero quest"). Until 2026-12-26 "Quest" or "Hero quest", from the resources' names
+function HbQuestText(quests) {
+    return [true, false]
+        .map((hero) => {
+            const names = [...new Set(quests.filter((q) => !!q.hero === hero).map((q) => q.name))];
+            if (!names.length) return "";
+            return (hero ? "Hero quest" : "Quest") + (names.some(Boolean) ? ": " + names.filter(Boolean).join(", ") : "");
+        })
+        .filter(Boolean)
+        .join("; ");
 }
 
 // ------------------------------------------------------------------------------------------------------------- Item Forge
@@ -422,9 +443,9 @@ function HbInfusionCard(u) {
 
 // ------------------------------------------------------------------------------------------------------------- Skills
 
+// the heading of a skill something else gives, by what gives it; a shop's is the shop's name (Training Camp)
 const HB_OTHER_KINDS = {
     "Secret Spell": "Secret Spells",
-    "Training Camp": "Training Camp",
     Quest: "Quests and Adventures",
     "Ancient Wonder": "Quests and Adventures",
     "Cosmic Happening": "Quests and Adventures",
@@ -472,7 +493,8 @@ function HbSkills(sources, { all = false } = {}) {
             skill.heading = "";
         } else {
             skill.kind = "Other";
-            skill.heading = HB_OTHER_KINDS[skill.from[0]?.kind] || "Other";
+            const by = skill.from[0];
+            skill.heading = by?.kind === "Shop" ? by.name : HB_OTHER_KINDS[by?.kind] || "Other";
         }
         skill.active = (s.abilities || []).some((a) => "actionPoints" in (HbAbilityOf(a.slug) || {}));
         skills.push(skill);
@@ -501,12 +523,14 @@ function HbWonderLinks(names) {
         .join(" or ");
 }
 
+// a skill's source as a line of its card's foot; a Secret Spell's is its name in the game ("Secret Spell: Fanfare of
+// Mercy", heroskills.py's, the trait's own Name)
 function HbSkillSourceText(f) {
     if (f.kind === "Ancient Wonder") return "Ancient Wonder: " + HbWonderLinks(f.name);
-    if (f.kind.endsWith("Happening")) return f.kind + ": " + f.name;
-    if (f.kind === "Quest") return f.name.charAt(0).toUpperCase() + f.name.slice(1);
+    if (f.kind.endsWith("Happening") || f.kind === "Shop") return f.kind + ": " + f.name;
+    if (f.kind === "Quest") return HbQuestText([f]);
     if (f.kind === "Ruler Background") return "Ruler background: " + f.name;
-    if (f.kind === f.name) return f.name;
+    if (f.kind === f.name || f.name.startsWith(f.kind + ": ")) return f.name;
     return f.kind;
 }
 
@@ -532,13 +556,13 @@ function HbAscensionAffinities(id) {
 }
 
 function HbSkillCard(s) {
-    const card = HbCard(s.name, HbSkillType(s), "/evolved/Icons/UnitIcons/" + s.icon + ".png", { dlc: s.DLC, description: s.description });
+    const card = HbCard(s.name, HbSkillType(s), "/evolved/Icons/UnitIcons/" + s.icon + ".png", { dlc: s.DLC, description: s.description, gameText: true });
     // a signature skill the dump shows by its passive has its own text from the game (heroskills.py's texts, which
     // dataloader.js makes its description), as the game shows it: in place of the passive, which says the same or less
     const ownText = s.type === "signature" && jsonHeroSkillSources?.texts?.[s.resid];
     for (const a of s.abilities || []) {
         if (ownText && !("accuracy" in (HbAbilityOf(a.slug) || {}))) continue;
-        const block = HbAbility(a.slug, s.name, s.description);
+        const block = HbAbility(a.slug, s.name, s.description, true);
         if (block) card.append(block);
     }
     const required = (s.required_skills || []).map((r) => HbSkillName(r.resid)).filter(Boolean);
@@ -568,7 +592,9 @@ function HbSkillCard(s) {
         if (tomes.length) {
             const sources = foot.querySelector(".sb-sources");
             sources.innerHTML = '<div class="hb-foot-label">' + (tomes.length > 1 ? "One of these tomes researched" : "Tome researched") + "</div>";
-            sources.append(...tomes.map((t) => WmElement("div", "sb-source", WmMarkup(HbTomeSource(t)))));
+            // not through WmMarkup, as a spell's sources (SbSourceList): a tome's name holding a status's linked it ("Tome
+            // of the Fey", "Tome of the Damned")
+            sources.append(...tomes.map((t) => WmElement("div", "sb-source", HbTomeSource(t))));
         }
         card.append(foot);
     } else if (s.from.length) {

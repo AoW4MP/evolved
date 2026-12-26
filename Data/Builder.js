@@ -1738,7 +1738,10 @@ function AbilityTag(text) {
     return concept ? box + `<span class="conceptTooltipHandler" data-global="${concept}" style="display:none"></span>` : box;
 }
 
-function GetAbilityToolTip(ability, uniqueMedal) {
+// gameText: its texts with the game's links alone where the site has the game's (knownGameTexts: WmCardText), a hero
+// item's or skill's ability on its card
+function GetAbilityToolTip(ability, uniqueMedal, { gameText = false } = {}) {
+    const markup = (text) => AddTagIconsForStatusEffects(text, gameText && knownGameTexts.has(text));
     // get template
     const abiltyTemplate = ability_slot_template.content.cloneNode(true);
     const element = abiltyTemplate.firstElementChild;
@@ -1785,7 +1788,7 @@ function GetAbilityToolTip(ability, uniqueMedal) {
     // description
 
     let descript = element.querySelector("#abilityDescription");
-    descript.innerHTML = AddTagIconsForStatusEffects(ability.description);
+    descript.innerHTML = markup(ability.description);
     BulletStruts(descript);
 
     let modifierSpan = element.querySelector("#abilityMods");
@@ -1804,7 +1807,7 @@ function GetAbilityToolTip(ability, uniqueMedal) {
                     '<span class="ability-mod-name">' +
                     AddTagIconsForStatusEffects(modifier.name) +
                     "</span><br>" +
-                    AddTagIconsForStatusEffects(modifier.description) +
+                    markup(modifier.description) +
                     "</bullet>"
             );
         }
@@ -3906,11 +3909,12 @@ function showTome(a, divOrigin) {
     }
 
     // the Ascensions whose tomes it is one of (TomeExtras.json: the game's filter of each), and a Primal sub-culture's
-    // Avatar, which its tome's hero skill group holds (the dump's hero_skills) and its Primal Communion quest gives
+    // Avatar, which its tome's hero skill group holds (the dump's hero_skills) and its Primal Communion quest gives, by the
+    // quest's name in the game (heroskills.py: its Intro event's title, "Pack Runner"; was "Primal Communion quest")
     for (const id of TomeAscensions(tomeEN)) AddTomeHeroSkill(unitTypesDiv, id, "<pantheon></pantheon>", "Ascension Skill");
     for (const { slug } of tomeEN.hero_skills || []) {
         const quest = jsonHeroSkillSources?.skills?.[slug]?.find((f) => f.kind === "Quest");
-        AddTomeHeroSkill(unitTypesDiv, slug, "<hero></hero>", "Hero Skill" + (quest ? ", from the " + quest.name : ""));
+        AddTomeHeroSkill(unitTypesDiv, slug, "<hero></hero>", "Hero Skill" + (quest ? ", from " + (quest.name ? "the " + quest.name + " quest" : "a quest") : ""));
     }
 
     // the casting points researching it gives (TomeExtras.json); none for a culture's tome, a pact, General Research

@@ -229,6 +229,17 @@ function WmGameText(text) {
     return AddTagIconsForStatusEffects(text || "", true);
 }
 
+// a dump's text on a hero item's, hero skill's, spell's or tome skill's card, and on their abilities: where the site has
+// the game's own version of it (knownGameTexts: RestoreDumpLinks found its words in all.json and put back all its links),
+// the game's links alone, as WmGameText: no ability's name in plain words ("Single Melee Strike." on Water Orb was a link to
+// Melee Strike, the game's has none); where it hasn't, the site's links by name too (WmMarkup), as the dump drops many of
+// the game's links ("Base attacks inflict Wet.") and none of them could come back. Shown: the text as the card shows it
+// (the same, but for its line breaks) (the maintainer, 2026-12-26: "Yes, do all three", the House Trades' cards keeping
+// only the game's links, the name lists theirs)
+function WmCardText(text, shown = text) {
+    return AddTagIconsForStatusEffects(shown || "", knownGameTexts.has(text));
+}
+
 // a name the site lists (an Ancient Wonders choice's "Gains Stunned"; a Free City's hero class), linked
 // by the name, as no game text holds it
 function WmNameLink(name) {

@@ -5,27 +5,13 @@
 // aow4_diff_tools/heroskills.py generates from the game and the mod. Style/heroes.css, Data/worldmap.js and Data/spellbook.js
 // go with it.
 
-// the classes, in the game's order (martial, hybrid, magic), and their text icons
-const HB_CLASSES = [
-    ["Warrior", "classWarrior"],
-    ["Defender", "classDefender"],
-    ["Ranger", "classRanger"],
-    ["Spellblade", "classSpellblade"],
-    ["Death Knight", "classDeathknight"],
-    ["Battlesaint", "classBattlesaint"],
-    ["Elementalist", "classMage"],
-    ["Warlock", "classWarlock"],
-    ["Ritualist", "classRitualist"]
-];
-// a ruler's skill tree by its name in the dump
-const HB_RULERS = {
-    "Mortal Champion": "Champion",
-    "Wizard King": "Wizard King",
-    "Dragon Lord": "Dragon Lord",
-    "Eldritch Sovereign": "Eldritch Sovereign",
-    "Giant Kings": "Giant King",
-    Vampire: "Elder Vampire"
-};
+// the classes, [name, its text icon's tag], in the game's order: martial (Warrior, Defender, Ranger), magic
+// (Elementalist, Ritualist, Warlock), hybrid (Battlesaint, Death Knight, Spellblade). HeroSkillSources.json's classes,
+// from the game's hero archetypes (aow4_diff_tools/heroskills.py; the maintainer, 2026-12-26: "replace them all with game
+// data"; were typed here, martial, hybrid, magic). dataloader.js has the file on every page
+function HbClasses() {
+    return (window.jsonHeroSkillSources?.classes || []).map((c) => [c.name, c.icon]);
+}
 // the Tomes menu's order
 const HB_AFFINITIES = ["Astral", "Nature", "Shadow", "Order", "Chaos", "Materium"];
 const HB_SLOTS = {
@@ -38,8 +24,6 @@ const HB_SLOTS = {
     Ring: "Ring",
     Miscellaneous: "Miscellaneous"
 };
-// what most items say of who wears them: the heroes in human form
-const HB_HUMAN_HEROES = "Champion, Wizard King, Elder Vampire Pureblood";
 
 let hbSources = null;
 async function HbLoadSources() {
@@ -138,7 +122,7 @@ function HbFoot(left, facts) {
 }
 
 function HbClassIcon(name) {
-    const icon = HB_CLASSES.find(([n]) => n === name)?.[1];
+    const icon = HbClasses().find(([n]) => n === name)?.[1];
     return icon ? '<span class="hb-class" title="' + name + '"><' + icon + "></" + icon + "></span>" : "";
 }
 
@@ -181,12 +165,23 @@ function HbItemClasses(item) {
     return (item.hero_classes || []).map((c) => HbPlain(c.name));
 }
 
-// who wears it, when not every hero in human form: a Dragon Lord's claws, a Giant King's weapons
+// who wears it, when not the heroes most items say: a Dragon Lord's claws; all of a kind of ruler's types by the kind's
+// name, a Giant King's weapons (HeroSkillSources.json's rulers). Most items say the heroes in human form (Champion,
+// Wizard King, Elder Vampire Pureblood), which was typed here
+let hbUsualWearers = null;
 function HbItemWearers(item) {
+    if (hbUsualWearers === null) {
+        const count = new Map();
+        for (const i of jsonHeroItemsLocalized) {
+            const k = (i.hero_types || []).map((t) => t.name).join(", ");
+            if (k) count.set(k, (count.get(k) || 0) + 1);
+        }
+        hbUsualWearers = [...count].sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+    }
     const types = (item.hero_types || []).map((t) => t.name);
-    if (!types.length || types.join(", ") === HB_HUMAN_HEROES) return "";
-    if (types.every((t) => t.endsWith("Giant King"))) return "Giant Kings";
-    return types.join(", ");
+    if (!types.length || types.join(", ") === hbUsualWearers) return "";
+    const kind = (window.jsonHeroSkillSources?.rulers || []).find((r) => r.types.length > 1 && r.types.length === types.length && r.types.every((t) => types.includes(t)));
+    return kind ? kind.name : types.join(", ");
 }
 
 function HbItemCard(item) {
@@ -255,72 +250,59 @@ function HbItemSourceLines(item) {
 
 // ------------------------------------------------------------------------------------------------------------- Item Forge
 
-// the Item Forge's item types, by their tags: a type is the first kind one of its tags matches. A kind holds only types the
-// forge offers the same infusions (a Sword and Crossbow is tagged a crossbow, but isn't a Crossbow's; a blueprint's locked
-// ones don't count, so a Lance is a Two-Handed Weapon though the Greathammer's Earthshaker's Hammer has Quake); an infusion
-// fits a kind when the forge offers it on one of the kind's types (HbForgeFits). Their pictures are the old Infusions page's,
-// or the item the type named last forges
-const HB_FORGE_KINDS = [
-    ["onehanded", "One-Handed Weapon", /^ItemTypeWeapon\.OneHanded($|\.(?!Cestus))/],
-    ["cestus", "Cestus", /^ItemTypeWeapon\.OneHanded\.Cestus/],
-    ["twohandedheavy", "Two-Handed Weapon", /^ItemTypeWeapon\.TwoHandedHeavy\./],
-    ["polearm", "Polearm", /^ItemTypeWeapon\.Polearm\./],
-    // before the Crossbow: these are tagged crossbows too
-    ["meleeranged", "Sword and Crossbow, Pistol or Whip", /^ItemTypeWeapon\.MeleeRanged\.(SwordCrossbow|SwordPistol)/],
-    ["thrown", "Melee and Thrown Weapon", /^ItemTypeWeapon\.MeleeRanged$/, "equipment_item_javelin_type"],
-    ["bow", "Bow or Blowpipe", /^ItemTypeWeapon\.RangedPhysical\.Bow/],
-    ["crossbow", "Crossbow, Carbine, Magelock or Floating Daggers", /^ItemTypeWeapon\.RangedPhysical\.(Crossbow|Magelock)/],
-    ["greatbow", "Greatbow", /^ItemTypeWeapon\.RangedPhysical\.Greatbow/, "equipment_item_titan_greatbow_type"],
-    ["staff", "Staff", /^ItemTypeWeapon\.Magic\.Staff/],
-    ["magicalorb", "Orb", /^ItemTypeWeapon\.Magic\.MagicalOrb/],
-    ["grimoire", "Grimoire", /^ItemTypeWeapon\.Magic\.Grimoire/, "equipment_item_pantheon_merlins_grimoire_type"],
-    ["magicstrike", "Magic Strike Weapon", /^ItemTypeWeapon\.MagicMeleeRanged\./, "equipment_item_sword_staff_combo_type"],
-    ["dragonclaw", "Dragon Claw", /^ItemTypeWeapon\.DragonClaw$/],
-    ["warclaw", "Warclaw", /^ItemTypeWeapon\.DragonClaw\.Warclaw/],
-    ["armoredclaw", "Armored Claw", /^ItemTypeWeapon\.DragonClaw\.ArmoredClaw/],
-    ["eldritchrelic", "Eldritch Relic", /^ItemTypeWeapon\.EldritchRelic/],
-    ["warhammer", "Warhammer", /^ItemTypeWeapon\.GiantKingWeapons\.Warhammer/],
-    ["giantaxe", "Giant Axe", /^ItemTypeWeapon\.GiantKingWeapons\.GiantAxe/],
-    ["obelisk", "Obelisk", /^ItemTypeWeapon\.GiantKingWeapons\.Obelisk/],
-    ["shield", "Shield", /^ItemTypeArmor\.Shield/],
-    ["head", "Head", /^ItemTypeArmor\.Head/],
-    ["armor", "Torso", /^ItemTypeArmor\.Torso/],
-    ["legs", "Legs", /^ItemTypeArmor\.Legs/],
-    ["ring", "Ring", /^ItemTypeJewelry\.Ring/],
-    ["wand", "Wand", /^ItemTypeMisc\.Wand/],
-    ["amulet", "Trinket", /^ItemType(Jewelry\.Amulet|Misc\.)/]
-];
-// the materials, in the Magic Materials page's order
-const HB_MATERIALS = [
-    "Arcanium Ore",
-    "Focus Crystals",
-    "Fireforge Stone",
-    "Void Stones",
-    "Blood Glass",
-    "Archon Blood",
-    "Astral Dew",
-    "Tranquility Pool",
-    "Pale Tidebloom",
-    "Haste Berries",
-    "Silvertongue Fruit",
-    "Rainbow Clover"
-];
-
+// the Item Forge's kinds of item (2026-12-26, the maintainer: "replace them all with game data"; were typed here, by tag
+// patterns, with names of their own): the game's category of each item type, as the forge sorts its items
+// (HeroItemSources.json's forge_types, from aow4_diff_tools/heroitems.py: One Handed, Light Ranged, Head...), split where
+// the forge offers some of a category's types other infusions than the rest. A kind is a category's types that take the
+// same infusions (a blueprint's locked ones don't count, so a Lance is a Two Handed weapon though the Greathammer's
+// Earthshaker's Hammer has Quake), named by the category, and by its types too when the category has several kinds ("One
+// Handed: Cestus": a Cestus takes an infusion the other One Handed weapons don't). An infusion fits a kind when the forge
+// offers it on one of the kind's types (HbForgeFits). A kind's picture is the item its first type forges, the types in the
+// game's order. Needs HbLoadItemSources()
 let hbForgeTypes = null;
+let hbForgeKinds = null;
 function HbForgeTypes() {
-    hbForgeTypes ??= jsonItemForgeTypes.map((t) => {
-        const tags = t.tags.map((g) => g.tag);
-        return { type: t, tags, kind: HB_FORGE_KINDS.find(([, , re]) => tags.some((g) => re.test(g)))?.[0] };
-    });
+    if (hbForgeTypes) return hbForgeTypes;
+    const offered = jsonItemForgeUpgradesLocalized.filter((u) => HbInfusionUnlock(u.id)?.kind !== "None" && !(HbInfusionUnlock(u.id)?.on || []).length);
+    const types = jsonItemForgeTypes
+        .map((t) => ({ type: t, tags: t.tags.map((g) => g.tag), sort: hbItemSources?.forge_types?.[t.id] }))
+        .filter((t) => t.sort)
+        .sort((a, b) => a.sort.order[0] - b.sort.order[0] || a.sort.order[1] - b.sort.order[1]);
+    // what the forge offers a type, by the infusions' words: each type has its own copy of an infusion
+    for (const t of types) t.offers = [...new Set(offered.filter((u) => HbForgeFits(t, u)).map((u) => u.name + "|" + u.description))].sort().join("\n");
+    const categories = new Map();
+    for (const t of types) {
+        if (!categories.has(t.sort.category)) categories.set(t.sort.category, new Map());
+        const kinds = categories.get(t.sort.category);
+        if (!kinds.has(t.offers)) kinds.set(t.offers, []);
+        kinds.get(t.offers).push(t);
+    }
+    hbForgeKinds = [];
+    for (const [category, kinds] of categories) {
+        for (const members of kinds.values()) {
+            const names = [...new Set(members.map((t) => t.type.name))];
+            // the category's name; where its types take other infusions, with theirs ("Light Ranged: Greatbow"), but the
+            // one named as its category is that name alone ("Dragon Claw", beside "Dragon Claw: Warclaw")
+            const label = kinds.size > 1 && (names.length > 1 || names[0] !== category) ? category + ": " + HbOrList(names) : category;
+            const item = jsonHeroItems.find((i) => String(i.resid) === String(members[0].type.base_hero_item_resid));
+            const kind = { id: label.toLowerCase().replace(/[^a-z]+/g, "-"), label, picture: item ? "/evolved/Icons/UnitIcons/" + item.icon + ".png" : "" };
+            for (const t of members) t.kind = kind.id;
+            hbForgeKinds.push(kind);
+        }
+    }
+    hbForgeTypes = types;
     return hbForgeTypes;
 }
 
-function HbKindPicture(kind) {
-    const [, , , pictureType] = HB_FORGE_KINDS.find(([id]) => id === kind);
-    if (!pictureType) return "/evolved/Icons/ItemForge/" + kind + ".png";
-    const type = HbForgeTypes().find((t) => t.type.id === pictureType);
-    const item = type && jsonHeroItems.find((i) => String(i.resid) === String(type.type.base_hero_item_resid));
-    return item ? "/evolved/Icons/UnitIcons/" + item.icon + ".png" : "";
+// the kinds of item, in the forge's order
+function HbForgeKinds() {
+    HbForgeTypes();
+    return hbForgeKinds;
+}
+
+// "A, B or C"
+function HbOrList(names) {
+    return names.length > 1 ? names.slice(0, -1).join(", ") + " or " + names.at(-1) : names.join("");
 }
 
 // a tag filter as the game reads it: "Contains inherited X" holds for X and the tags under it, "Contains X" for X alone
@@ -341,11 +323,11 @@ function HbForgeFits(type, upgrade) {
     return HbTagFilter(upgrade.tag_filter, type.tags) && HbTagFilter(type.type.upgrade_tag_filter, (upgrade.tags || []).map((g) => g.tag));
 }
 
-// a Damage infusion changes the damage an item deals (the game's "damage channel"), as named; True Damage and "+10% Magic
-// Damage" are passives
+// an infusion's kind, the game's: its upgrade's Type (HeroItemSources.json's infusion_types), Damage (the game's damage
+// channel: it changes the damage the item deals), Ability or Passive. Was told by "damage_channel" in its id, and an
+// ability by its having accuracy
 function HbInfusionKind(infusion) {
-    if (infusion.id.includes("damage_channel")) return "Damage";
-    return (infusion.abilities || []).some((a) => "accuracy" in (HbAbilityOf(a.slug) || {})) ? "Ability" : "Passive";
+    return hbItemSources?.infusion_types?.[infusion.id] || "Passive";
 }
 
 // what unlocks an upgrade the Item Forge doesn't offer by itself (heroitems.py, from the game): Pantheon, an infusion a
@@ -401,7 +383,7 @@ function HbInfusionCard(u) {
         const block = HbAbility(a.slug, u.name, u.description);
         if (block) card.append(block);
     }
-    const fits = HB_FORGE_KINDS.filter(([id]) => u.fits.has(id));
+    const fits = HbForgeKinds().filter((k) => u.fits.has(k.id));
     if (u.blueprints) {
         // only on a blueprint: the item, by its picture and name
         const picture = (b) => jsonHeroItems.find((i) => i.id === b.item)?.icon;
@@ -420,16 +402,16 @@ function HbInfusionCard(u) {
                 "hb-fits"
             )
         );
-        card.dataset.search = u.blueprints.map((b) => b.name + " " + b.origin).join(" ") + " " + fits.map(([, label]) => label).join(" ");
+        card.dataset.search = u.blueprints.map((b) => b.name + " " + b.origin).join(" ") + " " + fits.map((k) => k.label).join(" ");
     } else if (fits.length) {
         card.append(
             HbPart(
                 "Fits",
-                fits.map(([id, label]) => '<span class="hb-fit" title="' + label + '"><img src="' + HbKindPicture(id) + '" alt="' + label + '" /></span>').join(""),
+                fits.map((k) => '<span class="hb-fit" title="' + k.label + '"><img src="' + k.picture + '" alt="' + k.label + '" /></span>').join(""),
                 "hb-fits"
             )
         );
-        card.dataset.search = fits.map(([, label]) => label).join(" ");
+        card.dataset.search = fits.map((k) => k.label).join(" ");
     }
     const unlock = (u.unlock_requirements || []).map((r) => "<b>Requires</b> " + r.num_required + " " + HbMaterialIcon(r.token_name) + " " + r.token_name);
     if (u.pantheon) unlock.push("<pantheon></pantheon> Pantheon unlock");
@@ -460,25 +442,29 @@ function HbSkillName(resid) {
 }
 
 // every skill a hero can get, each once (all: every copy, to find one by its id), with its kind: a class's or ruler's tree,
-// a signature skill, an affinity skill, an Ascension, or another (what gives it, from HeroSkillSources.json). What no one
-// can get is left out
+// a signature skill, an affinity skill, an Ascension, or another (what gives it). All from HeroSkillSources.json, the
+// game's (aow4_diff_tools/heroskills.py; the maintainer, 2026-12-26: "replace them all with game data"): the tree a skill
+// is in, its class or kind of ruler, and the ruler type of a Giant King clan's tree ("Fire Giant King"; was "Giant King:
+// Fire Clan", from the dump's group names), were the dump's tree names, typed in; a signature skill's affinities its
+// property's (was its name less " Property"); the affinity skills the game's default skill group (was its name). What no
+// one can get is left out
 function HbSkills(sources, { all = false } = {}) {
     const out = new Set(sources.left_out.map((s) => s.id));
+    const affinity = new Set(sources.affinity || []);
     const skills = [];
     for (const s of jsonHeroSkillsLocalized) {
         if (!s.resid || !s.name || out.has(s.id)) continue;
         const skill = { ...s, from: sources.skills[s.id] || [] };
-        if (s.tree_name) {
-            const className = s.tree_name.includes("<class") ? HbPlain(s.tree_name) : null;
-            skill.kind = className ? "Class" : "Ruler";
-            skill.className = className;
-            skill.ruler = className ? null : HB_RULERS[s.tree_name] || s.tree_name;
-            const clan = (s.group_name || "").match(/^Giant Kings - (\w+) -/);
-            skill.heading = className || skill.ruler + (clan ? ": " + clan[1] + " Clan" : "");
+        const tree = sources.trees?.[s.resid];
+        if (tree) {
+            skill.kind = tree.kind;
+            skill.className = tree.kind === "Class" ? tree.name : null;
+            skill.ruler = tree.kind === "Ruler" ? tree.name : null;
+            skill.heading = tree.type || tree.name;
         } else if (s.type === "signature") {
             skill.kind = "Signature";
-            skill.heading = (s.hero_property || "").replace(/ Property$/, "") || "Other";
-        } else if (s.group_name === "Affinity Hero Skill Group") {
+            skill.heading = sources.signature?.[s.resid] || "Other";
+        } else if (affinity.has(String(s.resid))) {
             skill.kind = "Affinity";
             skill.heading = "";
         } else if (skill.from.some((f) => f.kind === "Ascension")) {
@@ -593,9 +579,10 @@ function HbSkillCard(s) {
 
 // ------------------------------------------------------------------------------------------------------------- Ambitions
 
-// the ambitions a hero can have: those the game hasn't left as a work in progress
+// the ambitions a hero can have: those the game lets a ruler or a hero take (not Necromancer and Martyr, which are for
+// neither: were left out by the "WIP" in their texts)
 function HbAmbitions() {
-    return jsonHeroAmbitionsLocalized.filter((a) => !a.screen_description.includes("WIP"));
+    return jsonHeroAmbitionsLocalized.filter((a) => a.available_to_rulers || a.available_to_non_rulers);
 }
 
 function HbAmbitionCard(a) {
@@ -619,25 +606,28 @@ function HbAmbitionCard(a) {
 
 // ------------------------------------------------------------------------------------------------------------- Governance
 
-// the governors, each once (the dump has the Giant King's for each clan), and whose they are: a ruler type's, or a hero's
-const HB_RULER_GOVERNORS = ["champion_governor", "wizard_governor", "dragon_governor", "eldritch_governor", "giant_king_governor", "elder_vampire_governor"];
+// the governors, each once (the dump has the Giant King's for each clan), and whose they are: a ruler type's, or a hero's.
+// A ruler's is one HeroSkillSources.json's governors has (a ruler type's template gives it, aow4_diff_tools/heroskills.py;
+// the maintainer, 2026-12-26: "replace them all with game data"; were six ids typed here), found by its name and its levels'
+// letters, which tell the four Giant King Governors apart; one of those has its ruler type ("Fire Giant King", was "Fire
+// Clan", read from its text)
+function HbLetters(text) {
+    return (text || "").toLowerCase().replace(/\[[^\]]*\]|<[^>]*>/g, "").replace(/[^a-z]/g, "");
+}
 
 function HbGovernors() {
     const governors = HbOnce(jsonHeroGovernanceLocalized, (g) => JSON.stringify([g.name, g.level_data]));
-    return governors.map((g) => ({
-        ...g,
-        tab: HB_RULER_GOVERNORS.includes(g.id) ? "Rulers" : "Heroes",
-        // a Giant King's for each clan: the giants it lets cities draft
-        variant:
-            governors.filter((o) => o.name === g.name).length > 1
-                ? HbPlain(g.level_data.map((l) => l.effect_description).join(" ")).match(/drafting of (\w+) Giant/)?.[1]
-                : null
-    }));
+    const rulers = window.jsonHeroSkillSources?.governors || [];
+    return governors.map((g) => {
+        const levels = g.level_data.map((l) => HbLetters(l.effect_description)).filter(Boolean).join("|");
+        const ruler = rulers.find((r) => r.name === g.name && r.levels === levels);
+        return { ...g, tab: ruler ? "Rulers" : "Heroes", variant: ruler?.type || null };
+    });
 }
 
 function HbGovernorCard(g) {
     const card = HbCard(g.name, "Governor", "/evolved/Icons/GovernanceIcons/" + g.icon + ".png", {
-        variant: g.variant ? g.variant + " Clan" : null,
+        variant: g.variant,
         description: "While Governor, the governed city gains benefits based on the Renown level of this Hero:"
     });
     const levels = WmElement("div", "hb-levels");
@@ -672,7 +662,7 @@ async function HbEquipmentPage() {
             choices: [
                 {
                     holder: "classes",
-                    buttons: HB_CLASSES.map(([name, icon]) => ({
+                    buttons: HbClasses().map(([name, icon]) => ({
                         label: "<" + icon + "></" + icon + ">",
                         title: name,
                         test: (e) => !HbItemClasses(e).length || HbItemClasses(e).includes(name)
@@ -689,11 +679,15 @@ async function HbEquipmentPage() {
 
 async function HbInfusionsPage() {
     await HbLoadItemSources();
+    // the materials in the Magic Materials page's order: its sets' (the game files'), each set's by name
+    // (MagicMaterials.json, from aow4_diff_tools/magicmaterials.py); were typed here, in that page's old order
+    const magic = await fetch("/evolved/Data/GEN/MagicMaterials.json").then((res) => res.json());
+    const materialNames = magic.sets.flatMap((set) => set.materials.map((key) => magic.materials[key]?.name).filter(Boolean).sort((a, b) => a.localeCompare(b)));
     const infusions = HbInfusions();
     const points = (n) => n + (n === 1 ? " Point" : " Points");
     const materials = [
         { label: "<pantheon></pantheon>", title: "Pantheon unlock", test: (u) => u.pantheon || !!u.blueprints },
-        ...HB_MATERIALS.filter((m) => infusions.some((u) => (u.unlock_requirements || []).some((r) => r.token_name === m))).map((m) => ({
+        ...materialNames.filter((m) => infusions.some((u) => (u.unlock_requirements || []).some((r) => r.token_name === m))).map((m) => ({
             label: HbMaterialIcon(m),
             title: m,
             test: (u) => (u.unlock_requirements || []).some((r) => r.token_name === m)
@@ -713,10 +707,10 @@ async function HbInfusionsPage() {
                 { holder: "materials", buttons: materials },
                 {
                     holder: "itemTypes",
-                    buttons: HB_FORGE_KINDS.filter(([id]) => infusions.some((u) => u.fits.has(id))).map(([id, label]) => ({
-                        label: '<img src="' + HbKindPicture(id) + '" alt="" />',
-                        title: label,
-                        test: (u) => u.fits.has(id)
+                    buttons: HbForgeKinds().filter((k) => infusions.some((u) => u.fits.has(k.id))).map((k) => ({
+                        label: '<img src="' + k.picture + '" alt="" />',
+                        title: k.label,
+                        test: (u) => u.fits.has(k.id)
                     }))
                 }
             ],
@@ -783,15 +777,18 @@ function HbAnchoredCard(make = HbSkillCard, prefix = "hs", nameOf = (s) => s.nam
 async function HbSkillListPage() {
     const sources = await HbLoadSources();
     const skills = HbSkills(sources).filter((s) => s.kind !== "Ascension");
-    const classOrder = (s) => HB_CLASSES.findIndex(([n]) => n === s.className);
-    const rulerOrder = (s) => Object.values(HB_RULERS).indexOf(s.ruler);
+    const classOrder = (s) => HbClasses().findIndex(([n]) => n === s.className);
+    const rulerOrder = (s) => (sources.rulers || []).findIndex((r) => r.name === s.ruler);
     const signatureOrder = (s) => {
         const i = HB_AFFINITIES.indexOf(s.heading);
         return i === -1 ? 99 : i;
     };
     const place = (s) => (s.kind === "Class" ? classOrder(s) : s.kind === "Ruler" ? rulerOrder(s) : s.kind === "Signature" ? signatureOrder(s) : 0);
+    // a ruler type's own tree after its kind's shared skills, in the game's order of the types (the Giant Kings' clans)
+    const typeOrder = (s) => (s.kind === "Ruler" && s.heading !== s.ruler ? 1 + (sources.rulers || []).find((r) => r.name === s.ruler).types.indexOf(s.heading) : 0);
     const byTree = (a, b) =>
         place(a) - place(b) ||
+        typeOrder(a) - typeOrder(b) ||
         a.heading.localeCompare(b.heading) ||
         (a.tree_pos_y ?? 0) - (b.tree_pos_y ?? 0) ||
         (a.tree_pos_x ?? 0) - (b.tree_pos_x ?? 0) ||
@@ -812,7 +809,7 @@ async function HbSkillListPage() {
             choices: [
                 {
                     holder: "classes",
-                    buttons: HB_CLASSES.map(([name, icon]) => ({
+                    buttons: HbClasses().map(([name, icon]) => ({
                         label: "<" + icon + "></" + icon + ">",
                         title: name + ": its tree, and the skills of the other tabs",
                         test: (s) => s.kind !== "Class" || s.className === name

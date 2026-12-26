@@ -314,7 +314,7 @@ function BdCard(m, { onDelete } = {}) {
 }
 
 function BdHeroClass(c) {
-    const tag = HB_CLASSES.find(([n]) => n === c.name)?.[1];
+    const tag = HbClasses().find(([n]) => n === c.name)?.[1];
     const thing = WmElement("span", "bd-thing bd-class", tag ? "<" + tag + "></" + tag + ">" : c.name);
     const tip = document.createElement("span");
     tip.innerHTML = c.name + " Class";

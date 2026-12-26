@@ -422,11 +422,13 @@ function AddExtraData() {
 
     // a signature skill the dump shows by its ability alone has a text of its own, which the game shows when it is
     // offered (HeroSkillSources.json's texts, from aow4_diff_tools/heroskills.py): Elder of Shadow's +20 Hit Points, +1
-    // Defense and +1 Resistance, which its ability leaves out; a Giant King's rune's Mana upkeep, by the rune's slot
+    // Defense and +1 Resistance, which its ability leaves out; a Giant King's rune's Mana upkeep, by the rune's slot. And
+    // a skill whose dump text has lost a number has the game's: Raise Undead's "revived with 60% of its total Hit Points"
+    // (the dump: "with %"; the maintainer, 2026-12-26: "fix Raise Undead")
     for (const skills of [jsonHeroSkills, jsonHeroSkillsLocalized]) {
         for (const skill of skills) {
             const text = jsonHeroSkillSources?.texts?.[skill.resid];
-            if (text && !skill.description) skill.description = text;
+            if (text) skill.description = text;
         }
     }
 

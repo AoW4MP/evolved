@@ -270,8 +270,20 @@ Infestation alone, not the Pirate Cove). A text the game hasn't word for word (a
 site's links by name, as the dump drops many of the game's ("Base attacks inflict Wet.", Infusions: 51 such links on
 2026-12-26) and none could come back without them. Also: the tomes an Ascension needs aren't through `WmMarkup`, as a
 spell's sources aren't ("Tome of the Fey" linked Fey); an item's wearers ("Dragon Lord only") are `WmGameText` ("Dragon"
-was a link). Kept: the name lists (class chips, an infusion's unlock line, requirements). Not changed: the Infusions,
-Ambitions, Governance, Empire, Abilities and Builds cards' own texts (`HbCard` without `gameText`).
+was a link). Kept: the name lists (class chips, an infusion's unlock line, requirements). The Item Forge, Ambitions and
+Governance cards followed the same day (the maintainer: "Yes, switch those three to the game's links"): an infusion's text
+and its abilities', an ambition's text, goals and rewards, a governor's levels, with their cards wherever they show
+(Search, the Abilities page's infusions, Builds' ambitions, the Pantheon tree's infusions, a link to one governor's card,
+`?governance=<id>`). Six
+links went, none the game has: Spider in Spawn Hatchling's summon, Umbral Demon in Summon Umbral Demon's, Melee Strike in
+Assassin's Strike ("Single Melee Strike."), Condemned in Inflict Condemned ("Base attacks inflict Condemned."), Fey and
+Evolve in Shepherd's goals. Of the texts, the site has the game's for 238 of the 390 infusions (the weapon damage infusions'
+"Change damage to mixed ..." aren't word for word), all 22 ambitions, 44 goals and 76 governor levels, and 16 of the 20
+ambition rewards (Demolitionist's and Intimidating's are `heroskills.py`'s); the rest keep the links by name. A governor's
+opening line, the site's copy of the game's words ("While Governor, the governed city gains benefits based on the Renown
+level of this Hero:", which the game writes with no link), is `WmGameText` (`HbCard`'s `markup`); the Renown line under an
+ambition's goal is the site's and keeps `WmMarkup`. Not changed: the Empire, Abilities and Builds cards' own texts
+(`HbCard` without `gameText`).
 A status effect's icon by its name in a text is its tag's rule in `Style/icons.css` (`<bleeding></bleeding>`). Chilled
 had none, so it stood bare wherever it's named, as in Afflicted's list among five with icons:
 `Icons/StatusEffects/chilled.png` is its ability icon (`0000049700004447`), as upstream's there are (2026-11-09).

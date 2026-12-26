@@ -77,7 +77,7 @@ function HbAbilityKey(slug) {
 // passive one's text, under its name when it isn't the card's. Not a passive whose text is the card's own, word for word:
 // 33 infusions (Caretaker, Army Trainer, Blood Sigil...) say what their passive says, which showed twice. One whose text
 // says more stays (Aura of Disease's passive gives the 60% its card leaves out). GameText: its texts with the game's links
-// alone where the site has the game's (WmCardText), an item's and a skill's
+// alone where the site has the game's (WmCardText), an item's, a skill's and an infusion's
 function HbAbility(slug, cardName, cardText, gameText = false) {
     const ability = HbAbilityOf(slug);
     if (!ability) return null;
@@ -96,8 +96,9 @@ function HbAbility(slug, cardName, cardText, gameText = false) {
 }
 
 // a card as the Spells pages' (SbCard), its text left out when it has none; gameText: its text with the game's links alone
-// where the site has the game's (WmCardText), an item's and a skill's
-function HbCard(name, type, icon, { tier, dlc, description, variant, gameText = false } = {}) {
+// where the site has the game's (WmCardText), an item's, a skill's, an infusion's and an ambition's; markup: how a text the
+// site writes is marked up (a governor's opening line, the game's words, with no link: WmGameText)
+function HbCard(name, type, icon, { tier, dlc, description, variant, gameText = false, markup } = {}) {
     const card = SbCard({ name, tier, dlc, variant, description: "" }, type, icon);
     card.classList.add("hb-card");
     const text = card.querySelector(".sb-text");
@@ -105,7 +106,7 @@ function HbCard(name, type, icon, { tier, dlc, description, variant, gameText = 
     // one); and a list already ends its line, so the game's blank line after one (Madcaster's "Increases unit upkeep")
     // needs a single <br>
     const shown = (description || "").replaceAll("</bulletlist><br></br>", "</bulletlist>");
-    if (description) text.innerHTML = gameText ? WmCardText(description, shown) : WmMarkup(shown);
+    if (description) text.innerHTML = markup ? markup(shown) : gameText ? WmCardText(description, shown) : WmMarkup(shown);
     else text.remove();
     return card;
 }
@@ -398,10 +399,12 @@ function HbMaterialIcon(name) {
     return "<" + tag + "></" + tag + ">";
 }
 
+// its texts with the game's links alone where the site has the game's, as an item's (the maintainer, 2026-12-26: "Yes,
+// switch those three to the game's links": the Item Forge, Ambitions and Governance cards)
 function HbInfusionCard(u) {
-    const card = HbCard(u.name, u.kind + " Infusion", "/evolved/Icons/UnitIcons/" + u.icon + ".png", { dlc: u.DLC, description: u.description });
+    const card = HbCard(u.name, u.kind + " Infusion", "/evolved/Icons/UnitIcons/" + u.icon + ".png", { dlc: u.DLC, description: u.description, gameText: true });
     for (const a of u.abilities || []) {
-        const block = HbAbility(a.slug, u.name, u.description);
+        const block = HbAbility(a.slug, u.name, u.description, true);
         if (block) card.append(block);
     }
     const fits = HbForgeKinds().filter((k) => u.fits.has(k.id));
@@ -611,18 +614,20 @@ function HbAmbitions() {
     return jsonHeroAmbitionsLocalized.filter((a) => a.available_to_rulers || a.available_to_non_rulers);
 }
 
+// its texts, the goals' and the rewards', with the game's links alone where the site has the game's (WmCardText; since
+// 2026-12-26, as the Item Forge's); its Renown line, the site's words, as before
 function HbAmbitionCard(a) {
     const who = !a.available_to_rulers ? "Heroes only, not Rulers" : !a.available_to_non_rulers ? "Rulers only" : "";
-    const card = HbCard(a.name, "Ambition" + (who ? " · " + who : ""), "/evolved/Icons/AmbitionIcons/" + a.icon + ".png", { description: a.screen_description });
+    const card = HbCard(a.name, "Ambition" + (who ? " · " + who : ""), "/evolved/Icons/AmbitionIcons/" + a.icon + ".png", { description: a.screen_description, gameText: true });
     for (const goal of a.ambitions) {
         const major = goal.type === "major";
         const part = HbPart(major ? "Major Ambition" : "Minor Ambition" + (goal.repeatable ? ", repeatable" : ""));
-        part.append(WmElement("div", "hb-goal", WmMarkup(goal.screen_description)));
+        part.append(WmElement("div", "hb-goal", WmCardText(goal.screen_description)));
         part.append(WmElement("div", "hb-reward", WmMarkup("+" + goal.reward_renown + " <renown></renown> Renown" + (goal.repeatable ? " each time" : ""))));
         for (const r of goal.reward_properties) {
             const reward = WmElement("div", "hb-passive hb-reward-skill");
             reward.append(WmElement("div", "hb-passive-name", '<img src="/evolved/Icons/AmbitionIcons/' + r.icon + '.png" alt="" onerror="this.remove()" />' + r.name));
-            reward.append(WmElement("div", "", WmMarkup(AmbitionRewardText(r))));
+            reward.append(WmElement("div", "", WmCardText(AmbitionRewardText(r))));
             part.append(reward);
         }
         card.append(part);
@@ -651,15 +656,18 @@ function HbGovernors() {
     });
 }
 
+// its levels' texts with the game's links alone where the site has the game's (WmCardText; since 2026-12-26, as the Item
+// Forge's); its opening line, which every governor's text in the game opens with, with none, as the game writes it
 function HbGovernorCard(g) {
     const card = HbCard(g.name, "Governor", "/evolved/Icons/GovernanceIcons/" + g.icon + ".png", {
         variant: g.variant,
-        description: "While Governor, the governed city gains benefits based on the Renown level of this Hero:"
+        description: "While Governor, the governed city gains benefits based on the Renown level of this Hero:",
+        markup: WmGameText
     });
     const levels = WmElement("div", "hb-levels");
     for (const level of g.level_data) {
         levels.append(WmElement("div", "hb-level-label", "Renown " + level.level));
-        levels.append(WmElement("div", "", WmMarkup(level.effect_description)));
+        levels.append(WmElement("div", "", WmCardText(level.effect_description)));
     }
     card.append(levels);
     return card;

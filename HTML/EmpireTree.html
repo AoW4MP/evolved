@@ -318,8 +318,11 @@
     .et-tip-cost {
         margin-top: 14px;
     }
+    /* the requirement and a rite's cooldown in the game's grey, as its counter there ("Turns until available:", "On
+       cooldown:") and "Incompatible skills:" (the maintainer, 2026-12-27: "That aligns with the in-game unlock counter") */
     .et-tip-lines {
-        margin-top: 10px;
+        margin-top: 11px;
+        color: #c8c8c8;
     }
     .et-tip-incompatible {
         margin-top: 14px;
@@ -336,9 +339,13 @@
     .et-skill-link {
         text-decoration: underline;
     }
-    /* the General path's icon as large as the other paths' (tmlicons.css has it 20px) */
-    .et-tip empiregeneral {
-        max-height: 15px;
+    /* a path's icon in it a little larger than in other texts (icons.css: 15px; tmlicons.css has the General one 20px),
+       the maintainer, 2026-12-27: "the affinity icons are ever so slightly too small within those cards"; 17px, the
+       game's 1.2 to 1.4 times its capitals. Lowered by its box, not moved down (top), so that its line stays as tall */
+    .et-tip :is(empirematter, empirematerium, empirechaos, empireshadow, empirearcana, empireastral, empireorder, empirenature, empiregeneral) {
+        max-height: 17px;
+        top: 0;
+        vertical-align: -3px;
     }
 </style>
 <footer>

@@ -35,11 +35,25 @@
                 Nature: "green"
             };
 
+            // a path's texts in all.json (EMPIRE_DEVELOPMENT@MATERIUM): the icon its skills' requirement is in
+            const ET_TEXTS = {
+                TotalAffinity: "GENERAL",
+                Materium: "MATERIUM",
+                Chaos: "CHAOS",
+                Shadow: "SHADOW",
+                Astral: "ASTRAL",
+                Order: "ORDER",
+                Nature: "NATURE"
+            };
+            // a skill's id → its path and its place on it, for its tooltip and a link to it in another's
+            const etSkills = new Map();
+
             function HandlePage() {
                 const holder = document.getElementById("treeHolder");
                 const treespace = document.getElementById("treespace");
                 const index = new Map(jsonEmpire.map((e, i) => [e.id, i]));
                 const tiers = Math.max(...jsonEmpireTree.paths.flatMap((p) => p.skills.map((s) => s.tier)));
+                for (const path of jsonEmpireTree.paths) for (const skill of path.skills) etSkills.set(skill.id, { path, skill });
                 jsonEmpireTree.paths.forEach((path, n) => {
                     // the grid's columns: a path's line between two, its skills either side
                     const column = 3 + 2 * n;
@@ -73,7 +87,7 @@
                 img.className = "empireNodeIcon";
                 node.append(img);
                 const tip = document.createElement("SPAN");
-                tip.innerHTML = '<span style="color:  #d7c297;">' + jsonEmpire[i].name.toUpperCase() + "</span>" + jsonEmpireLocalized[i].description;
+                tip.innerHTML = '<div class="game-tip et-tip"><span class="et-tip-title">' + jsonEmpireLocalized[i].name.toUpperCase() + "</span></div>";
                 addTooltipListeners(node, tip);
                 holder.appendChild(node);
             }
@@ -105,33 +119,58 @@
                 img.setAttribute("height", "50px");
                 img.className = "empireNodeIcon";
                 node.append(img);
-                addTooltipListeners(node, EtTooltip(e, local, skill));
+                LazyTooltip(node, () => EmpireSkillTooltip(skill.id));
                 holder.appendChild(node);
             }
 
-            function EtPart(label, text) {
-                return label + ': <br><span style="color:  aquamarine;"> <bullet>' + text + "</span></bullet>";
+            // a skill's tooltip, as the game's (the maintainer's screenshots of it, 2026-12-27: "Looks like your spacing
+            // is off in various ways, and we have no hyperlinks"): its name, its kind, its text with the game's links;
+            // its cost, "500 [icon] Imperium", the resource a link; the skills it is incompatible with, under a line, each a
+            // link to its own tooltip (tooltips.js WireTooltipLinks). In the game's words (all.json). Where the game shows
+            // the turns until it is available, by the player's affinity ("Turns until available: 4 (0 / 15 [icon])"), the
+            // affinity it needs: "Requires: 15 [icon]", in the game's icon for the path's (EMPIRE_DEVELOPMENT@ORDER); a
+            // rite's cooldown in the same, and the Imperium each repeat adds to its cost
+            function EmpireSkillTooltip(id) {
+                const at = etSkills.get(id);
+                const i = jsonEmpire.findIndex((e) => e.id === id);
+                if (!at || i < 0) return "";
+                const e = jsonEmpire[i];
+                const local = jsonEmpireLocalized[i];
+                const words = (group, key, fallback) => findBy(jsonAllFromPOLocalized, "id", group)?.[key]?.trim() || fallback;
+                const icon = words("EMPIRE_DEVELOPMENT@" + ET_TEXTS[at.path.name], "requirement", e.required_affinity || "<empiregeneral></empiregeneral>");
+                const list = (items) => "<bulletlist>" + items.map((x) => "<bullet>" + x + "</bullet>").join("") + "</bulletlist>";
+                let html = '<span class="et-tip-title">' + local.name.toUpperCase() + "</span>" + '<span class="et-tip-type">' + local.category + "</span>";
+                // the dump's line break, "<br></br>", which a browser reads as two (Fruitful Integration's)
+                if (local.description) html += "<div>" + AddTagIconsForStatusEffects(local.description.replaceAll("<br></br>", "<br>"), knownGameTexts.has(local.description)) + "</div>";
+                if (e.cost) html += '<div class="et-tip-cost">' + words("INTERFACE@TEXT", "cost", "Cost:") + list([EtCost(e.cost)]) + "</div>";
+                const lines = [words("INTERFACE@TEXT", "requires", "Requires:") + " " + e.required_xp + " " + icon];
+                if (e.cooldown) lines.push("Cooldown: " + e.cooldown + " " + icon);
+                if (e.repeat_cost_increase) lines.push("Repeat Cost Increase: " + EtCost(e.repeat_cost_increase));
+                html += '<div class="et-tip-lines">' + lines.join("<br>") + "</div>";
+                const others = at.skill.excludes.filter((x) => etSkills.has(x));
+                if (others.length) html += '<div class="et-tip-incompatible">' + words("INTERFACE@TEXT", "incompatible_skills", "Incompatible skills:") + list(others.map(EtSkillLink)) + "</div>";
+                const tip = document.createElement("div");
+                tip.className = "game-tip et-tip";
+                tip.innerHTML = html;
+                // its text's bullets 27px apart, as an ability's (Might Makes Right), and its icons on their words' lines
+                // (Builder.js)
+                if (local.description) BulletStruts(tip.querySelector(".et-tip-type + div"));
+                GlueTextIcons(tip);
+                return tip.outerHTML;
             }
 
-            function EtTooltip(e, local, skill) {
-                const tip = document.createElement("SPAN");
-                const parts = [
-                    '<span style="color:  #d7c297;">' + local.name.toUpperCase() + "</span>",
-                    '<span style="color:  aliceblue;">' + local.category + "</span>",
-                    local.description,
-                    EtPart("Cost", e.cost)
-                ];
-                let html = parts.join("<br>") + "<br>" + EtPart("Requirement", e.required_xp + " " + (e.required_affinity || "<general></general>"));
-                if (e.repeat_cost_increase) html += EtPart("Repeat Cost Increase", e.repeat_cost_increase);
-                if (e.cooldown) html += EtPart("Cooldown", e.cooldown);
-                // the game's words: "Mutually exclusive with:"
-                const others = skill.excludes.map((id) => jsonEmpireLocalized.find((x) => x.id === id)?.name).filter(Boolean);
-                if (others.length) {
-                    const words = findBy(jsonAllFromPOLocalized, "id", "EMPIRE_DEVELOPMENT")?.mutual_exclusion_message || "Mutually exclusive with:";
-                    html += EtPart(words.replace(/:\s*$/, ""), others.join(", "));
-                }
-                tip.innerHTML = html;
-                return tip;
+            // a cost as the game writes it, "500 [icon] Imperium", the resource a link to its concept
+            function EtCost(cost) {
+                const m = /^\s*(\d+)\s*<influence><\/influence>\s*$/.exec(cost);
+                if (!m) return AddTagIconsForStatusEffects(cost, true);
+                const name = jsonConceptTooltipsLocalized?.["GLOBAL.ImperiumConcept"]?.name || "Imperium";
+                return AddTagIconsForStatusEffects(m[1] + " <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]" + name + "[/hyperlink]", true);
+            }
+
+            // a skill's name as the game links it in a tooltip: underlined, its own tooltip on top when hovered
+            function EtSkillLink(id) {
+                const name = jsonEmpireLocalized.find((x) => x.id === id)?.name || id;
+                return '<span class="et-skill-link">' + name + "</span>" + '<span class="empireSkillTooltipHandler" data-skill="' + id + '" style="display:none"></span>';
             }
 
             // a tier's line across the tree, the experience it needs at either side
@@ -256,6 +295,46 @@
 
     .empireNodeIcon:hover {
         filter: brightness(150%);
+    }
+
+    /* a skill's tooltip as the game's (EmpireSkillTooltip), its gaps the game's measured against its letters (capitals
+       14px high there, 10 here; the site's lines stand closer than its, 19px to its 35): its cost under its text with
+       room between (the game's 55px from capital to capital, 33 here); its bullet under "Cost:" as a list's; its
+       requirement with room above it, as the game's turns until available (52, 31 here); the line 21px under it and
+       "Incompatible skills:" 14px under the line (29 and 20 there), in the game's grey, its bullets white. A bullet's
+       diamond 3px in from the words above it, as the game's (4.5px there; the site's lists' are 10px in) */
+    .et-tip-title {
+        display: block;
+        color: #d7c297;
+    }
+    .et-tip-type {
+        display: block;
+        color: #f8f8f0;
+    }
+    .et-tip-cost {
+        margin-top: 14px;
+    }
+    .et-tip-lines {
+        margin-top: 10px;
+    }
+    .et-tip-incompatible {
+        margin-top: 14px;
+        padding-top: 11px;
+        border-top: 1px solid rgb(215 194 151 / 35%);
+        color: #c8c8c8;
+    }
+    .et-tip bullet {
+        padding-left: 4px;
+    }
+    .et-tip-incompatible bullet::before {
+        color: white;
+    }
+    .et-skill-link {
+        text-decoration: underline;
+    }
+    /* the General path's icon as large as the other paths' (tmlicons.css has it 20px) */
+    .et-tip empiregeneral {
+        max-height: 15px;
     }
 </style>
 <footer>

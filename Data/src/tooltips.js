@@ -67,6 +67,10 @@ function WireTooltipLinks(dialog, origin) {
     if (typeof HeroSkillTooltip === "function")
         for (const el of dialog.querySelectorAll(".skillTooltipHandler"))
             if (el.previousElementSibling) LazyTooltip(el.previousElementSibling, () => HeroSkillTooltip(el.dataset.skill), "skill");
+    // an empire skill an Empire Tree tooltip names ("Incompatible skills:"): its own tooltip on top (EmpireTree.html)
+    if (typeof EmpireSkillTooltip === "function")
+        for (const el of dialog.querySelectorAll(".empireSkillTooltipHandler"))
+            if (el.previousElementSibling) LazyTooltip(el.previousElementSibling, () => EmpireSkillTooltip(el.dataset.skill), "skill");
     HandleExtraTooltips(dialog);
 }
 

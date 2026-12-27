@@ -274,10 +274,12 @@ async function GetAllData(selectedLang) {
 // '<hyperlink data-global="GLOBAL.SpellOverchargeConcept">Overcharge</hyperlink>', not the Overcharge ability. A link to
 // a unit names it by its DataStoreTag: '<hyperlink data-unit="ARCHON_TITAN">Titan</hyperlink>' (UnitByTag, MentionsUnit).
 // So is a link the dump has already. Where each of a text's links points is kept in gameLinkTargets; a text the game has,
-// with links or without, in knownGameTexts
+// with links or without, in knownGameTexts. A link's tags in any case, as the game reads them: Battlefield Looting's and
+// Extracted Essence's "Unit Tier" ends with "[/Hyperlink]" in all.json and "</Hyperlink>" in the dump, where the site
+// found no link of theirs and read "Unit Tier ... Units" as one (2026-12-27); the dump's tags written in lower case
 const relinkedBy = new WeakMap();
 function RestoreDumpLinks(dumps, allFromPO) {
-    const HYPERLINK = /\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/g;
+    const HYPERLINK = /\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/gi;
     const words = (s) => s.replace(/<[^>]*>|\[\/?bullet[^\]]*\]|\s+/g, "");
     const concept = (key) => (!key.startsWith("GLOBAL.UNITS.") && jsonConceptTooltipsLocalized?.[key] ? key : undefined);
     const unitTag = (key) => (key.startsWith("GLOBAL.UNITS.") ? key.slice("GLOBAL.UNITS.".length) : undefined);
@@ -310,6 +312,7 @@ function RestoreDumpLinks(dumps, allFromPO) {
     }
 
     function Relink(text) {
+        text = text.replace(/<(\/?)hyperlink(?=[\s>])/gi, "<$1hyperlink");
         const k = words(text.replace(/<\/?hyperlink>/g, ""));
         const links = linked.get(k);
         if (!links) {

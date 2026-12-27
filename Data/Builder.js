@@ -2102,14 +2102,24 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
 
     let spa = document.createElement("SPAN");
 
+    // what it does, in the game's words where it has them (the maintainer, 2026-12-27: "the current line is wrong either
+    // way. Protections and Weaknesses count for both Defense and Resistance"; upstream's "Added to Resistance to calculate
+    // damage sustained from Physical." until then): a protection its type's concept, "Physical Protection reduces
+    // <damagePhysical> Physical Damage."; a weakness the same with "Weakness increases" ("Can't we just write "Physical
+    // Weakness increases [icon] Physical Damage."?"), as the game has no text for it; an immunity its passive's, "This
+    // unit is immune to <damageBlight> Blight Damage."
+    const concept = jsonConceptTooltipsLocalized?.["GLOBAL." + firstPart + "ResistanceConcept"]?.description || "";
+    const what = immune
+        ? jsonUnitAbilitiesLocalized.find((p) => p.name === firstPart + " Immunity" && p.description)?.description || ""
+        : a.indexOf("weakness") !== -1
+          ? concept.replace(firstPart + " Protection reduces", firstPart + " Weakness increases")
+          : concept;
     spa.innerHTML =
         "<p>" +
         '<span style="font-size=20px; text-transform:uppercase; color:#deb887 ;">' +
         heading +
         "</p>" +
-        "Added to Resistance <resistance></resistance> to calculate damage sustained from " +
-        firstPart +
-        ".";
+        AddTagIconsForStatusEffects(what, true);
 
     let num = "";
     let split;

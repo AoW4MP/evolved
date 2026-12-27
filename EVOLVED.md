@@ -1298,7 +1298,10 @@ is red, as its number (the maintainer, 2026-12-27: "it should be changed to matc
 protections do"; a protection's name and number are both lawngreen): the game's `fireCol` style, which `Style/style.css`
 had twice, red and, from 2026-10-24, orange (#ff9a3c) after it, which won; the orange rule is gone. It colours the game's
 other negatives as well ("-20", "Cannot afford the costs of this trade!"). The game's own colours (its
-`TGCNoesisTMLColorTag`s, written #AABBGGRR): fireCol #FF4534, xpCol #00AA00.
+`TGCNoesisTMLColorTag`s, written #AABBGGRR): fireCol #FF4534, xpCol #00AA00. An immunity's label on the card ("IMM") and its
+tooltip's heading are gold, as its "IMMUNE" (the maintainer, 2026-12-27: "Can we make the "IMM" label and Blight Immunity
+header also be orange to match the text further down?"): the game's name has the protections' green (`xpCol`), and the
+label was white.
 
 A unit's card's Enchant button works again (2026-11-24), from the game with the mod (`Data/GEN/UnitEnchantments.json`,
 `enchantments.py`; see Game data). It offers what the game lets the unit take: each enchantment's unit upgrades with their

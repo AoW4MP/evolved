@@ -2085,6 +2085,11 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
     // the type's name, the first word of the name's words ("<xpCol>Fire Immunity</xpCol>": an immunity's kept the
     // colour's opening tag, "<xpCol>Fire", which turned the rest of its tooltip green, until 2026-12-27)
     const firstPart = abilityName.replace(/<[^>]*>/g, "").trim().split(" ")[0];
+    // an immunity's name, its label on the card ("IMM") and its "IMMUNE" gold, where the game's name has the protections'
+    // green (the maintainer, 2026-12-27: "Can we make the "IMM" label and Blight Immunity header also be orange to match
+    // the text further down?")
+    const immune = a.indexOf("weakness") === -1 && a.indexOf("resistance") === -1;
+    const heading = immune ? '<span style="color:gold;">' + abilityName.replace(/<[^>]*>/g, "").trim() + "</span>" : abilityName;
 
     abilityIcon = ability.icon;
     abilityDescr = ability.description;
@@ -2100,7 +2105,7 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
     spa.innerHTML =
         "<p>" +
         '<span style="font-size=20px; text-transform:uppercase; color:#deb887 ;">' +
-        abilityName +
+        heading +
         "</p>" +
         "Added to Resistance <resistance></resistance> to calculate damage sustained from " +
         firstPart +
@@ -2168,7 +2173,7 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
         abilityDam = '<p class="resistanceNumber" style="color:lawngreen;">' + split[1];
     } else {
         split = a.split("resistance_");
-        abilityDam = '<p class="resistanceNumber">IMM';
+        abilityDam = '<p class="resistanceNumber" style="color:gold;">IMM';
     }
 
     holder.appendChild(btn);

@@ -37,7 +37,8 @@ button (buymeacoffee.com/aowevolved) instead of upstream's Ko-fi widget.
 | 1172 | `origin.point_cost + getPoints() > 5` | `origin.point_cost + getPoints() > 10` |
 | 3491 | `if (getPoints() > 5)` | `if (getPoints() > 10)` |
 
-`HTML/header.html`: the "Updated:" date tracks Evolved's own game dumps, not upstream's. The header is drawn after the
+`HTML/header.html`: the "Updated:" date tracks Evolved's own game dumps, not upstream's: `update_site.bat` in aow4_diff_tools sets it to the day it runs
+(`sitedate.py`, 2026-12-27). The header is drawn after the
 game's world-map HUD (its sheet is `Icons/Interface/TopBar.png`), in three bands:
 - the game's top strip (`.hud-strip`, `Icons/Interface/HudStrip.jpg`: the sheet's marble on dark teal, a gold line
   under it): the dataset's name ("Silver Seas Dataset") and the "Updated:" date on the left, where the game shows resources; Settings (the

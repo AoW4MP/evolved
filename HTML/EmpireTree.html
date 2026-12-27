@@ -128,8 +128,11 @@
             // its cost, "500 [icon] Imperium", the resource a link; the skills it is incompatible with, under a line, each a
             // link to its own tooltip (tooltips.js WireTooltipLinks). In the game's words (all.json). Where the game shows
             // the turns until it is available, by the player's affinity ("Turns until available: 4 (0 / 15 [icon])"), the
-            // affinity it needs: "Requires: 15 [icon]", in the game's icon for the path's (EMPIRE_DEVELOPMENT@ORDER); a
-            // rite's cooldown in the same, and the Imperium each repeat adds to its cost
+            // affinity it needs: "Requires: 15 [icon]", in the game's icon for the path's (EMPIRE_DEVELOPMENT@ORDER). A
+            // rite's cooldown in the same, as the game's "On cooldown: 75 [turns] (0 / 150 [icon])" (the maintainer's
+            // Rite of the Armorer, taken once): its tier's experience and 50 for each time it has been taken (its Repeat
+            // Settings: Add Skill Cost To Cooldown, Extra Cooldown Per Repeat), so 150 after the first; then the 50 each
+            // repeat adds, and the Imperium each adds to its cost (175, then 225)
             function EmpireSkillTooltip(id) {
                 const at = etSkills.get(id);
                 const i = jsonEmpire.findIndex((e) => e.id === id);
@@ -144,7 +147,8 @@
                 if (local.description) html += "<div>" + AddTagIconsForStatusEffects(local.description.replaceAll("<br></br>", "<br>"), knownGameTexts.has(local.description)) + "</div>";
                 if (e.cost) html += '<div class="et-tip-cost">' + words("INTERFACE@TEXT", "cost", "Cost:") + list([EtCost(e.cost)]) + "</div>";
                 const lines = [words("INTERFACE@TEXT", "requires", "Requires:") + " " + e.required_xp + " " + icon];
-                if (e.cooldown) lines.push("Cooldown: " + e.cooldown + " " + icon);
+                if (e.cooldown) lines.push("Cooldown: " + (e.cooldown + (e.repeat_cooldown_increase || 0)) + " " + icon);
+                if (e.cooldown && e.repeat_cooldown_increase) lines.push("Repeat Cooldown Increase: " + e.repeat_cooldown_increase + " " + icon);
                 if (e.repeat_cost_increase) lines.push("Repeat Cost Increase: " + EtCost(e.repeat_cost_increase));
                 html += '<div class="et-tip-lines">' + lines.join("<br>") + "</div>";
                 const others = at.skill.excludes.filter((x) => etSkills.has(x));

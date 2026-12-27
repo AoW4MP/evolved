@@ -2082,13 +2082,9 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
     }
 
     abilityName = ability.name;
-    let firstPart;
-    if (abilityName.indexOf("Immu") != -1) {
-        firstPart = abilityName.split(" ")[0];
-    } else {
-        let nameclean = abilityName.split(">")[1];
-        firstPart = nameclean.split(" ")[0];
-    }
+    // the type's name, the first word of the name's words ("<xpCol>Fire Immunity</xpCol>": an immunity's kept the
+    // colour's opening tag, "<xpCol>Fire", which turned the rest of its tooltip green, until 2026-12-27)
+    const firstPart = abilityName.replace(/<[^>]*>/g, "").trim().split(" ")[0];
 
     abilityIcon = ability.icon;
     abilityDescr = ability.description;
@@ -2123,66 +2119,46 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
         num = "x";
     }
 
-    const damageRedText = findBy(jsonAllFromPOLocalized, "id", "INTERFACE@TEXT");
+    // the type's picture on the card and its icon in the text, by the slug's first word ("Shock" is Lightning)
+    const TYPE_PICTURES = {
+        Frost: ["frost_resistance", "defensefrost"],
+        Blight: ["blight_resistance", "defenseblight"],
+        Physical: ["physical_resistance", "defensephysical"],
+        Fire: ["fire_resistance", "defensefire"],
+        Spirit: ["spirit_resistance", "defensespirit"],
+        Shock: ["lightning_resistance", "defenselightning"]
+    };
+    const [picture, typeTag] = TYPE_PICTURES[a.split("_")[0]] || [];
 
+    // its damage reduction from the unit's Defense and from its Resistance, each line whole, as the Defense and Resistance
+    // tooltips write them: "Physical 41% ( From 3 <defense> +2<defensephysical> )". The type's icon and the ")" came only
+    // after the Resistance line, and its name ran into the figure ("Physical34%"), until 2026-12-27 (the maintainer:
+    // "Weaknesses and Protections aren't showing an icon under the Defense part"); an immunity's one line, "Fire IMMUNE",
+    // was two of "Fire Immune ( From 1 x"
+    const damageRedText = findBy(jsonAllFromPOLocalized, "id", "INTERFACE@TEXT");
+    const amount = (Number(num) > 0 ? "+" : "") + num + (typeTag ? "<" + typeTag + "></" + typeTag + ">" : "");
+    const line = (value, statTag) =>
+        firstPart +
+        ' <span style="color:white;">' +
+        GetDamageReductionPercentage(value, num) +
+        '</span> ( From <span style="color:white;">' +
+        value +
+        "</span> <" +
+        statTag +
+        "></" +
+        statTag +
+        "> " +
+        amount +
+        " )";
     spa.innerHTML +=
         "<br><br>" +
         damageRedText.damage_reduction +
-        ": <br> " +
-        firstPart +
-        ' <span style="color:white;">' +
-        GetDamageReductionPercentage(defense, num) +
-        '</span> ( From <span style="color:white;">' +
-        defense +
-        "</span> <defense> </defense>";
-    if (num != undefined) {
-        if (num > 0) {
-            spa.innerHTML += "+";
-        }
-        spa.innerHTML += num;
-    }
-    spa.innerHTML +=
-        "<br>" +
-        firstPart +
-        GetDamageReductionPercentage(resistance, num) +
-        '</span> ( From <span style="color:white;">' +
-        resistance +
-        "</span> <resistance> </resistance>";
-    if (num != undefined) {
-        if (num > 0) {
-            spa.innerHTML += "+";
-        }
-        spa.innerHTML += num;
-    }
+        ":<br>" +
+        (num === "x" ? firstPart + ' <span style="color:gold;">IMMUNE</span>' : line(defense, "defense") + "<br>" + line(resistance, "resistance"));
 
     imag.setAttribute("width", "25");
     imag.setAttribute("height", "25");
-
-    if (a.indexOf("Frost") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/frost_resistance.png");
-        spa.innerHTML += "<defensefrost></defensefrost>";
-    }
-    if (a.indexOf("Blight") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/blight_resistance.png");
-        spa.innerHTML += "<defenseblight></defenseblight>";
-    }
-    if (a.indexOf("Physical") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/physical_resistance.png");
-        spa.innerHTML += "<defensephysical></defensephysical>";
-    }
-    if (a.indexOf("Fire") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/fire_resistance.png");
-        spa.innerHTML += "<defensefire></defensefire>";
-    }
-    if (a.indexOf("Spirit") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/spirit_resistance.png");
-        spa.innerHTML += "<defensespirit></defensespirit>";
-    }
-
-    if (a.indexOf("Shock") !== -1) {
-        imag.setAttribute("src", "/evolved/Icons/Text/lightning_resistance.png");
-        spa.innerHTML += "<defenselightning></defenselightning>";
-    }
+    if (picture) imag.setAttribute("src", "/evolved/Icons/Text/" + picture + ".png");
 
     if (a.indexOf("weakness") !== -1) {
         split = a.split("weakness_");
@@ -2194,8 +2170,6 @@ function addResistanceSlot(a, resistance, defense, holder, enchanted) {
         split = a.split("resistance_");
         abilityDam = '<p class="resistanceNumber">IMM';
     }
-
-    spa.innerHTML += ")";
 
     holder.appendChild(btn);
     btn.innerHTML = abilityDam + (enchanted ? ENCHANT_MARK : "");

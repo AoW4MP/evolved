@@ -1287,7 +1287,13 @@ looked for "LIGHTNING" in the slugs, which say "Shock" (`Shock_resistance_6`), a
 `<defenseshock>`, which has no icon; the Storm Rune Crab's +6 now shows (77% from 8 Defense, was 57%), as the Accursed
 Wisp's -4 (-34%, was 0). Fire's label lacked its ">", which ate the " : " and the value's colour (an immunity's gold
 "IMMUNE"). The Defense tooltip has the Resistance tooltip's blank line before "Damage Reduction:" (it ran on after
-"Missile attacks.").
+"Missile attacks."). The tooltip of a protection's, weakness's or immunity's own icon in the card's stat row
+(`addResistanceSlot`), which the maintainer meant (the screenshots of the Phantasm Warrior's Physical Protection and
+Spirit Weakness), has each line whole: "Physical 41% ( From 3 <defense> +2<defensephysical> )", then the same from its
+Resistance. The type's icon and the ")" came only after the Resistance line, so the Defense line had neither, and the
+type's name ran into the figure ("Physical34%"); an immunity's is one line, "Fire IMMUNE" in gold (was two of "Fire
+Immune ( From 1 x"), and its type's name no longer turns the text after it green (the name's colour tag came with it).
+Its first line, "Added to Resistance to calculate damage sustained from Physical.", is upstream's.
 
 A unit's card's Enchant button works again (2026-11-24), from the game with the mod (`Data/GEN/UnitEnchantments.json`,
 `enchantments.py`; see Game data). It offers what the game lets the unit take: each enchantment's unit upgrades with their

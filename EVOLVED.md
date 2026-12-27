@@ -1511,6 +1511,10 @@ The other folders under `Icons/` are made by hand. An icon they lack can be take
 
 When syncing, any data conflict is resolved in favour of the local dump. Non-conflicting upstream data changes are accepted; the next game dump corrects them if the mod overrides them.
 
+The site shows the mod as released (the maintainer, 2026-12-27: "let's ensure the website always reads the Workshop copy"): upload the mod first, then make the
+dump, and let Steam download the release. Every step below reads the copy in Steam's Workshop folder (`live_mod` in `aow4diff.py`), never the Mods folder's, whose
+edits may not be out yet.
+
 After copying a new dump into `Data/EN`, double-click `update_site.bat` in aow4_diff_tools. It runs `abilities.py` (`Data/GEN/LinkedAbilities.json`), `alltexts.py` (`Data/EN/all.json`, `concept_tooltips.json`), `spawnsets.py` (`Data/GEN/all_spawnsets.json`, `all_spawnsets_strategic.json`), `tmlicons.py` (`Icons/TML`, `Style/tmlicons.css`), `realmtraits.py`, `citytree.py` (`Data/GEN/CityTreeLinks.json`, `StructurePredictions.json`), `magicmaterials.py` (`Data/GEN/MagicMaterials.json`), `ancientwonders.py`, `worldmap.py`, `spells.py`, `tomeunits.py` (`Data/GEN/TomeUnits.json`), `affinityattacks.py` (`Data/GEN/AffinityAttacks.json`), `unitextras.py` (`Data/GEN/UnitExtras.json`), `enchantments.py` (`Data/GEN/UnitEnchantments.json`), `heroskills.py` (`Data/GEN/HeroSkillSources.json`), `heroitems.py` (`Data/GEN/HeroItemSources.json`), `statuseffects.py` (`Data/GEN/StatusEffects.json`), `inplay.py` (`Data/GEN/AbilitiesInPlay.json`) and `builderlookup.py` (`Data/GEN/BuilderLookup.json`, `BuilderLookupHero.json`), in that order: `alltexts.py` leaves the abilities `abilities.py` writes out of the concept tooltips.
 Then `python checktooltips.py` there lists tooltip links that open the text they are in (see `LinksElsewhere` above).
 A new culture's emblem or a DLC's relic and landmark pictures have to be on the site before `citytree.py`, `spells.py`

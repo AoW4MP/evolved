@@ -315,6 +315,15 @@
         display: block;
         color: #f8f8f0;
     }
+    /* its text one line under its kind, and its lines evenly apart, as the game's, whatever icons they hold: an icon
+       (a text's, empty: not a link's handler or a bullet's strut, spans) no taller in the line than the words, where it
+       stood above them and pushed its line down (the maintainer, on the Rite of the Armorer, 2026-12-27: "the spacing
+       seems wrong compared to all others": 29px under its kind, Binding Fragments' 23px icon; 66 skills' 26px, by a
+       20px icon, Competitive Markets' 19). It is drawn where it was. Not a status effect's icon before its name (30px,
+       Builder.js StatusIconRules: 20px of it above the line, as it touched the line above with none: Well Supplied's) */
+    .et-tip-type + div :empty:not(span, :has(+ .statusEffectHandler)) {
+        margin-top: -16px;
+    }
     .et-tip-cost {
         margin-top: 14px;
     }

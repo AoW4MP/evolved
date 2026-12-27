@@ -1280,6 +1280,15 @@ keeps its place (2px, 3 with the span's 1). The name bar has an exotic mount's t
 (`#mounted`, `#DLC`), the mount's 25px (was 35), as upstream's; they lie over the bar (`.unit_name_tag`, absolute) as the
 tags did, where upstream gave them columns of their own, which wrapped a longer name (Ancient Hoarfrost Manta).
 
+The Defense and Resistance tooltips (hover the card's Defense or Resistance) list each damage type's reduction with the
+unit's protection or weakness and its icon (`<defensefrost>`...). Lightning's was left out on every unit until 2026-12-27
+(the maintainer: "Weaknesses and Protections aren't showing an icon under the Defense part"), upstream's bug: the card
+looked for "LIGHTNING" in the slugs, which say "Shock" (`Shock_resistance_6`), and its tag would have been
+`<defenseshock>`, which has no icon; the Storm Rune Crab's +6 now shows (77% from 8 Defense, was 57%), as the Accursed
+Wisp's -4 (-34%, was 0). Fire's label lacked its ">", which ate the " : " and the value's colour (an immunity's gold
+"IMMUNE"). The Defense tooltip has the Resistance tooltip's blank line before "Damage Reduction:" (it ran on after
+"Missile attacks.").
+
 A unit's card's Enchant button works again (2026-11-24), from the game with the mod (`Data/GEN/UnitEnchantments.json`,
 `enchantments.py`; see Game data). It offers what the game lets the unit take: each enchantment's unit upgrades with their
 requisite filters (any of, none of, all of) against the unit's requisites (`EnchantUpgradesFor`): Brutal Mark not to

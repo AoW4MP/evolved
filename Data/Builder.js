@@ -2969,7 +2969,9 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
             additionalFrost = ReturnWeaknessOrResistanceNumber(slug);
         }
 
-        if (upper.indexOf("LIGHTNING") != -1) {
+        // the game's slugs name Lightning "Shock" ("Shock_resistance_6"): looked for as "LIGHTNING", which none has, a
+        // Lightning Protection or Weakness was left out of the Defense and Resistance tooltips (upstream's, found 2026-12-27)
+        if (upper.indexOf("SHOCK") != -1 || upper.indexOf("LIGHTNING") != -1) {
             additionalShock = ReturnWeaknessOrResistanceNumber(slug);
         }
         if (upper.indexOf("SPIRIT") != -1) {
@@ -3086,12 +3088,13 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         return resistanceHTML;
     }
 
-    // Define your resistance types and values here
+    // each damage type, its icon and its Protection's (defense<type>: Lightning's is <defenselightning>, not "shock"); Fire's
+    // label lacked its ">", which ate the " : " and the value's colour after it (upstream's, until 2026-12-27)
     const resistances = [
         { type: "physical", label: "<damagePhysical></damagePhysical>", value: additionalPhysical },
         { type: "blight", label: "<damageBlight></damageBlight>", value: additionalBlight },
-        { type: "shock", label: "<damageLightning></damageLightning>", value: additionalShock },
-        { type: "fire", label: "<damageFire></damageFire", value: additionalFire },
+        { type: "lightning", label: "<damageLightning></damageLightning>", value: additionalShock },
+        { type: "fire", label: "<damageFire></damageFire>", value: additionalFire },
         { type: "spirit", label: "<damageSpirit></damageSpirit>", value: additionalSpirit },
         { type: "frost", label: "<damageFrost></damageFrost>", value: additionalFrost }
     ];
@@ -3121,12 +3124,13 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
 
     let armorTooltip = unitCard.querySelector("div#armor_tt");
 
+    // as the Resistance tooltip: a blank line after the text ("...Missile attacks.Damage Reduction :" ran on, until 2026-12-27)
     armorspan.innerHTML =
         '<span style="color:#d7c297;text-transform: uppercase ">Defense</span><br><span>' +
         AddTagIconsForStatusEffects(defenseText.armor_description) +
+        "<br><br>" +
         damageRedText.damage_reduction +
-        " : " +
-        "<br>" +
+        ":<br>" +
         armorDiv.innerHTML +
         "</span>";
 

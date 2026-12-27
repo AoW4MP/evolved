@@ -1,0 +1,1033 @@
+{
+ "generated": "2026-12-27 21:39",
+ "build": "build 127936 (exe of 2026-12-10)",
+ "mod": "AoW 4 Evolved",
+ "xp_per_tier": [
+  0,
+  15,
+  40,
+  60,
+  100,
+  120,
+  160,
+  200,
+  300,
+  400,
+  500,
+  600
+ ],
+ "paths": [
+  {
+   "name": "TotalAffinity",
+   "head": "general",
+   "skills": [
+    {
+     "id": "basic_seafaring",
+     "tier": 2,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "excavation",
+     "tier": 3,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "expanded_governance",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "road_building",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_the_last_stand",
+     "tier": 5,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "diplomatic_focus",
+     "tier": 5,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "advanced_sensing",
+     "tier": 6,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "forced_march",
+     "tier": 7,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "siege_specialization",
+     "tier": 8,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "advanced_logistics",
+     "tier": 9,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "teleporter_infrastructure",
+     "tier": 10,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "cosmic_affinity",
+     "tier": 11,
+     "side": "left",
+     "excludes": [
+      "focused_affinity"
+     ]
+    },
+    {
+     "id": "focused_affinity",
+     "tier": 11,
+     "side": "right",
+     "excludes": [
+      "cosmic_affinity"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Materium",
+   "head": "materium_affinity",
+   "skills": [
+    {
+     "id": "land_sculptors",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "industrial_infrastructure"
+     ]
+    },
+    {
+     "id": "industrial_infrastructure",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "land_sculptors"
+     ]
+    },
+    {
+     "id": "outpost_expertise",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "metropolitan_plans"
+     ]
+    },
+    {
+     "id": "metropolitan_plans",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "outpost_expertise"
+     ]
+    },
+    {
+     "id": "purified_gold",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "mythical_alloys"
+     ]
+    },
+    {
+     "id": "mythical_alloys",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "purified_gold"
+     ]
+    },
+    {
+     "id": "rite_of_the_armorer",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "growing_workforce",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "bastion_builders",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "siege_masters"
+     ]
+    },
+    {
+     "id": "siege_masters",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "bastion_builders"
+     ]
+    },
+    {
+     "id": "consolidated_industry",
+     "tier": 6,
+     "side": "left",
+     "excludes": [
+      "efficient_allocation"
+     ]
+    },
+    {
+     "id": "efficient_allocation",
+     "tier": 6,
+     "side": "right",
+     "excludes": [
+      "consolidated_industry"
+     ]
+    },
+    {
+     "id": "rite_of_industry",
+     "tier": 7,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "metropolitan_society",
+     "tier": 7,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_stoic_defense",
+     "tier": 8,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "logistical_centers",
+     "tier": 8,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "formula_archives",
+     "tier": 9,
+     "side": "left",
+     "excludes": [
+      "innovator_specialists"
+     ]
+    },
+    {
+     "id": "innovator_specialists",
+     "tier": 9,
+     "side": "right",
+     "excludes": [
+      "formula_archives"
+     ]
+    },
+    {
+     "id": "wasteless_process",
+     "tier": 10,
+     "side": "left",
+     "excludes": [
+      "competitive_markets"
+     ]
+    },
+    {
+     "id": "competitive_markets",
+     "tier": 10,
+     "side": "right",
+     "excludes": [
+      "wasteless_process"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chaos",
+   "head": "chaos_affinity",
+   "skills": [
+    {
+     "id": "war_industry",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "war_infrastructure"
+     ]
+    },
+    {
+     "id": "war_infrastructure",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "war_industry"
+     ]
+    },
+    {
+     "id": "iron_rule",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "specialized_troops"
+     ]
+    },
+    {
+     "id": "specialized_troops",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "iron_rule"
+     ]
+    },
+    {
+     "id": "might_makes_right",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "battlefield_looting"
+     ]
+    },
+    {
+     "id": "battlefield_looting",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "might_makes_right"
+     ]
+    },
+    {
+     "id": "rite_of_war",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "chaotic_inspiration",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "otherworldly_reinforcements",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "skilled_raiders"
+     ]
+    },
+    {
+     "id": "skilled_raiders",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "otherworldly_reinforcements"
+     ]
+    },
+    {
+     "id": "rite_of_chosen_warriors",
+     "tier": 6,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "destiny_of_war",
+     "tier": 6,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "conquerors",
+     "tier": 7,
+     "side": "left",
+     "excludes": [
+      "despoilers"
+     ]
+    },
+    {
+     "id": "despoilers",
+     "tier": 7,
+     "side": "right",
+     "excludes": [
+      "conquerors"
+     ]
+    },
+    {
+     "id": "lawless_lands",
+     "tier": 8,
+     "side": "left",
+     "excludes": [
+      "first_blood_initiation"
+     ]
+    },
+    {
+     "id": "first_blood_initiation",
+     "tier": 8,
+     "side": "right",
+     "excludes": [
+      "lawless_lands"
+     ]
+    },
+    {
+     "id": "resilient_hordes",
+     "tier": 9,
+     "side": "left",
+     "excludes": [
+      "monstrous_elites"
+     ]
+    },
+    {
+     "id": "monstrous_elites",
+     "tier": 9,
+     "side": "right",
+     "excludes": [
+      "resilient_hordes"
+     ]
+    },
+    {
+     "id": "rite_of_fanaticism",
+     "tier": 10,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "tireless_armies",
+     "tier": 10,
+     "side": "right",
+     "excludes": []
+    }
+   ]
+  },
+  {
+   "name": "Shadow",
+   "head": "shadow_affinity",
+   "skills": [
+    {
+     "id": "wonder_reavers",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "finders_keepers"
+     ]
+    },
+    {
+     "id": "finders_keepers",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "wonder_reavers"
+     ]
+    },
+    {
+     "id": "extracted_essence",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "turncoat_masters"
+     ]
+    },
+    {
+     "id": "turncoat_masters",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "extracted_essence"
+     ]
+    },
+    {
+     "id": "research_infrastructure",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "hexes_and_curses"
+     ]
+    },
+    {
+     "id": "hexes_and_curses",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "research_infrastructure"
+     ]
+    },
+    {
+     "id": "rite_of_forbidden_knowledge",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "seeing_stones",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "interrogation_studies",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "shadow_binding"
+     ]
+    },
+    {
+     "id": "shadow_binding",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "interrogation_studies"
+     ]
+    },
+    {
+     "id": "rite_of_the_exalted",
+     "tier": 6,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "court_of_whispers",
+     "tier": 6,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "feeding_on_fear",
+     "tier": 7,
+     "side": "left",
+     "excludes": [
+      "dark_vigor"
+     ]
+    },
+    {
+     "id": "dark_vigor",
+     "tier": 7,
+     "side": "right",
+     "excludes": [
+      "feeding_on_fear"
+     ]
+    },
+    {
+     "id": "rite_of_swift_shadows",
+     "tier": 8,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "unnatural_recovery",
+     "tier": 8,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "headhunters",
+     "tier": 9,
+     "side": "left",
+     "excludes": [
+      "exalted_by_shadows"
+     ]
+    },
+    {
+     "id": "exalted_by_shadows",
+     "tier": 9,
+     "side": "right",
+     "excludes": [
+      "headhunters"
+     ]
+    },
+    {
+     "id": "death_casting",
+     "tier": 10,
+     "side": "left",
+     "excludes": [
+      "eyes_everywhere"
+     ]
+    },
+    {
+     "id": "eyes_everywhere",
+     "tier": 10,
+     "side": "right",
+     "excludes": [
+      "death_casting"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Astral",
+   "head": "astral_affinity",
+   "skills": [
+    {
+     "id": "mana_infrastructure",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "supercharged_conduits"
+     ]
+    },
+    {
+     "id": "supercharged_conduits",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "mana_infrastructure"
+     ]
+    },
+    {
+     "id": "transformative_expertise",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "ancient_studies"
+     ]
+    },
+    {
+     "id": "ancient_studies",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "transformative_expertise"
+     ]
+    },
+    {
+     "id": "grand_casting_reserves",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "tactical_casting_reserves"
+     ]
+    },
+    {
+     "id": "tactical_casting_reserves",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "grand_casting_reserves"
+     ]
+    },
+    {
+     "id": "summoning_bonds",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_astral_abundance",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "spell_warding",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "cosmic_breaches"
+     ]
+    },
+    {
+     "id": "cosmic_breaches",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "spell_warding"
+     ]
+    },
+    {
+     "id": "enchantment_attunement",
+     "tier": 6,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_conjuration",
+     "tier": 6,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "extravagant_studies",
+     "tier": 7,
+     "side": "left",
+     "excludes": [
+      "alchemical_applications"
+     ]
+    },
+    {
+     "id": "alchemical_applications",
+     "tier": 7,
+     "side": "right",
+     "excludes": [
+      "extravagant_studies"
+     ]
+    },
+    {
+     "id": "ingredient_experimentation",
+     "tier": 8,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_spell_storm",
+     "tier": 8,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "teleportation_mastery",
+     "tier": 9,
+     "side": "left",
+     "excludes": [
+      "tower_of_enlightenment"
+     ]
+    },
+    {
+     "id": "tower_of_enlightenment",
+     "tier": 9,
+     "side": "right",
+     "excludes": [
+      "teleportation_mastery"
+     ]
+    },
+    {
+     "id": "quickening",
+     "tier": 10,
+     "side": "left",
+     "excludes": [
+      "astral_absorption"
+     ]
+    },
+    {
+     "id": "astral_absorption",
+     "tier": 10,
+     "side": "right",
+     "excludes": [
+      "quickening"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Order",
+   "head": "order_affinity",
+   "skills": [
+    {
+     "id": "aligned_relations",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "pacification"
+     ]
+    },
+    {
+     "id": "pacification",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "aligned_relations"
+     ]
+    },
+    {
+     "id": "diplomatic_expertise",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "gold_infrastructure"
+     ]
+    },
+    {
+     "id": "gold_infrastructure",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "diplomatic_expertise"
+     ]
+    },
+    {
+     "id": "cultural_exchangers",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "spiritual_conviction"
+     ]
+    },
+    {
+     "id": "spiritual_conviction",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "cultural_exchangers"
+     ]
+    },
+    {
+     "id": "dutiful_watch",
+     "tier": 4,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_allegiance",
+     "tier": 4,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "oaths_of_vengeance",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "shared_prosperity"
+     ]
+    },
+    {
+     "id": "shared_prosperity",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "oaths_of_vengeance"
+     ]
+    },
+    {
+     "id": "benevolent_conquerors",
+     "tier": 6,
+     "side": "left",
+     "excludes": [
+      "bonds_of_brotherhood"
+     ]
+    },
+    {
+     "id": "bonds_of_brotherhood",
+     "tier": 6,
+     "side": "right",
+     "excludes": [
+      "benevolent_conquerors"
+     ]
+    },
+    {
+     "id": "blessings_and_wards",
+     "tier": 7,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_wealth",
+     "tier": 7,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "call_to_arms",
+     "tier": 8,
+     "side": "left",
+     "excludes": [
+      "lead_by_example"
+     ]
+    },
+    {
+     "id": "lead_by_example",
+     "tier": 8,
+     "side": "right",
+     "excludes": [
+      "call_to_arms"
+     ]
+    },
+    {
+     "id": "absolute_loyalty",
+     "tier": 9,
+     "side": "left",
+     "excludes": [
+      "utopian_society"
+     ]
+    },
+    {
+     "id": "utopian_society",
+     "tier": 9,
+     "side": "right",
+     "excludes": [
+      "absolute_loyalty"
+     ]
+    },
+    {
+     "id": "order_of_knightly_oaths",
+     "tier": 10,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_the_banners",
+     "tier": 10,
+     "side": "right",
+     "excludes": []
+    }
+   ]
+  },
+  {
+   "name": "Nature",
+   "head": "nature_affinity",
+   "skills": [
+    {
+     "id": "food_infrastructure",
+     "tier": 1,
+     "side": "left",
+     "excludes": [
+      "fruitful_integration"
+     ]
+    },
+    {
+     "id": "fruitful_integration",
+     "tier": 1,
+     "side": "right",
+     "excludes": [
+      "food_infrastructure"
+     ]
+    },
+    {
+     "id": "prosperous_lands",
+     "tier": 2,
+     "side": "left",
+     "excludes": [
+      "tree_keepers"
+     ]
+    },
+    {
+     "id": "tree_keepers",
+     "tier": 2,
+     "side": "right",
+     "excludes": [
+      "prosperous_lands"
+     ]
+    },
+    {
+     "id": "foraging",
+     "tier": 3,
+     "side": "left",
+     "excludes": [
+      "symbiotic_armies"
+     ]
+    },
+    {
+     "id": "symbiotic_armies",
+     "tier": 3,
+     "side": "right",
+     "excludes": [
+      "foraging"
+     ]
+    },
+    {
+     "id": "cooperating_community",
+     "tier": 4,
+     "side": "left",
+     "excludes": [
+      "fields_of_fertility"
+     ]
+    },
+    {
+     "id": "fields_of_fertility",
+     "tier": 4,
+     "side": "right",
+     "excludes": [
+      "cooperating_community"
+     ]
+    },
+    {
+     "id": "lasting_boons",
+     "tier": 5,
+     "side": "left",
+     "excludes": [
+      "adapt_and_overcome"
+     ]
+    },
+    {
+     "id": "adapt_and_overcome",
+     "tier": 5,
+     "side": "right",
+     "excludes": [
+      "lasting_boons"
+     ]
+    },
+    {
+     "id": "expansive_reach",
+     "tier": 6,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_expansive_growth",
+     "tier": 6,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "spiritual_grounds",
+     "tier": 7,
+     "side": "left",
+     "excludes": [
+      "sacred_waters"
+     ]
+    },
+    {
+     "id": "sacred_waters",
+     "tier": 7,
+     "side": "right",
+     "excludes": [
+      "spiritual_grounds"
+     ]
+    },
+    {
+     "id": "plowshares_to_swords",
+     "tier": 8,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_awakening",
+     "tier": 8,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "well_supplied",
+     "tier": 9,
+     "side": "left",
+     "excludes": []
+    },
+    {
+     "id": "rite_of_natures_guardians",
+     "tier": 9,
+     "side": "right",
+     "excludes": []
+    },
+    {
+     "id": "druidic_empire",
+     "tier": 10,
+     "side": "left",
+     "excludes": [
+      "complete_harmony"
+     ]
+    },
+    {
+     "id": "complete_harmony",
+     "tier": 10,
+     "side": "right",
+     "excludes": [
+      "druidic_empire"
+     ]
+    }
+   ]
+  }
+ ]
+}

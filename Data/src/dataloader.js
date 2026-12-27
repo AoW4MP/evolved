@@ -153,7 +153,8 @@ async function GetAllData(selectedLang) {
         "TomeUnits.json",
         "HeroSkillSources.json",
         "Prophecies.json",
-        "Cultures.json"
+        "Cultures.json",
+        "EmpireTree.json"
     ];
     const fileNames = [
         // ingame dump files
@@ -222,7 +223,8 @@ async function GetAllData(selectedLang) {
             "jsonTomeUnits",
             "jsonHeroSkillSources",
             "jsonProphecies",
-            "jsonCultures"
+            "jsonCultures",
+            "jsonEmpireTree"
         ];
         const targets = [
             "jsonHeroItems",

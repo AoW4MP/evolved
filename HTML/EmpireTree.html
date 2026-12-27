@@ -17,297 +17,135 @@
 
       <script src="/evolved/Data/Init.js"></script>
         <script>
+            // The tree is the game's (Data/GEN/EmpireTree.json, aow4_diff_tools' empiretree.py, 2026-12-27, the maintainer:
+            // "Yes, start with the Empire Tree"): its paths in the game's order round the tree, General (its bottom) first,
+            // then Materium, Chaos, Shadow, Astral, Order and Nature; each path's skills by tier, on the side of the path the
+            // game has them (as one walks it outward: the page runs each path down); a lock between two skills that are
+            // mutually exclusive; the experience each tier needs at the sides. The skills' texts and costs are the dump's
+            // (Data/EN/EmpireProgression.json). Until then upstream's: the dump's skills by category and level, less three
+            // by name (Wizard King, and Mana Extraction and Indomitable Defenders, in no dump), a lock between any two
+            // skills on one level that neither repeats, and the tiers' experience typed in
+            const ET_COLOURS = {
+                TotalAffinity: "white",
+                Materium: "orange",
+                Chaos: "red",
+                Shadow: "purple",
+                Astral: "cyan",
+                Order: "yellow",
+                Nature: "green"
+            };
+
             function HandlePage() {
-                SetUpTreeNodes("general", 3, "white");
-                SetUpTreeNodes("nature", 5, "green");
-                SetUpTreeNodes("chaos", 7, "red");
-                SetUpTreeNodes("astral", 9, "cyan");
-                SetUpTreeNodes("materium", 11, "orange");
-                SetUpTreeNodes("order", 13, "yellow");
-                SetUpTreeNodes("shadow", 15, "purple");
-                SetBreakPoints();
-            }
-
-            function SetUpTreeNodes(keyword, row, color) {
-                var i,
-                    offset = "";
-                var holder = document.getElementById("treeHolder");
-                var treespace = document.getElementById("treespace");
-                var offset = 0;
-                var nodeHeight = 60;
-                
-                var mySet = new Set();
-                    var levelMap = new Map();
-
-                for (i in jsonEmpire) {
-                    if (jsonEmpire[i].category.toUpperCase().indexOf(keyword.toUpperCase()) != -1) {
-                        if (jsonEmpire[i].required_level != undefined) {
-                            offset = 1;
-                            if (
-                                jsonEmpire[i].name === "Wizard King" ||
-                                jsonEmpire[i].name === "Mana Extraction" ||
-                                jsonEmpire[i].name === "Indomitable Defenders"
-                            ) {
-                            } else {
-                                if (jsonEmpire[i].required_level > 6 && keyword == "general") {
-                                    offset = 1;
-                                }
-
-                                var name = jsonEmpireLocalized[i].name;
-
-                                var newNode = document.createElement("DIV");
-
-                                    //insert connection line
-                                    var rotation = 180;
-                                    var connectionLine = document.createElement("DIV");
-
-                                    var column = jsonEmpire[i].required_level + 2;
-                                      toppos = 37 + (row - 1) * 70;
-                                
-                                 
-                              const level = jsonEmpire[i].required_level;
-const isRepeatable = jsonEmpire[i].repeat_cost_increase !== undefined;
-
-const previousWasNonRepeatable = levelMap.get(level) === true;
-
-if (!isRepeatable && previousWasNonRepeatable) {
-    // two non-repeatable skills on same level
-      connectionLine.className = "branch-line";
-    var testLock = document.createElement("img");
-    testLock.setAttribute(
-                                    "src",
-                                    "/evolved/Icons/Text/lock.png"
-                                );
-                                testLock.setAttribute("height", "20px");
-                                testLock.className = "lock";
-    newNode.appendChild(testLock)
-} else {
-    connectionLine.className = "branch-line";
-}
-
-// remember whether this level already contains
-// a non-repeatable skill
-if (!isRepeatable) {
-    levelMap.set(level, true);
-}
-                                    
-                                    var test = row;
-                                     if(mySet.has(jsonEmpire[i].required_level)){
-                                        
-                                       test = row -1;
-                                         rotation = -180
-                                          toppos = 10 + (row - 1) * 70;
-                                    } else{
-                                        mySet.add(jsonEmpire[i].required_level);
-                                        
-                                    }
-
-                                   
-                                    var leftpos = (column - offset) * nodeHeight;
-                               
-
-                                    connectionLine.setAttribute(
-                                        "style",
-                                        "top:" +
-                                            leftpos +
-                                            "px; left:" +
-                                            toppos +
-                                            "px; rotate:" +rotation + "deg; background-color:" +
-                                            color +
-                                            ";"
-                                    );
-                               
-                               
-                                  
-                                    treespace.appendChild(connectionLine);
-                                    connectionLine.setAttribute("id", name);
-                                    newNode.setAttribute(
-                                        "style",
-                                        "grid-row:" + (column - offset) + "; grid-column:" + test + ";"
-                                    );
-                               // }
-
-                                //  newNode.innerHTML = name;
-                                newNode.className = "unittype_icon";
-
-                                var img = document.createElement("IMG");
-                                img.setAttribute(
-                                    "src",
-                                    "/evolved/Icons/EmpireProgressionIcons/" + jsonEmpire[i].icon + ".png"
-                                );
-                                img.setAttribute("height", "50px");
-                                img.className = "empireNodeIcon";
-                                newNode.append(img);
-
-                                var spa = document.createElement("SPAN");
-
-                                spa.innerHTML =
-                                    '<span style="color:  #d7c297;">' + name.toUpperCase() + "</span>" + "<br>";
-
-                                spa.innerHTML +=
-                                    '<span style="color:  aliceblue;">' +
-                                    jsonEmpireLocalized[i].category +
-                                    "</span>" +
-                                    "<br>";
-                                spa.innerHTML += jsonEmpireLocalized[i].description + "<br>";
-                                spa.innerHTML +=
-                                    "Cost: <br>" +
-                                    '<span style="color:  aquamarine;"> <bullet>' +
-                                    jsonEmpire[i].cost +
-                                    "</span></bullet><br>";
-                                var affinity = jsonEmpire[i].required_affinity;
-                                if (affinity === undefined) {
-                                    affinity = "<general></general>";
-                                }
-                                spa.innerHTML +=
-                                    "Requirement: <br>" +
-                                    '<span style="color:  aquamarine;"> <bullet>' +
-                                    jsonEmpire[i].required_xp +
-                                    " " +
-                                    affinity +
-                                    "</span></bullet>";
-                                
-                                //repeatable/cooldown
-                                if (jsonEmpire[i].repeat_cost_increase){
-                                      spa.innerHTML +=
-                                    "Repeat Cost Increase: <br>" +
-                                    '<span style="color:  aquamarine;"> <bullet>' +
-                                    jsonEmpire[i].repeat_cost_increase +
-                                    "</span></bullet>";
-                                }
-                                
-                                 if (jsonEmpire[i].cooldown){
-                                      spa.innerHTML +=
-                                    "Cooldown: <br>" +
-                                    '<span style="color:  aquamarine;"> <bullet>' +
-                                    jsonEmpire[i].cooldown +
-                                    "</span></bullet>";
-                                }
-
-                                // newNode.appendChild(spa);
-                                addTooltipListeners(newNode, spa);
-
-                                holder.appendChild(newNode);
-                            }
-                        }
-                    } else {
-                        if (jsonEmpire[i].id.toUpperCase().indexOf(keyword.toUpperCase()) != -1) {
-                            if (jsonEmpire[i].category === "") {
-                                var name = jsonEmpire[i].name;
-
-                                var newNode = document.createElement("DIV");
-
-                                var connectionLine = document.createElement("DIV");
-
-                                var toppos = 35 + row * 70 - 92;
-                                var leftpos = 60;
-                                
-                                var width = 600;
-                                
-                                if(keyword == "general"){
-                                    width = 660;
-                                }
-
-                                connectionLine.setAttribute(
-                                    "style",
-                                    "top:" +
-                                        leftpos +
-                                        "px; left:" +
-                                        toppos +
-                                        "px; rotate:90deg;width:" + width + "px; background-color:" +
-                                        color +
-                                        ";"
-                                );
-
-                                connectionLine.className = "branch-line";
-                                treespace.appendChild(connectionLine);
-                                connectionLine.setAttribute("id", name);
-
-                                newNode.setAttribute("style", "grid-row: 1" + "; grid-column:" + row + ";");
-
-                                //  newNode.innerHTML = name;
-                                newNode.className = "unittype_icon";
-
-                                var img = document.createElement("IMG");
-                                img.setAttribute(
-                                    "src",
-                                    "/evolved/Icons/EmpireProgressionIcons/" + jsonEmpire[i].icon + ".png"
-                                );
-                                img.setAttribute("height", "45px");
-                                img.setAttribute("style", "left:-35%; margin: 2.5px 0 0 2.5px");
-                                img.className = "empireNodeIcon";
-                                newNode.append(img);
-
-                                var spa = document.createElement("SPAN");
-                                //spa.className = "tooltiptext";
-
-                                spa.innerHTML = '<span style="color:  #d7c297;">' + name.toUpperCase() + "</span>";
-
-                                spa.innerHTML += jsonEmpireLocalized[i].description;
-
-                                //newNode.appendChild(spa);
-
-                                addTooltipListeners(newNode, spa);
-
-                                holder.appendChild(newNode);
-                            }
-                        }
+                const holder = document.getElementById("treeHolder");
+                const treespace = document.getElementById("treespace");
+                const index = new Map(jsonEmpire.map((e, i) => [e.id, i]));
+                const tiers = Math.max(...jsonEmpireTree.paths.flatMap((p) => p.skills.map((s) => s.tier)));
+                jsonEmpireTree.paths.forEach((path, n) => {
+                    // the grid's columns: a path's line between two, its skills either side
+                    const column = 3 + 2 * n;
+                    const colour = ET_COLOURS[path.name] || "white";
+                    const head = index.get(path.head);
+                    if (head !== undefined) EtHead(holder, treespace, head, column, colour, Math.max(...path.skills.map((s) => s.tier)));
+                    for (const skill of path.skills) {
+                        const i = index.get(skill.id);
+                        if (i === undefined) continue;
+                        const partner = path.skills.find((s) => s.tier === skill.tier && s !== skill);
+                        const locked = skill.side === "left" && partner && skill.excludes.includes(partner.id);
+                        EtSkill(holder, treespace, i, skill, column, colour, locked);
                     }
+                });
+                for (let tier = 1; tier <= tiers; tier++) EtTierLine(holder, treespace, tier + 1, jsonEmpireTree.xp_per_tier[tier]);
+            }
+
+            // a path's emblem at its top (the game's "Affinity Dummy" at the path's start), its line down to its last tier
+            function EtHead(holder, treespace, i, column, colour, last) {
+                const line = document.createElement("DIV");
+                line.className = "branch-line";
+                line.setAttribute("style", "top:60px; left:" + (35 + column * 70 - 92) + "px; rotate:90deg; width:" + last * 60 + "px; background-color:" + colour + ";");
+                treespace.appendChild(line);
+                const node = document.createElement("DIV");
+                node.className = "unittype_icon";
+                node.setAttribute("style", "grid-row: 1; grid-column:" + column + ";");
+                const img = document.createElement("IMG");
+                img.src = "/evolved/Icons/EmpireProgressionIcons/" + jsonEmpire[i].icon + ".png";
+                img.setAttribute("height", "45px");
+                img.setAttribute("style", "left:-35%; margin: 2.5px 0 0 2.5px");
+                img.className = "empireNodeIcon";
+                node.append(img);
+                const tip = document.createElement("SPAN");
+                tip.innerHTML = '<span style="color:  #d7c297;">' + jsonEmpire[i].name.toUpperCase() + "</span>" + jsonEmpireLocalized[i].description;
+                addTooltipListeners(node, tip);
+                holder.appendChild(node);
+            }
+
+            // a skill, joined to its path's line, its card on hover; a lock on its line where it and the skill across the path
+            // can't both be taken
+            function EtSkill(holder, treespace, i, skill, column, colour, locked) {
+                const e = jsonEmpire[i];
+                const local = jsonEmpireLocalized[i];
+                const right = skill.side === "right";
+                const row = skill.tier + 1;
+                const line = document.createElement("DIV");
+                line.className = "branch-line";
+                line.setAttribute("style", "top:" + row * 60 + "px; left:" + ((right ? 37 : 10) + (column - 1) * 70) + "px; rotate:180deg; background-color:" + colour + ";");
+                line.id = local.name;
+                treespace.appendChild(line);
+                const node = document.createElement("DIV");
+                node.className = "unittype_icon";
+                node.setAttribute("style", "grid-row:" + row + "; grid-column:" + (right ? column : column - 1) + ";");
+                if (locked) {
+                    const lock = document.createElement("img");
+                    lock.src = "/evolved/Icons/Text/lock.png";
+                    lock.setAttribute("height", "20px");
+                    lock.className = "lock";
+                    node.appendChild(lock);
                 }
+                const img = document.createElement("IMG");
+                img.src = "/evolved/Icons/EmpireProgressionIcons/" + e.icon + ".png";
+                img.setAttribute("height", "50px");
+                img.className = "empireNodeIcon";
+                node.append(img);
+                addTooltipListeners(node, EtTooltip(e, local, skill));
+                holder.appendChild(node);
             }
 
-            function SetBreakPoints() {
-                CreateDiv(2, "15");
-                CreateDiv(3, "40");
-                CreateDiv(4, "60");
-                CreateDiv(5, "100");
-                CreateDiv(6, "120");
-                CreateDiv(7, "160");
-                CreateDiv(8, "200");
-                CreateDiv(9, "300");
-                CreateDiv(10, "400");
-                CreateDiv(11, "500");
-                 CreateDiv(12, "600");
+            function EtPart(label, text) {
+                return label + ': <br><span style="color:  aquamarine;"> <bullet>' + text + "</span></bullet>";
             }
 
-            function CreateDiv(row, breakpoint) {
-                var holder = document.getElementById("treeHolder");
-                var treespace = document.getElementById("treespace");
-                var breakline = document.createElement("DIV");
+            function EtTooltip(e, local, skill) {
+                const tip = document.createElement("SPAN");
+                const parts = [
+                    '<span style="color:  #d7c297;">' + local.name.toUpperCase() + "</span>",
+                    '<span style="color:  aliceblue;">' + local.category + "</span>",
+                    local.description,
+                    EtPart("Cost", e.cost)
+                ];
+                let html = parts.join("<br>") + "<br>" + EtPart("Requirement", e.required_xp + " " + (e.required_affinity || "<general></general>"));
+                if (e.repeat_cost_increase) html += EtPart("Repeat Cost Increase", e.repeat_cost_increase);
+                if (e.cooldown) html += EtPart("Cooldown", e.cooldown);
+                // the game's words: "Mutually exclusive with:"
+                const others = skill.excludes.map((id) => jsonEmpireLocalized.find((x) => x.id === id)?.name).filter(Boolean);
+                if (others.length) {
+                    const words = findBy(jsonAllFromPOLocalized, "id", "EMPIRE_DEVELOPMENT")?.mutual_exclusion_message || "Mutually exclusive with:";
+                    html += EtPart(words.replace(/:\s*$/, ""), others.join(", "));
+                }
+                tip.innerHTML = html;
+                return tip;
+            }
 
-                breakline.setAttribute(
-                    "style",
-                    "grid-row:" +
-                        row +
-                        "; grid-column:16; left: 57%; position: relative; color: grey; font-size:12px;top: 75%;"
-                );
-                breakline.innerHTML = breakpoint;
-                // add breaklines
-                holder.appendChild(breakline);
-
-                var breakline = document.createElement("DIV");
-
-                breakline.setAttribute(
-                    "style",
-                    "grid-row:" +
-                        row +
-                        "; grid-column:1; left: 60%; position: relative; color: grey;font-size:12px;top: 75%;"
-                );
-                breakline.innerHTML = breakpoint;
-                // add breaklines
-                holder.appendChild(breakline);
-
-                var toppos = row * 60;
-                var leftpos = 0;
-                var color = "red";
-                var connectionLine = document.createElement("DIV");
-                connectionLine.setAttribute(
-                    "style",
-                    "top:" + toppos + "px; left:" + leftpos + "px; rotate:0deg;width: 1150px;"
-                );
-
-                connectionLine.className = "dotted-line";
-                treespace.appendChild(connectionLine);
+            // a tier's line across the tree, the experience it needs at either side
+            function EtTierLine(holder, treespace, row, xp) {
+                for (const [column, left] of [[16, "57%"], [1, "60%"]]) {
+                    const label = document.createElement("DIV");
+                    label.setAttribute("style", "grid-row:" + row + "; grid-column:" + column + "; left: " + left + "; position: relative; color: grey; font-size:12px;top: 75%;");
+                    label.innerHTML = xp;
+                    holder.appendChild(label);
+                }
+                const line = document.createElement("DIV");
+                line.setAttribute("style", "top:" + row * 60 + "px; left:0px; rotate:0deg;width: 1150px;");
+                line.className = "dotted-line";
+                treespace.appendChild(line);
             }
         </script>
 

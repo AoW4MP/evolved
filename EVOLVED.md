@@ -1293,7 +1293,12 @@ Spirit Weakness), has each line whole: "Physical 41% ( From 3 <defense> +2<defen
 Resistance. The type's icon and the ")" came only after the Resistance line, so the Defense line had neither, and the
 type's name ran into the figure ("Physical34%"); an immunity's is one line, "Fire IMMUNE" in gold (was two of "Fire
 Immune ( From 1 x"), and its type's name no longer turns the text after it green (the name's colour tag came with it).
-Its first line, "Added to Resistance to calculate damage sustained from Physical.", is upstream's.
+Its first line, "Added to Resistance to calculate damage sustained from Physical.", is upstream's. A weakness's name
+is red, as its number (the maintainer, 2026-12-27: "it should be changed to match the color of the numbers as the
+protections do"; a protection's name and number are both lawngreen): the game's `fireCol` style, which `Style/style.css`
+had twice, red and, from 2026-10-24, orange (#ff9a3c) after it, which won; the orange rule is gone. It colours the game's
+other negatives as well ("-20", "Cannot afford the costs of this trade!"). The game's own colours (its
+`TGCNoesisTMLColorTag`s, written #AABBGGRR): fireCol #FF4534, xpCol #00AA00.
 
 A unit's card's Enchant button works again (2026-11-24), from the game with the mod (`Data/GEN/UnitEnchantments.json`,
 `enchantments.py`; see Game data). It offers what the game lets the unit take: each enchantment's unit upgrades with their

@@ -2506,6 +2506,11 @@ highlight {
     color: bisque;
 }
 
+/* a weakness's name ("Spirit Weakness") and the game's other negatives in its fireCol style ("-20", "Cannot afford the
+   costs of this trade!"), red as a weakness's number on the unit card, as a protection's name (xpCol) and number are
+   both lawngreen (the maintainer, 2026-12-27: "it should be changed to match the color of the numbers as the
+   protections do"). From 2026-10-24 a second rule below made it orange (#ff9a3c), which isn't the game's: its FireColor
+   is #FF4534 (TGCNoesisTMLColorTag, written #AABBGGRR) */
 fireCol {
     color: red;
 }
@@ -3089,9 +3094,6 @@ abilityblue {
 }
 abilityred {
     color: #ff7b6b;
-}
-firecol {
-    color: #ff9a3c;
 }
 runicfont,
 lorefont,

@@ -41,7 +41,8 @@ button (buymeacoffee.com/aowevolved) instead of upstream's Ko-fi widget.
 game's world-map HUD (its sheet is `Icons/Interface/TopBar.png`), in three bands:
 - the game's top strip (`.hud-strip`, `Icons/Interface/HudStrip.jpg`: the sheet's marble on dark teal, a gold line
   under it): the dataset's name ("Silver Seas Dataset") and the "Updated:" date on the left, where the game shows resources; Settings (the
-  game's gear icon, `Icons/TML/autocombat.png`; its two settings are `.toggleChip`s) and Donate (to `HTML/Donate.html`,
+  game's gear icon, `Icons/TML/autocombat.png`; its two settings are `.toggleChip`s), before it Changes (2026-12-27, to [the changes page](#changes-page), the
+  game's icon for mods, `Icons/TML/mod.png`), and Donate (to `HTML/Donate.html`,
   which links to Buy Me a Coffee) on the right, as the game's info and settings buttons. On a computer (over 800px) it
   stays at the window's top as the page scrolls, as the game's top bar does, so Settings is always at hand (2026-11-09):
   fixed, with `.header-img` keeping its room, so nothing below moves. What sticks to the window's top stops below it,
@@ -129,7 +130,7 @@ game's world-map HUD (its sheet is `Icons/Interface/TopBar.png`), in three bands
   The "Updated:" date is 14px (11px on a phone), a size under the dataset's name; both have a hard shadow, as a soft
   one blurs the Header font's thin lowercase.
 No Other Database dropdown: Evolved keeps no other databases. On a phone the strip holds just the dataset and date,
-and Settings and Donate are at the foot of the ☰ menu, a drawer on the cards' panel.
+and Changes, Settings and Donate are at the foot of the ☰ menu, a drawer on the cards' panel.
 
 `Style/style.css`: on desktop (wider than 800px) the menu bar wraps onto a second line when the window is too narrow
 for it (a second stone bar), and the header grows to fit, instead of the menu forcing a page-wide scrollbar. Its items are centred. The empty `#menuExtras` item (Settings and Donate's place in the ☰ menu) is hidden on desktop.
@@ -1392,6 +1393,15 @@ and Melee Strike 20%, Deadwater Trident's Melee Strike and Monster Slayer's Shoo
 Attack properties). The game forbids no combination of enchantments (checked 2026-12-25): no side property's Disable
 Upgrade Filter or upgrade's Tag Filter is set, and no upgrade's requisites name one another enchantment gives (the
 Dormant traits, For the Monarch); 24 have a Stack Requirement, by culture or tome (the Pledges, Primal Communions).
+
+### Changes page
+
+`HTML/Changes.html` (2026-12-27) lists everything the mod changes, next to the game without it, in 14 tabs. It replaces the maintainer's Google Sheet and looks
+like it: no icons or summaries, its columns, colours and order, red for added, blue for removed and orange for edited text, dark colours for who has a dark
+system or Dark Reader. It is written by `changes/update.py` in aow4_diff_tools, the last step of `update_site.bat`, from the site's own dump, one made with the
+mod off, the game's files and the released mod (Steam's Workshop copy: edits not released yet stay out): never edit it by hand. Its layout is `changes/template.html` there; the sheet's sections, row order, tome colours and
+line breaks are `Server/changes_order.json` here (no page loads it). It stands alone, without the site's header or styles, and links back to the home page at the
+bottom right. Its address names the tab or section shown (`Changes.html#tomes`), so either can be linked to.
 
 ### Old lists
 

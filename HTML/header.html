@@ -13,7 +13,7 @@
         <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
         <div id="menuBackdrop" class="menu-backdrop"></div>
         <div class="header-img">
-            <!-- the game's top strip: the dataset on the left, as the game shows resources; Settings and Donate on
+            <!-- the game's top strip: the dataset on the left, as the game shows resources; Changes, Settings and Donate on
                  the right, as its info and settings buttons (on a phone, in the ☰ menu: Init.js) -->
             <div class="hud-strip">
                 <div class="hud-facts">
@@ -22,6 +22,9 @@
                 </div>
                 <div id="topbarAnchor"></div>
                 <div class="topbar">
+                    <a class="header-button" href="/evolved/HTML/Changes.html">
+                        <img src="/evolved/Icons/TML/mod.png" alt="" />Changes
+                    </a>
                     <div class="dropdown">
                         <div class="dropdown-title header-button">
                             <img src="/evolved/Icons/TML/autocombat.png" alt="" />Settings
@@ -812,7 +815,7 @@
             display: inline-block;
         }
 
-        /* Settings and Donate: the game's info and settings buttons, each behind a thin gold divider */
+        /* Changes, Settings and Donate: the game's info and settings buttons, each behind a thin gold divider */
         .header-button {
             display: inline-flex;
             align-items: center;
@@ -892,7 +895,7 @@
         }
 
         /* on a phone the strip holds just the facts, clear of the ☰ button and under it and the open menu
-           (Settings and Donate are in the menu: Init.js) */
+           (Changes, Settings and Donate are in the menu: Init.js) */
         @media (max-width: 800px) {
             .hud-strip {
                 z-index: 1;

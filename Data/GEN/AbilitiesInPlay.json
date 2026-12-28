@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 00:17",
+ "generated": "2026-12-29 00:38",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "left_out": [
@@ -50,6 +50,12 @@
    "name": "Restoration",
    "kind": "Active",
    "why": "Nothing gives it: SHS - Restoration - Ability [TAbilityProperty]"
+  },
+  {
+   "slug": "0000048B0000034B",
+   "name": "Restore (Overflowing)",
+   "kind": "Active",
+   "why": "Nothing gives it: HS - Ritualist - Overflowing Restoration [THeroSkill]"
   },
   {
    "slug": "000003E300006115",
@@ -597,12 +603,6 @@
     "id": "es_signature_forbidden_tome_blessings_signature"
    }
   ],
-  "0000048B0000034B": [
-   {
-    "kind": "Hero Skill",
-    "id": "hs_ritualist_reclaiming_attacks"
-   }
-  ],
   "0000048B00000446": [
    {
     "kind": "Unit",
@@ -650,35 +650,17 @@
     "tab": "OceanicMinor"
    }
   ],
-  "00000493000012ce": [
-   {
-    "kind": "Ancient Wonder",
-    "name": "Forsaken Temple",
-    "tab": "Silver"
-   }
-  ],
   "0000048d00001b17": [
    {
     "kind": "Spell",
     "id": "deathwaltz"
    }
   ],
-  "000004c000000834": [
+  "00000493000012ce": [
    {
-    "kind": "Hero Skill",
-    "id": "hs_mage_discipline_of_earth"
-   }
-  ],
-  "000004c00000082c": [
-   {
-    "kind": "Hero Skill",
-    "id": "hs_mage_discipline_of_flames"
-   }
-  ],
-  "000004c00000083a": [
-   {
-    "kind": "Hero Skill",
-    "id": "hs_mage_discipline_of_frost"
+    "kind": "Ancient Wonder",
+    "name": "Forsaken Temple",
+    "tab": "Silver"
    }
   ],
   "000004c000000803": [
@@ -687,16 +669,34 @@
     "id": "hs_mage_discipline_of_storms"
    }
   ],
-  "0000048d000021e5": [
+  "000004c000000834": [
    {
-    "kind": "Unit",
-    "id": "silvershot"
+    "kind": "Hero Skill",
+    "id": "hs_mage_discipline_of_earth"
+   }
+  ],
+  "000004c00000083a": [
+   {
+    "kind": "Hero Skill",
+    "id": "hs_mage_discipline_of_frost"
+   }
+  ],
+  "000004c00000082c": [
+   {
+    "kind": "Hero Skill",
+    "id": "hs_mage_discipline_of_flames"
    }
   ],
   "0000048b00000500": [
    {
     "kind": "Hero Skill",
     "id": "hs_ranger_focused_aim"
+   }
+  ],
+  "0000048d000021e5": [
+   {
+    "kind": "Unit",
+    "id": "silvershot"
    }
   ],
   "000004c000000c4c": [
@@ -723,18 +723,6 @@
     "id": "hs_mage_mastered_focus"
    }
   ],
-  "000004970000175d": [
-   {
-    "kind": "Hero Skill",
-    "id": "hs_sharpened_conjured_weapon_storm"
-   }
-  ],
-  "0000049700001764": [
-   {
-    "kind": "Hero Skill",
-    "id": "hs_sharpened_conjured_weapon_rock"
-   }
-  ],
   "000004970000176b": [
    {
     "kind": "Hero Skill",
@@ -745,6 +733,18 @@
    {
     "kind": "Hero Skill",
     "id": "hs_sharpened_conjured_weapon_frost"
+   }
+  ],
+  "0000049700001764": [
+   {
+    "kind": "Hero Skill",
+    "id": "hs_sharpened_conjured_weapon_rock"
+   }
+  ],
+  "000004970000175d": [
+   {
+    "kind": "Hero Skill",
+    "id": "hs_sharpened_conjured_weapon_storm"
    }
   ]
  }

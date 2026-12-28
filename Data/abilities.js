@@ -169,23 +169,31 @@ function AbUsers() {
     return abUsers;
 }
 
-let abSkillHeadings = null;
-// whose a hero skill is: its heading (its class, ruler or signature's), or the rulers an affinity skill is kept to
+// whose a hero skill is: its heading (its class, its ruler or a signature skill's affinity) and the rulers it is kept to
 function AbSkillOf(s) {
-    return s.heading || s.keptTo || "";
+    return [s.heading, s.keptTo].filter(Boolean).join(", ");
 }
+
+let abSkillLabels = null;
+// what to call a hero skill by to tell it from those of its name: its heading, or the rulers it is kept to where that
+// tells more of them apart (the four Grand Cascading Runes, all Astral), or both where neither does alone
 
 // a hero skill's name, with whose it is where skills a player can get share the name and not that: the Death Knight's and
 // the Warlock's Curse, the Dragon Lords' and Giant Kings' Ancient of Earth
 function AbSkillName(s) {
-    if (!abSkillHeadings) {
-        abSkillHeadings = new Map();
-        for (const x of HbSkills(abSources, { all: true })) {
-            if (!abSkillHeadings.has(x.name)) abSkillHeadings.set(x.name, new Set());
-            abSkillHeadings.get(x.name).add(AbSkillOf(x));
+    if (!abSkillLabels) {
+        const named = new Map();
+        for (const x of HbSkills(abSources, { all: true })) named.set(x.name, [...(named.get(x.name) || []), x]);
+        abSkillLabels = new Map();
+        for (const [name, skills] of named) {
+            const told = (label) => new Set(skills.map(label)).size;
+            const labels = [(x) => x.heading || x.keptTo, (x) => x.keptTo || x.heading, AbSkillOf];
+            const best = labels.reduce((a, b) => (told(b) > told(a) ? b : a));
+            if (told(best) > 1) abSkillLabels.set(name, best);
         }
     }
-    return abSkillHeadings.get(s.name)?.size > 1 && AbSkillOf(s) ? s.name + ' <span class="ab-of">(' + AbSkillOf(s) + ")</span>" : s.name;
+    const label = abSkillLabels.get(s.name)?.(s);
+    return label ? s.name + ' <span class="ab-of">(' + label + ")</span>" : s.name;
 }
 
 let abUnitCopies = null;

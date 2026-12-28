@@ -478,7 +478,9 @@ function HbSkills(sources, { all = false } = {}) {
     const skills = [];
     for (const s of jsonHeroSkillsLocalized) {
         if (!s.resid || !s.name || out.has(s.id)) continue;
-        const skill = { ...s, from: sources.skills[s.id] || [] };
+        // keptTo: whose a skill is that only some rulers are offered, by the game's own rule: the Dragon Lords' and Giant
+        // Kings' own Ancient of Earth, a Giant King's runes, the Grand Cascading Rune of the Frost Giant King
+        const skill = { ...s, from: sources.skills[s.id] || [], keptTo: (sources.kept_to?.[s.resid] || []).join(" or ") };
         const tree = sources.trees?.[s.resid];
         if (tree) {
             skill.kind = tree.kind;
@@ -491,8 +493,6 @@ function HbSkills(sources, { all = false } = {}) {
         } else if (affinity.has(String(s.resid))) {
             skill.kind = "Affinity";
             skill.heading = "";
-            // one only some rulers can have: the Dragon Lords' and Giant Kings' own Ancient of Earth
-            skill.keptTo = (sources.kept_to?.[s.resid] || []).join(" or ");
         } else if (skill.from.some((f) => f.kind === "Ascension")) {
             skill.kind = "Ascension";
             skill.heading = "";
@@ -513,7 +513,7 @@ function HbSkills(sources, { all = false } = {}) {
 function HbSkillType(s) {
     if (s.kind === "Class") return HbClassIcon(s.className) + " " + s.className + " Skill";
     if (s.kind === "Ruler") return "<unitruler></unitruler> " + s.ruler + " Skill";
-    if (s.kind === "Signature") return "Signature Skill" + (s.heading && s.heading !== "Other" ? " · " + s.heading : "");
+    if (s.kind === "Signature") return ["Signature Skill", s.heading !== "Other" && s.heading, s.keptTo].filter(Boolean).join(" · ");
     if (s.kind === "Affinity") return "Affinity Skill" + (s.keptTo ? " · " + s.keptTo : "");
     if (s.kind === "Ascension") return "<pantheon></pantheon> Ascension Skill";
     return "Hero Skill";

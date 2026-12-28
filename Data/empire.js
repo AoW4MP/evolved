@@ -492,9 +492,11 @@ const EM_PANTHEON_KINDS = [
 // the kinds whose card shows their picture large: what they unlock is that look
 const EM_PANTHEON_PICTURES = new Set(["weapon", "armor", "trinket", "outfit", "banner"]);
 // the game places a node at its Position, in units of which nodes stand 80 to 100 apart, and draws them at 0.42px a unit
-// (PantheonItemTreeScreen.xaml); the site at three quarters of a pixel, as upstream's file placed them, its art all the
-// game's at that scale (Style/empire.css): a node 60px wide
+// (PantheonItemTreeScreen.xaml); the site at three quarters of a pixel, as upstream's file placed them. Its art, the
+// game's (Style/empire.css, --pan-unit), is drawn a little smaller, at 0.625px a unit: a node 50px wide, as before it had
+// the game's art (the maintainer, 2026-12-28, of a node of 60px, at the places' own scale: "This is too large")
 const EM_PANTHEON_SCALE = 0.75;
+const EM_PANTHEON_ART_SCALE = 0.625;
 const EM_PANTHEON_GAME_SCALE = 0.42;
 
 function EmPantheonKindName(kind) {
@@ -590,8 +592,8 @@ function EmPantheonNode(p, x, y) {
 // a tree's nodes where the game places them, joined by the game's lines: a node's to those it opens (its Connections).
 // A node is 80 of the game's units across (the room the hover's growth and a DLC badge take round it: PAD)
 function EmPantheonField(things) {
-    const PAD = 12;
-    const NODE = 80 * EM_PANTHEON_SCALE;
+    const PAD = 10;
+    const NODE = 80 * EM_PANTHEON_ART_SCALE;
     const minX = Math.min(...things.map((p) => p.x));
     const minY = Math.min(...things.map((p) => p.y));
     const at = new Map(things.map((p) => [p.id, { x: (p.x - minX) * EM_PANTHEON_SCALE + PAD, y: (p.y - minY) * EM_PANTHEON_SCALE + PAD }]));
@@ -639,9 +641,8 @@ function EmPantheonSection(section) {
 // power of 2.4, roughly), not in the colours themselves, as a browser does: so mixed, the dark gradient takes much more
 // of the swirls' blue. The site does the same: each picture is drawn alone on a scratch canvas, turned and sized by the
 // browser, and mixed into the light of a grid of cells 3px wide (the backdrop is soft), which the browser stretches over
-// the panel. Sizes are the
-// game's pixels at the trees' scale (0.75px a unit where the game has 0.42). The game's swirls drift and fade; here they
-// hold still, placed by a fixed seed, the same each time and at the same share of the panel when the window changes.
+// the panel. Sizes are the game's pixels at the art's scale (0.625px a unit where the game has 0.42). The game's swirls
+// drift and fade; here they hold still, placed by a fixed seed, the same each time and at the same share of the panel when the window changes.
 // Pictures: aow4_diff_tools' pantheon.py (Icons/Interface/MagicFX)
 let emPantheonFx = null;
 function EmPantheonFx() {
@@ -669,7 +670,7 @@ async function EmPantheonBackdrop(board, canvas, seed) {
     const [cols, rows] = [Math.ceil(w / CELL), Math.ceil(h / CELL)];
     const lin = EM_PANTHEON_LINEAR;
     // a game pixel in the site's pixels, and in cells
-    const px = EM_PANTHEON_SCALE / EM_PANTHEON_GAME_SCALE;
+    const px = EM_PANTHEON_ART_SCALE / EM_PANTHEON_GAME_SCALE;
     const k = px / CELL;
     // each cell's light (red, green, blue), from the gradient: its colours mixed in linear light
     const light = new Float32Array(cols * rows * 3);
@@ -744,6 +745,7 @@ async function EmPantheonPage() {
     const entries = pages.map(({ id, label, things, sections }, index) => {
         const panel = WmElement("div", "em-pan-page");
         const board = WmElement("div", "em-pan-board");
+        board.style.setProperty("--pan-unit", EM_PANTHEON_ART_SCALE + "px");
         const canvas = WmElement("canvas", "em-pan-backdrop");
         const heading = WmElement("div", "em-pan-heading", EmPantheonHeading(things.length, things.length));
         heading.dataset.page = id;

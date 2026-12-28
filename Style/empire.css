@@ -25,9 +25,8 @@
 }
 
 /* ---------------------------------------------------------------- Pantheon Tree: the game's Pantheon screen
-   (UI/Frontend/PantheonOverviewScreen.xaml, PlayerEmpire/PantheonItemTreeScreen.xaml) at the site's scale: 0.75px a unit
-   of the trees, where the game draws 0.42 (EM_PANTHEON_SCALE); every size below is the game's in those units times
-   0.75. A page's parts side by side on its panel, a narrow window scrolling them alone */
+   (UI/Frontend/PantheonOverviewScreen.xaml, PlayerEmpire/PantheonItemTreeScreen.xaml) in the game's units, of which the
+   site draws one --pan-unit wide (0.625px, EM_PANTHEON_ART_SCALE in Data/empire.js; the game 0.42). A page's parts side by side on its panel, a narrow window scrolling them alone */
 .em-pan-scroll {
     overflow-x: auto;
     padding-bottom: 6px;
@@ -65,11 +64,11 @@
 .em-pan-heading {
     flex-basis: 100%;
     font-family: "Decorative";
-    font-size: 36px;
+    font-size: 30px;
     letter-spacing: 0.075em;
     color: #ccffff;
     text-align: center;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
     margin-bottom: 6px;
 }
 .em-pan-title {
@@ -93,15 +92,15 @@
    units of #111111 on 16 of black at 80% */
 .em-pan-line {
     position: absolute;
-    height: 18px;
-    margin-top: -9px;
+    height: calc(24 * var(--pan-unit));
+    margin-top: calc(-12 * var(--pan-unit));
     transform-origin: 0 50%;
-    background: linear-gradient(#001166 4.5px, cyan 4.5px 13.5px, #001166 13.5px);
+    background: linear-gradient(#001166 25%, cyan 25% 75%, #001166 75%);
 }
 .em-pan-line.em-pan-dim {
-    height: 12px;
-    margin-top: -6px;
-    background: linear-gradient(rgba(0, 0, 0, 0.8) 1.5px, #111111 1.5px 10.5px, rgba(0, 0, 0, 0.8) 10.5px);
+    height: calc(16 * var(--pan-unit));
+    margin-top: calc(-8 * var(--pan-unit));
+    background: linear-gradient(rgba(0, 0, 0, 0.8) 12.5%, #111111 12.5% 87.5%, rgba(0, 0, 0, 0.8) 87.5%);
 }
 /* a node, the game's owned one: an 80-unit disc, #002233 to two thirds of the way out, then to black, its 3-unit rim cyan
    at the top to #00AAFF at the bottom, a soft black shadow round it (blur 25); its picture 71 units across. A dimmed one
@@ -111,25 +110,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
+    width: calc(80 * var(--pan-unit));
+    height: calc(80 * var(--pan-unit));
     box-sizing: border-box;
-    border: 2.25px solid transparent;
+    border: 2px solid transparent;
     border-radius: 50%;
     background: radial-gradient(closest-side, #002233 66%, black) padding-box, linear-gradient(cyan, #00aaff) border-box;
-    box-shadow: 0 0 19px black;
+    box-shadow: 0 0 calc(25 * var(--pan-unit)) black;
     transition: transform 0.33s ease-out;
 }
 .em-pan-node > img {
-    width: 53px;
-    height: 53px;
+    width: calc(71 * var(--pan-unit));
+    height: calc(71 * var(--pan-unit));
     object-fit: contain;
     border-radius: 50%;
     transition: opacity 0.15s;
 }
 /* hovered, as the game's: 1.15 times as large and 5 units up */
 .em-pan-node:hover {
-    transform: translateY(-3.75px) scale(1.15);
+    transform: translateY(calc(-5 * var(--pan-unit))) scale(1.15);
     z-index: 1;
 }
 .em-pan-node.em-pan-dim {
@@ -141,10 +140,10 @@
 /* a DLC's badge, the game's: its 22px icon at the bottom left of the picture, 2.38 times as large round its middle */
 .em-pan-dlc {
     position: absolute;
-    left: -8px;
-    top: 28.7px;
-    width: 39.3px;
-    height: 39.3px;
+    left: calc(-10.7 * var(--pan-unit));
+    top: calc(38.3 * var(--pan-unit));
+    width: calc(52.4 * var(--pan-unit));
+    height: calc(52.4 * var(--pan-unit));
     pointer-events: none;
 }
 .em-pan-dlc img {

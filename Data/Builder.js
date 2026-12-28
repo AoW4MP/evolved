@@ -5050,6 +5050,27 @@ function FindUnitsWithSecondaryPassive(trait) {
     return sortedUnitListArray;
 }
 
+// the texts of a ruler type, culture, sub-culture, form or class (FactionCreation.json, aow4_diff_tools' factions.py): a bio,
+// then its lore as a paragraph of its own, then its bullets
+function FactionText(e) {
+    return [e.bio, e.lore, e.description].filter(Boolean).join("<br>");
+}
+
+// the names of what a trait or culture can't go with (TraitExtras.json): all of a group of form traits by the group's name
+// ("Other Mounts" for a mount's own, named own, "All Mounts" for Children of the Waves'), then the others by theirs
+function IncompatibleNames(names, own) {
+    const rest = new Set(names);
+    const groups = [];
+    for (const { name } of jsonTraitExtras.form_groups) {
+        const members = jsonFactionCreation2Localized.filter((t) => t.enabled && t.type === "form" && t.group_name === name);
+        const others = members.filter((t) => t.name !== own);
+        if (!others.every((t) => rest.has(t.name))) continue;
+        groups.push((others.length < members.length ? "Other " : "All ") + name);
+        others.forEach((t) => rest.delete(t.name));
+    }
+    return [...groups, ...rest];
+}
+
 function showTraitSetup(currentTrait, divOrigin, loc) {
     const originalTrait = currentTrait;
     if (loc == "loc") {
@@ -5082,60 +5103,8 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         descriptionDiv.innerHTML += "</bulletlist>";
     }
 
-    if ("description" in currentTrait || "extraLookup" in currentTrait) {
-        if ("extraLookup" in currentTrait) {
-            const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup);
-            if ("hyperlink" in valueLookup) {
-                modName.innerHTML = RemoveHyperLinks(valueLookup.hyperlink).toUpperCase();
-            } else if ("name" in valueLookup) {
-                modName.innerHTML = RemoveHyperLinks(valueLookup.name).toUpperCase();
-            }
-            const valueLookup2 = "extraLookup2" in currentTrait ? findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2) : undefined;
-            if (valueLookup2) {
-                if ("hyperlink" in valueLookup2) {
-                    modName.innerHTML = RemoveHyperLinks(valueLookup2.hyperlink).toUpperCase();
-                } else if ("name" in valueLookup2) {
-                    modName.innerHTML = RemoveHyperLinks(valueLookup2.name).toUpperCase();
-                }
-            }
-            // a culture's and a sub-culture's texts as the Faction Traits page's culture card has them (empire.js; the
-            // maintainer, 2026-12-18): a culture's bio, then its lore as a paragraph of its own, then its bullets (here the
-            // lore came first and the bio ran on after it: "…arcane prowess.They have integrated…"; the game shows no bio);
-            // a sub-culture's full text, the faction creation's shorter one only where there is no other (Mercantile's)
-            if (typeof EmCreatorText === "function" && originalTrait.type === "Culture") {
-                descriptionDiv.innerHTML += EmCreatorText(originalTrait);
-            } else if (originalTrait.type === "SubCulture") {
-                descriptionDiv.innerHTML += valueLookup.description || valueLookup.fpg_description || "";
-            } else {
-                if ("description_short" in valueLookup) {
-                    descriptionDiv.innerHTML += "<br>" + valueLookup.description_short;
-                }
-                if ("lore" in valueLookup) {
-                    descriptionDiv.innerHTML += valueLookup.lore;
-                }
-                if ("bio" in valueLookup) {
-                    descriptionDiv.innerHTML += valueLookup.bio;
-                }
-                if ("fpg_description" in valueLookup) {
-                    descriptionDiv.innerHTML += valueLookup.fpg_description;
-                } else if ("description" in valueLookup) {
-                    descriptionDiv.innerHTML += valueLookup.description;
-                }
-                if (valueLookup2) {
-                    if ("lore" in valueLookup2) {
-                        descriptionDiv.innerHTML += valueLookup2.lore;
-                    }
-                    if ("fpg_description" in valueLookup2) {
-                        descriptionDiv.innerHTML += valueLookup2.fpg_description;
-                    } else if ("description" in valueLookup2) {
-                        descriptionDiv.innerHTML += valueLookup2.description;
-                    }
-                }
-            }
-        } else {
-            descriptionDiv.innerHTML += currentTrait.description;
-        }
-    }
+    // a ruler type, culture, form or class (FactionCreation.json)
+    descriptionDiv.innerHTML += FactionText(currentTrait);
 
     if ("DLC" in currentTrait) {
         let newDivForMount = AddDLCTag(currentTrait.DLC);
@@ -5161,15 +5130,11 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         descriptionDiv.innerHTML += "</bulletlist>";
     }
 
-    if ("incompatible_society_traits" in currentTrait) {
-        descriptionDiv.innerHTML += '<br><br><span class="mod_name">INCOMPATIBLE WITH: </span><bulletlist>';
-
-        for (let k = 0; k < currentTrait.incompatible_society_traits.length; k++) {
-            descriptionDiv.innerHTML += "<bullet>" + currentTrait.incompatible_society_traits[k].name + "</bullet>";
-        }
-        descriptionDiv.innerHTML += "</bulletlist>";
+    const without = IncompatibleNames((currentTrait.incompatible_society_traits || currentTrait.incompatible || []).map((i) => i.name), currentTrait.name);
+    if (without.length) {
+        descriptionDiv.innerHTML +=
+            '<br><br><span class="mod_name">INCOMPATIBLE WITH: </span><bulletlist>' + without.map((name) => "<bullet>" + name + "</bullet>").join("") + "</bulletlist>";
     }
-
 
     const rallyUnits = TraitRallyUnits(currentTrait);
     if (rallyUnits.length) descriptionDiv.append(UnitUnlocksMenu(rallyUnits, "Rally Units"));
@@ -5194,9 +5159,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
 
     let imagelink = divOrigin.querySelector("#modicon");
     let iconLink = currentTrait.icon;
-    if ("extraLookup" in currentTrait || iconLink == undefined) {
-        // fallback
-        iconLink = currentTrait.id;
+    if (jsonFactionCreation.includes(originalTrait)) {
         imagelink.setAttribute("src", "/evolved/Icons/FactionCreation/" + iconLink + ".png");
     } else {
         if (iconLink.startsWith("_")) {

@@ -1,18 +1,10 @@
 searchParams = new URLSearchParams(window.location.search);
 searchKeyword = searchParams.get("u");
 
-var ListOfSubcultureHolders = [
-    "Architect",
-    "Primal",
-    "Mystic",
-    "Oathsworn",
-    "Feudal",
-    "Dark",
-    "Nomad",
-    "Reaver",
-    "Mercantile"
-];
-var ListOfSubsocietyHolders = ["Vision of Promise", "Vision of Ruin", "Vision of Destiny"];
+// whether a choice has parts of its own to pick from: a ruler type's types, a culture's sub-cultures, a Vision's readings
+function HasParts(choice) {
+    return Boolean(choice) && jsonFactionCreation.some((e) => e.requirement === choice.name);
+}
 
 var currentOrigin = "";
 var currentTome = "";
@@ -40,22 +32,6 @@ var currentAffinityTotal = "";
 var currentHighlights = "";
 
 var extraOrder, extraChaos, extraNature, extraMaterium, extraShadow, extraAstral;
-
-var listOfPantheonTraits = [
-    "talented_collectors",
-    "subterranean_society",
-    "mana_addicts",
-    "bannerlords",
-    "chosen_destroyers",
-    "cult_of_personality",
-    "vigilante_knights",
-    "druidic_terraformers",
-    "merciless_slavers__evilact__",
-    "relentless_crusaders__goodact__",
-    "silver_tongued",
-
-    "perfectionist_artisans"
-];
 
 var currentTomeList = [];
 var currentSignatureSkills = [];
@@ -124,13 +100,16 @@ function SetRandomStart(overwriteParameter) {
         listofChoice.push("Origin");
         listofChoice.push("Form");
 
+        // each pick goes with those before it, the sub-culture before the traits it can't go with
+        currentCulture = currentSubCulture = currentSociety1 = currentSociety2 = "";
+        currentFormTraitList = [];
         listofChoice.push("Culture");
+        listofChoice.push("SubCulture");
         listofChoice.push("FormTrait");
         listofChoice.push("Society1");
         listofChoice.push("Society2");
         listofChoice.push("Class");
         listofChoice.push("SubType");
-        listofChoice.push("SubCulture");
         listofChoice.push("SubSociety1");
         listofChoice.push("SubSociety2");
 
@@ -156,10 +135,6 @@ function SetRandomStart(overwriteParameter) {
                     break;
 
                 case "Culture":
-                    hasAdaptionGroup = currentFormTraitList.some((item) => item.group_name === "ADAPTATION");
-                    while (hasAdaptionGroup && randomEntry.name.indexOf("Primal") != -1) {
-                        randomEntry = GetRandomEntry(listofChoice[j]);
-                    }
                     currentCulture = randomEntry;
                     break;
                 case "FormTrait":
@@ -322,55 +297,12 @@ function selectOrigin(origin, type) {
             break;
         case "Origin":
             currentOrigin = origin;
-            if (origin.name != "Dragon Lord" && origin.name != "Giant King" && origin.name != "Elder Vampire") {
-                currentSubType = "";
-            } else {
-                let newBit;
-                // load default class
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (origin.name == "Dragon Lord") {
-                        if (jsonFactionCreation[index].id === "astral_dragon") {
-                            newBit = jsonFactionCreation[index];
-                        }
-                    } else if (origin.name == "Giant King") {
-                        if (jsonFactionCreation[index].id === "rock_giant_king") {
-                            newBit = jsonFactionCreation[index];
-                        }
-                    } else if (origin.name == "Elder Vampire") {
-                        if (jsonFactionCreation[index].id === "elder_vampire_pureblood") {
-                            newBit = jsonFactionCreation[index];
-                        }
-                    }
-                }
-                currentSubType = newBit;
-            }
+            // the first of its types, as the game lists them
+            currentSubType = GetAllSubTypes()[0] || "";
             selectOrigin(currentSubType, "SubType");
 
-            if (origin.name == "Eldritch Sovereign" && currentClass.id != "mage" && currentClass.id != "ritualist") {
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (jsonFactionCreation[index].id === "mage") {
-                        newBit = jsonFactionCreation[index];
-                    }
-                }
-                currentClass = newBit;
-            }
-            // change ranger to warrior for dragon lord
-            if (origin.name == "Dragon Lord" && currentClass.id == "ranger") {
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (jsonFactionCreation[index].id === "warrior") {
-                        newBit = jsonFactionCreation[index];
-                    }
-                }
-                currentClass = newBit;
-            }
-            if (origin.name == "Giant King" && currentClass.id == "ranger") {
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (jsonFactionCreation[index].id === "warrior") {
-                        newBit = jsonFactionCreation[index];
-                    }
-                }
-                currentClass = newBit;
-            }
+            // a class the ruler type can't have (a Dragon Lord is no Ranger) makes way for the first it can
+            if (incompatibleCheck("Class", currentClass)) currentClass = GetAllClasses().find((c) => !incompatibleCheck("Class", c));
             selectOrigin(currentClass, "Class");
 
             break;
@@ -381,11 +313,12 @@ function selectOrigin(origin, type) {
         case "Culture":
             currentCulture = origin;
 
-            if (!ListOfSubcultureHolders.includes(origin.name)) {
+            if (!HasParts(origin)) {
                 currentSubCulture = "";
             } else {
-                // the first of its sub-cultures, as the game lists them (was the last in FactionCreation.json)
-                currentSubCulture = GetAllSubCultureSetups()[0];
+                // the first of its sub-cultures, as the game lists them, that goes with the traits chosen
+                const subcultures = GetAllSubCultureSetups();
+                currentSubCulture = subcultures.find((s) => !incompatibleCheck("SubCulture", s)) || subcultures[0];
             }
 
             selectOrigin(currentSubCulture, "SubCulture");
@@ -397,44 +330,14 @@ function selectOrigin(origin, type) {
         case "Society1":
             currentSociety1 = origin;
 
-            if (!ListOfSubsocietyHolders.includes(origin.name)) {
-                currentSubSociety1 = "";
-            } else {
-                let newBit;
-                // load default class
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (
-                        jsonFactionCreation[index].type == "SubSociety" &&
-                        jsonFactionCreation[index].requirement == origin.name
-                    ) {
-                        newBit = jsonFactionCreation[index];
-                        continue;
-                    }
-                }
-
-                currentSubSociety1 = newBit;
-            }
+            // the first of a Vision's readings
+            currentSubSociety1 = GetAllSubProphecySetups(1)[0] || "";
             selectOrigin(currentSubSociety1, "SubSociety1");
             break;
         case "Society2":
             currentSociety2 = origin;
-            if (!ListOfSubsocietyHolders.includes(origin.name)) {
-                currentSubSociety2 = "";
-            } else {
-                let newBit;
-                // load default class
-                for (let index = 0; index < jsonFactionCreation.length; index++) {
-                    if (
-                        jsonFactionCreation[index].type == "SubSociety" &&
-                        jsonFactionCreation[index].requirement == origin.name
-                    ) {
-                        newBit = jsonFactionCreation[index];
-                        continue;
-                    }
-                }
-
-                currentSubSociety2 = newBit;
-            }
+            // the first of a Vision's readings
+            currentSubSociety2 = GetAllSubProphecySetups(2)[0] || "";
             selectOrigin(currentSubSociety2, "SubSociety2");
             break;
         case "SubType":
@@ -1122,11 +1025,11 @@ function SetButtonInfo(button, origin, type, inSelectionsList) {
 
     if (type === "SubType" && !["Dragon Lord", "Giant King", "Elder Vampire"].includes(currentOrigin.name)) return;
 
-    if (type === "SubCulture" && !ListOfSubcultureHolders.includes(currentCulture.name)) return;
+    if (type === "SubCulture" && !HasParts(currentCulture)) return;
 
-    if (type === "SubSociety1" && !ListOfSubsocietyHolders.includes(currentSociety1.name)) return;
+    if (type === "SubSociety1" && !HasParts(currentSociety1)) return;
 
-    if (type === "SubSociety2" && !ListOfSubsocietyHolders.includes(currentSociety2.name)) return;
+    if (type === "SubSociety2" && !HasParts(currentSociety2)) return;
 
     const image = createImage(type, origin);
 
@@ -1207,20 +1110,7 @@ function findOriginLocName(origin, type) {
         case "SubCulture":
         case "SubType":
         case "Form":
-            if ("extraLookup" in origin) {
-                const valueLookup = findBy(jsonAllFromPOLocalized, "id", origin.extraLookup);
-                if ("extraLookup2" in origin) {
-                    const valueLookup2 = findBy(jsonAllFromPOLocalized, "id", origin.extraLookup2);
-
-                    newOrigin = valueLookup2.hyperlink || valueLookup2.name || valueLookup2.title;
-                } else {
-                    newOrigin = valueLookup.hyperlink || valueLookup.name;
-                }
-            } else {
-                newOrigin = origin.name;
-            }
-            newOrigin = RemoveHyperLinks(newOrigin);
-            newOrigin = newOrigin.split("{")[0];
+            newOrigin = origin.name;
             break;
 
         case "Tome":
@@ -1288,7 +1178,8 @@ function createButtonText(origin, type) {
         span.innerHTML += ` <${tag}></${tag}>`;
     }
 
-    if (listOfPantheonTraits.includes(origin.id)) {
+    // the society traits the faction creation doesn't show at first are the Pantheon's
+    if (origin.type === "society" && !origin.front_end) {
         span.innerHTML += " <pantheon></pantheon>";
     }
 
@@ -1323,14 +1214,6 @@ function createTooltip(origin, type) {
 
             tooltip.innerHTML = el.firstElementChild.innerHTML;
             showTrait(origin.id, tooltip);
-            if ((origin.incompatible_society_traits || origin.incompatible) && type == "Culture") {
-                tooltip.innerHTML += `<br><br><span class="mod_name">INCOMPATIBLE WITH: </span><bulletlist>`;
-                const incompatibles = originLoc.incompatible_society_traits || originLoc.incompatible;
-                for (const i of incompatibles) {
-                    tooltip.innerHTML += `<bullet>${i.name}</bullet>`;
-                }
-                tooltip.innerHTML += "</bulletlist>";
-            }
             break;
 
         case "Tome":
@@ -2575,9 +2458,7 @@ function GetAllSubCultureSetups() {
         }
     }
 
-    // as the game's faction creation lists them (AddExtraData's order, from Cultures.json): the ids, words, sorted as
-    // numbers left them in FactionCreation.json's order
-    listOfAllSubCultTypes.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    // as the game's faction creation lists them: FactionCreation.json's order
     return listOfAllSubCultTypes;
 }
 
@@ -2662,11 +2543,7 @@ function GetRandomEntry(type) {
             var list = GetAllSubTypes(currentOrigin);
 
             randomOrigin = list[Math.floor(Math.random() * list.length)];
-            if (
-                currentOrigin.name != "Dragon Lord" &&
-                currentOrigin.name != "Giant King" &&
-                currentOrigin.name != "Elder Vampire"
-            ) {
+            if (!HasParts(currentOrigin)) {
                 randomOrigin = "";
             }
             break;
@@ -2675,7 +2552,7 @@ function GetRandomEntry(type) {
 
             randomOrigin = list[Math.floor(Math.random() * list.length)];
 
-            if (!ListOfSubcultureHolders.includes(currentCulture.name)) {
+            if (!HasParts(currentCulture)) {
                 randomOrigin = "";
             }
 
@@ -2685,7 +2562,7 @@ function GetRandomEntry(type) {
             var list = GetAllSubProphecySetups(1);
 
             randomOrigin = list[Math.floor(Math.random() * list.length)];
-            if (!ListOfSubsocietyHolders.includes(currentSociety1.name)) {
+            if (!HasParts(currentSociety1)) {
                 randomOrigin = "";
             }
             break;
@@ -2693,7 +2570,7 @@ function GetRandomEntry(type) {
             var list = GetAllSubProphecySetups(2);
 
             randomOrigin = list[Math.floor(Math.random() * list.length)];
-            if (!ListOfSubsocietyHolders.includes(currentSociety2.name)) {
+            if (!HasParts(currentSociety2)) {
                 randomOrigin = "";
             }
             break;
@@ -2709,116 +2586,25 @@ function GetRandomEntry(type) {
     return randomOrigin;
 }
 
+// whether two choices can't go together, by what either lists (TraitExtras.json, FactionCreation.json's incompatible)
+function CantGoWith(a, b) {
+    const lists = (x, y) => (x.incompatible_society_traits || x.incompatible || []).some((i) => i.name === y.name);
+    return Boolean(a && b) && (lists(a, b) || lists(b, a));
+}
+
+// whether a class, society trait, culture or sub-culture can't go with what is chosen beside it
 function incompatibleCheck(type, origin) {
-    var incompatibleWithSetup = false;
-
-    // check from culture too
-
-    if ("incompatible" in origin) {
-        if (type === "Culture") {
-            var i = "";
-            var j = "";
-            for (let i in origin.incompatible) {
-                if (
-                    origin.incompatible[i].name === currentSociety1.name ||
-                    origin.incompatible[i].name === currentSociety2.name
-                ) {
-                    incompatibleWithSetup = true;
-                }
-                for (j in currentFormTraitList) {
-                    if (currentFormTraitList[j].name.indexOf(origin.incompatible[i].name) != -1)
-                        incompatibleWithSetup = true;
-                }
-            }
-        }
-    }
-
-    if (currentCulture != "") {
-        if ("incompatible" in currentCulture) {
-            for (let index = 0; index < currentCulture.incompatible.length; index++) {
-                if (origin.name == currentCulture.incompatible[index].name) {
-                    {
-                        incompatibleWithSetup = true;
-                    }
-                }
-            }
-        }
-    }
-
-    if ("incompatible_society_traits" in origin) {
-        if (type === "Society1") {
-            let i = "";
-            // also check from culture here
-
-            for (let i in origin.incompatible_society_traits) {
-                if (currentSociety2 != "") {
-                    if (
-                        origin.incompatible_society_traits[i].name
-                            .toLowerCase()
-                            .indexOf(currentSociety2.name.toLowerCase()) != -1
-                    ) {
-                        incompatibleWithSetup = true;
-                    }
-                }
-            }
-        }
-        if (type === "Society2") {
-            var i = "";
-
-            for (let i in origin.incompatible) {
-                if (currentSociety1 != "") {
-                    if (origin.incompatible[i].name.toLowerCase().indexOf(currentSociety1.name.toLowerCase()) != -1) {
-                        incompatibleWithSetup = true;
-                    }
-                }
-            }
-        }
-    }
-
-    if (currentSociety1 != "") {
-        // only one vision
-        if (currentSociety1.name.indexOf("Vision of") != -1 && origin.name.indexOf("Vision of") != -1) {
-            incompatibleWithSetup = true;
-        }
-    }
-
-    if (currentSociety2 != "") {
-        // only one vision
-        if (currentSociety2.name.indexOf("Vision of") != -1 && origin.name.indexOf("Vision of") != -1) {
-            incompatibleWithSetup = true;
-        }
-    }
-
-    if (currentSociety1.name === origin.name) {
-        incompatibleWithSetup = true;
-    } else if (currentSociety2.name === origin.name) {
-        incompatibleWithSetup = true;
-    }
-
-    // add class incompatiblity?
-    if (type === "Class") {
-        if (origin.name == "Ranger") {
-            if (
-                currentOrigin.name == "Dragon Lord" ||
-                currentOrigin.name == "Eldritch Sovereign" ||
-                currentOrigin.name == "Giant King"
-            ) {
-                incompatibleWithSetup = true;
-            }
-        }
-        if (
-            origin.name == "Defender" ||
-            origin.name == "Warrior" ||
-            origin.name == "Spellblade" ||
-            origin.name == "Death Knight"
-        ) {
-            if (currentOrigin.name == "Eldritch Sovereign") {
-                incompatibleWithSetup = true;
-            }
-        }
-    }
-
-    return incompatibleWithSetup;
+    const beside = {
+        Class: [currentOrigin],
+        Society1: [currentSociety2, currentCulture, currentSubCulture, ...currentFormTraitList],
+        Society2: [currentSociety1, currentCulture, currentSubCulture, ...currentFormTraitList],
+        Culture: [currentSociety1, currentSociety2, ...currentFormTraitList],
+        SubCulture: [currentSociety1, currentSociety2, ...currentFormTraitList]
+    }[type];
+    if (!beside) return false;
+    // a society trait can be chosen once
+    if (type.startsWith("Society") && origin.name === beside[0]?.name) return true;
+    return beside.some((chosen) => CantGoWith(origin, chosen));
 }
 
 function toggleSelection(origin, button, type, event) {
@@ -2868,47 +2654,9 @@ function updateSelectedOptions(origin) {
     }
 }
 
+// whether a form trait can go with those chosen, the culture and the society traits
 function checkCompatibilityTraits(entry) {
-    const exclusiveGroups = ["Adaptations", "Mounts", "DAMAGE_RETALIATION", "TACTICS", "Flaws"];
-
-    // Check if only one of each exclusive group can exist
-    if (exclusiveGroups.includes(entry.group_name)) {
-        const hasSameGroup = currentFormTraitList.some((item) => item.group_name === entry.group_name);
-
-        const isBlockedByPrimal = entry.group_name === "Adaptations" && currentCulture.name.includes("Primal");
-
-        if (hasSameGroup || isBlockedByPrimal) {
-            return false;
-        }
-    }
-
-    // Normalize to array of names
-    const currentTraitNames = currentFormTraitList.map((item) => item.name);
-
-    // --- Forward check: entry conflicts with something already selected
-    if (Array.isArray(entry.incompatible_society_traits)) {
-        const incompatibleNames = entry.incompatible_society_traits.map((i) => (typeof i === "string" ? i : i.name));
-
-        const hasIncompatible = incompatibleNames.some((name) => currentTraitNames.includes(name));
-        if (hasIncompatible) {
-            return false;
-        }
-    }
-
-    // --- Reverse check: something already selected conflicts with entry
-    for (const trait of currentFormTraitList) {
-        if (Array.isArray(trait.incompatible_society_traits)) {
-            const incompatibleNames = trait.incompatible_society_traits.map((i) =>
-                typeof i === "string" ? i : i.name
-            );
-
-            if (incompatibleNames.includes(entry.name)) {
-                return false;
-            }
-        }
-    }
-
-    return true;
+    return ![...currentFormTraitList, currentCulture, currentSubCulture, currentSociety1, currentSociety2].some((chosen) => chosen !== entry && CantGoWith(entry, chosen));
 }
 
 function toggleArrayEntry(array, entry) {

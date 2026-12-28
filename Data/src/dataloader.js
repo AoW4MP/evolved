@@ -137,6 +137,7 @@ async function GetAllData(selectedLang) {
         "TomeExtras.json",
         "BuilderLookupHero.json",
         "FactionCreation.json",
+        "TraitExtras.json",
         "StatusEffects.json",
         "ExtraToolTips.json",
         "all_spawnsets_strategic.json",
@@ -207,6 +208,7 @@ async function GetAllData(selectedLang) {
             "jsonBuilderHeroLookUp",
 
             "jsonFactionCreation",
+            "jsonTraitExtras",
             "jsonStatusEffects",
             "jsonExtraTooltips",
             "jsonSpawnSetsStrat",
@@ -513,25 +515,12 @@ function AddExtraData() {
         }
     }
 
-    // a Vision's reading has the game's name, the title of its quest's first event (Prophecies.json's name,
-    // aow4_diff_tools' prophecies.py: Destiny of Nature, Paradise, Lost): upstream's FactionCreation.json, which the
-    // faction builder and the unit cards take the readings from, gave names no game text has ("Visions of Destiny :
-    // Nature Affinity: Cultivators")
-    for (const entry of jsonFactionCreation) {
-        const name = PoText(jsonProphecies?.[entry.id]?.name);
-        if (name) entry.name = name;
-    }
-
-    // a sub-culture has the game's name and place among its culture's, as its faction creation shows them
-    // (Cultures.json, aow4_diff_tools' unitextras.py; found by its name's msgid, the Architect's six by their names):
-    // upstream's FactionCreation.json named them "Mystic - School of Attunement", "Reaver - Federated", in its own order
-    for (const entry of jsonFactionCreation) {
-        if (entry.type !== "SubCulture") continue;
-        const subcultures = CultureSubcultures(entry.requirement);
-        const order = subcultures.findIndex((s) => s.msgid === entry.extraLookup + "@NAME" || s.name === entry.name);
-        if (order < 0) continue;
-        entry.name = subcultures[order].name;
-        entry.order = order;
+    // what a form or society trait can't go with, the game's (TraitExtras.json, aow4_diff_tools' factions.py): the dump
+    // lists only what the trait names itself, not what names it, nor a culture, nor its own group (one mount at most)
+    for (const trait of [...jsonFactionCreation2, ...jsonFactionCreation2Localized]) {
+        const others = jsonTraitExtras.incompatible[trait.id];
+        if (others) trait.incompatible_society_traits = others;
+        else delete trait.incompatible_society_traits;
     }
 }
 

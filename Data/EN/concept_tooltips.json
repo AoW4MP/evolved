@@ -673,21 +673,21 @@
   },
   "GLOBAL.PactOfVassalageLvl-1Concept": {
     "name": "Tributary",
-    "icon": null,
+    "icon": "rs_vassalage-1",
     "globalName": "GLOBAL.PactOfVassalageLvl-1Concept",
     "displayHtml": "Tributary",
     "description": "<bulletlist><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] with this <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] provide <eventColor>{incomePercentage}</eventColor>% of its income.</bullet><bullet>Shares all of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink].</bullet><bullet>Contributes <eventColor>{commandPoints}</eventColor><recruitmentPoints></recruitmentPoints> to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>War Coordination is disabled and no new armies will be sent out.</bullet></bulletlist>"
   },
   "GLOBAL.PactOfVassalageLvl-2Concept": {
     "name": "Minor Tributary",
-    "icon": null,
+    "icon": "rs_vassalage-2",
     "globalName": "GLOBAL.PactOfVassalageLvl-2Concept",
     "displayHtml": "Minor Tributary",
     "description": "<bulletlist><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] with this <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] provide <eventColor>{incomePercentage}</eventColor>% of its income.</bullet><bullet>Shares all of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink].</bullet><bullet>Contributes <eventColor>{commandPoints}</eventColor><recruitmentPoints></recruitmentPoints> to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet></bulletlist>"
   },
   "GLOBAL.PactOfVassalageLvl-3Concept": {
     "name": "Denying Tributary",
-    "icon": null,
+    "icon": "rs_vassalage-3",
     "globalName": "GLOBAL.PactOfVassalageLvl-3Concept",
     "displayHtml": "Denying Tributary",
     "description": "<bulletlist><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] with this <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] provide <eventColor>{incomePercentage}</eventColor>% of its income.</bullet><bullet>Shares none of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink].</bullet><bullet>Contributes nothing to the Rally of the Lieges.</bullet></bulletlist>"
@@ -753,7 +753,7 @@
     "icon": null,
     "globalName": "GLOBAL.VassalagePhaseConcept",
     "displayHtml": "Vassalage Phase",
-    "description": "During the vassalage phase, only the overlord [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] may [hyperlink,GLOBAL.NegotiationConcept]negotiate[/hyperlink] with a <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]. Other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink] can only declare <rs_war></rs_war> [hyperlink,GLOBAL.IndependentCityWarConcept]War[/hyperlink] on the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] by declaring war on the Free City overlord.<br><br>These are the [hyperlink,GLOBAL.PvEDiplStateConcept]Diplomatic States[/hyperlink] of the Vassalage Phase:<bulletlist><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-3Concept.Hyperlink}</eventColor></bullet><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-2Concept.Hyperlink}</eventColor></bullet><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-1Concept.Hyperlink}</eventColor></bullet><bullet><rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink]</bullet><bullet><rs_vassalage1></rs_vassalage1> [hyperlink,GLOBAL.PactOfVassalageLvl1Concept]Bonded Vassalage[/hyperlink]</bullet><bullet><rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink]</bullet><bullet><rs_vassalage3></rs_vassalage3> [hyperlink,GLOBAL.PactOfVassalageLvl3Concept]Supreme Vassalage[/hyperlink]</bullet></bulletlist><br>Once <rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink] is reached, the <rs_intergration></rs_intergration> [hyperlink,GLOBAL.PactOfIntegrationConcept]Pact of Integration[/hyperlink] becomes available, allowing an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] to fully absorb the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]."
+    "description": "During the vassalage phase, only the overlord [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] may [hyperlink,GLOBAL.NegotiationConcept]negotiate[/hyperlink] with a <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]. Other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink] can only declare <rs_war></rs_war> [hyperlink,GLOBAL.IndependentCityWarConcept]War[/hyperlink] on the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] by declaring war on the Free City overlord.<br><br>These are the [hyperlink,GLOBAL.PvEDiplStateConcept]Diplomatic States[/hyperlink] of the Vassalage Phase:<bulletlist><bullet><rs_vassalage-3></rs_vassalage-3> [hyperlink,GLOBAL.PactOfVassalageLvl-3Concept]Denying Tributary[/hyperlink]</bullet><bullet><rs_vassalage-2></rs_vassalage-2> [hyperlink,GLOBAL.PactOfVassalageLvl-2Concept]Minor Tributary[/hyperlink]</bullet><bullet><rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink]</bullet><bullet><rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink]</bullet><bullet><rs_vassalage1></rs_vassalage1> [hyperlink,GLOBAL.PactOfVassalageLvl1Concept]Bonded Vassalage[/hyperlink]</bullet><bullet><rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink]</bullet><bullet><rs_vassalage3></rs_vassalage3> [hyperlink,GLOBAL.PactOfVassalageLvl3Concept]Supreme Vassalage[/hyperlink]</bullet></bulletlist><br>Once <rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink] is reached, the <rs_intergration></rs_intergration> [hyperlink,GLOBAL.PactOfIntegrationConcept]Pact of Integration[/hyperlink] becomes available, allowing an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] to fully absorb the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]."
   },
   "GLOBAL.TruceConcept": {
     "name": "Truce",
@@ -1243,14 +1243,14 @@
     "icon": "rs_eternal",
     "globalName": "GLOBAL.CrystalDwellingEternalPactConcept",
     "displayHtml": "Eternal Pact",
-    "description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] shares its vision.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_ASTROLABE_ARTIFACT]Lithorite Astrolabe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.STRUCTURE_UPGRADES.ETERNAL_EMBASSY]Eternal Embassy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_SIMULACRUM]Lithorine Simulacrum[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_GOLDSEEKERS_PICKAXE]Eternal goldseekers pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_LITHORINE_ORB]Eternal lithorine orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_SHATTERBLADES]Eternal shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_TITANS_GREATBOW]Eternal titans greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] in addition to their other rewards.</bullet><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] grants a substantial <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income boon.</bullet></bulletlist>"
+    "description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] shares its vision.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_ASTROLABE_ARTIFACT]Lithorite Astrolabe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.STRUCTURE_UPGRADES.ETERNAL_EMBASSY]Eternal Embassy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_SIMULACRUM]Lithorine Simulacrum[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_GOLDSEEKERS_PICKAXE]Eternal Goldseeker's Pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_LITHORINE_ORB]Eternal Lithorite Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_SHATTERBLADES]Eternal Shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_TITANS_GREATBOW]Eternal Titan's Greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] in addition to their other rewards.</bullet><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] grants a substantial <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income boon.</bullet></bulletlist>"
   },
   "GLOBAL.CrystalDwellingTruceConcept": {
     "name": "Truce",
     "icon": "rs_neutral",
     "globalName": "GLOBAL.CrystalDwellingTruceConcept",
     "displayHtml": "Truce",
-    "description": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] tolerates you.<br><br>Counts as <rs_neutral></rs_neutral> [hyperlink,GLOBAL.IndependentCityNeutralConcept]Neutral[/hyperlink] state.<br><br>Crystal Dwellings do not care about Province Claims.<br><br>You cannot assign a <whisperingStone></whisperingStone> [hyperlink,GLOBAL.DiplomaticTokenConcept]Whispering Stone[/hyperlink] to Crystal Dwellings. Instead, completing quests will let you reach higher diplomatic states and eventually an <rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink].<br><br>Unlocks purchase of the following trade items via Cooperation:<br><bulletlist><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_CORE]Lithorine Core[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYSTALRUNNER_MOUNT]Crystalrunner mount[/hyperlink]</bullet></bulletlist>"
+    "description": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] tolerates you.<br><br>Counts as <rs_neutral></rs_neutral> [hyperlink,GLOBAL.IndependentCityNeutralConcept]Neutral[/hyperlink] state.<br><br>Crystal Dwellings do not care about Province Claims.<br><br>You cannot assign a <whisperingStone></whisperingStone> [hyperlink,GLOBAL.DiplomaticTokenConcept]Whispering Stone[/hyperlink] to Crystal Dwellings. Instead, completing quests will let you reach higher diplomatic states and eventually an <rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink].<br><br>Unlocks purchase of the following trade items via Cooperation:<br><bulletlist><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_CORE]Lithorine Core[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYSTALRUNNER_MOUNT]Crystalrunner Mount[/hyperlink]</bullet></bulletlist>"
   },
   "GLOBAL.LavaRunesteleConcept": {
     "name": "Lava Runestele",
@@ -1467,7 +1467,7 @@
     "icon": null,
     "globalName": "GLOBAL.DevotionConcept",
     "displayHtml": "Devotion",
-    "description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.NOBILITY]Nobility[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.WARRIORS_SOUL]Warrior's Soul[/hyperlink] culture unit abilities.</bullet><bullet><happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] in your cities.</bullet></bulletlist><br>Levels of Devotion:<bulletlist><bullet>120 to 130: <devotion3></devotion3> [hyperlink,GLOBAL.Devotion3Concept]Paragon[/hyperlink]</bullet><bullet>70 to 119: <devotion2></devotion2> [hyperlink,GLOBAL.Devotion2Concept]Devotee[/hyperlink]</bullet><bullet>20 to 69: <devotion1></devotion1> [hyperlink,GLOBAL.Devotion1Concept]Adherent[/hyperlink]</bullet><bullet>0 to 19: <devotion0></devotion0> [hyperlink,GLOBAL.Devotion0Concept]Neutral[/hyperlink]</bullet><bullet>-1 to -40: <eventColor>{GLOBAL.Devotion-1Concept.Hyperlink}</eventColor></bullet></bulletlist>"
+    "description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.NOBILITY]Nobility[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.WARRIORS_SOUL]Warrior's Soul[/hyperlink] culture unit abilities.</bullet><bullet><happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] in your cities.</bullet></bulletlist><br>Levels of Devotion:<bulletlist><bullet>120 to 130: <devotion3></devotion3> [hyperlink,GLOBAL.Devotion3Concept]Paragon[/hyperlink]</bullet><bullet>70 to 119: <devotion2></devotion2> [hyperlink,GLOBAL.Devotion2Concept]Devotee[/hyperlink]</bullet><bullet>20 to 69: <devotion1></devotion1> [hyperlink,GLOBAL.Devotion1Concept]Adherent[/hyperlink]</bullet><bullet>0 to 19: <devotion0></devotion0> [hyperlink,GLOBAL.Devotion0Concept]Neutral[/hyperlink]</bullet><bullet>-1 to -40: <devotion-1></devotion-1> [hyperlink,GLOBAL.Devotion-1Concept]Oathbreaker[/hyperlink]</bullet></bulletlist>"
   },
   "GLOBAL.MistConcept": {
     "name": "Mist",
@@ -3889,7 +3889,7 @@
     "icon": "rs_stone",
     "globalName": "GLOBAL.CrystalDwellingStonePactConcept",
     "displayHtml": "Stone Pact",
-    "description": "<bulletlist><bullet>The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] opens its borders.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_SCROLL_ARTIFACT]Lithorite Scroll[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_NEEDLER]Lithorine Needler[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseekers pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatter blades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titans greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed hero items in addition to their other rewards.</bullet></bulletlist>"
+    "description": "<bulletlist><bullet>The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] opens its borders.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_SCROLL_ARTIFACT]Lithorite Scroll[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_NEEDLER]Lithorine Needler[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseeker's Pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titan's Greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed hero items in addition to their other rewards.</bullet></bulletlist>"
   },
   "GLOBAL.DSAllianceConcept": {
     "name": "Alliance",
@@ -3962,8 +3962,8 @@
     "description": "When a race adapts to its surroundings and the actions of their [hyperlink,GLOBAL.KeeperConcept]race keeper[/hyperlink], the race council may decide to proclaim a new era for their people. When they do, they approach the race keeper in an event, where it is decided if this change will manifest into a destiny trait.<br><br>Destiny traits change a race's [hyperlink,GLOBAL.AffinityConcept]Affinity[/hyperlink] or [hyperlink,GLOBAL.AlignmentConcept]Alignment[/hyperlink] and need to be accepted with care, since they come with an inherent up- and downside."
   },
   "GLOBAL.Devotion-1Concept": {
-    "name": "[devotion-1/] Oathbreaker",
-    "icon": null,
+    "name": "Oathbreaker",
+    "icon": "devotion-1",
     "globalName": "GLOBAL.Devotion-1Concept",
     "displayHtml": "Oathbreaker",
     "description": "<bulletlist><bullet>Cities have -40 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink].</bullet></bulletlist>"
@@ -7981,6 +7981,13 @@
     "description": "<bulletlist><bullet>Requires target owned [hyperlink,GLOBAL.CityConcept]City[/hyperlink] with 3 or more [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink] in its [hyperlink,GLOBAL.DomainConcept]Domain[/hyperlink] adjacent to the [hyperlink,GLOBAL.STRUCTURES.BROKEN_WIZARD_TOWER]Broken Wizard's Throne[/hyperlink].</bullet><bullet>Each City can only be targeted once by this Spell.</bullet><bullet>Immediately unlocks a random [hyperlink,GLOBAL.SpellConcept]Spell[/hyperlink] that you do not have access to yet.</bullet></bulletlist>",
     "image": "0000049300001630"
   },
+  "GLOBAL.SPECIAL_OPERATIONS.???'S_FEY_ABOMINATION": {
+    "name": "Belbedor's Folly",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.???'S_FEY_ABOMINATION",
+    "displayHtml": "Belbedor's Folly",
+    "description": "Summon a [hyperlink,GLOBAL.UNITS.FEY_ABOMINATION]Feylor[/hyperlink], a powerful unit that uses the abilities of a powerful fiend with a Fey twist."
+  },
   "GLOBAL.SPECIAL_OPERATIONS.ABRADE_MOUNTAIN": {
     "name": "Summon Storm Runestele",
     "icon": null,
@@ -8052,6 +8059,14 @@
     "displayHtml": "Arcane Renewal",
     "description": "Target friendly unit heals 30 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink].",
     "image": "000004A600000B0A"
+  },
+  "GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE": {
+    "name": "Artica's Ice Age",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE",
+    "displayHtml": "Artica's Ice Age",
+    "description": "Up to 40 random [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink] gain an Ice Age Hazard. At the start of the next turn, those hazards expire and:<bulletlist><bullet>Enemy units sustain 20 <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet><bullet>Provinces are destroyed.</bullet></bulletlist><bullet>The province:<bulletlist><bullet>Gains [hyperlink,GLOBAL.SnowConcept]Snow[/hyperlink] and [hyperlink,GLOBAL.FrozenWasteConcept]Ice[/hyperlink].</bullet><bullet>Loses [hyperlink,GLOBAL.ChasmConcept]Chasm[/hyperlink], [hyperlink,GLOBAL.SwampConcept]Swamp[/hyperlink], [hyperlink,GLOBAL.AshlandsConcept]Ashlands[/hyperlink], [hyperlink,GLOBAL.SandConcept]Sand[/hyperlink], [hyperlink,GLOBAL.CavernFloorConcept]Cavern Floor[/hyperlink], [hyperlink,GLOBAL.FungusFieldsConcept]Fungus Fields[/hyperlink], and [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink].</bullet></bulletlist></bullet>",
+    "image": "0000049700003DEC"
   },
   "GLOBAL.SPECIAL_OPERATIONS.ARCTIC_BLIZZARDS_SPELL": {
     "name": "Call Arctic Blizzards",
@@ -8131,6 +8146,14 @@
     "displayHtml": "Chain Lightning",
     "description": "Target enemy unit:<bulletlist><bullet>Sustains 30 <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet><bullet>Is inflicted with 2 [hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Electrified[/hyperlink].</bullet><bullet>This effect passes on to another enemy within 3 hexes.</bullet><bullet>Passes on up to 2 times.</bullet></bulletlist>",
     "image": "0000041B00001238"
+  },
+  "GLOBAL.SPECIAL_OPERATIONS.CINREN'S_TEMPTATION": {
+    "name": "Cinren's Temptation",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.CINREN'S_TEMPTATION",
+    "displayHtml": "Cinren's Temptation",
+    "description": "<bulletlist><bullet>A random non-hero enemy in target army deserts its ranks.</bullet><bullet>You may acquire it for an additional <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] cost.</bullet></bulletlist>",
+    "image": "0000049700003E15"
   },
   "GLOBAL.SPECIAL_OPERATIONS.CLAIRVOYANCE_RITUAL": {
     "name": "Clairvoyance Ritual",
@@ -8292,6 +8315,14 @@
     "description": "Target friendly or unowned [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink]:<bulletlist><bullet>Gains [hyperlink,GLOBAL.SnowConcept]Snow[/hyperlink] and [hyperlink,GLOBAL.FrozenWasteConcept]Ice[/hyperlink].</bullet><bullet>Loses [hyperlink,GLOBAL.ChasmConcept]Chasm[/hyperlink], [hyperlink,GLOBAL.FertilePlainsConcept]Grassland[/hyperlink], [hyperlink,GLOBAL.SwampConcept]Swamp[/hyperlink], [hyperlink,GLOBAL.AshlandsConcept]Ashlands[/hyperlink], [hyperlink,GLOBAL.SandConcept]Sand[/hyperlink], [hyperlink,GLOBAL.CavernFloorConcept]Cavern Floor[/hyperlink], and [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink].</bullet></bulletlist>",
     "image": "0000045E00000E97"
   },
+  "GLOBAL.SPECIAL_OPERATIONS.FRIKKA'S_REVELATION": {
+    "name": "Frikka's Revelation",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.FRIKKA'S_REVELATION",
+    "displayHtml": "Frikka's Revelation",
+    "description": "Target non-[hyperlink,GLOBAL.HeroConcept]Hero[/hyperlink] enemy unit is revealed to be a [hyperlink,GLOBAL.UNITS.MIRROR_MIMIC_UNIT]Mirror Mimic[/hyperlink] spy on your side.<br><br>If it survives until the end of combat, it can be acquired for a <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] cost.",
+    "image": "0000049700003E5C"
+  },
   "GLOBAL.SPECIAL_OPERATIONS.FULMINATION": {
     "name": "Fulmination",
     "icon": null,
@@ -8372,6 +8403,14 @@
     "description": "Target enemy:<bulletlist><bullet>Sustains 15 <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet><bullet>Has a base 90% chance of becoming [hyperlink,GLOBAL.PROPERTIES.FROZEN]Frozen[/hyperlink]. If unsuccessful, inflicts [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink].</bullet></bulletlist>",
     "image": "0000041B000006C0"
   },
+  "GLOBAL.SPECIAL_OPERATIONS.KARISSA'S_IMMOLATION": {
+    "name": "Karissa's Immolation",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.KARISSA'S_IMMOLATION",
+    "displayHtml": "Karissa's Immolation",
+    "description": "Target enemy unit sustains 60 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. If it dies to this damage and is not a hero or [hyperlink,GLOBAL.PROPERTIES.COMBAT_SUMMON]Combat Summon[/hyperlink] unit, it turns into an [hyperlink,GLOBAL.UNITS.IMMOLATED_SOUL]Immolated Soul[/hyperlink] under your control that can be acquired at the end of combat for a <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] cost.",
+    "image": "0000049700003E59"
+  },
   "GLOBAL.SPECIAL_OPERATIONS.LAND_TO_WATER_SPELL": {
     "name": "Deluge",
     "icon": null,
@@ -8440,7 +8479,7 @@
     "icon": null,
     "globalName": "GLOBAL.SPECIAL_OPERATIONS.MERFOLK_TAIL_TRANSFORMATION",
     "displayHtml": "Merfolk Transformation",
-    "description": "Target race gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast movement upgrade[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Incompatible with transformations that give [hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] or disable mounts.</bullet><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>",
+    "description": "Target race gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast Movement[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Incompatible with transformations that give [hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] or disable mounts.</bullet><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>",
     "image": "00000497000043BB"
   },
   "GLOBAL.SPECIAL_OPERATIONS.MISTY_MAGIC": {
@@ -8458,6 +8497,21 @@
     "displayHtml": "Nevermoor's Curse",
     "description": "Curse your units to never know rest. Applies:<bulletlist><bullet>The [hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] unit type.</bullet><bullet>The [hyperlink,GLOBAL.PROPERTIES.ETHEREAL]Ethereal[/hyperlink] unit type.</bullet></bulletlist>",
     "image": "000004970000471D"
+  },
+  "GLOBAL.SPECIAL_OPERATIONS.NIMUE'S_FAILURE": {
+    "name": "Nimue's Failure",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.NIMUE'S_FAILURE",
+    "displayHtml": "Nimue's Failure",
+    "description": "Summon a [hyperlink,GLOBAL.UNITS.COLOSSAL_PENGUIN]Colossal Penguin[/hyperlink], the failed experiment of Nimue as she tried to harness a power too evil for even her to control.<br><br>Additionally, unlock the drafting of some [hyperlink,GLOBAL.PROPERTIES.PENGUIN]Penguin[/hyperlink] units in cities."
+  },
+  "GLOBAL.SPECIAL_OPERATIONS.NOCTUS’_MASTERY": {
+    "name": "Noctus' Mastery",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.NOCTUS’_MASTERY",
+    "displayHtml": "Noctus' Mastery",
+    "description": "Target friendly city is destroyed. Then for each population of the destroyed city:<bulletlist><bullet>Gain +50 <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink].</bullet><bullet>Gain +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink].</bullet><bullet>Gain a random Skeleton unit.</bullet><bullet>Each skeleton gained has a small chance of being a [hyperlink,GLOBAL.UNITS.CORRUPT_SOUL]Corrupt Soul[/hyperlink] instead.</bullet></bulletlist>",
+    "image": "0000049700003E04"
   },
   "GLOBAL.SPECIAL_OPERATIONS.PALL_OF_DARKNESS": {
     "name": "Pall of Darkness Ritual",
@@ -8687,6 +8741,14 @@
     "description": "Gives the target race immortality beyond life, granting them:<bulletlist><bullet>The [hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.NEW_LIFE_STEAL]Life Steal[/hyperlink], which restores [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] upon each attack.</bullet></bulletlist>",
     "image": "0000041B00001700"
   },
+  "GLOBAL.SPECIAL_OPERATIONS.YAKA'S_FELINE_INFUSION": {
+    "name": "Yaka's Feline Infusion",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.YAKA'S_FELINE_INFUSION",
+    "displayHtml": "Yaka's Feline Infusion",
+    "description": "Infuse target race with feline essence gaining:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+25% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
+    "image": "0000049700003E00"
+  },
   "GLOBAL.SPECIAL_OPERATIONS.YSARIEL_FALLEN_FORM_TRANSFORMATION": {
     "name": "Ysariel's Fallen Form",
     "icon": null,
@@ -8694,6 +8756,14 @@
     "displayHtml": "Ysariel's Fallen Form",
     "description": "Target race is infused with Fallen Angels gaining:<bulletlist><bullet>The [hyperlink,GLOBAL.PROPERTIES.CELESTIAL]Celestial[/hyperlink] unit type.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.FRENZY]Frenzy[/hyperlink].</bullet><bullet>Decreased number of units in formation.</bullet></bulletlist>",
     "image": "0000049700003E69"
+  },
+  "GLOBAL.SPECIAL_OPERATIONS.ZAETHYL’S_PARADISE": {
+    "name": "Zaethyl's Paradise",
+    "icon": null,
+    "globalName": "GLOBAL.SPECIAL_OPERATIONS.ZAETHYL’S_PARADISE",
+    "displayHtml": "Zaethyl's Paradise",
+    "description": "All [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink]:<bulletlist><bullet>Gain [hyperlink,GLOBAL.FertilePlainsConcept]Grassland[/hyperlink] and [hyperlink,GLOBAL.ForestConcept]Forest[/hyperlink] if on the Surface or [hyperlink,GLOBAL.FungusFieldsConcept]Fungus Fields[/hyperlink] and [hyperlink,GLOBAL.MushroomForestConcept]Mushroom Forest[/hyperlink] if they are in the Underground.</bullet><bullet>Lose [hyperlink,GLOBAL.ChasmConcept]Chasm[/hyperlink], [hyperlink,GLOBAL.SwampConcept]Swamp[/hyperlink], [hyperlink,GLOBAL.SnowConcept]Snow[/hyperlink], [hyperlink,GLOBAL.FrozenWasteConcept]Ice[/hyperlink], [hyperlink,GLOBAL.AshlandsConcept]Ashlands[/hyperlink], [hyperlink,GLOBAL.SandConcept]Sand[/hyperlink], [hyperlink,GLOBAL.CavernFloorConcept]Cavern Floor[/hyperlink], [hyperlink,GLOBAL.StalagmitesConcept]Stalagmites[/hyperlink], and [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink].</bullet></bulletlist>Additionally, all your [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink] with [hyperlink,GLOBAL.FertilePlainsConcept]Grassland[/hyperlink] or [hyperlink,GLOBAL.ForestConcept]Forest[/hyperlink] gain double income.",
+    "image": "0000049700003E2A"
   },
   "GLOBAL.STRUCTURES.ANCIENT_OBELISK_NODE": {
     "name": "Ancient Obelisk",

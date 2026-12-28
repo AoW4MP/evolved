@@ -1,937 +1,1131 @@
 [
-    {
-        "type": "Class",
-        "id": "ranger",
-        "name": "Ranger",
-        "icon": "ranger",
-        "extraLookup": "CONCEPT@HERO_CLASS@RANGER"
-    },
-    {
-        "type": "Class",
-        "id": "warrior",
-        "name": "Warrior",
-        "icon": "warrior",
-        "extraLookup": "CONCEPT@HERO_CLASS@WARRIOR"
-    },
-    {
-        "type": "Class",
-        "id": "mage",
-        "name": "Elementalist",
-        "icon": "mage",
-        "extraLookup": "CONCEPT@HERO_CLASS@MAGE"
-    },
-    {
-        "type": "Class",
-        "id": "ritualist",
-        "name": "Ritualist",
-        "icon": "ritualist",
-        "extraLookup": "CONCEPT@HERO_CLASS@RITUALIST"
-    },
-    {
-        "type": "Class",
-        "id": "defender",
-        "name": "Defender",
-        "icon": "defender",
-        "extraLookup": "CONCEPT@HERO_CLASS@DEFENDER"
-    },
-    {
-        "type": "Class",
-        "id": "spellblade",
-        "name": "Spellblade",
-        "icon": "spellblade",
-        "extraLookup": "CONCEPT@HERO_CLASS@SPELLBLADE"
-    },
-    {
-        "type": "Class",
-        "id": "deathknight",
-        "name": "Death Knight",
-        "icon": "death_knight",
-        "extraLookup": "CONCEPT@HERO_CLASS@DEATH_KNIGHT"
-    },
-    {
-        "type": "Class",
-        "id": "warlock",
-        "name": "Warlock",
-        "icon": "warlock",
-        "extraLookup": "CONCEPT@HERO_CLASS@WARLOCK"
-    },
-    {
-        "type": "Class",
-        "id": "battlesaint",
-        "name": "Battlesaint",
-        "DLC": "ARCHONPROPHECY",
-        "icon": "battlesaint",
-        "extraLookup": "DLC@ARCHONPROPHECY@CONCEPT@HERO_CLASS@BATTLESAINT"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "champion",
-        "icon": "champion",
-        "name": "Champion",
-        "extraLookup": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "wizard_king",
-        "name": "Wizard King",
-        "extraLookup": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@WIZARD_KING",
-        "icon": "wizard_king"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "dragon_lord",
-        "name": "Dragon Lord",
-        "icon": "dragon_lord",
-        "DLC": "DRAGONLORDS ",
-        "extraLookup": "DLC@DRAGONLORDS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@DRAGON_LEADER"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "elder_vampire",
-        "icon": "elder_vampire",
-        "name": "Elder Vampire",
-        "DLC": "THRONESOFBLOOD ",
-        "extraLookup": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "eldritch_sovereign",
-        "name": "Eldritch Sovereign",
-        "icon": "eldritch_sovereign",
-        "DLC": "ELDRITCHREALMS ",
-        "extraLookup": "DLC@ELDRITCHREALMS@ELDRITCH_RULER_TYPE"
-    },
-    {
-        "type": "Ruler Origin",
-        "id": "giant_king",
-        "name": "Giant King",
-        "icon": "giant_king",
-        "DLC": "GIANTKINGS ",
-        "extraLookup": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING",
-        "extraLookup2": "INTERFACE@LORE_CONCEPT@GIANT_KING"
-    },
-    {
-        "type": "Culture",
-        "id": "feudal",
-        "icon": "feudal",
-        "name": "Feudal",
-        "affinity": "<empireorder></empireorder>",
-        "extraLookup": "CULTURE_FEUDAL@FEUDAL"
-    },
-    {
-        "type": "Culture",
-        "id": "mercantile",
-        "icon": "mercantile",
-        "DLC": "SILVERSEAS",
-        "name": "Mercantile",
-        "extraLookup": "DLC@SILVERSEAS@CULTURE_MERCANTILE",
-        "extraLookup2": "DLC@SILVERSEAS@CULTURE_MERCANTILE@MERCANTILE",
-        "affinity": "<empireshadow></empireshadow>"
-    },
-    {
-        "type": "SubCulture",
-        "id": "feudal_monarchy",
-        "icon": "feudal_monarchy",
-        "affinity": "<empirematter></empirematter>",
-        "requirement": "Feudal",
-        "name": "Feudal - Monarchy",
-        "extraLookup": "CULTURE_FEUDAL@SUBCULTURE@MONARCHY"
-    },
-    {
-        "type": "SubCulture",
-        "id": "feudal_aristocracy",
-        "icon": "feudal_aristocracy",
-        "affinity": "<empirenature></empirenature>",
-        "name": "Feudal - Aristocracy",
-        "requirement": "Feudal",
-        "extraLookup": "CULTURE_FEUDAL@SUBCULTURE@ARISTOCRACY"
-    },
-    {
-        "type": "Culture",
-        "id": "barbarian",
-        "icon": "barbarian",
-        "affinity": "<empirechaos></empirechaos>,<empirenature></empirenature>",
-        "name": "Barbarian",
-        "extraLookup": "CULTURE_SAVAGE@SAVAGE"
-    },
-    {
-        "type": "Culture",
-        "id": "architect",
-        "icon": "architect",
-        "name": "Architect",
-        "extraLookup": "DLC@ARCHONPROPHECY@CULTURE_ARCHITECT"
-    },
-    {
-        "type": "Culture",
-        "id": "industrious",
-        "icon": "industrious",
-        "affinity": "<empirematter></empirematter>,<empirematter></empirematter>",
-        "name": "Industrious",
-        "extraLookup": "CULTURE_INDUSTRIOUS@INDUSTRIOUS"
-    },
-    {
-        "type": "Culture",
-        "id": "high",
-        "icon": "high",
-        "affinity": "<empireorder></empireorder>,<empireorder></empireorder>",
-        "name": "High",
-        "extraLookup": "CULTURE_HIGH@HIGH"
-    },
-    {
-        "type": "Culture",
-        "id": "dark",
-        "icon": "dark",
-        "name": "Dark",
-        "affinity": "<empireshadow></empireshadow>",
-        "extraLookup": "CULTURE_DARK@DARK"
-    },
-    {
-        "type": "Culture",
-        "id": "nomad",
-        "icon": "nomad",
-        "name": "Nomad",
-        "DLC": " RISEFROMRUIN",
-        "affinity": "<empirechaos></empirechaos>",
-        "extraLookup": "DLC@RISEFROMRUIN@CULTURE_NOMAD@NOMAD"
-    },
-    {
-        "type": "SubCulture",
-        "id": "nomad_conquerors",
-        "affinity": "<empirechaos></empirechaos>",
-        "name": "Nomad - Conquerors",
-        "icon": "nomad_conquerors",
-        "requirement": "Nomad",
-        "DLC": " RISEFROMRUIN",
-        "extraLookup": "DLC@RISEFROMRUIN@CULTURE_NOMAD@SUBCULTURE@CONQUERERS"
-    },
-    {
-        "type": "SubCulture",
-        "id": "nomad_scavengers",
-        "affinity": "<empirematter></empirematter>",
-        "name": "Nomad - Scavengers",
-        "icon": "nomad_scavengers",
-        "requirement": "Nomad",
-        "DLC": " RISEFROMRUIN",
-        "extraLookup": "DLC@RISEFROMRUIN@CULTURE_NOMAD@SUBCULTURE@SCAVENGERS"
-    },
-    {
-        "type": "SubCulture",
-        "id": "mystic_school_of_attunement",
-        "affinity": "<empirearcana></empirearcana>",
-        "name": "Mystic - School of Attunement",
-        "icon": "mystic_school_of_attunement",
-        "requirement": "Mystic",
-        "extraLookup": "CULTURE_MYSTIC@SUBCULTURE@ATTUNEMENT_SEEKERS",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            }
-        ]
-    },
-    {
-        "type": "Culture",
-        "id": "mystic",
-        "name": "Mystic",
-        "icon": "mystic",
-        "affinity": "<empirearcana></empirearcana>",
-        "extraLookup": "CULTURE_MYSTIC@MYSTIC",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "mystic_school_of_potential",
-        "affinity": "<empireshadow></empireshadow>",
-        "name": "Mystic - School of Potential",
-        "icon": "mystic_school_of_potential",
-        "requirement": "Mystic",
-        "extraLookup": "CULTURE_MYSTIC@SUBCULTURE@SPELL_ARCANISTS",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "mystic_school_of_summoning",
-        "affinity": "<empirearcana></empirearcana>",
-        "name": "Mystic - School of Summoning",
-        "icon": "mystic_school_of_summoning",
-        "requirement": "Mystic",
-        "extraLookup": "CULTURE_MYSTIC@SUBCULTURE@ASTRAL_SUMMONERS",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            }
-        ]
-    },
-    {
-        "type": "Culture",
-        "id": "oathsworn",
-        "name": "Oathsworn",
-        "icon": "oathsworn",
-        "DLC": "WAYSOFWAR ",
-        "affinity": "<empireorder></empireorder>",
-        "extraLookup": "DLC@WAYSOFWAR@CULTURE_OATHSWORN"
-    },
-    {
-        "type": "SubCulture",
-        "id": "oathsworn_oath_of_strife",
-        "affinity": "<empirechaos></empirechaos>",
-        "name": "Oathsworn - Oath of Strife",
-        "icon": "oathsworn_oath_of_strife",
-        "DLC": "WAYSOFWAR ",
-        "requirement": "Oathsworn",
-        "extraLookup": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@BRAVERY",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            },
-            {
-                "name": "Scions of Evil <evilact></evilact>"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "oathsworn_oath_of_righteousness",
-        "affinity": "<empireorder></empireorder>",
-        "name": "Oathsworn - Oath of Righteousness",
-        "icon": "oathsworn_oath_of_righteousness",
-        "DLC": "WAYSOFWAR ",
-        "requirement": "Oathsworn",
-        "extraLookup": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@RIGHTEOUSNESS",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            },
-            {
-                "name": "Scions of Evil <evilact></evilact>"
-            },
-            {
-                "name": "Umbral Disciples <evilact></evilact>"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "oathsworn_oath_of_harmony",
-        "affinity": "<empirenature></empirenature>",
-        "name": "Oathsworn - Oath of Harmony",
-        "icon": "oathsworn_oath_of_harmony",
-        "DLC": "WAYSOFWAR ",
-        "requirement": "Oathsworn",
-        "extraLookup": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@WISDOM",
-        "incompatible": [
-            {
-                "name": "Fabled Hunters"
-            },
-            {
-                "name": "Scions of Evil <evilact></evilact>"
-            }
-        ]
-    },
-    {
-        "type": "Culture",
-        "id": "reaver",
-        "affinity": "<empirematter></empirematter>",
-        "name": "Reaver",
-        "DLC": "EMPIRESANDASHES ",
-        "icon": "reaver",
-        "extraLookup": "DLC@EMPIRESANDASHES@CULTURE_REAVER",
-        "extraLookup2": "DLC@EMPIRESANDASHES@CULTURE_REAVER@REAVER"
-    },
-    {
-        "type": "SubCulture",
-        "id": "reaver_federate",
-        "affinity": "<empireorder></empireorder>",
-        "name": "Reaver - Federated",
-        "icon": "reaver_federate",
-        "requirement": "Reaver",
-        "DLC": "EMPIRESANDASHES ",
-        "extraLookup": "DLC@EMPIRESANDASHES@CULTURE_REAVER@SUBCULTURE@FEDERATE"
-    },
-    {
-        "type": "SubCulture",
-        "id": "reaver_imperial",
-        "affinity": "<empirechaos></empirechaos>",
-        "name": "Reaver - Imperial",
-        "icon": "reaver_imperial",
-        "requirement": "Reaver",
-        "DLC": "EMPIRESANDASHES ",
-        "extraLookup": "DLC@EMPIRESANDASHES@CULTURE_REAVER@SUBCULTURE@IMPERIAL"
-    },
-    {
-        "type": "Culture",
-        "id": "primal",
-        "name": "Primal",
-        "DLC": "PRIMALFURY ",
-        "icon": "primal",
-        "affinity": "<empirenature></empirenature>",
-        "extraLookup": "DLC@PRIMALFURY@CULTURE_PRIMAL",
-        "extraLookup2": "DLC@PRIMALFURY@CULTURE_PRIMAL@PRIMAL",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_mire_crocodile",
-        "affinity": "<empirenature></empirenature>",
-        "name": "Primal - Mire Crocodile",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_mire_crocodile",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@CROCODILE",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_storm_crow",
-        "affinity": "<empirearcana></empirearcana>",
-        "name": "Primal - Storm Crow",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_storm_crow",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@CROW",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_glacial_mammoth",
-        "affinity": "<empireshadow></empireshadow>",
-        "name": "Primal - Glacial Mammoth",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_glacial_mammoth",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@MAMMOTH",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_dune_serpent",
-        "affinity": "<empirematter></empirematter>",
-        "name": "Primal - Dune Serpent",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_dune_serpent",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@SERPENT",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_ash_sabertooth",
-        "affinity": "<empirechaos></empirechaos>",
-        "name": "Primal - Ash Sabertooth",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_ash_sabertooth",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@SABERTOOTH",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_tunneling_spider",
-        "affinity": "<empirenature></empirenature>",
-        "name": "Primal - Tunneling Spider",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_tunneling_spider",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@SPIDER",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "SubCulture",
-        "id": "primal_sylvan_wolf",
-        "affinity": "<empireorder></empireorder>",
-        "name": "Primal - Sylvan Wolf",
-        "DLC": "PRIMALFURY",
-        "icon": "primal_sylvan_wolf",
-        "requirement": "Primal",
-        "extraLookup": "DLC@PRIMALFURY@SUBCULTURE_PRIMAL@WOLF",
-        "incompatible": [
-            {
-                "name": "Adaptation"
-            }
-        ]
-    },
-    {
-        "type": "Skin",
-        "id": "dwarfkin",
-        "name": "Dwarfkin",
-        "extraLookup": "ESSENCE_STOUT@SKIN_DWARF"
-    },
-    {
-        "type": "Skin",
-        "id": "owlkin",
-        "name": "Owlkin",
-        "DLC": " SECRETSOFTHEARCHMAGES",
-        "extraLookup2": "DLC@SECRETSOFTHEARCHMAGES@ESSENCE_GRACE@SKIN_OWLKIN",
-        "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@@ESSENCE_GRACE@SKIN_OWLKIN"
-    },
-    {
-        "type": "Skin",
-        "id": "elfkin",
-        "name": "Elfkin",
-        "extraLookup": "ESSENCE_GRACE@SKIN_ELVES"
-    },
-    {
-        "type": "Skin",
-        "id": "feline",
-        "name": "Feline",
-        "extraLookup": "ESSENCE_GRACE@SKIN_TIGRAN"
-    },
-    {
-        "type": "Skin",
-        "id": "goblinoid",
-        "name": "Goblinoid",
-        "extraLookup": "ESSENCE_HORDE@SKIN_GOBLINS"
-    },
-    {
-        "type": "Skin",
-        "id": "avian",
-        "name": "Avian",
-        "DLC": " EMPIRESANDASHES",
-        "extraLookup": "DLC@EMPIRESANDASHES@ESSENCE_GRACE@SKIN_AVIAN"
-    },
-    {
-        "type": "Skin",
-        "id": "syron",
-        "name": "Syron",
-        "DLC": " ELDRITCHREALMS",
-        "extraLookup": "DLC@ELDRITCHREALMS@ESSENCE_VERSATILE@SKIN_SYRON"
-    },
-    {
-        "type": "Skin",
-        "id": "ogrekin",
-        "name": "Ogrekin",
-        "DLC": " WAYSOFWAR",
-        "extraLookup": "DLC@WAYSOFWAR@ESSENCE_FORCE@SKIN_OGRE"
-    },
-    {
-        "type": "Skin",
-        "id": "simian",
-        "name": "Simian",
-        "DLC": " WAYSOFWAR",
-        "extraLookup": "DLC@WAYSOFWAR@ESSENCE_HORDEE@SKIN_MONKEY"
-    },
-    {
-        "type": "Skin",
-        "id": "insectoid",
-        "name": "Insectoid",
-        "DLC": " ELDRITCHREALMS",
-        "extraLookup": "DLC@ELDRITCHREALMS@ESSENCE_VERSATILE@SKIN_INSECTOID"
-    },
-    {
-        "type": "Skin",
-        "id": "halfling",
-        "name": "Halfling",
-        "extraLookup": "ESSENCE_VERSATILE@SKIN_HALFLING"
-    },
-    {
-        "type": "Skin",
-        "id": "human",
-        "name": "Human",
-        "extraLookup": "ESSENCE_VERSATILE@SKIN_HUMAN"
-    },
-    {
-        "type": "Skin",
-        "id": "molekin",
-        "name": "Molekin",
-        "extraLookup": "ESSENCE_STOUT@SKIN_MOLEMEN"
-    },
-    {
-        "type": "Skin",
-        "id": "orcoid",
-        "name": "Orcoid",
-        "extraLookup": "ESSENCE_FORCE@SKIN_ORC"
-    },
-    {
-        "type": "Skin",
-        "id": "ratkin",
-        "name": "Ratkin",
-        "extraLookup": "ESSENCE_HORDE@SKIN_RATKIN"
-    },
-    {
-        "type": "Skin",
-        "id": "toadkin",
-        "name": "Toadkin",
-        "extraLookup": "ESSENCE_STOUT@SKIN_TOADMEN"
-    },
-    {
-        "type": "Skin",
-        "id": "lizardfolk",
-        "name": "Lizardfolk",
-        "DLC": " DRAGONLORDS",
-        "extraLookup": "DLC@DRAGONLORDS@ESSENCE_VERSATILE@SKIN_LIZARD"
-    },
-    {
-        "type": "Skin",
-        "id": "harefolk",
-        "name": "Harefolk",
-        "DLC": " RISEFROMRUIN",
-        "extraLookup": "DLC@RISEFROMRUIN@ESSENCE_VERSATILE@SKIN_HARE"
-    },
-    {
-        "type": "Skin",
-        "id": "lupine",
-        "name": "Lupine",
-        "DLC": "PRIMALFURY",
-        "extraLookup": "DLC@PRIMALFURY@ESSENCE_VERSATILE@SKIN_LUPINE"
-    },
-    {
-        "type": "Skin",
-        "id": "goatkin",
-        "name": "Goatkin",
-        "DLC": "PRIMALFURY",
-        "extraLookup": "DLC@PRIMALFURY@ESSENCE_VERSATILE@SKIN_GOATKIN"
-    },
-    {
-        "type": "Skin",
-        "id": "ancient",
-        "name": "Ancient",
-        "DLC": "ARCHONPROPHECY",
-        "extraLookup": "DLC@ARCHONPROPHECY@SKIN_ANCIENTS"
-    },
-    {
-        "type": "Skin",
-        "id": "elysian",
-        "name": "Elysian",
-        "DLC": "ARCHONPROPHECY",
-        "extraLookup": "DLC@ARCHONPROPHECY@SKIN_ELYSIAN"
-    },
-    {
-        "type": "Skin",
-        "id": "sharkkin",
-        "name": "Sharkkin",
-        "DLC": "SILVERSEAS ",
-        "extraLookup": "DLC@SILVERSEAS@ESSENCE_FORCE@SKIN_SHARKKIN"
-    },
-    {
-        "type": "Skin",
-        "id": "aqualon",
-        "name": "Aqualon",
-        "extraLookup": "DLC@SILVERSEAS@ESSENCE_GRACE@SKIN_AQUALON",
-        "DLC": "SILVERSEAS "
-    },
-    {
-        "type": "SubType",
-        "id": "astral_dragon",
-        "name": "Astral Dragon",
-        "requirement": "Dragon Lord",
-        "DLC": "DRAGONLORDS ",
-        "affinity": "<empirearcana></empirearcana>",
-        "extraLookup": "DLC@DRAGONLORDS@ASTRAL@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "chaos_dragon",
-        "name": "Chaos Dragon",
-        "DLC": "DRAGONLORDS ",
-        "requirement": "Dragon Lord",
-        "affinity": "<empirechaos></empirechaos>",
-        "extraLookup": "DLC@DRAGONLORDS@CHAOS@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "materium_dragon",
-        "name": "Materium Dragon",
-        "DLC": "DRAGONLORDS ",
-        "requirement": "Dragon Lord",
-        "affinity": "<empirematter></empirematter>",
-        "extraLookup": "DLC@DRAGONLORDS@MATERIUM@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "nature_dragon",
-        "name": "Nature Dragon",
-        "DLC": "DRAGONLORDS ",
-        "requirement": "Dragon Lord",
-        "affinity": "<empirenature></empirenature>",
-        "extraLookup": "DLC@DRAGONLORDS@NATURE@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "order_dragon",
-        "name": "Order Dragon",
-        "DLC": "DRAGONLORDS ",
-        "requirement": "Dragon Lord",
-        "affinity": "<empireorder></empireorder>",
-        "extraLookup": "DLC@DRAGONLORDS@ORDER@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "shadow_dragon",
-        "name": "Shadow Dragon",
-        "DLC": "DRAGONLORDS ",
-        "requirement": "Dragon Lord",
-        "affinity": "<empireshadow></empireshadow>",
-        "extraLookup": "DLC@DRAGONLORDS@SHADOW@CLAW"
-    },
-    {
-        "type": "SubType",
-        "id": "rock_giant_king",
-        "name": "Rock Giant King",
-        "requirement": "Giant King",
-        "DLC": "GIANTKINGS ",
-        "extraLookup": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STONE"
-    },
-    {
-        "type": "SubType",
-        "id": "fire_giant_king",
-        "name": "Fire Giant King",
-        "requirement": "Giant King",
-        "DLC": "GIANTKINGS ",
-        "extraLookup": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FIRE"
-    },
-    {
-        "type": "SubType",
-        "id": "storm_giant_king",
-        "name": "Storm Giant King",
-        "requirement": "Giant King",
-        "DLC": "GIANTKINGS ",
-        "extraLookup": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STORM"
-    },
-    {
-        "type": "SubType",
-        "id": "frost_giant_king",
-        "name": "Frost Giant King",
-        "requirement": "Giant King",
-        "DLC": "GIANTKINGS ",
-        "extraLookup": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FROST"
-    },
-    {
-        "type": "SubType",
-        "id": "elder_vampire_pureblood",
-        "name": "Elder Vampire Pureblood",
-        "requirement": "Elder Vampire",
-        "DLC": "THRONESOFBLOOD ",
-        "extraLookup": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_PUREBLOOD",
-        "extraLookup2": "DLC@THRONESOFBLOOD@VAMPIRE_PUREBLOOD_TYPE"
-    },
-    {
-        "type": "SubType",
-        "id": "elder_vampire_hybrid",
-        "name": "Elder Vampire Hybrid",
-        "requirement": "Elder Vampire",
-        "DLC": "THRONESOFBLOOD ",
-        "extraLookup": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_HYBRID",
-        "extraLookup2": "DLC@THRONESOFBLOOD@VAMPIRE_HYBRID_TYPE"
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_shadow",
-        "name": "Architects of Shadow",
-        "affinity": "<empireshadow></empireshadow>, <empireshadow></empireshadow>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_order",
-        "name": "Architects of Order",
-        "affinity": "<empireorder></empireorder>, <empireorder></empireorder>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_chaos",
-        "name": "Architects of Chaos",
-        "affinity": "<empirechaos></empirechaos>, <empirechaos></empirechaos>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_nature",
-        "name": "Architects of Nature",
-        "affinity": "<empirenature></empirenature>, <empirenature></empirenature>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_materium",
-        "name": "Architects of Materium",
-        "affinity": "<empirematter></empirematter>, <empirematter></empirematter>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "architects_of_astral",
-        "name": "Architects of Astral",
-        "affinity": "<empirearcana></empirearcana>, <empirearcana></empirearcana>",
-        "requirement": "Architect",
-        "DLC": "ARCHONPROPHECY ",
-        "description": ""
-    },
-    {
-        "type": "SubCulture",
-        "id": "cult_of_death",
-        "name": "Cult of Death",
-        "affinity": "<empirenature></empirenature>",
-        "requirement": "Dark",
-        "extraLookup": "CULTURE_DARK@SUBCULTURE@CULTOFDEATH"
-    },
-    {
-        "type": "SubCulture",
-        "id": "cult_of_tyranny",
-        "name": "Cult of Tyranny",
-        "affinity": "<empireshadow></empireshadow>",
-        "requirement": "Dark",
-        "extraLookup": "CULTURE_DARK@SUBCULTURE@CULTOFTYRANNY"
-    },
-    {
-        "type": "SubCulture",
-        "id": "cartel",
-        "icon": "cartel",
-        "DLC": "SILVERSEAS",
-        "name": "Cartel",
-        "requirement": "Mercantile",
-        "extraLookup": "DLC@SILVERSEAS@CULTURE_MERCANTILE@MERCANTILE_CARTEL",
-        "affinity": "<empirechaos></empirechaos>"
-    },
-    {
-        "type": "SubCulture",
-        "id": "barony",
-        "icon": "barony",
-        "name": "Barony",
-        "DLC": "SILVERSEAS",
-        "requirement": "Mercantile",
-        "affinity": "<empirematter></empirematter>",
-        "extraLookup": "DLC@SILVERSEAS@CULTURE_MERCANTILE@MERCANTILE_BARONY"
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_promise_order",
-        "name": "Visions of Promise: Order",
-        "affinity": "<empireorder></empireorder>",
-        "requirement": "Vision of Promise",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_promise_nature",
-        "name": "Visions of Promise : Nature",
-        "affinity": "<empirenature></empirenature>",
-        "requirement": "Vision of Promise",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_promise_materium",
-        "name": "Visions of Promise: Materium",
-        "affinity": "<empirematter></empirematter>",
-        "requirement": "Vision of Promise",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_ruin_chaos",
-        "name": "Visions of Ruin : Chaos",
-        "affinity": "<empirechaos></empirechaos>",
-        "requirement": "Vision of Ruin",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_ruin_astral",
-        "name": "Visions of Ruin : Astral",
-        "affinity": "<empirearcana></empirearcana>",
-        "requirement": "Vision of Ruin",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_ruin_shadow",
-        "name": "Visions of Ruin : Shadow",
-        "affinity": "<empireshadow></empireshadow>",
-        "requirement": "Vision of Ruin",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_order",
-        "name": "Visions of Destiny : Order Affinity: Peacemakers",
-        "affinity": "<empireorder></empireorder>,<empireorder></empireorder>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_chaos",
-        "name": "Visions of Destiny : Chaos Affinity: Conquerors",
-        "affinity": "<empirechaos></empirechaos>,<empirechaos></empirechaos>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_astral",
-        "name": "Visions of Destiny : Astral Affinity: Scholars",
-        "affinity": "<empirearcana></empirearcana>,<empirearcana></empirearcana>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_materium",
-        "name": "Visions of Destiny : Materium Affinity: Artisans",
-        "affinity": "<empirematter></empirematter>,<empirematter></empirematter>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_nature",
-        "name": "Visions of Destiny : Nature Affinity: Cultivators",
-        "affinity": "<empirenature></empirenature>,<empirenature></empirenature>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    },
-    {
-        "type": "SubSociety",
-        "id": "vision_of_destiny_shadow",
-        "name": "Visions of Destiny : Shadow Affinity: Deathbringers",
-        "affinity": "<empireshadow></empireshadow>,<empireshadow></empireshadow>",
-        "requirement": "Vision of Destiny",
-        "DLC": "ARCHONPROPHECY "
-    }
+ {
+  "type": "Ruler Origin",
+  "id": "champion",
+  "resid": "000004A10000026B",
+  "name": "Champion",
+  "icon": "champion",
+  "description": "<helpcolor>A Ruler risen from the ranks of their people.</helpcolor><br><bulletlist><bullet>Mortal Champions have access to unique army leadership hero skills.</bullet><bullet>Mortal Champion Rulers gain +20% [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink].</bullet><bullet>Start with +100 Relation with [hyperlink,GLOBAL.IndependentCityRelationConcept]Free Cities[/hyperlink].</bullet><bullet>Mortal Champion Rulers start with the [hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Command[/hyperlink] ability in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].</bullet><bullet>Mortal Champions are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_CHAMPION_GOVERNOR]Champion Governors[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Ruler Origin",
+  "id": "wizard_king",
+  "resid": "000004A10000026C",
+  "name": "Wizard King",
+  "icon": "wizard_king",
+  "description": "<helpcolor>A powerful Wizard seeking dominion over a new realm.</helpcolor><br><bulletlist><bullet>Wizard Kings have access to unique [hyperlink,GLOBAL.CombatSpellConcept]Combat Spell[/hyperlink] enhancing hero skills.</bullet><bullet>All <conduit></conduit> [hyperlink,GLOBAL.ConduitConcept]Conduits[/hyperlink] grant +5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink].</bullet><bullet>Start with +10 <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink] and +10 <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink].</bullet><bullet>Wizard Kings start with the [hyperlink,GLOBAL.PROPERTIES.OVERCHANNEL_ABILITY]Channeling Ritual[/hyperlink] ability in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink].</bullet><bullet>Wizard Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_WIZARD_GOVERNOR]Wizard Governors[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Ruler Origin",
+  "id": "dragon_lord",
+  "resid": "000004A100000272",
+  "name": "Dragon Lord",
+  "icon": "dragon_lord",
+  "DLC": "DRAGONLORDS",
+  "description": "<helpcolor>A mighty Dragon seeking new realms to shape in their vision.</helpcolor><br><bulletlist><bullet>Dragon Lords have access to unique combat Hero Skills.</bullet><bullet>Dragon Lords gain powerful transformation [hyperlink,GLOBAL.HeroDedication]Hero Signature Skills[/hyperlink] based on empire [hyperlink,GLOBAL.AffinityConcept]Affinities[/hyperlink].</bullet><bullet>Gain extra <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] through their [hyperlink,GLOBAL.DragonHoardConcept]Dragon Hoard[/hyperlink].</bullet><bullet>Dragon Lords are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_DRAGON_GOVERNOR]Dragon Governors[/hyperlink].</bullet><bullet>Dragon Lords have a 30 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip most Hero Items.</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Ranger"
+   }
+  ]
+ },
+ {
+  "type": "SubType",
+  "id": "astral_dragon",
+  "resid": "000003E300006B03",
+  "name": "Astral Dragon",
+  "icon": "astral_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empirearcana></empirearcana>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "chaos_dragon",
+  "resid": "0000048B000008EB",
+  "name": "Chaos Dragon",
+  "icon": "chaos_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empirechaos></empirechaos>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "materium_dragon",
+  "resid": "0000048B000008F5",
+  "name": "Materium Dragon",
+  "icon": "materium_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empirematter></empirematter>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "nature_dragon",
+  "resid": "000003E300006B06",
+  "name": "Nature Dragon",
+  "icon": "nature_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empirenature></empirenature>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "order_dragon",
+  "resid": "0000048B000008ED",
+  "name": "Order Dragon",
+  "icon": "order_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empireorder></empireorder>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "shadow_dragon",
+  "resid": "0000048B000008F1",
+  "name": "Shadow Dragon",
+  "icon": "shadow_dragon",
+  "requirement": "Dragon Lord",
+  "DLC": "DRAGONLORDS",
+  "affinity": "<empireshadow></empireshadow>",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink], [hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink] or [hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Ruler Origin",
+  "id": "eldritch_sovereign",
+  "resid": "000004A100000270",
+  "name": "Eldritch Sovereign",
+  "icon": "eldritch_sovereign",
+  "DLC": "ELDRITCHREALMS",
+  "description": "<helpcolor>An eldritch sorcerer commanding powers beyond mortal comprehension.</helpcolor><br><bulletlist><bullet>Eldritch Sovereigns have access to powerful control Hero Skills.</bullet><bullet>Eldritch Sovereigns gain powerful unique [hyperlink,GLOBAL.HeroDedication]Hero Signature Skills[/hyperlink].</bullet><bullet>Use <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink] to cast powerful ritual [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink].</bullet><bullet>Start with [hyperlink,GLOBAL.SPECIAL_OPERATIONS.CLAIRVOYANCE_RITUAL]Clairvoyance Ritual[/hyperlink] and [hyperlink,GLOBAL.SPECIAL_OPERATIONS.ENTRHALL_POPULATION]Enthrall Population[/hyperlink].</bullet><bullet>Eldritch Sovereigns are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_ELDRITCH_GOVERNOR]Eldritch Governors[/hyperlink].</bullet><bullet>Eldritch Sovereigns have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Leg and Mount items.</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Warrior"
+   },
+   {
+    "name": "Defender"
+   },
+   {
+    "name": "Ranger"
+   },
+   {
+    "name": "Death Knight"
+   },
+   {
+    "name": "Spellblade"
+   }
+  ]
+ },
+ {
+  "type": "Ruler Origin",
+  "id": "giant_king",
+  "resid": "000004A100000261",
+  "name": "Giant King",
+  "icon": "giant_king",
+  "DLC": "GIANTKINGS",
+  "description": "<helpcolor>A formidable Giant who harnesses the elemental force of the Fire, Rock, Storm, or Frost Clan to refashion realms.</helpcolor><br><bulletlist><bullet>Capital city starts with [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Wizard Tower: Item Forge[/hyperlink].</bullet><bullet>Has access to a Runestele spell that slowly alters terrain to the Giant's preference.</bullet><bullet>Gains economic bonuses from preferred terrain.</bullet><bullet>Giant Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK]Giant King Governors[/hyperlink].</bullet><bullet>Giant Kings have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Mount items.</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Ranger"
+   }
+  ]
+ },
+ {
+  "type": "SubType",
+  "id": "storm_giant_king",
+  "resid": "0000049000000FA4",
+  "name": "Storm Giant King",
+  "icon": "storm_giant_king",
+  "requirement": "Giant King",
+  "DLC": "GIANTKINGS",
+  "description": "<helpcolor>A thunderous Giant who levels realms by flattening peaks.</helpcolor><br><bulletlist><bullet>Capital city starts with [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Wizard Tower: Item Forge[/hyperlink].</bullet><bullet>Has the [hyperlink,GLOBAL.SPECIAL_OPERATIONS.ABRADE_MOUNTAIN]Summon Storm Runestele[/hyperlink] spell.</bullet><bullet>Provinces with Rivers or Water provide +2 <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] and +1 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink].</bullet><bullet>Giant Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR]Giant King Governors[/hyperlink].</bullet><bullet>Giant Kings have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Mount items.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "frost_giant_king",
+  "resid": "00000490000014A6",
+  "name": "Frost Giant King",
+  "icon": "frost_giant_king",
+  "requirement": "Giant King",
+  "DLC": "GIANTKINGS",
+  "description": "<helpcolor>An icy Giant who freezes realms by shaping glaciers.</helpcolor><br><bulletlist><bullet>Capital city starts with [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Wizard Tower: Item Forge[/hyperlink].</bullet><bullet>Has the [hyperlink,GLOBAL.SPECIAL_OPERATIONS.SUMMON_ICE_RUNESTELE]Summon Ice Runestele[/hyperlink] spell.</bullet><bullet>Can build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Snow.</bullet><bullet>Provinces with Snow or Ice provide +2 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink].</bullet><bullet>Giant Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FROST]Giant King Governors[/hyperlink].</bullet><bullet>Giant Kings have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Mount items.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "rock_giant_king",
+  "resid": "0000049700001600",
+  "name": "Rock Giant King",
+  "icon": "rock_giant_king",
+  "requirement": "Giant King",
+  "DLC": "GIANTKINGS",
+  "description": "<helpcolor>An adamant Giant who sculpts realms by raising mountains.</helpcolor><br><bulletlist><bullet>Capital city starts with [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Wizard Tower: Item Forge[/hyperlink].</bullet><bullet>Has the [hyperlink,GLOBAL.SPECIAL_OPERATIONS.SHAPE_ROCK]Summon Rock Runestele[/hyperlink] spell.</bullet><bullet>Provinces with Mountains or Stalagmites provide +2 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink].</bullet><bullet>Giant Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK]Giant King Governors[/hyperlink].</bullet><bullet>Giant Kings have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Mount items.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "fire_giant_king",
+  "resid": "0000049700001602",
+  "name": "Fire Giant King",
+  "icon": "fire_giant_king",
+  "requirement": "Giant King",
+  "DLC": "GIANTKINGS",
+  "description": "<helpcolor>A searing Giant who cleaves realms by molding lava.</helpcolor><br><bulletlist><bullet>Capital city starts with [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Wizard Tower: Item Forge[/hyperlink].</bullet><bullet>Has the [hyperlink,GLOBAL.SPECIAL_OPERATIONS.LAVA_FLOW]Summon Lava Runestele[/hyperlink] spell.</bullet><bullet>Can build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Ashlands.</bullet><bullet>Provinces with Lava or Lava Chasms provide +2 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] and don't apply the extra <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] penalty normally found in these.</bullet><bullet>Giant Kings are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FIRE]Giant King Governors[/hyperlink].</bullet><bullet>Giant Kings have a 5 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink] and cannot equip Mount items.</bullet></bulletlist>"
+ },
+ {
+  "type": "Ruler Origin",
+  "id": "elder_vampire",
+  "resid": "0000049700002E3B",
+  "name": "Elder Vampire",
+  "icon": "elder_vampire",
+  "DLC": "THRONESOFBLOOD",
+  "description": "<helpcolor>A deathless Vampire who drains the life from enemies under cover of night.</helpcolor><br><bulletlist><bullet>An [hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] unit with an [hyperlink,GLOBAL.PROPERTIES.SUNLIGHT_WEAKNESS]aversion to light[/hyperlink].</bullet><bullet>Has access to [hyperlink,GLOBAL.STRUCTURE_UPGRADES.LORD_CASTLE_FOUNDATION]Vampire Castle: Foundation[/hyperlink] which replaces the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_FOUNDATION]Wizard Tower: Foundation[/hyperlink] and grants the use of <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink] to cast powerful ritual [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink].</bullet><bullet>Drains 20% of the combat [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] earned by Turned Vampire heroes.</bullet><bullet>Faction is immune to Sunless terrain's penalties to <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] and <happiness></happiness> [hyperlink,GLOBAL.UnitMoraleConcept]Morale[/hyperlink].</bullet><bullet>Elder Vampires are [hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_VAMPIRE_GOVERNOR]Elder Vampire Governors[/hyperlink].</bullet><bullet>Elder Vampires have a 5 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "elder_vampire_pureblood",
+  "resid": "000004C500000AC3",
+  "name": "Elder Vampire Pureblood",
+  "icon": "elder_vampire_pureblood",
+  "requirement": "Elder Vampire",
+  "DLC": "THRONESOFBLOOD",
+  "description": "<helpcolor>A Vampire descended from the Archvampires of Drevanya.</helpcolor><br><bulletlist><bullet>Has unique appearance options.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubType",
+  "id": "elder_vampire_hybrid",
+  "resid": "000004C500000C7B",
+  "name": "Elder Vampire Hybrid",
+  "icon": "elder_vampire_hybrid",
+  "requirement": "Elder Vampire",
+  "DLC": "THRONESOFBLOOD",
+  "description": "<helpcolor>A Vampire descended from one of the many races who inhabit the Astral Sea.</helpcolor><br><bulletlist><bullet>Can be of any form.</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "feudal",
+  "resid": "000003BD00002AFD",
+  "name": "Feudal",
+  "icon": "feudal",
+  "affinity": "<empireorder></empireorder>",
+  "bio": "They hold honor and valor in high regard and fight to uphold their laws wherever they go.",
+  "lore": "<br><helpcolor>A hierarchical society where nobles reign over their subjects. They field exceptionally cheap to maintain armies and specialize in the use of cavalry.</helpcolor>",
+  "description": "<bulletlist><bullet>Low Unit Upkeep.</bullet><bullet>Powerful cavalry units.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "feudal_monarchy",
+  "resid": "0000048D000011E2",
+  "name": "Monarchy",
+  "icon": "feudal_monarchy",
+  "affinity": "<empirematter></empirematter>",
+  "requirement": "Feudal",
+  "description": "Your people are loyal to the absolute rule of their Monarch, gaining power from the presence of their ruler:<bulletlist><bullet>The Ruler gains [hyperlink,GLOBAL.PROPERTIES.FEUDAL_MONARCHS_DOMINION]Monarch's Dominion[/hyperlink].</bullet><bullet>Units gain [hyperlink,GLOBAL.PROPERTIES.FOR_THE_MONARCH]For the Monarch[/hyperlink].</bullet><bullet>Certain units can promote into higher Tier units on attaining Legendary Rank.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "feudal_aristocracy",
+  "resid": "0000048D00001220",
+  "name": "Aristocracy",
+  "icon": "feudal_aristocracy",
+  "affinity": "<empirenature></empirenature>",
+  "requirement": "Feudal",
+  "description": "Your cities form powerful Houses, able to field efficient armies when led by their Liege Lords:<bulletlist><bullet>Each city has a [hyperlink,GLOBAL.FeudalHouseConcept]Feudal House[/hyperlink] led by its governor, who becomes the House's [hyperlink,GLOBAL.PROPERTIES.LIEGE_LORD]Liege Lord[/hyperlink].</bullet><bullet>Units produced in Feudal cities become part of that city's [hyperlink,GLOBAL.FeudalHouseConcept]Feudal House[/hyperlink], gaining [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] as their Liege Lord gains <renown></renown> [hyperlink,GLOBAL.RenownConcept]Renown[/hyperlink].</bullet><bullet>Certain units can promote into higher Tier units on attaining Legendary Rank.</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "high",
+  "resid": "000003E300004C03",
+  "name": "High",
+  "icon": "high",
+  "affinity": "<empireorder></empireorder>,<empireorder></empireorder>",
+  "bio": "They take great pride in their refined traditions and wish for others to reach similar heights.",
+  "lore": "<br><helpcolor>A highly developed society whose members strive for harmony. When threatened, however, they wield their guiding light as a weapon.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] and <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income.</bullet><bullet>Units are strengthened with [hyperlink,GLOBAL.PROPERTIES.AWAKENED]Awakened[/hyperlink], revealing their hidden potential.</bullet><bullet>[hyperlink,GLOBAL.AlignmentAgendaConcept]Alignment Agenda[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "architect",
+  "resid": "000004900000154B",
+  "name": "Architect",
+  "icon": "architect",
+  "DLC": "ARCHONPROPHECY",
+  "bio": "They commit themselves to build their own wonders, aspiring to serve a greater purpose.",
+  "lore": "<br><helpcolor>A people dedicated to the creation of something greater than themselves, building Monuments to their chosen Affinities.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>Collect <wonderstone></wonderstone> [hyperlink,GLOBAL.WonderStoneConcept]Wonderstone[/hyperlink] to build impressive <monument></monument> [hyperlink,GLOBAL.ArchitectMonumentConcept]Monuments[/hyperlink] to the [hyperlink,GLOBAL.AffinityConcept]Affinities[/hyperlink].</bullet><bullet><monument></monument> [hyperlink,GLOBAL.ArchitectMonumentConcept]Monuments[/hyperlink] grant [hyperlink,GLOBAL.PROPERTIES.AFFINITY_INCARNATE_UNIT_PROPERTY]Affinity Incarnate[/hyperlink] to Architect Units.</bullet><bullet>Architect culture units deal damage matching the Empire's dominant [hyperlink,GLOBAL.AffinityConcept]Affinity[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_order",
+  "resid": "0000048D0000176D",
+  "name": "Architects of Order",
+  "icon": "architects_of_order",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireorder></empireorder>,<empireorder></empireorder>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Order:<bulletlist><bullet>Start with +2 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_chaos",
+  "resid": "0000048D00001785",
+  "name": "Architects of Chaos",
+  "icon": "architects_of_chaos",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirechaos></empirechaos>,<empirechaos></empirechaos>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Chaos:<bulletlist><bullet>Start with +2 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_astral",
+  "resid": "0000048D0000178F",
+  "name": "Architects of Astral",
+  "icon": "architects_of_astral",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirearcana></empirearcana>,<empirearcana></empirearcana>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Astral:<bulletlist><bullet>Start with +2 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_materium",
+  "resid": "0000048D00001797",
+  "name": "Architects of Materium",
+  "icon": "architects_of_materium",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirematter></empirematter>,<empirematter></empirematter>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Materium:<bulletlist><bullet>Start with +2 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_nature",
+  "resid": "0000048D0000179D",
+  "name": "Architects of Nature",
+  "icon": "architects_of_nature",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirenature></empirenature>,<empirenature></empirenature>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Nature:<bulletlist><bullet>Start with +2 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "architects_of_shadow",
+  "resid": "0000048D000017A1",
+  "name": "Architects of Shadow",
+  "icon": "architects_of_shadow",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireshadow></empireshadow>,<empireshadow></empireshadow>",
+  "requirement": "Architect",
+  "description": "Your people are Architects predisposed to Shadow:<bulletlist><bullet>Start with +2 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "oathsworn",
+  "resid": "00000489000010CB",
+  "name": "Oathsworn",
+  "icon": "oathsworn",
+  "DLC": "WAYSOFWAR",
+  "affinity": "<empireorder></empireorder>",
+  "bio": "Driven by a strong sense of devotion, they proudly follow the rules of their oaths.",
+  "lore": "<br><helpcolor>A society that functions through a strong sense of devotion, rewarding its rulers for their dedication to their chosen oath.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] income.</bullet><bullet>Swear [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to an oath that guides their people.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "oathsworn_oath_of_righteousness",
+  "resid": "0000049700000FB5",
+  "name": "Righteousness",
+  "icon": "oathsworn_oath_of_righteousness",
+  "DLC": "WAYSOFWAR",
+  "affinity": "<empireorder></empireorder>",
+  "requirement": "Oathsworn",
+  "description": "Your people follow a path of Righteousness, working to be a positive force for good upon the world:<bulletlist><bullet>Negative <reputation2></reputation2> alignment gained is doubled.</bullet><bullet>Culture units have [hyperlink,GLOBAL.PROPERTIES.NOBILITY]Nobility[/hyperlink].</bullet><bullet>Become stronger as you gain [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to the [hyperlink,GLOBAL.OathOfRighteousness]Oath of Righteousness[/hyperlink].</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Apex Predators <evilact></evilact>"
+   },
+   {
+    "name": "Chosen Destroyers <evilact></evilact>"
+   },
+   {
+    "name": "Merciless Slavers <evilact></evilact>"
+   },
+   {
+    "name": "Ritual Cannibals <evilact></evilact>"
+   },
+   {
+    "name": "Ruthless Raiders <evilact></evilact>"
+   },
+   {
+    "name": "Scions of Evil <evilact></evilact>"
+   },
+   {
+    "name": "Umbral Disciples <evilact></evilact>"
+   }
+  ]
+ },
+ {
+  "type": "SubCulture",
+  "id": "oathsworn_oath_of_harmony",
+  "resid": "0000049700000FB2",
+  "name": "Harmony",
+  "icon": "oathsworn_oath_of_harmony",
+  "DLC": "WAYSOFWAR",
+  "affinity": "<empirenature></empirenature>",
+  "requirement": "Oathsworn",
+  "description": "Your people follow a path of Harmony, seeking cooperation and to clear the world of threats:<bulletlist><bullet>Gain +100 <goodRelation></goodRelation> relations with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] and [hyperlink,GLOBAL.LeaderConcept]Rulers[/hyperlink].</bullet><bullet>When vassalizing a conquered city, they start at <rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink] phase instead of at <rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink].</bullet><bullet>Culture units have [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink].</bullet><bullet>Become stronger as you gain [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to the [hyperlink,GLOBAL.OathOfHarmony]Oath of Harmony[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "oathsworn_oath_of_strife",
+  "resid": "0000049700000FB8",
+  "name": "Strife",
+  "icon": "oathsworn_oath_of_strife",
+  "DLC": "WAYSOFWAR",
+  "affinity": "<empirechaos></empirechaos>",
+  "requirement": "Oathsworn",
+  "description": "Your people follow a path of Strife, seeking to forge their strength in the fires of war:<bulletlist><bullet>Gain grievances against [hyperlink,GLOBAL.LeaderConcept]Rulers[/hyperlink] with an overall better ranking.</bullet><bullet>[hyperlink,GLOBAL.RazingConcept]Razing[/hyperlink] [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink] and [hyperlink,GLOBAL.PillagingConcept]Pillaging[/hyperlink] [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink] takes -1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.RazingConcept]Razing[/hyperlink] [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink] and [hyperlink,GLOBAL.PillagingConcept]Pillaging[/hyperlink] [hyperlink,GLOBAL.ProvinceConcept]Provinces[/hyperlink] yields <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink].</bullet><bullet>Culture units have [hyperlink,GLOBAL.PROPERTIES.WARRIORS_SOUL]Warrior's Soul[/hyperlink].</bullet><bullet>Become stronger as you gain [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to the [hyperlink,GLOBAL.OathOfStrife]Oath of Strife[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "nomad",
+  "resid": "000004C500000CD6",
+  "name": "Nomad",
+  "icon": "nomad",
+  "DLC": "RISEFROMRUIN",
+  "affinity": "<empirechaos></empirechaos>",
+  "bio": "They are prone to wandering, either to conquer the lands beyond the horizon or to extract potent essences from magical sources.",
+  "lore": "<br><helpcolor>A resourceful people that migrate to thrive. They steer their land barges across the realm to settle in new lands.</helpcolor>",
+  "description": "<bulletlist><bullet>Mobile units that focus on maneuvering and flanking.</bullet><bullet>Nomad Cities are able to pack up into a [hyperlink,GLOBAL.NomadSettlerConcept]Nomad City Barge[/hyperlink] and relocate.</bullet><bullet>Nodes in domain of their Cities are [hyperlink,GLOBAL.OverharvestingConcept]Overharvested[/hyperlink] over time, exhausting the Nodes to gain [hyperlink,GLOBAL.EssenceConcept]Essence[/hyperlink] in that city.</bullet><bullet>Nomad Cities require 50% more <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] to gain <population></population> [hyperlink,GLOBAL.PopulationConcept]Population[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "nomad_scavengers",
+  "resid": "000004C500000DCE",
+  "name": "Scavengers",
+  "icon": "nomad_scavengers",
+  "DLC": "RISEFROMRUIN",
+  "affinity": "<empirematter></empirematter>",
+  "requirement": "Nomad",
+  "description": "Survival is measured in what can be scavenged from the ruined world, your people know this well:<bulletlist><bullet>Use [hyperlink,GLOBAL.WonderScavengingConcept]Wonder Scavenging[/hyperlink] to extract unique [hyperlink,GLOBAL.EssenceConcept]Essences[/hyperlink] from [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonders[/hyperlink], further empowering your cities as they collect Essence.</bullet><bullet>In combat, pickup loot from defeated units to heal and gain [hyperlink,GLOBAL.PROPERTIES.LOOTED_POWER]Looted Power[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "nomad_conquerors",
+  "resid": "000004C500000DCF",
+  "name": "Conquerors",
+  "icon": "nomad_conquerors",
+  "DLC": "RISEFROMRUIN",
+  "affinity": "<empirechaos></empirechaos>",
+  "requirement": "Nomad",
+  "description": "To your people, survival is an eternal conflict, one they excel at:<bulletlist><bullet>Annex pillaged enemy provinces to gain <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink], <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink], <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink], and <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] through [hyperlink,GLOBAL.AggressiveExpansionConcept]Aggressive Expansion[/hyperlink].</bullet><bullet>Pillaging provinces provides <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink].</bullet><bullet>Movement grants units [hyperlink,GLOBAL.PROPERTIES.EMPOWERING_MOMENTUM]Empowering Momentum[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.TotalWarConcept]Total War[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "reaver",
+  "resid": "000004890000006E",
+  "name": "Reaver",
+  "icon": "reaver",
+  "DLC": "EMPIRESANDASHES",
+  "affinity": "<empirematter></empirematter>",
+  "bio": "They are opportunistic and materialistic, using old arcane technologies in any way that suits them.",
+  "lore": "<br><helpcolor>A technologically advanced civilization where progress is everything. They use their advanced weaponry to conquer realms through Diplomacy or Conquest.</helpcolor>",
+  "description": "<bulletlist><bullet>Powerful ranged units with a high damage output.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "reaver_imperial",
+  "resid": "0000048D00001F64",
+  "name": "Imperial",
+  "icon": "reaver_imperial",
+  "DLC": "EMPIRESANDASHES",
+  "affinity": "<empirechaos></empirechaos>",
+  "requirement": "Reaver",
+  "description": "Your people know themselves to be the pinnacle of civilization, and thus all lesser domains are theirs to conquer:<bulletlist><bullet>Gain <warspoils></warspoils> [hyperlink,GLOBAL.WarSpoilsConcept]War Spoils[/hyperlink] from fighting, raiding, and conquering <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] and [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink].</bullet><bullet>Use <warspoils></warspoils> [hyperlink,GLOBAL.WarSpoilsConcept]War Spoils[/hyperlink] to empower your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>No <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] income penalties from <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] without [hyperlink,GLOBAL.WarJustificationConcept]War Justification[/hyperlink].</bullet><bullet>Ranged units are specialized in focusing down targets [hyperlink,GLOBAL.PROPERTIES.MARKED]Marked[/hyperlink] by Melee units through [hyperlink,GLOBAL.PROPERTIES.OPPORTUNIST_ABILITY_MODFIER]Focused Aggression[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "reaver_federate",
+  "resid": "0000048D00001F6F",
+  "name": "Federate",
+  "icon": "reaver_federate",
+  "DLC": "EMPIRESANDASHES",
+  "affinity": "<empireorder></empireorder>",
+  "requirement": "Reaver",
+  "description": "Your people believe that all nations are stronger together; through strength and diplomacy, all shall share in the prosperity of their Federation:<bulletlist><bullet>Gain <favors></favors> [hyperlink,GLOBAL.FavorsConcept]Favors[/hyperlink] from defeating [hyperlink,GLOBAL.MarauderConcept]Marauders[/hyperlink], destroying [hyperlink,GLOBAL.InfestationConcept]Infestations[/hyperlink], and maintaining <rs_vassalage3></rs_vassalage3> [hyperlink,GLOBAL.PactOfVassalageLvl3Concept]Supreme Vassalage[/hyperlink] with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink].</bullet><bullet>Use <favors></favors> [hyperlink,GLOBAL.FavorsConcept]Favors[/hyperlink] to improve the [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance> Allegiance[/hyperlink] of your Vassals, rush War Coordination, trade with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] and recruit from [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>Start with +5 <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points[/hyperlink] and some culture units available in [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>Units recruited from [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.FEDERATE_LEVY]Federate Levy[/hyperlink].</bullet><bullet>Your units gain [hyperlink,GLOBAL.PROPERTIES.FEDERATE_SOLDIER]Federate Soldier[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "mercantile",
+  "resid": "000004D000000A1D",
+  "name": "Mercantile",
+  "icon": "mercantile",
+  "DLC": "SILVERSEAS",
+  "affinity": "<empireshadow></empireshadow>",
+  "bio": "They believe that gold lords over all and will trade with nearly anyone to maximize their profit.",
+  "lore": "<br><helpcolor>A culture driven by commerce and profit, commanded by savvy entrepreneurs. Their cunning and resourcefulness allows them to found cities on water.</helpcolor>",
+  "description": "<bulletlist><bullet>Establish [hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] without requiring a <rs_cooperation></rs_cooperation> [hyperlink,GLOBAL.PactOfCooperationConcept]Pact of Cooperation[/hyperlink].</bullet><bullet>May found [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink] on [hyperlink,GLOBAL.OutpostConcept]Outposts[/hyperlink] in water provinces.</bullet><bullet>Units that utilize cunning and mobility to flank their enemies and secure victory.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "cartel",
+  "resid": "000004D000000A40",
+  "name": "Cartel",
+  "icon": "cartel",
+  "DLC": "SILVERSEAS",
+  "affinity": "<empirechaos></empirechaos>",
+  "requirement": "Mercantile",
+  "description": "Your people are cunning merchants, bending the laws to their benefit, profiting unnoticed from their rivals:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.OBSERVANT]Observant[/hyperlink] units apply [hyperlink,GLOBAL.PROPERTIES.LEVERAGE]Leverage[/hyperlink] to enemy units when not engaged in combat, before delivering powerful [hyperlink,GLOBAL.FlankingConcept]<flank></flank> Flanking[/hyperlink] attacks.</bullet><bullet>Your [hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] are invisible to other factions unless one of their units stands on top of the Route.</bullet><bullet>Your [hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] can be established to other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink] without needing a [hyperlink,GLOBAL.TradeAgreementConcept]Free Trade Agreement[/hyperlink].</bullet><bullet>Access to the [hyperlink,GLOBAL.SIEGE_PROJECTS.EXPLOIT_NETWORKS]Exploit Networks[/hyperlink] Siege Project when besieging cities with which you have a [hyperlink,GLOBAL.TradeRouteConcept]Trade Route[/hyperlink].</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Chosen Uniters <goodact></goodact>"
+   }
+  ]
+ },
+ {
+  "type": "SubCulture",
+  "id": "barony",
+  "resid": "000004D000000A36",
+  "name": "Barony",
+  "icon": "barony",
+  "DLC": "SILVERSEAS",
+  "affinity": "<empirematter></empirematter>",
+  "requirement": "Mercantile",
+  "description": "Your people are talented merchants, negotiating shrewdly with free cities and extracting profit from outposts:<bulletlist><bullet>Non-Support, Non-Hero units gain [hyperlink,GLOBAL.PROPERTIES.BOUNTY_HUNTER]Bounty Hunter[/hyperlink].</bullet><bullet>Support and Hero units gain [hyperlink,GLOBAL.PROPERTIES.ASSIGN_BOUNTY]Assign Bounty[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.OutpostConcept]Outposts[/hyperlink] gain access to an [hyperlink,GLOBAL.STRUCTURE_UPGRADES.OUTPOST_EXTRACTION_CAMP]Advanced Work Camp[/hyperlink] upgrade.</bullet><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] cost -20% less to establish in their cities.</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "barbarian",
+  "resid": "000003BD00002CE9",
+  "name": "Barbarian",
+  "icon": "barbarian",
+  "affinity": "<empirechaos></empirechaos>,<empirenature></empirenature>",
+  "bio": "They believe one can only feel truly alive in the heat of battle and tend not to be hindered by ethical concerns.",
+  "lore": "<br><helpcolor>A people who thrive on war and aggression. They value strength and prefer to charge head-on into bloody battles.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] and <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] income.</bullet><bullet>Units have [hyperlink,GLOBAL.PROPERTIES.PRIMAL_MARK]Savage Strike[/hyperlink], dealing extra damage on a [hyperlink,GLOBAL.CriticalHitConcept]Critical Hit[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.RitualAlacrityConcept]Ritual of Alacrity[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "primal",
+  "resid": "00000490000002F2",
+  "name": "Primal",
+  "icon": "primal",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirenature></empirenature>",
+  "bio": "They worship powerful Animal Spirits and aim to shape the realms in their honor.",
+  "lore": "<br><helpcolor>A people who worship powerful Animal Spirits and channel their Fury during battle. They receive blessings by altering their environment.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] income.</bullet><bullet>Alter provinces into the Primal Animal's [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink].</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Arctic Adaptation"
+   },
+   {
+    "name": "Desert Adaptation"
+   },
+   {
+    "name": "Desolate Adaptation"
+   },
+   {
+    "name": "Swamp Adaptation"
+   },
+   {
+    "name": "Underground Adaptation"
+   }
+  ]
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_mire_crocodile",
+  "resid": "00000497000002DC",
+  "name": "Mire Crocodile",
+  "icon": "primal_mire_crocodile",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirenature></empirenature>",
+  "requirement": "Primal",
+  "description": "Your people worship the Mire Crocodile, bestowing benefits to your culture:<bulletlist><bullet>Start in the Swamp.</bullet><bullet>Swamp provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+3 <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_CROCODILE]Primal Crocodile[/hyperlink] summon</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.DISEASE_IMMUNITY]Status Effect Immunity: Diseased[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SWAMP_WALK]Swamp Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROCODILE]Mire Crocodile's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_storm_crow",
+  "resid": "00000497000002DF",
+  "name": "Storm Crow",
+  "icon": "primal_storm_crow",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirearcana></empirearcana>",
+  "requirement": "Primal",
+  "description": "Your people worship the Storm Crow, bestowing benefits to your culture:<bulletlist><bullet>Start in the Grasslands.</bullet><bullet>Grassland provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+2 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_CROW]Primal Crow[/hyperlink] summon.</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.GRASSLAND_WALK]Grassland Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROW]Storm Crow's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_glacial_mammoth",
+  "resid": "00000497000002E1",
+  "name": "Glacial Mammoth",
+  "icon": "primal_glacial_mammoth",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empireshadow></empireshadow>",
+  "requirement": "Primal",
+  "description": "Your people worship the Glacial Mammoth, bestowing benefits to your culture:<bulletlist><bullet>Start in the Arctic.</bullet><bullet>Able to build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Snow terrain.</bullet><bullet>Snow provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+3 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_MAMMOTH]Primal Mammoth[/hyperlink] summon.</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ARCTIC_WALK]Arctic Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_MAMMOTH]Glacial Mammoth's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_ash_sabertooth",
+  "resid": "00000497000002DD",
+  "name": "Ash Sabertooth",
+  "icon": "primal_ash_sabertooth",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirechaos></empirechaos>",
+  "requirement": "Primal",
+  "description": "Your people worship the Ash Sabertooth, bestowing benefits to your culture:<bulletlist><bullet>Start in the Ashlands.</bullet><bullet>Able to build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Ashlands terrain.</bullet><bullet>Cities ignore the <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] penalty from Lava and Chasm terrain in their [hyperlink,GLOBAL.DomainConcept]Domain[/hyperlink].</bullet><bullet>Ashland provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+3 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_SABERTOOTH]Primal Sabertooth[/hyperlink] summon.</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.DESOLATE_WALK]Desolate Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SABERTOOTH]Ash Sabertooth's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_dune_serpent",
+  "resid": "00000497000002DE",
+  "name": "Dune Serpent",
+  "icon": "primal_dune_serpent",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirematter></empirematter>",
+  "requirement": "Primal",
+  "description": "Your people worship the Dune Serpent, bestowing benefits to your culture:<bulletlist><bullet>Start in the Desert.</bullet><bullet>Able to build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Sand terrain.</bullet><bullet>Sand provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_SERPENT]Primal Serpent[/hyperlink] summon</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.SAND_WALK]Sand Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SERPENT]Dune Serpent's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_tunneling_spider",
+  "resid": "00000497000002E0",
+  "name": "Tunneling Spider",
+  "icon": "primal_tunneling_spider",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empirenature></empirenature>",
+  "requirement": "Primal",
+  "description": "Your people worship the Tunneling Spider, bestowing benefits on your culture:<bulletlist><bullet>Start in the Underground and with [hyperlink,GLOBAL.ExcavationConcept]Excavation[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.UndergroundConcept]Underground[/hyperlink] Cities gain +1 Province Annex Range.</bullet><bullet>Able to build <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farms[/hyperlink] on Cavern terrain.</bullet><bullet>Cities ignore the <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] penalty from Lava and Chasm terrain in their [hyperlink,GLOBAL.DomainConcept]Domain[/hyperlink].</bullet><bullet>Mushroom Forest provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+2 <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_SPIDER]Primal Spider[/hyperlink] summon</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVE_WALK]Cave Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SPIDER]Tunneling Spider's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "primal_sylvan_wolf",
+  "resid": "00000497000002DB",
+  "name": "Sylvan Wolf",
+  "icon": "primal_sylvan_wolf",
+  "DLC": "PRIMALFURY",
+  "affinity": "<empireorder></empireorder>",
+  "requirement": "Primal",
+  "description": "Your people worship the Sylvan Wolf, bestowing benefits to your culture:<bulletlist><bullet>Start in the Forest.</bullet><bullet>Forest provinces are [hyperlink,GLOBAL.FavoredTerrainConcept]Favored Terrain[/hyperlink] and gain:<bulletlist><bullet>+3 <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink]</bullet></bulletlist></bullet><bullet>Access to the [hyperlink,GLOBAL.UNITS.PRIMAL_WOLF]Primal Wolf[/hyperlink] summon</bullet><bullet>Units have:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.EXPEDITED_FOREST]Forest Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_WOLF]Sylvan Wolf's Boon[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "industrious",
+  "resid": "0000041B00000137",
+  "name": "Industrious",
+  "icon": "industrious",
+  "affinity": "<empirematter></empirematter>,<empirematter></empirematter>",
+  "bio": "They have respect for smiths and other artisans, preferring a strong wall over a decorated palace.",
+  "lore": "<br><helpcolor>Master builders who value grand cities and strong armor, preferring a defensive attitude over an aggressive one.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>Through [hyperlink,GLOBAL.PROPERTIES.BOLSTERING]Bolstering[/hyperlink], units get sturdier as they get hit in battle.</bullet><bullet>[hyperlink,GLOBAL.ScoutProspectingConcept]Scout Prospecting[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "dark",
+  "resid": "000003E3000050C0",
+  "name": "Dark",
+  "icon": "dark",
+  "affinity": "<empireshadow></empireshadow>",
+  "bio": "They pursue power and often turn to dark and forbidden magic, caring little about the well-being of their people.",
+  "lore": "<br><helpcolor>A dictatorial civilization where the strong and ruthless dominate the weak. They use forbidden magics to maintain control and weaken their enemies.</helpcolor>",
+  "description": "<bulletlist><bullet>Aggressive units that focus on damage over defense and healing.</bullet><bullet>Exploit defeated enemy heroes, depending on the chosen subculture.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "cult_of_tyranny",
+  "resid": "0000048D000019DE",
+  "name": "Cult of Tyranny",
+  "icon": "cult_of_tyranny",
+  "affinity": "<empireshadow></empireshadow>",
+  "requirement": "Dark",
+  "description": "Your people value strength, tyranny is a virtue and privilege for those who prove their might:<bulletlist><bullet>Units weaken enemy <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink] through [hyperlink,GLOBAL.PROPERTIES.AURA_OF_TYRANNY]Aura of Tyranny[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.EXPLOIT_VULNERABILITY]Exploit Vulnerability[/hyperlink].</bullet><bullet>Capture heroes to control <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] through [hyperlink,GLOBAL.HostageAllegianceConcept]Hostage Diplomacy[/hyperlink].</bullet><bullet>-1 <whisperingStone></whisperingStone> [hyperlink,GLOBAL.DiplomaticTokenConcept]Whispering Stone[/hyperlink].</bullet><bullet>Gain <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] when executing heroes in your [hyperlink,GLOBAL.PrisonConcept]Prison[/hyperlink].</bullet><bullet>Unique City structures provide greatly increased <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] at the cost of <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "cult_of_death",
+  "resid": "0000048D000019D6",
+  "name": "Cult of Death",
+  "icon": "cult_of_death",
+  "affinity": "<empirenature></empirenature>",
+  "requirement": "Dark",
+  "description": "Your people are familiar with death, sacrifice is the norm and a tool for their overlord to use:<bulletlist><bullet>Units get power when friendly or hostile units are slain through [hyperlink,GLOBAL.PROPERTIES.POWER_FROM_DEATH]Power from Death[/hyperlink].</bullet><bullet>Heroes in your [hyperlink,GLOBAL.CryptConcept]Crypt[/hyperlink] can be turned into [hyperlink,GLOBAL.EmbalmedSacrificeConcept]<embalmedsacrifice></embalmedsacrifice> Embalmed Sacrifices[/hyperlink].</bullet><bullet>Use [hyperlink,GLOBAL.EmbalmedSacrificeConcept]<embalmedsacrifice></embalmedsacrifice> Embalmed Sacrifices[/hyperlink] to build powerful City Structures or cast [hyperlink,GLOBAL.SPECIAL_OPERATIONS.MORBID_SACRIFICE]Morbid Sacrifice[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Culture",
+  "id": "mystic",
+  "resid": "000003E30000533E",
+  "name": "Mystic",
+  "icon": "mystic",
+  "affinity": "<empirearcana></empirearcana>",
+  "bio": "They have integrated magic into every level of their society, with mages on the top of their hierarchy.",
+  "lore": "<br><helpcolor>A culture of scholars, driven to study every corner of the Astral Sea. They prefer to find answers through research and arcane prowess.</helpcolor>",
+  "description": "<bulletlist><bullet>Has higher <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] income.</bullet><bullet>Powerful interactions with [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink], depending on their subculture.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "mystic_school_of_attunement",
+  "resid": "0000048D00000609",
+  "name": "Attunement",
+  "icon": "mystic_school_of_attunement",
+  "affinity": "<empirearcana></empirearcana>",
+  "requirement": "Mystic",
+  "description": "Your people are versatile spellcasters, attuned to the arcane:<bulletlist><bullet>Units gain [hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_STAR_BLADES_PROPERTY_GROUP]Attunement: Star Blades[/hyperlink].</bullet><bullet>Collect [hyperlink,GLOBAL.AstralEchoesConcept]Astral Echoes[/hyperlink] through exploration and structures.</bullet><bullet>Use [hyperlink,GLOBAL.EchoCastingConcept]Echo Casting[/hyperlink] to cast spells beyond normal limits.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "mystic_school_of_potential",
+  "resid": "0000048D0000061D",
+  "name": "Potential",
+  "icon": "mystic_school_of_potential",
+  "affinity": "<empireshadow></empireshadow>",
+  "requirement": "Mystic",
+  "description": "Your people are experimental spellcasters, seeking knowledge in the arcane:<bulletlist><bullet>[hyperlink,GLOBAL.CombatSpellConcept]Combat Spells[/hyperlink] are always [hyperlink,GLOBAL.SpellOverchargeConcept]Overcharged[/hyperlink] the first time they are cast each combat.</bullet><bullet>Use spells to exploit [hyperlink,GLOBAL.ArcaneInspirationConcept]Arcane Inspiration[/hyperlink] and gain an economic edge.</bullet><bullet>This culture's units inflict [hyperlink,GLOBAL.PROPERTIES.DISSONANCE]Dissonance[/hyperlink] with their attacks.</bullet></bulletlist>"
+ },
+ {
+  "type": "SubCulture",
+  "id": "mystic_school_of_summoning",
+  "resid": "0000048D00000620",
+  "name": "Summoning",
+  "icon": "mystic_school_of_summoning",
+  "affinity": "<empirearcana></empirearcana>",
+  "requirement": "Mystic",
+  "description": "Your people are powerful summoners, specializing in magical creatures:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] units gain [hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_ASTRAL_RESONANCE]Attunement: Astral Resonance[/hyperlink].</bullet><bullet>Collect [hyperlink,GLOBAL.AstralEchoesConcept]Astral Echoes[/hyperlink] through exploration.</bullet><bullet>Use [hyperlink,GLOBAL.EchoInfusionConcept]Echo Infusion[/hyperlink] to rank up your [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origin[/hyperlink] units rapidly.</bullet><bullet>This culture's units gain [hyperlink,GLOBAL.PROPERTIES.ASTRAL_CONNECTION]Astral Connection[/hyperlink].</bullet></bulletlist>"
+ },
+ {
+  "type": "Skin",
+  "id": "human",
+  "resid": "000003BD00002CB5",
+  "name": "Human",
+  "icon": "human",
+  "bio": "Humanoid beings who are organized and entrepreneurial, albeit impatient at times."
+ },
+ {
+  "type": "Skin",
+  "id": "elfkin",
+  "resid": "00000413000003D7",
+  "name": "Elfkin",
+  "icon": "elfkin",
+  "bio": "Slender, pointy-eared beings whose kin were the first to inhabit the realms."
+ },
+ {
+  "type": "Skin",
+  "id": "aqualon",
+  "resid": "000004D0000009C1",
+  "name": "Aqualon",
+  "icon": "aqualon",
+  "DLC": "SILVERSEAS",
+  "bio": "An aquatic people possessing uncanny beauty, who share ancestry with mythical creatures from the Astral Seas."
+ },
+ {
+  "type": "Skin",
+  "id": "sharkkin",
+  "resid": "000004C600001071",
+  "name": "Sharkkin",
+  "icon": "sharkkin",
+  "DLC": "SILVERSEAS",
+  "bio": "Hulking landsharks with deadly maws. They take pride in their fins, while their scars command respect."
+ },
+ {
+  "type": "Skin",
+  "id": "owlkin",
+  "resid": "000004C60000073B",
+  "name": "Owlkin",
+  "icon": "owlkin",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "bio": "Wide-eyed birds of prey who puff up their feathers when threatened. Their hoots signal reverence or distress."
+ },
+ {
+  "type": "Skin",
+  "id": "harefolk",
+  "resid": "000004C500000CB7",
+  "name": "Harefolk",
+  "icon": "harefolk",
+  "DLC": "RISEFROMRUIN",
+  "bio": "Buck-toothed beings, who consider the length of their ears to be a sign of wisdom and grace."
+ },
+ {
+  "type": "Skin",
+  "id": "elysian",
+  "resid": "00000490000015C7",
+  "name": "Elysian",
+  "icon": "elysian",
+  "DLC": "ARCHONPROPHECY",
+  "bio": "Touched by a higher power, these humanoid beings have ascended both their bodies and minds."
+ },
+ {
+  "type": "Skin",
+  "id": "ancient",
+  "resid": "00000490000015C9",
+  "name": "Ancient",
+  "icon": "ancient",
+  "DLC": "ARCHONPROPHECY",
+  "bio": "Venerable humanoid beings, corrupted ages ago. They overcame their decay through magical enhancements."
+ },
+ {
+  "type": "Skin",
+  "id": "simian",
+  "resid": "0000049000000B7F",
+  "name": "Simian",
+  "icon": "simian",
+  "DLC": "WAYSOFWAR",
+  "bio": "Tailed primates to whom a smile can mean both a sign of friendship or aggression."
+ },
+ {
+  "type": "Skin",
+  "id": "ogrekin",
+  "resid": "0000049000000B7D",
+  "name": "Ogrekin",
+  "icon": "ogrekin",
+  "DLC": "WAYSOFWAR",
+  "bio": "Imposing beings whose teeth can grow to sizes almost as impressive as their horns."
+ },
+ {
+  "type": "Skin",
+  "id": "insectoid",
+  "resid": "000004A20000009A",
+  "name": "Insectoid",
+  "icon": "insectoid",
+  "DLC": "ELDRITCHREALMS",
+  "bio": "Carapaced beings who communicate through a combination of sound and subtle chemical odors."
+ },
+ {
+  "type": "Skin",
+  "id": "syron",
+  "resid": "000004A200000098",
+  "name": "Syron",
+  "icon": "syron",
+  "DLC": "ELDRITCHREALMS",
+  "bio": "Slender, pale beings whose origins lie within the dark depths of the Astral Sea."
+ },
+ {
+  "type": "Skin",
+  "id": "goatkin",
+  "resid": "00000489000009EB",
+  "name": "Goatkin",
+  "icon": "goatkin",
+  "DLC": "PRIMALFURY",
+  "bio": "Goat-like beings who take pride in their elaborate horns."
+ },
+ {
+  "type": "Skin",
+  "id": "lupine",
+  "resid": "00000489000009E9",
+  "name": "Lupine",
+  "icon": "lupine",
+  "DLC": "PRIMALFURY",
+  "bio": "Wolf-like beings who communicate through barks and howls."
+ },
+ {
+  "type": "Skin",
+  "id": "avian",
+  "resid": "0000048900000138",
+  "name": "Avian",
+  "icon": "avian",
+  "DLC": "EMPIRESANDASHES",
+  "bio": "Feathered, beaked beings whose families are usually defined as \"Nests\". Their sing-song calls can carry over entire forests."
+ },
+ {
+  "type": "Skin",
+  "id": "lizardfolk",
+  "resid": "000003E300006ADD",
+  "name": "Lizardfolk",
+  "icon": "lizardfolk",
+  "DLC": "DRAGONLORDS",
+  "bio": "Slender, scaled creatures who use their tongues to get a sense of their surroundings."
+ },
+ {
+  "type": "Skin",
+  "id": "orcoid",
+  "resid": "0000041300000469",
+  "name": "Orcoid",
+  "icon": "orcoid",
+  "bio": "Passionate and strong beings who have faced great prejudice as a result of their kin's history."
+ },
+ {
+  "type": "Skin",
+  "id": "dwarfkin",
+  "resid": "000003BD00002CB2",
+  "name": "Dwarfkin",
+  "icon": "dwarfkin",
+  "bio": "Stout, hardy and stubborn beings who are used to living in the most rugged regions of their world."
+ },
+ {
+  "type": "Skin",
+  "id": "halfling",
+  "resid": "000003EC00001D63",
+  "name": "Halfling",
+  "icon": "halfling",
+  "bio": "Stocky, happy-go-lucky beings who enjoy wild adventures just as much as a well-deserved nap."
+ },
+ {
+  "type": "Skin",
+  "id": "goblinoid",
+  "resid": "000003EC0000112F",
+  "name": "Goblinoid",
+  "icon": "goblinoid",
+  "bio": "Small, hunched beings who love to rampage around in groups. Some are strangely fascinated by sheep."
+ },
+ {
+  "type": "Skin",
+  "id": "feline",
+  "resid": "000003B700000657",
+  "name": "Feline",
+  "icon": "feline",
+  "bio": "Cat-like beings who move with feline grace."
+ },
+ {
+  "type": "Skin",
+  "id": "ratkin",
+  "resid": "000003EC00001550",
+  "name": "Ratkin",
+  "icon": "ratkin",
+  "bio": "Rodent-like beings whose groups are often referred to as mischiefs."
+ },
+ {
+  "type": "Skin",
+  "id": "toadkin",
+  "resid": "000003BD00002CB3",
+  "name": "Toadkin",
+  "icon": "toadkin",
+  "bio": "Stout amphibian-like beings, born with vocal sacs that allow them to communicate through loud croaking."
+ },
+ {
+  "type": "Skin",
+  "id": "molekin",
+  "resid": "000003EC000018C2",
+  "name": "Molekin",
+  "icon": "molekin",
+  "bio": "Beings who have evolved from underground dwellers and retain their heightened sense of touch."
+ },
+ {
+  "type": "Class",
+  "id": "warrior",
+  "resid": "0000043E00000028",
+  "name": "Warrior",
+  "icon": "warrior",
+  "description": "A Hero Class that specializes in charge attacks, dealing damage, and gaining strength through fighting.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.GreatWeaponConcept]Great Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.OneHandedWeaponConcept]One Handed Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.ShieldConcept]Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.FistWeaponConcept]Fist Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PolearmWeaponConcept]Polearm Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Eldritch Sovereign"
+   }
+  ]
+ },
+ {
+  "type": "Class",
+  "id": "defender",
+  "resid": "0000043E00000029",
+  "name": "Defender",
+  "icon": "defender",
+  "description": "A Hero Class that specializes in defending its allies, survivability, and retaliation.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.OneHandedWeaponConcept]One Handed Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.ShieldConcept]Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.FistWeaponConcept]Fist Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PolearmWeaponConcept]Polearm Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Eldritch Sovereign"
+   }
+  ]
+ },
+ {
+  "type": "Class",
+  "id": "ranger",
+  "resid": "0000043E0000002A",
+  "name": "Ranger",
+  "icon": "ranger",
+  "description": "A Hero Class that specializes in ranged damage, skirmishing, and disrupting enemies.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.RangedWeaponConcept]Ranged Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Dragon Lord"
+   },
+   {
+    "name": "Eldritch Sovereign"
+   },
+   {
+    "name": "Giant King"
+   }
+  ]
+ },
+ {
+  "type": "Class",
+  "id": "mage",
+  "resid": "0000043E0000002B",
+  "name": "Elementalist",
+  "icon": "mage",
+  "description": "Elementalists are magical damage dealers setting up attacks or delivering the killing blow with powerful Elemental abilities.<br>Each Elementalist hero chooses a discipline which determines the element of their abilities.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.MagicOrbWeaponConcept]Magic Orb Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.MagicStaffWeaponConcept]Magic Staff Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EldritchRelicWeaponConcept]Eldritch Relic Weapon[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Class",
+  "id": "ritualist",
+  "resid": "0000043E0000002C",
+  "name": "Ritualist",
+  "icon": "ritualist",
+  "description": "A Hero Class that specializes in support through healing and buffs.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.MagicOrbWeaponConcept]Magic Orb Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.MagicStaffWeaponConcept]Magic Staff Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EldritchRelicWeaponConcept]Eldritch Relic Weapon[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Class",
+  "id": "warlock",
+  "resid": "000004C0000005D7",
+  "name": "Warlock",
+  "icon": "warlock",
+  "description": "Warlocks are debuff and undeath experts, using powerful debuffs and empowering undead summons they raise during battle.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.MagicOrbWeaponConcept]Magic Orb Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.MagicStaffWeaponConcept]Magic Staff Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EldritchRelicWeaponConcept]Eldritch Relic Weapon[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Class",
+  "id": "battlesaint",
+  "resid": "000004C0000009EF",
+  "name": "Battlesaint",
+  "icon": "battlesaint",
+  "DLC": "ARCHONPROPHECY",
+  "description": "Battlesaints gain Fervor through particular actions that they spend for powerful support abilities or to empower themselves and smite their enemies.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.GreatWeaponConcept]Great Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.OneHandedWeaponConcept]One Handed Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.ShieldConcept]Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.FistWeaponConcept]Fist Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PolearmWeaponConcept]Polearm Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.MagicStaffWeaponConcept]Magic Staff Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.MagicOrbWeaponConcept]Magic Orb Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet></bulletlist>"
+ },
+ {
+  "type": "Class",
+  "id": "deathknight",
+  "resid": "0000048B000008D9",
+  "name": "Death Knight",
+  "icon": "death_knight",
+  "description": "A Hero Class that specializes in high damage [hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] attacks, backed up by [hyperlink,GLOBAL.DebuffConcept]Debuffs[/hyperlink] and summoned [hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] units.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.GreatWeaponConcept]Great Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.OneHandedWeaponConcept]One Handed Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.ShieldConcept]Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.FistWeaponConcept]Fist Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PolearmWeaponConcept]Polearm Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Eldritch Sovereign"
+   }
+  ]
+ },
+ {
+  "type": "Class",
+  "id": "spellblade",
+  "resid": "000004A600000BF2",
+  "name": "Spellblade",
+  "icon": "spellblade",
+  "description": "A Hero Class that uses both [hyperlink,GLOBAL.MeleeConcept]Melee[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks to deal magic damage from a distance and physical damage when the enemy gets close.<br><br>Compatible weapons:<bulletlist><bullet>[hyperlink,GLOBAL.GreatWeaponConcept]Great Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.OneHandedWeaponConcept]One Handed Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.ShieldConcept]Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.FistWeaponConcept]Fist Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PolearmWeaponConcept]Polearm Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.SkirmishingWeaponConcept]Skirmisher Weapon[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.RangedWeaponConcept]Ranged Weapon[/hyperlink]</bullet></bulletlist>",
+  "incompatible": [
+   {
+    "name": "Eldritch Sovereign"
+   }
+  ]
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_astral",
+  "resid": "0000048F00000403",
+  "name": "Destiny of Astral",
+  "icon": "vision_of_destiny_astral",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirearcana></empirearcana>,<empirearcana></empirearcana>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_nature",
+  "resid": "0000048F00000410",
+  "name": "Destiny of Nature",
+  "icon": "vision_of_destiny_nature",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirenature></empirenature>,<empirenature></empirenature>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_shadow",
+  "resid": "0000048F00000413",
+  "name": "Destiny of Shadow",
+  "icon": "vision_of_destiny_shadow",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireshadow></empireshadow>,<empireshadow></empireshadow>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_order",
+  "resid": "0000048F000003FB",
+  "name": "Destiny of Order",
+  "icon": "vision_of_destiny_order",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireorder></empireorder>,<empireorder></empireorder>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_chaos",
+  "resid": "0000048F000003FF",
+  "name": "Destiny of Chaos",
+  "icon": "vision_of_destiny_chaos",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirechaos></empirechaos>,<empirechaos></empirechaos>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_destiny_materium",
+  "resid": "0000048F00000407",
+  "name": "Destiny of Materium",
+  "icon": "vision_of_destiny_materium",
+  "requirement": "Vision of Destiny",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirematter></empirematter>,<empirematter></empirematter>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_promise_nature",
+  "resid": "0000048F000003B8",
+  "name": "Paradise, Lost",
+  "icon": "vision_of_promise_nature",
+  "requirement": "Vision of Promise",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirenature></empirenature>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_promise_order",
+  "resid": "0000048F000003B1",
+  "name": "Promise of Paradise",
+  "icon": "vision_of_promise_order",
+  "requirement": "Vision of Promise",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireorder></empireorder>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_promise_materium",
+  "resid": "0000048F000003B9",
+  "name": "Foundations of Paradise",
+  "icon": "vision_of_promise_materium",
+  "requirement": "Vision of Promise",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirematter></empirematter>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_ruin_astral",
+  "resid": "0000048F000003E8",
+  "name": "Desolations of Magic",
+  "icon": "vision_of_ruin_astral",
+  "requirement": "Vision of Ruin",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirearcana></empirearcana>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_ruin_shadow",
+  "resid": "0000048F000003F2",
+  "name": "Desolations of Death",
+  "icon": "vision_of_ruin_shadow",
+  "requirement": "Vision of Ruin",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empireshadow></empireshadow>"
+ },
+ {
+  "type": "SubSociety",
+  "id": "vision_of_ruin_chaos",
+  "resid": "0000048F000003EE",
+  "name": "Desolations of War",
+  "icon": "vision_of_ruin_chaos",
+  "requirement": "Vision of Ruin",
+  "DLC": "ARCHONPROPHECY",
+  "affinity": "<empirechaos></empirechaos>"
+ }
 ]

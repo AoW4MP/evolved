@@ -269,18 +269,18 @@ function BdCard(m, { onDelete } = {}) {
         const pic = (folder, name) => "/evolved/Icons/" + folder + "/" + name + ".png";
         row("Ruler", [
             BdThing(pic("FactionCreation", b.origin.icon), () => BdRulerCard(b.origin), { big: true }),
-            b.subtype && BdThing(pic("FactionCreation", b.subtype.icon || b.subtype.id), () => BdSmallCard(b.subtype.name, b.origin.name, pic("FactionCreation", b.subtype.icon || b.subtype.id), EmText(b.subtype.extraLookup)?.description)),
+            b.subtype && BdThing(pic("FactionCreation", b.subtype.icon || b.subtype.id), () => BdSmallCard(b.subtype.name, b.origin.name, pic("FactionCreation", b.subtype.icon || b.subtype.id), FactionText(b.subtype))),
             b.heroClass && BdHeroClass(b.heroClass),
             b.ascension && BdThing(pic("UnitIcons", b.ascension.icon), () => HbSkillCard({ ...b.ascension, kind: "Ascension", from: [] })),
             b.ambition && BdThing(pic("AmbitionIcons", b.ambition.icon), () => HbAmbitionCard(b.ambition))
         ]);
         row("Race", [
-            BdThing(pic("FactionCreation", b.form.icon || b.form.id), () => BdSmallCard(b.form.name, "Form", pic("FactionCreation", b.form.icon || b.form.id), EmText(b.form.extraLookup)?.description || b.form.description), { big: true }),
+            BdThing(pic("FactionCreation", b.form.icon || b.form.id), () => BdSmallCard(b.form.name, "Form", pic("FactionCreation", b.form.icon || b.form.id), FactionText(b.form)), { big: true }),
             ...b.traits.map((t) => BdThing(pic("TraitIcons", t.icon), () => BdTraitCard(t)))
         ]);
         row("Culture", [
             BdThing(pic("FactionCreation", b.culture.icon), () => BdCultureCard(b.culture), { big: true }),
-            b.subculture && BdThing(pic("FactionCreation", b.subculture.icon || b.subculture.id), () => BdSmallCard(b.subculture.name, "Subculture", pic("FactionCreation", b.subculture.icon || b.subculture.id), EmText(b.subculture.extraLookup)?.description || b.subculture.description)),
+            b.subculture && BdThing(pic("FactionCreation", b.subculture.icon || b.subculture.id), () => BdSmallCard(b.subculture.name, "Subculture", pic("FactionCreation", b.subculture.icon || b.subculture.id), FactionText(b.subculture))),
             ...[b.society1, b.society2].filter(Boolean).map((t) => BdThing(pic("TraitIcons", t.icon), () => BdTraitCard(t)))
         ]);
         row("Tomes", b.tomes.map((t) => BdThing(pic("TomeIcons", t.icon), () => BdTomeCard(t))));

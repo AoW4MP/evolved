@@ -1,8 +1,8 @@
 // What the Empire pages share (Pantheon Tree, Destiny Traits, Faction Traits, Artifacts), and Search's cards for them: the
 // Spells and Heroes pages' cards and board (SbCard, HbCard, WmBoard). The things are the dump's where it has them (Traits.json:
-// form, society and destiny traits), else the site's own files: Relics.json (aow4_diff_tools' spells.py), FactionCreation.json
-// (ruler types, cultures, prophecies), DestinyTraits.json (a destiny trait's event: aow4_diff_tools' destinytraits.py) and
-// PantheonTree.json (its pantheon.py). Their texts are all.json's. Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
+// form, society and destiny traits), else aow4_diff_tools' files: Relics.json (spells.py), FactionCreation.json (ruler types,
+// cultures, forms, prophecies: factions.py), TraitExtras.json (what can't go together: factions.py), DestinyTraits.json (a
+// destiny trait's event: destinytraits.py) and PantheonTree.json (pantheon.py). Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
 
 const EM_AFFINITIES = [
     ["Astral", "arcana", "empirearcana"],
@@ -75,11 +75,11 @@ function EmArtifactCard(a) {
     return card;
 }
 
-// a named effect in a card, as a hero skill's passive (heroes.css)
-function EmPassive(name, text, icon) {
+// a named effect in a card, as a hero skill's passive (heroes.css); markup: WmGameText for a text of the game's own
+function EmPassive(name, text, icon, markup = WmMarkup) {
     const block = WmElement("div", "hb-passive");
     block.append(WmElement("div", "hb-passive-name", (icon ? '<img src="' + icon + '" alt="" onerror="this.remove()" />' : "") + name));
-    block.append(WmElement("div", "", WmMarkup(text)));
+    block.append(WmElement("div", "", markup(text)));
     return block;
 }
 
@@ -93,9 +93,6 @@ function EmArtifactsPage() {
 }
 
 // ------------------------------------------------------------------------------------------------------------- Traits
-
-// the form traits' groups, in this order
-const EM_FORM_GROUPS = ["Offense", "Defense", "Utility", "Mounts", "Adaptations", "Flaws"];
 
 // the dump's form, society and destiny traits that are in use; the Visions are the Prophecy tab's (EmProphecies)
 function EmTraits() {
@@ -123,7 +120,7 @@ function EmTraits() {
                 lore: t.lore_description,
                 effects: (t.effect_descriptions || []).map((e) => e.name),
                 bonuses: t.starting_bonuses || [],
-                incompatible: (t.incompatible_society_traits || []).map((i) => i.name),
+                incompatible: IncompatibleNames((t.incompatible_society_traits || []).map((i) => i.name), t.name),
                 affinities,
                 alignment,
                 // the society traits the faction creator doesn't show at first are the Pantheon's (PantheonTree.json has them all)
@@ -167,7 +164,7 @@ function EmTraitCard(t) {
     if (t.kind === "destiny") EmDestinyEvent(t, card);
     const bonuses = t.bonuses.map(EmBonus).filter(Boolean);
     if (bonuses.length) card.append(HbPart("Starting Bonus", WmMarkup(EmBullets(bonuses))));
-    if (t.incompatible.length) card.append(HbPart("Incompatible With", WmMarkup(t.incompatible.join(", ")), "em-incompatible"));
+    if (t.incompatible.length) card.append(HbPart("Incompatible With", WmGameText(t.incompatible.join(", ")), "em-incompatible"));
     if (t.units.length) card.append(WmUnitList("Unlocks", t.units));
     const facts = [];
     if (t.kind === "form") facts.push(t.points + (t.points === 1 ? " Point" : " Points"));
@@ -228,8 +225,7 @@ function EmProphecies() {
         const t = findBy(jsonFactionCreation2Localized, "id", id);
         for (const v of jsonFactionCreation.filter((e) => e.type === "SubSociety" && e.requirement === t.name)) {
             const affinity = EM_AFFINITIES.findIndex(([, , empire]) => v.affinity.includes("<" + empire + ">"));
-            // the reading's name is the game's, the title of its quest's first event (Prophecies.json's, AddExtraData):
-            // Destiny of Astral, Paradise, Lost
+            // its name is the title of its quest's first event: Destiny of Astral, Paradise, Lost
             out.push({
                 id: v.id,
                 name: v.name,
@@ -298,17 +294,18 @@ function EmProphecyCard(p) {
 
 // ------------------------------------------------------------------------------------------------------------- Ruler types, cultures
 
-// a ruler type or culture of FactionCreation.json: its texts, as the faction creator shows them (bio, lore, bullets)
-function EmCreatorText(e) {
-    const parts = [];
-    for (const key of [e.extraLookup, e.extraLookup2]) {
-        const text = EmText(key);
-        if (!text) continue;
-        for (const k of ["bio", "lore", "fpg_description", "description"]) {
-            if (text[k] && !(k === "description" && text.fpg_description)) parts.push(text[k]);
-        }
-    }
-    return parts.join("<br>").replace(/^(<br>)+/, "");
+// the affinities it gives, with their points ("<empireorder></empireorder>,<empireorder></empireorder>": 2 Order)
+function EmAffinities(e) {
+    return EM_AFFINITIES.map(([name, tag, empire]) => ({ name, tag, amount: (e.affinity || "").split("<" + empire + ">").length - 1 })).filter((a) => a.amount);
+}
+
+function EmFactionIcon(e) {
+    return "/evolved/Icons/FactionCreation/" + e.icon + ".png";
+}
+
+// a ruler type's types and a culture's sub-cultures, in the game's order
+function EmParts(e, type) {
+    return jsonFactionCreation.filter((s) => s.type === type && s.requirement === e.name);
 }
 
 function EmRulerTypes() {
@@ -318,28 +315,29 @@ function EmRulerTypes() {
             id: e.id,
             name: e.name,
             plain: e.name,
-            dlc: (e.DLC || "").trim(),
-            icon: "/evolved/Icons/FactionCreation/" + e.icon + ".png",
-            description: EmCreatorText(e),
-            subtypes: jsonFactionCreation.filter((s) => s.type === "SubType" && s.requirement === e.name)
+            dlc: e.DLC || "",
+            icon: EmFactionIcon(e),
+            description: FactionText(e),
+            subtypes: EmParts(e, "SubType"),
+            // the classes it can't have
+            incompatible: (e.incompatible || []).map((i) => i.name)
         }));
 }
 
-// anchored: on the Faction Traits page, a clan has its id, which a spell's source links to ("Storm Giant King")
+// anchored: on the Faction Traits page, a type has its id, which a spell's source links to ("Storm Giant King")
 function EmRulerCard(r, anchored) {
-    const card = HbCard(r.name, "<unitruler></unitruler> Ruler Type", r.icon, { dlc: r.dlc, description: r.description });
+    const card = HbCard(r.name, "<unitruler></unitruler> Ruler Type", r.icon, { dlc: r.dlc, description: r.description, markup: WmGameText });
     card.classList.add("em-card", "em-portrait");
     if (r.subtypes.length) {
-        const part = HbPart(r.name === "Dragon Lord" ? "Dragon Types" : r.name === "Giant King" ? "Clans" : "Bloodlines");
+        const part = HbPart("Types");
         for (const s of r.subtypes) {
-            const text = EmText(s.extraLookup);
-            const affinity = EM_AFFINITIES.find(([, , empire]) => (s.affinity || "").includes("<" + empire + ">"));
-            const block = EmPassive((affinity ? EmIcon(affinity[1]) + " " : "") + s.name, text?.description || text?.lore || "");
+            const block = EmPassive(EmAffinities(s).map((a) => EmIcon(a.tag) + " ").join("") + s.name, FactionText(s), "", WmGameText);
             if (anchored) block.id = AnchorId("ft", s.name);
             part.append(block);
         }
         card.append(part);
     }
+    if (r.incompatible.length) card.append(HbPart("Incompatible With", WmGameText(r.incompatible.map((name) => HbClassIcon(name) + " " + name).join(", ")), "em-incompatible"));
     return card;
 }
 
@@ -350,46 +348,35 @@ function EmCultures() {
             id: e.id,
             name: e.name,
             plain: e.name,
-            dlc: (e.DLC || "").trim(),
-            icon: "/evolved/Icons/FactionCreation/" + e.icon + ".png",
-            affinities: EM_AFFINITIES.filter(([, , empire]) => (e.affinity || "").includes("<" + empire + ">")),
-            description: EmCreatorText(e),
+            dlc: e.DLC || "",
+            icon: EmFactionIcon(e),
+            affinities: EmAffinities(e),
+            description: FactionText(e),
             // the culture's word for them, the game's (Cultures.json): "School", "Oath"
             heading: CultureHeading(e.name),
-            // in the game's order, by its names (AddExtraData, from Cultures.json)
-            subcultures: jsonFactionCreation
-                .filter((s) => s.type === "SubCulture" && s.requirement === e.name)
-                .sort((a, b) => (a.order ?? 99) - (b.order ?? 99)),
+            subcultures: EmParts(e, "SubCulture"),
             incompatible: (e.incompatible || []).map((i) => i.name)
         }));
 }
 
 // anchored: on the Faction Traits page, a sub-culture has its id, which a spell's source links to ("Primal: Ash Sabertooth")
 function EmCultureCard(c, anchored) {
-    const type = (c.affinities.map(([, tag]) => EmIcon(tag)).join("") || "<empiregeneral></empiregeneral>") + " Culture";
-    const card = HbCard(c.name, type, c.icon, { dlc: c.dlc, description: c.description });
+    const type = (c.affinities.map((a) => EmIcon(a.tag)).join("") || "<empiregeneral></empiregeneral>") + " Culture";
+    const card = HbCard(c.name, type, c.icon, { dlc: c.dlc, description: c.description, markup: WmGameText });
     card.classList.add("em-card");
     if (c.subcultures.length) {
         const part = HbPart(c.heading || "Subcultures");
-        // the full text (description); Mercantile's two have only the faction creation's (fpg_description), which for
-        // Nomad's two is a shorter one. Those the data has no text for (Architect's six) are named on one line
-        const bare = [];
         for (const s of c.subcultures) {
-            const own = EmText(s.extraLookup);
-            const text = own?.description || own?.fpg_description || s.description;
-            const name = s.name;
-            if (!text) bare.push(name);
-            else {
-                const block = EmPassive(name, text, s.icon ? "/evolved/Icons/FactionCreation/" + s.icon + ".png" : "");
-                if (anchored) block.id = AnchorId("ft", c.name + ": " + name);
-                part.append(block);
-            }
+            const points = EmAffinities(s).map((a) => "+" + a.amount + " " + EmIcon(a.tag));
+            const block = EmPassive(s.name + (points.length ? ' <span class="em-points">' + points.join(" ") + "</span>" : ""), FactionText(s), EmFactionIcon(s), WmGameText);
+            if (s.incompatible) block.append(WmElement("div", "em-without", WmGameText("Incompatible with " + s.incompatible.map((i) => i.name).join(", "))));
+            if (anchored) block.id = AnchorId("ft", c.name + ": " + s.name);
+            part.append(block);
         }
-        if (bare.length) part.append(WmElement("div", "", bare.join(", ")));
         card.append(part);
     }
-    if (c.incompatible.length) card.append(HbPart("Incompatible With", WmMarkup(c.incompatible.join(", ")), "em-incompatible"));
-    card.append(HbFoot('<a href="/evolved/HTML/' + c.name + 'Units.html" target="_blank">' + c.name + " units</a>", []));
+    if (c.incompatible.length) card.append(HbPart("Incompatible With", WmGameText(c.incompatible.join(", ")), "em-incompatible"));
+    card.append(HbFoot('<a href="/evolved/HTML/' + c.name + 'Units.html" target="_blank">' + c.name + " units</a>", c.affinities.map((a) => "+" + a.amount + " " + EmIcon(a.tag) + " " + a.name)));
     return card;
 }
 
@@ -415,10 +402,7 @@ function EmFactionCard(e, anchored) {
 
 // a thing's words, for Search: its names and texts
 function EmFactionWords(e) {
-    const texts = (list) => list.map((s) => {
-        const t = EmText(s.extraLookup);
-        return [s.name, t?.description, t?.fpg_description, t?.lore, s.description];
-    });
+    const texts = (list) => list.map((s) => [s.name, FactionText(s), (s.incompatible || []).map((i) => i.name)]);
     return [
         e.name, e.group, e.vision, e.pantheon && "Pantheon", e.lore, e.description, e.effects, (e.bonuses || []).map(EmBonus), e.incompatible,
         e.start, e.objectives, e.rewards, (e.granted || []).map((g) => [g.name, g.description]),
@@ -432,19 +416,20 @@ function EmFactionPage() {
     const makeCard = (e) => EmFactionCard(e, true);
     const byName = (a, b) => a.plain.localeCompare(b.plain);
     const groupOf = (e) => {
-        if (e.tab === "Form") return { name: e.group };
+        if (e.tab === "Form") return { name: e.group + (jsonTraitExtras.form_groups.find((g) => g.name === e.group)?.one ? " (only one)" : "") };
         if (e.tab === "Society") return { name: e.pantheon ? "Pantheon" : e.affinities[0]?.name || "Other" };
         if (e.tab === "Prophecy") return { name: e.vision };
         return { name: "" };
     };
     const place = (e) => {
-        if (e.tab === "Form") return EM_FORM_GROUPS.indexOf(e.group) * 100 + e.order;
+        if (e.tab === "Form") return jsonTraitExtras.form_groups.findIndex((g) => g.name === e.group) * 100 + e.order;
         if (e.tab === "Society") return e.pantheon ? 99 : EM_AFFINITIES.findIndex(([n]) => n === e.affinities[0]?.name);
         if (e.tab === "Prophecy") return e.rank * 10 + e.place;
         return 0;
     };
-    // an affinity a thing has: a trait's, a prophecy reading's or a culture's
-    const hasAffinity = (e, name) => (e.affinities || []).some((a) => (a.name || a[0]) === name) || e.affinity?.[0] === name;
+    // an affinity a thing has: a trait's, a prophecy reading's, a culture's or one of its sub-cultures', a ruler type's
+    const hasAffinity = (e, name) =>
+        [...(e.affinities || []), ...[...(e.subcultures || []), ...(e.subtypes || [])].flatMap(EmAffinities)].some((a) => a.name === name) || e.affinity?.[0] === name;
     WmBoard(
         [
             ["Form", "<unit></unit> Form Traits"],

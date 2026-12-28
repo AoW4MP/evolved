@@ -15304,13 +15304,13 @@
     "vassalage_hyperlink": "<rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Pact of Vassalage[/hyperlink]",
     "vassalage_level_-1": "Tributary",
     "vassalage_level_-1_description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] shares 50% of its income.</bullet><bullet>Shares all of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink].</bullet><bullet>Contributes 5<recruitmentPoints></recruitmentPoints> to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.IndependentCityTradeConcept]Trading[/hyperlink] costs increase by 20%.</bullet><bullet>War Coordination is disabled and no new armies will be sent out.</bullet></bulletlist>",
-    "vassalage_level_-1_hyperlink": "[rs_vassalage-1/] [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink]",
+    "vassalage_level_-1_hyperlink": "<rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink]",
     "vassalage_level_-2": "Minor Tributary",
     "vassalage_level_-2_description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] shares 50% of its income.</bullet><bullet>Shares all of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink].</bullet><bullet>Contributes 5<recruitmentPoints></recruitmentPoints> to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.IndependentCityTradeConcept]Trading[/hyperlink] costs increase by 20%.</bullet></bulletlist>",
-    "vassalage_level_-2_hyperlink": "[rs_vassalage-2/] [hyperlink,GLOBAL.PactOfVassalageLvl-2Concept]Minor Tributary[/hyperlink]",
+    "vassalage_level_-2_hyperlink": "<rs_vassalage-2></rs_vassalage-2> [hyperlink,GLOBAL.PactOfVassalageLvl-2Concept]Minor Tributary[/hyperlink]",
     "vassalage_level_-3": "Denying Tributary",
     "vassalage_level_-3_description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] shares none of its income.</bullet><bullet>Shares none of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink].</bullet><bullet>Contributes nothing to the Rally of the Lieges.</bullet><bullet>[hyperlink,GLOBAL.IndependentCityTradeConcept]Trading[/hyperlink] costs increase by 20%.</bullet></bulletlist>",
-    "vassalage_level_-3_hyperlink": "[rs_vassalage-3/] [hyperlink,GLOBAL.PactOfVassalageLvl-3Concept]Denying Tributary[/hyperlink]",
+    "vassalage_level_-3_hyperlink": "<rs_vassalage-3></rs_vassalage-3> [hyperlink,GLOBAL.PactOfVassalageLvl-3Concept]Denying Tributary[/hyperlink]",
     "vassalage_level_0": "Vassalage",
     "vassalage_level_0_description": "<bulletlist><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] with this <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] provide 10% of its income.</bullet><bullet>Shares all of its [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink].</bullet><bullet>Contributes 2 <recruitmentPoints></recruitmentPoints> to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>War Coordination becomes available.</bullet></bulletlist>",
     "vassalage_level_0_hyperlink": "<rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink]",
@@ -15649,7 +15649,7 @@
   },
   {
     "id": "DIPLOMACY@PVE_VASSALAGE_PHASE",
-    "description": "During the vassalage phase, only the overlord [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] may [hyperlink,GLOBAL.NegotiationConcept]negotiate[/hyperlink] with a <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]. Other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink] can only declare <rs_war></rs_war> [hyperlink,GLOBAL.IndependentCityWarConcept]War[/hyperlink] on the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] by declaring war on the Free City overlord.<br><br>These are the [hyperlink,GLOBAL.PvEDiplStateConcept]Diplomatic States[/hyperlink] of the Vassalage Phase:<bulletlist><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-3Concept.Hyperlink}</eventColor></bullet><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-2Concept.Hyperlink}</eventColor></bullet><bullet><eventColor>{GLOBAL.PactOfVassalageLvl-1Concept.Hyperlink}</eventColor></bullet><bullet><rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink]</bullet><bullet><rs_vassalage1></rs_vassalage1> [hyperlink,GLOBAL.PactOfVassalageLvl1Concept]Bonded Vassalage[/hyperlink]</bullet><bullet><rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink]</bullet><bullet><rs_vassalage3></rs_vassalage3> [hyperlink,GLOBAL.PactOfVassalageLvl3Concept]Supreme Vassalage[/hyperlink]</bullet></bulletlist><br>Once <rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink] is reached, the <rs_intergration></rs_intergration> [hyperlink,GLOBAL.PactOfIntegrationConcept]Pact of Integration[/hyperlink] becomes available, allowing an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] to fully absorb the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink].",
+    "description": "During the vassalage phase, only the overlord [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] may [hyperlink,GLOBAL.NegotiationConcept]negotiate[/hyperlink] with a <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]. Other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink] can only declare <rs_war></rs_war> [hyperlink,GLOBAL.IndependentCityWarConcept]War[/hyperlink] on the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] by declaring war on the Free City overlord.<br><br>These are the [hyperlink,GLOBAL.PvEDiplStateConcept]Diplomatic States[/hyperlink] of the Vassalage Phase:<bulletlist><bullet><rs_vassalage-3></rs_vassalage-3> [hyperlink,GLOBAL.PactOfVassalageLvl-3Concept]Denying Tributary[/hyperlink]</bullet><bullet><rs_vassalage-2></rs_vassalage-2> [hyperlink,GLOBAL.PactOfVassalageLvl-2Concept]Minor Tributary[/hyperlink]</bullet><bullet><rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink]</bullet><bullet><rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink]</bullet><bullet><rs_vassalage1></rs_vassalage1> [hyperlink,GLOBAL.PactOfVassalageLvl1Concept]Bonded Vassalage[/hyperlink]</bullet><bullet><rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink]</bullet><bullet><rs_vassalage3></rs_vassalage3> [hyperlink,GLOBAL.PactOfVassalageLvl3Concept]Supreme Vassalage[/hyperlink]</bullet></bulletlist><br>Once <rs_vassalage2></rs_vassalage2> [hyperlink,GLOBAL.PactOfVassalageLvl2Concept]Flourishing Vassalage[/hyperlink] is reached, the <rs_intergration></rs_intergration> [hyperlink,GLOBAL.PactOfIntegrationConcept]Pact of Integration[/hyperlink] becomes available, allowing an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] to fully absorb the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink].",
     "hyperlink": "[hyperlink,GLOBAL.VassalagePhaseConcept]Vassalage Phase[/hyperlink]",
     "title": "Vassalage Phase of Free Cities"
   },
@@ -20573,7 +20573,7 @@
     "body_header": "You enter the grand halls of the Frost Giant who slumbers here and notice how the walls and floor start to rumble as something awakens deeper within.",
     "body_lore": "\"Godir,\" the Giant rumbles. \"My <eventColor>{GiantRace}</eventColor> and I have slept in ice so the [hyperlink,GLOBAL.ShadowRealmLoreConcept]dark affliction[/hyperlink] could not reach us. I have seen many Giant Empires fall, mine will not be one of them. I will not face the darkness alone. Yet, you dug and tore to reach us, to awaken us. Why?\"",
     "button_0": "\"I was sent here by Magehaven.\"",
-    "button_1": "\"I fight to aid the Archons.\" <knowledge></knowledge> [relationLvl-3/]",
+    "button_1": "\"I fight to aid the Archons.\" <knowledge></knowledge> <relationLvl-3></relationLvl-3>",
     "button_2": "\"I am here for the glory of Myrrida!\" <relationLvl3></relationLvl3>",
     "button_3": "\"I am here to save lost souls.\" <goodact></goodact>",
     "button_4": "\"I am here for naught but my own glory!\" <influence></influence>",
@@ -21492,7 +21492,7 @@
     "body_lore": "\"Hear our rendition:\", <<p:EventPlayer>> chants, <<o:EventPlayer>> vocal sac pulsating with fervor, \"We <eventColor>{EventRace}</eventColor> have sailed to the shores of Emnora in search of Archon grace, yet we found denizens as foul as the deep terrors of the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink]. It is the [hyperlink,GLOBAL.RevenantsLoreConcept]Revenants[/hyperlink] that I speak of, their vile presence imperiling this Celestial sanctuary.\"",
     "button_0": "\"The divine chants of the <eventColor>{EventRace}</eventColor> are inspirational. <relationLvl3></relationLvl3> Let us join in their rousing fervor!\"",
     "button_3": "\"Proceed as you may. We do not take sides in holy crusades.\"",
-    "button_4": "\"It is not upon you to decide on life and death, <eventColor>{EventPlayer}</eventColor>. [relationLvl-3/] It is upon me!\"",
+    "button_4": "\"It is not upon you to decide on life and death, <eventColor>{EventPlayer}</eventColor>. <relationLvl-3></relationLvl-3> It is upon me!\"",
     "title": "The Wicked We Smite"
   },
   {
@@ -21701,7 +21701,7 @@
     "id": "DLC@ARCHONPROPHECY@STORY_EVENT@991_8206",
     "button_4": "\"I will speak with the <eventColor>{EventUnit}</eventColor>, though I cannot promise more.\"",
     "DLC": "ARCHONPROPHECY",
-    "button_5": "\"The Archons are right: the Revenant curse mustn't spread.\" [relationLvl-3/]"
+    "button_5": "\"The Archons are right: the Revenant curse mustn't spread.\" <relationLvl-3></relationLvl-3>"
   },
   {
     "id": "DLC@ARCHONPROPHECY@STORY_EVENT@991_8212",
@@ -23003,49 +23003,49 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@BOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_BOW]Architect bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_BOW]Architect Bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY",
     "name": "<unitRanged></unitRanged> Ranger: Architect Bow"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@HAMMER",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_HAMMER]Architect hammer[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_HAMMER]Architect Hammer[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY",
     "name": "<unitShock></unitShock> Warrior: Architect Hammer"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@ASTRAL",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_LIGHTNING_ORB]Architect lightning orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_LIGHTNING_ORB]Architect Orb of Lightning[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@CHAOS",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_FIRE_ORB]Architect fire orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_FIRE_ORB]Architect Orb of Fire[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@MATERIUM",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_PHYSICAL_ORB]Architect physical orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_PHYSICAL_ORB]Architect Orb of Steel[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@NATURE",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_BLIGHT_ORB]Architect blight orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_BLIGHT_ORB]Architect Orb of Blight[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@ORDER",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SPIRIT_ORB]Architect spirit orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SPIRIT_ORB]Architect Orb of Spirit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@ORBS@SHADOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_FROST_ORB]Architect frost orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_FROST_ORB]Architect Orb of Frost[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY"
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@SPEAR_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHORTSPEAR]Architect shortspear[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHIELD]Architect shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHORTSPEAR]Short Spear[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHIELD]Architect Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY",
     "loadout_name": "Short Spear and Shield",
     "name": "<unitShield></unitShield> Defender: Architect Short Spear and Shield"
@@ -23058,7 +23058,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@TRAITS_BACKGROUND_CHARACTERS@SWORD_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SWORD]Architect sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHIELD]Architect shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SWORD]Architect sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ARCHITECT_SHIELD]Architect Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "ARCHONPROPHECY",
     "name": "<unitShield></unitShield> Defender: Architect Sword and Shield"
   },
@@ -23631,19 +23631,19 @@
   },
   {
     "id": "DLC@DRAGONLORDS@ASTRAL@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_ARM]Astral dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<arcana></arcana> Astral Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@ASTRAL@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM]Astral dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<arcana></arcana> Astral Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@ASTRAL@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_WAR]Astral dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ASTRAL_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<arcana></arcana> Astral Dragon - Warclaw"
   },
@@ -23677,19 +23677,19 @@
   },
   {
     "id": "DLC@DRAGONLORDS@CHAOS@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_ARM]Chaos dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<chaos></chaos> Chaos Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@CHAOS@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM]Chaos dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<chaos></chaos> Chaos Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@CHAOS@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_WAR]Chaos dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CHAOS_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<chaos></chaos> Chaos Dragon - Warclaw"
   },
@@ -25739,19 +25739,19 @@
   },
   {
     "id": "DLC@DRAGONLORDS@MATERIUM@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_ARM]Materium dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<matter></matter> Materium Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@MATERIUM@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM]Materium dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<matter></matter> Materium Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@MATERIUM@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_WAR]Materium dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MATERIUM_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<matter></matter> Materium Dragon - Warclaw"
   },
@@ -25949,37 +25949,37 @@
   },
   {
     "id": "DLC@DRAGONLORDS@NATURE@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_ARM]Nature dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<nature></nature> Nature Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@NATURE@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM]Nature dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<nature></nature> Nature Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@NATURE@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_WAR]Nature dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.NATURE_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<nature></nature> Nature Dragon - Warclaw"
   },
   {
     "id": "DLC@DRAGONLORDS@ORDER@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_ARM]Order dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<order></order> Order Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@ORDER@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM]Order dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<order></order> Order Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@ORDER@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_WAR]Order dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.ORDER_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<order></order> Order Dragon - Warclaw"
   },
@@ -26069,19 +26069,19 @@
   },
   {
     "id": "DLC@DRAGONLORDS@SHADOW@ARMORCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_ARM]Shadow dragon claw item arm[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_ARM]Armored Claw[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<shadow></shadow> Shadow Dragon - Armored Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@SHADOW@CLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM]Shadow dragon claw item[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM]Dragon Claw[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<shadow></shadow> Shadow Dragon - Dragon Claw"
   },
   {
     "id": "DLC@DRAGONLORDS@SHADOW@WARCLAW",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_WAR]Shadow dragon claw item war[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHADOW_DRAGON_CLAW_ITEM_WAR]Warclaw[/hyperlink]</bullet><bullet>Gain an additional <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] point.</bullet><bullet>Breath and Claws deal <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "<shadow></shadow> Shadow Dragon - Warclaw"
   },
@@ -26438,10 +26438,10 @@
   },
   {
     "id": "DLC@DRAGONLORDS@TOME_EVOLUTION@SKILL2",
-    "description": "Grants enchanted units:<bulletlist><bullet><eventColor>{RAPID_EVOLUTION_XP_PER)TURN>XP}</eventColor> [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] per <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIP_AWAY]Slip Away[/hyperlink] healing them once per battle if their [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink] would be reduced to zero.</bullet></bulletlist>",
+    "description": "Grants enchanted units:<bulletlist><bullet>15 [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] per <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIP_AWAY]Slip Away[/hyperlink] healing them once per battle if their [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink] would be reduced to zero.</bullet></bulletlist>",
     "DLC": "DRAGONLORDS",
     "name": "Rapid Evolution Enchantment",
-    "prop_description": "Unit gains:<bulletlist><bullet><eventColor>{RAPID_EVOLUTION_XP_PER)TURN>XP}</eventColor> [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] per <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIP_AWAY]Slip Away[/hyperlink]</bullet></bulletlist>"
+    "prop_description": "Unit gains:<bulletlist><bullet>15 [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] per <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.SLIP_AWAY]Slip Away[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "DLC@DRAGONLORDS@TOME_EVOLUTION@SKILL3",
@@ -27065,7 +27065,7 @@
     "DLC": "ELDRITCHREALMS",
     "boosted_description": "<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIEND]Fiend[/hyperlink] units have:<bulletlist><bullet>Base attacks have a 30% chance of inflicting a random status effect.</bullet></bulletlist></bullet><bullet><minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] lose -10 [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance>Allegiance[/hyperlink] per turn and are able to declare war on their overlords when reaching [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink] or lower.</bullet></bulletlist><br><br>For the rest of the game:<bulletlist><bullet>All units have -2 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink].</bullet><bullet>All units have -4 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet></bulletlist>",
     "boosted_sub_header": "Demons are empowered by [hyperlink,GLOBAL.PROPERTIES.EYE_OF_FIRE_PROPERTY_GROUP]Demonic Potential[/hyperlink].<br>Units are affected by [hyperlink,GLOBAL.PROPERTIES.CHAOTIC_INFLUENCE_EMPOWERED_GROUP]Empowered Chaotic Influence[/hyperlink].<br>[hyperlink,GLOBAL.PactOfVassalageConcept]Vassals[/hyperlink] are growing distrustful of their Overlords.",
-    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIEND]Fiend[/hyperlink] units have:<bulletlist><bullet>Base attacks have a 30% chance of inflicting a random status effect.</bullet></bulletlist></bullet><bullet><minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] lose -10 [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance> Allegiance[/hyperlink] per turn and are able to declare war on their overlords when reaching <eventColor>{GLOBAL.PactOfVassalageLvl-1Concept.Hyperlink}</eventColor> or lower.</bullet></bulletlist><br>For the rest of the game:<bulletlist><bullet>All units have -2 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink].</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIEND]Fiend[/hyperlink] units have:<bulletlist><bullet>Base attacks have a 30% chance of inflicting a random status effect.</bullet></bulletlist></bullet><bullet><minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] lose -10 [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance> Allegiance[/hyperlink] per turn and are able to declare war on their overlords when reaching <rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink] or lower.</bullet></bulletlist><br>For the rest of the game:<bulletlist><bullet>All units have -2 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink].</bullet></bulletlist>",
     "name": "Eye Of Fire",
     "not_boosted_description": "For 10 turns:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIEND]Fiend[/hyperlink] units have:<bulletlist><bullet>Base attacks have a 30% chance of inflicting a random [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effect[/hyperlink].</bullet></bulletlist></bullet><bullet>Vassals lose 10 [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance> Allegiance[/hyperlink] per turn, [hyperlink,GLOBAL.PvEVassalConcept]Vassals[/hyperlink] can declare war on their overlord if their allegiance drops below <rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink].</bullet></bulletlist><bulletlist>For the rest of the game, all units have:<bulletlist><bullet>-4 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink].</bullet></bulletlist></bulletlist>",
     "not_boosted_sub_header": "Demons are empowered by [hyperlink,GLOBAL.PROPERTIES.EYE_OF_FIRE_PROPERTY_GROUP]Demonic Potential[/hyperlink].<br>Units are affected by [hyperlink,GLOBAL.PROPERTIES.CHAOTIC_INFLUENCE_GROUP]Chaotic Influence[/hyperlink].<br>Vassals are growing distrustful of their Overlords.",
@@ -32198,7 +32198,7 @@
     "body_header": "\"This one doesn't seem to be growing any tentacles yet, <eventColor>{EventPlayer.LastName}</eventColor>...\" –a distant voice echoes down the <eventColor>{EventGeo}</eventColor> <eventColor>{EventDirection}</eventColor> <eventColor>{EventCity}</eventColor>, before a middle-aged man clad in kingly garments comes into focus.",
     "body_lore": "\"Well met, friend! I am <eventColor>{EventPlayer}</eventColor> of the [hyperlink,GLOBAL.CovenantFactionLoreConcept]Covenant[/hyperlink], and this is <eventColor>{Meandor.TitleName}</eventColor>.\" <<Cp:EventPlayer>> introduces <<o:EventPlayer>> partner, a Dark Elf. \"We are glad to see another [hyperlink,GLOBAL.GodirLoreConcept]Godir[/hyperlink] make it through.\"",
     "button_0": "\"I am <eventColor>{PlayerLeader.TitleName}</eventColor>, honored to meet you.\" <relationLvl3></relationLvl3>",
-    "button_1": "\"Meet <eventColor>{PlayerLeader.TitleName}</eventColor>, bane of the Covenant!\" [relationLvl-3/]",
+    "button_1": "\"Meet <eventColor>{PlayerLeader.TitleName}</eventColor>, bane of the Covenant!\" <relationLvl-3></relationLvl-3>",
     "button_2": "\"My name is of no interest to strangers in war.\"",
     "title": "March of the Covenant"
   },
@@ -32237,7 +32237,7 @@
     "body_lore": "\"In the days of the All-Devourer my enslaved kin had lost even the knowledge of their own legacy. When we turned from hunted to hunters there was much to unveil.\" Event Player turns pensive for a moment as if <<p:EventPlayer>> is reliving the journey of the <eventColor>{EventRace}</eventColor>.<br><br>\"We are part of the [hyperlink,GLOBAL.GloomwatchLoreConcept]Gloomwatch[/hyperlink] now, tending the [hyperlink,GLOBAL.DreamersLoreConcept]Dreamers[/hyperlink] and protecting them from [hyperlink,GLOBAL.UrrathLoreConcept]Urrath[/hyperlink], the declared enemy of all life.\"",
     "button_0": "\"Only a truthful soul can reveal such path into light.\" <relationLvl3></relationLvl3>",
     "button_1": "\"We need more than pilgrim's weapons <unitprod></unitprod> to defeat the eldritch hordes of Urrath.\"",
-    "button_2": "\"What you describe sounds shady at best. I will investigate and watch my back!\" [relationLvl-3/]",
+    "button_2": "\"What you describe sounds shady at best. I will investigate and watch my back!\" <relationLvl-3></relationLvl-3>",
     "button_3": "\"A pilgrim's path inside the Umbral Abyss? You have my attention.\"",
     "button_4": "\"<runicfont>Your presence is insulting, serf.</runicfont>\" <thralls></thralls>",
     "title": "The Flame of Revelation"
@@ -32270,7 +32270,7 @@
     "body_lore": "\"There must be truth in your words about Elven secrets still buried in Arcalot. Talic's reports of old always left me unsatisfied, though I should not be too surprised after what happened to Raven Tharic.\" For a moment <eventColor>{Meandor.FirstName}</eventColor> stops, as if lost in thought, <<o:Meandor>> mental wards allowing a rare glimpse of <<o:Meandor>> tired mind.<br><br>\"If it must be,\" <<p:Meandor>> continues, firmly again, \"we will dig up any remaining mud of House Inioch's past. Whatever it takes to stop <eventColor>{Lithyl.FirstName}</eventColor>.\"",
     "button_0": "\"Indeed, the Shad'rai are the ones who will see this war through!\" <relationLvl3></relationLvl3>",
     "button_2": "\"Our enemy's enemies must be our friends, for now...\"",
-    "button_3": "\"Trusting a Shad'rai? I'd rather feed my hand to a hungry Magebane.\" [relationLvl-3/]",
+    "button_3": "\"Trusting a Shad'rai? I'd rather feed my hand to a hungry Magebane.\" <relationLvl-3></relationLvl-3>",
     "title": "Truces and Truths"
   },
   {
@@ -32308,7 +32308,7 @@
     "body_lore": "\"Your tainted roots have not yet reached [hyperlink,GLOBAL.AthlaLoreConcept]Athla[/hyperlink], and neither will they claim <eventColor>{PlayerLeader}</eventColor>!\"<br><br>The <eventColor>{EventPlayerType}</eventColor> turns to you. \"The situation is dire, <eventColor>{PlayerLeader.Title}</eventColor> of the <eventColor>{EventRace}</eventColor>. Merlin and Lithyl seek to enter the <eventColor>{EventStructure}</eventColor> and poison [hyperlink,GLOBAL.AthlaLoreConcept]Athla[/hyperlink] in dark communion. [hyperlink,GLOBAL.AthlaLoreConcept]Athla[/hyperlink] is dear to me. She restored my children after Urrath's wrath had laid waste to this world in ages past. She must not die.\"",
     "button_0": "\"It will be my honor to fight side by side with an Elder Dragon.\" <relationLvl3></relationLvl3>",
     "button_2": "\"Today we join forces for Athla's sake!\"",
-    "button_3": "\"I don't need the aid of a glorified lizard to reach my goals!\" [relationLvl-3/]",
+    "button_3": "\"I don't need the aid of a glorified lizard to reach my goals!\" <relationLvl-3></relationLvl-3>",
     "title": "The Touch of the Grovetender"
   },
   {
@@ -33230,25 +33230,25 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@TRAITS_BACKGROUND_CHARACTERS@ELDRITCH01",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_MIND]Relic of mind[/hyperlink], a long range weapon that deals <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink] and bypasses enemy defenses.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DELIRIUM]Delirium[/hyperlink], an ability that makes a unit vulnerable and uncontrollable.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_MIND]Relic of Mind[/hyperlink], a long range weapon that deals <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink] and bypasses enemy defenses.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DELIRIUM]Delirium[/hyperlink], an ability that makes a unit vulnerable and uncontrollable.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "<unitBattleMage></unitBattleMage> Mage: Relic of Mind"
   },
   {
     "id": "DLC@ELDRITCHREALMS@TRAITS_BACKGROUND_CHARACTERS@ELDRITCH02",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_FLESH]Relic of flesh[/hyperlink], a long range weapon that deals <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink] and inflicts [hyperlink,GLOBAL.PROPERTIES.DECAYING]Decaying[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.POISONED]Poisoned[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.SKILLS.ELDRITCH_RITUALS]Eldritch Rituals[/hyperlink], a hero skill that grants economic spells costing <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink].</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_FLESH]Relic of Flesh[/hyperlink], a long range weapon that deals <damageBlight></damageBlight> [hyperlink,GLOBAL.BlightDamageConcept]Blight Damage[/hyperlink] and inflicts [hyperlink,GLOBAL.PROPERTIES.DECAYING]Decaying[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.POISONED]Poisoned[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.SKILLS.ELDRITCH_RITUALS]Eldritch Rituals[/hyperlink], a hero skill that grants economic spells costing <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink].</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "<unitSupport></unitSupport> Ritualist: Relic of Flesh"
   },
   {
     "id": "DLC@ELDRITCHREALMS@TRAITS_BACKGROUND_CHARACTERS@ELDRITCH03",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_HAVOC]Relic of havoc[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink] and inflicts a random [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effect[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.ELDRITCH_PHASE]Eldritch Phase[/hyperlink], an ability that allows for a swift teleport in combat.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_HAVOC]Relic of Havoc[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink] and inflicts a random [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effect[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.ELDRITCH_PHASE]Eldritch Phase[/hyperlink], an ability that allows for a swift teleport in combat.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "<unitBattleMage></unitBattleMage> Mage: Relic of Havoc"
   },
   {
     "id": "DLC@ELDRITCHREALMS@TRAITS_BACKGROUND_CHARACTERS@ELDRITCH04",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_THE_COSMOS]Relic of the cosmos[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink], <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink], and <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.SKILLS.HS_ASTRAL_WISP_RITUAL]Astral Keeper Ritual[/hyperlink], a skill that enables the summoning of an [hyperlink,GLOBAL.UNITS.ASTRAL_WISP_UNIT]Astral Wisp[/hyperlink] at the cost of <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink].</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_THE_COSMOS]Relic of the Cosmos[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink], <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink], and <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.SKILLS.HS_ASTRAL_WISP_RITUAL]Astral Keeper Ritual[/hyperlink], a skill that enables the summoning of an [hyperlink,GLOBAL.UNITS.ASTRAL_WISP_UNIT]Astral Wisp[/hyperlink] at the cost of <thralls></thralls> [hyperlink,GLOBAL.ThrallConcept]Thralls[/hyperlink].</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "<unitBattleMage></unitBattleMage> Mage: Relic of the Cosmos"
   },
@@ -36796,7 +36796,7 @@
     "body_lore": "\"Greetings, <eventColor>{PlayerLeader.TitleName}</eventColor>! Have you come to join the noble cause of the <eventColor>{EventRace}</eventColor> and liberate the [hyperlink,GLOBAL.AstralSeaLoreConcept]Astral Sea[/hyperlink] from the [hyperlink,GLOBAL.WizardKingLoreConcept]Wizard King[/hyperlink] invaders far and wide? We bring technology and progress to the peoples subdued by vile magic, arming them to fight back and reclaim their homes. It is the dawn of a new [hyperlink,GLOBAL.CommonwealthLoreConcept]Commonwealth[/hyperlink], a league among worlds which will bring peace and prosperity.\"",
     "button_0": "\"I have come to join the efforts of your Commonwealth.\"<relationLvl3></relationLvl3>",
     "button_1": "\"You speak of peace, but is it not true you are besieging the natives of this world?\"",
-    "button_2": "\"The invader is you, <eventColor>{EventPlayer}</eventColor>. I will rise to the defense of the innocent <eventColor>{NativeRace}</eventColor>!\"[relationLvl-3/]",
+    "button_2": "\"The invader is you, <eventColor>{EventPlayer}</eventColor>. I will rise to the defense of the innocent <eventColor>{NativeRace}</eventColor>!\"<relationLvl-3></relationLvl-3>",
     "title": "Smoke and Thunder"
   },
   {
@@ -37371,7 +37371,7 @@
     "button_1": "\"I declare <eventColor>{RivalPlayer}</eventColor> to be an incompetent coward! An unfit ruler!\" <influence></influence> <relation></relation>",
     "button_2": "\"My vassal, <eventColor>{EventHouseLord.FirstName}</eventColor> of <eventColor>{EventHouse}</eventColor>, outclasses every Godir of this realm!\" <allegiance></allegiance> <relation></relation>",
     "button_3": "\"<eventColor>{EventHouseLord.FirstName}</eventColor>, disrupting of the natural power balance of this realm is imprudent.\"",
-    "button_4": "\"I do not tolerate this warmongering. It is not how I rule.\" [relationLvl-3/]",
+    "button_4": "\"I do not tolerate this warmongering. It is not how I rule.\" <relationLvl-3></relationLvl-3>",
     "title": "Stirring the Pot"
   },
   {
@@ -37732,7 +37732,7 @@
     "body_lore": "\"We arrived on Manuhari as refugees,\" <<p:EventPlayer>> continues. \"Scarred by the [hyperlink,GLOBAL.ShadowTrialLoreConcept]Torment of Shadows[/hyperlink] and famished we hoped to find rest at these astral shores. The <eventColor>{EventRace}</eventColor>, however, have acted adversarial since our first contact. We tried to negotiate a permit of settlement, yet their <eventColor>{NativePlayer.TitleName}</eventColor> insisted we should abandon all weapons, which we couldn't.\"",
     "button_0": "\"Then you merely defended yourselves! I will grant you my support in this war!\"<relationLvl3></relationLvl3>",
     "button_1": "\"If this is so, you will surely endorse my plans to end this needless bloodshed.\"",
-    "button_2": "\"Your attempts to frame this incursion as self-defense are pitiful. For the <eventColor>{EventRace}</eventColor>!\"[relationLvl-3/]",
+    "button_2": "\"Your attempts to frame this incursion as self-defense are pitiful. For the <eventColor>{EventRace}</eventColor>!\"<relationLvl-3></relationLvl-3>",
     "title": "The War of Manuhari "
   },
   {
@@ -38929,31 +38929,31 @@
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_AXE_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_AXE]Reaver axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VIGOR_HP]Vigor[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_AXE]Reaver axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VIGOR_HP]Vigor[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "<unitShield></unitShield> Defender: Axe and Shield"
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_MAGELOCK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAVY_MAGELOCK_RIFLE]Heavy magelock rifle[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAVY_MAGELOCK_RIFLE]Magelock Rifle[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "<unitRanged></unitRanged> Ranger: Heavy Magelock Rifle"
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_MELEE_PISTOL",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_PISTOL]Reaver pistol[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_PISTOL]Pistol and Sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "<unitRanged></unitRanged> Ranger: Pistol and Sword"
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_POLEARM",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_HALBERD]Reaver halberd[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_HALBERD]Reaver Halberd[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "<unitShield></unitShield> Defender: Reaver Halberd"
   },
   {
     "id": "DLC@EMPIRESANDASHES@TRAITS_BACKGROUND_CHARACTERS@REAVER_SWORD_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SABRE]Reaver sabre[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SABRE]Reaver Sabre[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_SHIELD]Reaver Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "name": "Sword and Shield"
   },
@@ -40018,21 +40018,21 @@
   },
   {
     "id": "DLC@GIANTKINGS@DIPLOMACY@CRYSTAL_DWELLING@ETERNAL_PACT",
-    "description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] shares its vision.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_ASTROLABE_ARTIFACT]Lithorite Astrolabe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.STRUCTURE_UPGRADES.ETERNAL_EMBASSY]Eternal Embassy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_SIMULACRUM]Lithorine Simulacrum[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_GOLDSEEKERS_PICKAXE]Eternal goldseekers pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_LITHORINE_ORB]Eternal lithorine orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_SHATTERBLADES]Eternal shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_TITANS_GREATBOW]Eternal titans greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] in addition to their other rewards.</bullet><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] grants a substantial <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income boon.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] shares its vision.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_ASTROLABE_ARTIFACT]Lithorite Astrolabe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.STRUCTURE_UPGRADES.ETERNAL_EMBASSY]Eternal Embassy[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_SIMULACRUM]Lithorine Simulacrum[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_GOLDSEEKERS_PICKAXE]Eternal Goldseeker's Pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_LITHORINE_ORB]Eternal Lithorite Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_SHATTERBLADES]Eternal Shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.ETERNAL_TITANS_GREATBOW]Eternal Titan's Greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] in addition to their other rewards.</bullet><bullet>The <minorcity></minorcity> [hyperlink,GLOBAL.DwellingConcept]Dwelling[/hyperlink] grants a substantial <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income boon.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "hyperlink": "<rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink]",
     "name": "Eternal Pact"
   },
   {
     "id": "DLC@GIANTKINGS@DIPLOMACY@CRYSTAL_DWELLING@STONE_PACT",
-    "desrciption": "<bulletlist><bullet>The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] opens its borders.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_SCROLL_ARTIFACT]Lithorite Scroll[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_NEEDLER]Lithorine Needler[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseekers pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatter blades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titans greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed hero items in addition to their other rewards.</bullet></bulletlist>",
+    "desrciption": "<bulletlist><bullet>The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] opens its borders.</bullet><bullet>Unlocks purchase of the following trade items via Cooperation:<bulletlist><bullet>[hyperlink,GLOBAL.TOKENDEFINITION.LITHORITE_SCROLL_ARTIFACT]Lithorite Scroll[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_NEEDLER]Lithorine Needler[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseeker's Pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatterblades[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titan's Greatbow[/hyperlink]</bullet></bulletlist></bullet><bullet>Completing Dwelling quests rewards guaranteed hero items in addition to their other rewards.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "hyperlink": "<rs_stone></rs_stone> [hyperlink,GLOBAL.CrystalDwellingStonePactConcept]Stone Pact[/hyperlink]",
     "name": "Stone Pact"
   },
   {
     "id": "DLC@GIANTKINGS@DIPLOMACY@CRYSTAL_DWELLING@TRUCE",
-    "description": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] tolerates you.<br><br>Counts as <rs_neutral></rs_neutral> [hyperlink,GLOBAL.IndependentCityNeutralConcept]Neutral[/hyperlink] state.<br><br>Crystal Dwellings do not care about Province Claims.<br><br>You cannot assign a <whisperingStone></whisperingStone> [hyperlink,GLOBAL.DiplomaticTokenConcept]Whispering Stone[/hyperlink] to Crystal Dwellings. Instead, completing quests will let you reach higher diplomatic states and eventually an <rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink].<br><br>Unlocks purchase of the following trade items via Cooperation:<br><bulletlist><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_CORE]Lithorine Core[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYSTALRUNNER_MOUNT]Crystalrunner mount[/hyperlink]</bullet></bulletlist>",
+    "description": "The [hyperlink,GLOBAL.CrystalDwellingConcept]Crystal Dwelling[/hyperlink] tolerates you.<br><br>Counts as <rs_neutral></rs_neutral> [hyperlink,GLOBAL.IndependentCityNeutralConcept]Neutral[/hyperlink] state.<br><br>Crystal Dwellings do not care about Province Claims.<br><br>You cannot assign a <whisperingStone></whisperingStone> [hyperlink,GLOBAL.DiplomaticTokenConcept]Whispering Stone[/hyperlink] to Crystal Dwellings. Instead, completing quests will let you reach higher diplomatic states and eventually an <rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink].<br><br>Unlocks purchase of the following trade items via Cooperation:<br><bulletlist><bullet>[hyperlink,GLOBAL.UNITS.LITHORINE_CORE]Lithorine Core[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYSTALRUNNER_MOUNT]Crystalrunner Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "hyperlink": "<rs_neutral></rs_neutral> [hyperlink,GLOBAL.CrystalDwellingTruceConcept]Truce[/hyperlink]",
     "name": "Truce"
@@ -42856,42 +42856,42 @@
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL07@FIRE",
-    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_FIRE]Rune of fury repeating upgrade fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_FIRE]Rune of Power: Fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Base attacks have:<bulletlist><bullet>+2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet>A base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.BURNING]Burning[/hyperlink].</bullet></bulletlist>",
     "name": "Rune of Power: Fire"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL07@FROST",
-    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_FROST]Rune of fury repeating upgrade frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_FROST]Rune of Power: Frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Base attacks have:<bulletlist><bullet>+2 <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet><bullet>A base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink].</bullet></bulletlist>",
     "name": "Rune of Power: Frost"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL07@STONE",
-    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_STONE]Rune of fury repeating upgrade stone[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_STONE]Rune of Power: Rock[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Base attacks have:<bulletlist><bullet>+2 <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink]</bullet><bullet>A base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink].</bullet></bulletlist>",
     "name": "Rune of Power: Rock"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL07@STORM",
-    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_STORM]Rune of fury repeating upgrade storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +10% damage on attacks.</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_FURY_REPEATING_UPGRADE_STORM]Rune of Power: Storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Weapons.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Base attacks have:<bulletlist><bullet>+2 <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink]</bullet><bullet>A base 60% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Electrified[/hyperlink].</bullet></bulletlist>",
     "name": "Rune of Power: Storm"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL08@FIRE",
-    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_FIRE]Rune of protection fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_FIRE]Rune of Protection: Fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Gain:<bulletlist><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+3 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_BURNING]Status Effect Immunity: Burning[/hyperlink]</bullet></bulletlist>",
     "name": "Rune of Protection: Fire"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL08@FROST",
-    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_FROST]Rune of protection frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_FROST]Rune of Protection: Frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Gain:<bulletlist><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+3 <defensefrost></defensefrost> [hyperlink,GLOBAL.FrostResistanceConcept]Frost Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_FROZEN]Status Effect Immunity: Frozen[/hyperlink]</bullet></bulletlist>",
     "name": "Rune of Protection: Frost"
@@ -42903,28 +42903,28 @@
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL08@STONE",
-    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_STONE]Rune of protection stone[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_STONE]Rune of Protection: Rock[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Gain:<bulletlist><bullet>+1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink]</bullet><bullet>+2 <defensephysical></defensephysical> [hyperlink,GLOBAL.PhysicalResistanceConcept]Physical Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_BLEEDING]Status Effect Immunity: Bleeding[/hyperlink]</bullet></bulletlist>",
     "name": "Rune of Protection: Rock"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL08@STORM",
-    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_STORM]Rune of protection storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +1 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink].</bullet><bullet>Gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_PROTECTION_STORM]Rune of Protection: Storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Armor.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "infusion_description": "Gain:<bulletlist><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+3 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_ELECTRIFY]Status Effect Immunity: Electrified[/hyperlink]</bullet></bulletlist>",
     "name": "Rune of Protection: Storm"
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL09@FIRE",
-    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_FIRE]Rune of command fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_FIRE]Rune of Command: Fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "name": "Rune of Command: Fire",
     "prop_description": "While army leader, all non-hero units in army have a +10% [hyperlink,GLOBAL.CriticalHitConcept]<crit></crit> Critical Hit Chance[/hyperlink]."
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL09@FROST",
-    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_FROST]Rune of command frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_FROST]Rune of Command: Frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "leader_prop_description": "While army leader, all non-hero units in army have 1 [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effect[/hyperlink] dispelled at the start of the turn in combat.",
     "name": "Rune of Command: Frost",
@@ -42937,14 +42937,14 @@
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL09@STONE",
-    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_STONE]Rune of command stone[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_STONE]Rune of Command: Rock[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "name": "Rune of Command: Rock",
     "prop_description": "While army leader, all non-hero units in army deal +10% damage."
   },
   {
     "id": "DLC@GIANTKINGS@HERO_SKILL@FORGE_PATH@SKILL09@STORM",
-    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_STORM]Rune of command storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_COMMAND_STORM]Rune of Command: Storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Trinkets.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "name": "Rune of Command: Storm",
     "prop_description": "While army leader, all non-hero units in army gain +1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]."
@@ -42954,7 +42954,7 @@
     "ability_description": "<bulletlist><bullet>Summon a [hyperlink,GLOBAL.UNITS.LAVA_RUNESTONE]Lava Runestone[/hyperlink] on target hex.</bullet><bullet>Enemy units in a 2-hex radius :<bulletlist><bullet>Sustain damage.</bullet><bullet>Become [hyperlink,GLOBAL.PROPERTIES.BURNING]Burning[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist></bullet></bulletlist>This summon lasts for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "DLC": "GIANTKINGS",
     "ability_name": "Conjure Lava Runestone",
-    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_FIRE]Rune of creation fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_FIRE]Rune of Creation: Fire[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
     "name": "Rune of Creation: Fire"
   },
   {
@@ -42962,7 +42962,7 @@
     "ability_description": "<bulletlist><bullet>Summon an [hyperlink,GLOBAL.UNITS.ICE_RUNESTONE]Ice Runestone[/hyperlink] on target hex.</bullet><bullet>Enemy units within 2 hexes:<bulletlist><bullet>Sustain damage.</bullet><bullet>Have a base 120% chance of becoming [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist></bullet></bulletlist>This summon lasts for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "DLC": "GIANTKINGS",
     "ability_name": "Conjure Ice Runestone",
-    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_FROST]Rune of creation frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_FROST]Rune of Creation: Frost[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
     "name": "Rune of Creation: Frost"
   },
   {
@@ -42970,7 +42970,7 @@
     "ability_description": "Summon 3 [hyperlink,GLOBAL.UNITS.STONE_WALL]Stone Wall[/hyperlink] units in a line which deal 30 <damagePhysical></damagePhysical> [hyperlink,GLOBAL.PhysicalDamageConcept]Physical Damage[/hyperlink] and push back units on those hexes.<br>This summon lasts for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "DLC": "GIANTKINGS",
     "ability_name": "Conjure Stone Wall",
-    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_STONE]Rune of creation stone[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_STONE]Rune of Creation: Rock[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
     "name": "Rune of Creation: Rock"
   },
   {
@@ -42978,7 +42978,7 @@
     "ability_description": "<bulletlist><bullet>Summon a [hyperlink,GLOBAL.UNITS.CRYSTAL_PILLAR]Crystal Pillar[/hyperlink] on target hex.</bullet><bullet>Up to 4 enemy units within 3 hexes:<bulletlist><bullet>Sustain damage.</bullet><bullet>Gain [hyperlink,GLOBAL.PROPERTIES.VOLATILE_CHARGE]Volatile Charge[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist></bullet></bulletlist>This summon lasts for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].",
     "DLC": "GIANTKINGS",
     "ability_name": "Conjure Crystal Pillar",
-    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_STORM]Rune of creation storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink].</bullet><bullet>Gain access to the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.RUNE_OF_CREATION_STORM]Rune of Creation: Storm[/hyperlink] infusion in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink]. Applies to Wands.</bullet></bulletlist>",
     "name": "Rune of Creation: Storm"
   },
   {
@@ -46033,12 +46033,12 @@
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@FIRE_CHARGE_WEAPON",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_GIANT_AXE]Fire giant axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_GIANT_AXE]Giant Axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@FIRE_MAGE_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_OBELISK]Fire obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
@@ -46048,7 +46048,7 @@
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@FIRE_RITUALIST_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_OBELISK]Fire obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.FIRE_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
@@ -46068,12 +46068,12 @@
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STONE_CHARGE_WEAPON",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_GIANT_AXE]Stone giant axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_GIANT_AXE]Giant Axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STONE_MAGE_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_OBELISK]Stone obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
@@ -46083,17 +46083,17 @@
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STONE_RITUALIST_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_OBELISK]Stone obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STONE_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STORM_CHARGE_WEAPON",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_GIANT_AXE]Storm giant axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_GIANT_AXE]Giant Axe[/hyperlink], a melee charge weapon that deals damage in a line.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STORM_MAGE_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_OBELISK]Storm obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
@@ -46103,7 +46103,7 @@
   },
   {
     "id": "DLC@GIANTKINGS@WEAPON@STORM_RITUALIST_OBELISK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_OBELISK]Storm obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>A [hyperlink,GLOBAL.EQUIPMENT.STORM_OBELISK]Obelisk[/hyperlink], a ranged magical weapon that deals half its damage to adjacent enemies.</bullet></bulletlist>",
     "DLC": "GIANTKINGS"
   },
   {
@@ -46184,7 +46184,7 @@
   },
   {
     "id": "DLC@HERALDOFGLORY@TRAITS_BACKGROUND_CHARACTERS@LANCE_OF_GLORY",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LANCE_OF_GLORY]Lance of glory[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LANCE_OF_GLORY]Lance of Glory[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "HERALDOFGLORY",
     "name": "<unitShock></unitShock> Warrior: Lance of Glory"
   },
@@ -49161,62 +49161,62 @@
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_AXE",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_GREATAXE]Primal greataxe[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_GREATAXE]Greataxe[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_BLOWGUN",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_BLOWGUN]Primal blowgun[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_BLOWGUN]Blowgun[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_SPEAR",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_SPEAR]Primal spear[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_SPEAR]Spear[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_WOLF]Primal staff wolf[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_WOLF]Staff of the Sylvan Wolf[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_CROCODILE",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_CROCODILE]Primal staff crocodile[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_CROCODILE]Staff of the Mire Crocodile[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_CROW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_CROW]Primal staff crow[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_CROW]Staff of the Storm Crow[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_MAMMOTH",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_MAMMOTH]Primal staff mammoth[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_MAMMOTH]Staff of the Glacial Mammoth[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_SABERTOOTH",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SABERTOOTH]Primal staff sabertooth[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SABERTOOTH]Staff of the Ash Sabertooth[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_SERPENT",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SERPENT]Primal staff serpent[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SERPENT]Staff of the Dune Serpent[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_SPIDER",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SPIDER]Primal staff spider[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_SPIDER]Staff of the Tunneling Spider[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@PRIMAL_STAFF_WOLF",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_WOLF]Primal staff wolf[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_STAFF_WOLF]Staff of the Sylvan Wolf[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY"
   },
   {
     "id": "DLC@PRIMALFURY@TRAITS_BACKGROUND_CHARACTERS@WARCLUB_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_WARCLUB]Primal warclub[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_SHIELD]Primal shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_WARCLUB]Handaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.PRIMAL_SHIELD]Primal Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "PRIMALFURY",
     "name": "Handaxe and Shield"
   },
@@ -54328,13 +54328,13 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@ARTICA",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE]Artica's Ice Age[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Artica"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@BELBEDOR",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.???'S_FEY_ABOMINATION.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.???'S_FEY_ABOMINATION]Belbedor's Folly[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Belbedor"
   },
@@ -54346,13 +54346,13 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@CINREN",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.CINREN'S_TEMPTATION.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.CINREN'S_TEMPTATION]Cinren's Temptation[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Cinren"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@FRIKKA",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.FRIKKA'S_REVELATION.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.FRIKKA'S_REVELATION]Frikka's Revelation[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Frikka"
   },
@@ -54370,19 +54370,19 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@KARISSA",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.KARISSA'S_IMMOLATION.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.KARISSA'S_IMMOLATION]Karissa's Immolation[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Karissa"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@NIMUE",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.NIMUE'S_FAILURE.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.NIMUE'S_FAILURE]Nimue's Failure[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Nimue"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@NOCTUS",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.NOCTUS’_MASTERY.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.NOCTUS’_MASTERY]Noctus' Mastery[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Noctus"
   },
@@ -54393,7 +54393,7 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@YAKA",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.YAKA'S_FELINE_INFUSION.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.YAKA'S_FELINE_INFUSION]Yaka's Feline Infusion[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Yaka"
   },
@@ -54411,7 +54411,7 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@ZAETHYL",
-    "description": "Unlocks the spell: <eventColor>{GLOBAL.SPECIAL_OPERATIONS.ZAETHYL’S_PARADISE.Hyperlink}</eventColor>.",
+    "description": "Unlocks the spell: [hyperlink,GLOBAL.SPECIAL_OPERATIONS.ZAETHYL’S_PARADISE]Zaethyl's Paradise[/hyperlink].",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Secret Scroll of Zaethyl"
   },
@@ -54448,7 +54448,7 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@COMBATPROPERTIES_TACTICAL@BHAJIF02",
-    "description": "Attackers gain:<bulletlist><bullet>+<eventColor>{BHAJIF_ARCANUM_ANTI-MAGIC_SHIELDING_RESISTANCE>DEF_MOD>Resistanc}</eventColor> <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+<eventColor>{BHAJIF_ARCANUM_ANTI-MAGIC_SHIELDING_STATUS_RESISTANCE>Resistance}</eventColor> <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink]</bullet></bulletlist>",
+    "description": "Attackers gain:<bulletlist><bullet>+2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink]</bullet></bulletlist>",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Anti-Magic Shielding"
   },
@@ -55423,7 +55423,7 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@ASCENSION_SECRET_SPELL@ARCTICA",
-    "hero_trait_description": "Gain access to the <eventColor>{GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE.Hyperlink}</eventColor> spell.",
+    "hero_trait_description": "Gain access to the [hyperlink,GLOBAL.SPECIAL_OPERATIONS.ARCTICA'S_ICE_AGE]Artica's Ice Age[/hyperlink] spell.",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "hero_trait_name": "Secret Spell: Artica"
   },
@@ -55832,10 +55832,10 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@SECRET_SPELLS@06",
-    "description": "Infuse target race with feline essence gaining:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
+    "description": "Infuse target race with feline essence gaining:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+25% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Yaka's Feline Infusion",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+<eventColor>{YAKA'S_FELINE_INFUSION_EVASION>ResolvedAccuracyModifier}</eventColor>% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT]Very Fast Movement[/hyperlink]</bullet><bullet>+25% [hyperlink,GLOBAL.EvasionConcept]Evasion[/hyperlink] against [hyperlink,GLOBAL.RangedConcept]Missile[/hyperlink] and [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks.</bullet></bulletlist>"
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@SECRET_SPELLS@07",
@@ -55858,7 +55858,7 @@
   },
   {
     "id": "DLC@SECRETSOFTHEARCHMAGES@SECRET_SPELLS@10",
-    "description": "Target enemy unit sustains <eventColor>{KARISSA'S_IMMOLATION_DAMAGE>DAMAGE>Fire}</eventColor> <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. If it dies to this damage and is not a hero or [hyperlink,GLOBAL.PROPERTIES.COMBAT_SUMMON]Combat Summon[/hyperlink] unit, it turns into an [hyperlink,GLOBAL.UNITS.IMMOLATED_SOUL]Immolated Soul[/hyperlink] under your control that can be acquired at the end of combat for a <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] cost.",
+    "description": "Target enemy unit sustains 60 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]. If it dies to this damage and is not a hero or [hyperlink,GLOBAL.PROPERTIES.COMBAT_SUMMON]Combat Summon[/hyperlink] unit, it turns into an [hyperlink,GLOBAL.UNITS.IMMOLATED_SOUL]Immolated Soul[/hyperlink] under your control that can be acquired at the end of combat for a <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] cost.",
     "DLC": "SECRETSOFTHEARCHMAGES",
     "name": "Karissa's Immolation"
   },
@@ -58523,7 +58523,7 @@
     "body_lore": "\"Well met, stranger,\" <<p:EventPlayer>> calls out, <<o:EventPlayer>> face hidden behind a mask. \"I am a Cosmic Wanderer, searching the [hyperlink,GLOBAL.WorldsWithinLoreConcept]Worlds Within[/hyperlink] for the [hyperlink,GLOBAL.EndailonLoreConcept]Astral Endailon[/hyperlink] and exploring how the very fabrics of magic are reshaped by its influence. There is a deeply intriguing anomaly present on this realm. Could it even be...? We must find out the truth in time.\"",
     "button_0": "\"Let us share knowledge <knowledge></knowledge> and solve this mystery together.\" <relationLvl3></relationLvl3>",
     "button_3": "\"I will consider this.\"",
-    "button_4": "\"I will not trust a stranger hiding behind a mask.\" [relationLvl-3/]",
+    "button_4": "\"I will not trust a stranger hiding behind a mask.\" <relationLvl-3></relationLvl-3>",
     "button_5": "\"You are lying. You have plundered Evermore's Shrouded Isles. <casusbelli></casusbelli> Show your intentions!\"",
     "title": "Traces of Mystery"
   },
@@ -59142,7 +59142,7 @@
     "body_lore": "\"The voice of the Great Mother turned ominous when she mentioned Evermore,\" <eventColor>{EventPlayer.FirstName}</eventColor> continues. \"She called it the 'shiver', the place where the 'eldritch Leviathan' decimated her children and woke up Athla.\"<br><br>\"After arriving on Evermore, we searched the <eventColor>{EventStructure}</eventColor> and found a portal to a small isle within the Astral Void. We learned much about how the accursed Tempest once used the weakness of Dragonkin to mold new Draconians. However, he knew nothing of this eldritch Leviathan.\"",
     "button_0": "\"A friend of <eventColor>{Merlin}</eventColor> is a friend of mine.\" <relationLvl3></relationLvl3>",
     "button_4": "\"When the storm erupts, we shall see.\"",
-    "button_5": "\"I cannot trust a stranger when we are looking for a powerful mage plundering Evermore's secrets.\" [relationLvl-3/]",
+    "button_5": "\"I cannot trust a stranger when we are looking for a powerful mage plundering Evermore's secrets.\" <relationLvl-3></relationLvl-3>",
     "title": "Traces of a Cataclysm"
   },
   {
@@ -68273,7 +68273,7 @@
     "devoted_l2": "<devotion2></devotion2> [hyperlink,GLOBAL.Devotion2Concept]Devotee[/hyperlink]",
     "devoted_l3": "<devotion3></devotion3> [hyperlink,GLOBAL.Devotion3Concept]Paragon[/hyperlink]",
     "neutral": "<devotion0></devotion0> [hyperlink,GLOBAL.Devotion0Concept]Neutral[/hyperlink]",
-    "undevoted_l1": "[devotion-1/] [hyperlink,GLOBAL.Devotion-1Concept]Oathbreaker[/hyperlink]"
+    "undevoted_l1": "<devotion-1></devotion-1> [hyperlink,GLOBAL.Devotion-1Concept]Oathbreaker[/hyperlink]"
   },
   {
     "id": "DLC@WAYSOFWAR@DIPLOMACY@DEVOTION_MODIFIER",
@@ -68299,7 +68299,7 @@
     "devoted_l2": "<devotion2></devotion2> Devotee",
     "devoted_l3": "<devotion3></devotion3> Paragon",
     "neutral": "<devotion0></devotion0> Neutral",
-    "undevoted_l1": "[devotion-1/] Oathbreaker"
+    "undevoted_l1": "<devotion-1></devotion-1> Oathbreaker"
   },
   {
     "id": "DLC@WAYSOFWAR@DIPLOMACY_MODIFIERS@ALIGNMENT",
@@ -68761,7 +68761,7 @@
     "id": "DLC@WAYSOFWAR@INTERFACE@DIPLOMACY",
     "devotion": "Devotion",
     "DLC": "WAYSOFWAR",
-    "devotion_description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.NOBILITY]Nobility[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.WARRIORS_SOUL]Warrior's Soul[/hyperlink] culture unit abilities.</bullet><bullet><happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] in your cities.</bullet></bulletlist><br>Levels of Devotion:<bulletlist><bullet>120 to 130: <devotion3></devotion3> [hyperlink,GLOBAL.Devotion3Concept]Paragon[/hyperlink]</bullet><bullet>70 to 119: <devotion2></devotion2> [hyperlink,GLOBAL.Devotion2Concept]Devotee[/hyperlink]</bullet><bullet>20 to 69: <devotion1></devotion1> [hyperlink,GLOBAL.Devotion1Concept]Adherent[/hyperlink]</bullet><bullet>0 to 19: <devotion0></devotion0> [hyperlink,GLOBAL.Devotion0Concept]Neutral[/hyperlink]</bullet><bullet>-1 to -40: <eventColor>{GLOBAL.Devotion-1Concept.Hyperlink}</eventColor></bullet></bulletlist>",
+    "devotion_description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.NOBILITY]Nobility[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.WARRIORS_SOUL]Warrior's Soul[/hyperlink] culture unit abilities.</bullet><bullet><happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] in your cities.</bullet></bulletlist><br>Levels of Devotion:<bulletlist><bullet>120 to 130: <devotion3></devotion3> [hyperlink,GLOBAL.Devotion3Concept]Paragon[/hyperlink]</bullet><bullet>70 to 119: <devotion2></devotion2> [hyperlink,GLOBAL.Devotion2Concept]Devotee[/hyperlink]</bullet><bullet>20 to 69: <devotion1></devotion1> [hyperlink,GLOBAL.Devotion1Concept]Adherent[/hyperlink]</bullet><bullet>0 to 19: <devotion0></devotion0> [hyperlink,GLOBAL.Devotion0Concept]Neutral[/hyperlink]</bullet><bullet>-1 to -40: <devotion-1></devotion-1> [hyperlink,GLOBAL.Devotion-1Concept]Oathbreaker[/hyperlink]</bullet></bulletlist>",
     "devotion_hyperlink": "[hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]"
   },
   {
@@ -68988,13 +68988,13 @@
   },
   {
     "id": "DLC@WAYSOFWAR@OATHSWORN@UNIT_MECHANIC01",
-    "description": "When this unit drops below 60% of their maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink], gain an effect based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: Heal 30 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: Heal 20 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: Heal 10 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: Heal 5 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet>[devotion-1/] Oathbreaker: 3 [hyperlink,GLOBAL.PROPERTIES.WEAKENED]Weakened[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]</bullet></bulletlist>",
+    "description": "When this unit drops below 60% of their maximum [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink], gain an effect based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: Heal 30 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: Heal 20 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: Heal 10 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: Heal 5 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink]</bullet><bullet><devotion-1></devotion-1> Oathbreaker: 3 [hyperlink,GLOBAL.PROPERTIES.WEAKENED]Weakened[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "Harmonize"
   },
   {
     "id": "DLC@WAYSOFWAR@OATHSWORN@UNIT_MECHANIC02",
-    "description": "Unit's non-flanking attacks deal extra damage based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: +5 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: +4 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: +3 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: +2 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet>[devotion-1/] Oathbreaker: -20% damage</bullet></bulletlist>Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks.",
+    "description": "Unit's non-flanking attacks deal extra damage based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: +5 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: +4 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: +3 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: +2 <damageSpirit></damageSpirit> [hyperlink,GLOBAL.SpiritDamageConcept]Spirit Damage[/hyperlink]</bullet><bullet><devotion-1></devotion-1> Oathbreaker: -20% damage</bullet></bulletlist>Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks.",
     "DLC": "WAYSOFWAR",
     "name": "Nobility"
   },
@@ -69006,7 +69006,7 @@
     "buff_name_adherent": "Warrior's Fury (Adherent)",
     "buff_name_devotee": "Warrior's Fury (Devotee)",
     "buff_name_paragon": "Warrior's Fury (Paragon)",
-    "description": "At the start of the unit’s turn, if friendly units do not outnumber enemy units, the unit gains [hyperlink,GLOBAL.PROPERTIES.WARRIOR_FURY_NEUTRAL]Warrior's Fury[/hyperlink] until the end of combat.<br><br>[hyperlink,GLOBAL.PROPERTIES.WARRIOR_FURY_NEUTRAL]Warrior's Fury[/hyperlink] increases damage of attacks, based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: +4 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: +3 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: +2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: +1 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet>[devotion-1/] Oathbreaker: Warrior's Fury is disabled, attacks do -20% damage.</bullet></bulletlist>Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks.",
+    "description": "At the start of the unit’s turn, if friendly units do not outnumber enemy units, the unit gains [hyperlink,GLOBAL.PROPERTIES.WARRIOR_FURY_NEUTRAL]Warrior's Fury[/hyperlink] until the end of combat.<br><br>[hyperlink,GLOBAL.PROPERTIES.WARRIOR_FURY_NEUTRAL]Warrior's Fury[/hyperlink] increases damage of attacks, based on the culture's [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink]:<bulletlist><bullet><devotion3></devotion3> Paragon: +4 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion2></devotion2> Devotee: +3 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion1></devotion1> Adherent: +2 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion0></devotion0> Neutral: +1 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink]</bullet><bullet><devotion-1></devotion-1> Oathbreaker: Warrior's Fury is disabled, attacks do -20% damage.</bullet></bulletlist>Effects [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]are increased[/hyperlink] for Single Shot attacks.",
     "name": "Warrior's Soul"
   },
   {
@@ -70758,7 +70758,7 @@
   },
   {
     "id": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@WISDOM",
-    "description": "Your people follow a path of Harmony, seeking cooperation and to clear the world of threats:<bulletlist><bullet>Gain +100 <goodRelation></goodRelation> relations with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] and [hyperlink,GLOBAL.LeaderConcept]Rulers[/hyperlink].</bullet><bullet>When vassalizing a conquered city, they start at <rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink] phase instead of at <eventColor>{GLOBAL.PactOfVassalageLvl-1Concept.Hyperlink}</eventColor>.</bullet><bullet>Culture units have [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink].</bullet><bullet>Become stronger as you gain [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to the [hyperlink,GLOBAL.OathOfHarmony]Oath of Harmony[/hyperlink].</bullet></bulletlist>",
+    "description": "Your people follow a path of Harmony, seeking cooperation and to clear the world of threats:<bulletlist><bullet>Gain +100 <goodRelation></goodRelation> relations with <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] and [hyperlink,GLOBAL.LeaderConcept]Rulers[/hyperlink].</bullet><bullet>When vassalizing a conquered city, they start at <rs_vassalage0></rs_vassalage0> [hyperlink,GLOBAL.PactOfVassalageLvl0Concept]Vassalage[/hyperlink] phase instead of at <rs_vassalage-1></rs_vassalage-1> [hyperlink,GLOBAL.PactOfVassalageLvl-1Concept]Tributary[/hyperlink].</bullet><bullet>Culture units have [hyperlink,GLOBAL.PROPERTIES.HARMONIZE]Harmonize[/hyperlink].</bullet><bullet>Become stronger as you gain [hyperlink,GLOBAL.DevotionConcept]Devotion[/hyperlink] to the [hyperlink,GLOBAL.OathOfHarmony]Oath of Harmony[/hyperlink].</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "lorename": "Sworn",
     "name": "Harmony"
@@ -71023,31 +71023,31 @@
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@BOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_BOW]Oathsworn bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_BOW]Bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "<unitRanged></unitRanged> Ranger: Bow"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@CESTUS",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_CESTUS]Oathsworn cestus[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_CESTUS]Cestus[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "<unitShock></unitShock> Warrior: Cestus"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@FLAMING_GREATCLUB",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWRON_FLAMING_GREATCLUB]Oathswron flaming greatclub[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWRON_FLAMING_GREATCLUB]Flaming Greatclub[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "<unitShock></unitShock> Warrior: Flaming Greatclub"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@GLAIVE",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_POLEARM]Oathsworn polearm[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_POLEARM]Glaive[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "<unitShield></unitShield> Defender: Glaive"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@LONGSWORD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_LONGSWORD]Oathsworn longsword[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_LONGSWORD]Greatsword[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "<unitShock></unitShock> Warrior: Greatsword"
   },
@@ -71058,22 +71058,22 @@
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@STAFF_BRAVERY",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_BRAVERY]Oathsworn staff bravery[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_BRAVERY]Purging Staff[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@STAFF_RIGHTEOUSNESS",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_RIGHTEOUSNESS]Oathsworn staff righteousness[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_RIGHTEOUSNESS]Purging Staff[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@STAFF_WISDOM",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_WISDOM]Oathsworn staff wisdom[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_STAFF_WISDOM]Purging Staff[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR"
   },
   {
     "id": "DLC@WAYSOFWAR@TRAITS_BACKGROUND_CHARACTERS@SWORD_SHIELD",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_SWORD]Oathsworn sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_SHIELD]Oathsworn shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_SWORD]Sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.OATHSWORN_SHIELD]Oathsworn Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "DLC": "WAYSOFWAR",
     "name": "Sword and Shield"
   },
@@ -72892,7 +72892,7 @@
   },
   {
     "id": "EQUIPMENT@SECONDARY@FANGIR_DEFENDER",
-    "description": "<eventColor>{ITEM-NON_FLANKING_DEFENSE_AND_RESISTANCE>DEF_MOD>Armor}</eventColor> <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink] and <eventColor>{ITEM-NON_FLANKING_DEFENSE_AND_RESISTANCE>DEF_MOD>Resistance}</eventColor> <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink] against non-[hyperlink,GLOBAL.FlankingConcept]<flank></flank> Flanking[/hyperlink] attacks.",
+    "description": "4 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink] and 2 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink] against non-[hyperlink,GLOBAL.FlankingConcept]<flank></flank> Flanking[/hyperlink] attacks.",
     "description2": "1 [hyperlink,GLOBAL.PROPERTIES.FANGIRS_DEFENSE]Fangir's Defense[/hyperlink] when sustaining damage.",
     "name": "Fangir's Defender"
   },
@@ -77533,7 +77533,7 @@
   },
   {
     "id": "HERO_SKILLS@ORDER_03",
-    "description": "<bulletlist><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.FAITHFUL]Faithful[/hyperlink].</bullet><bullet>When taking fatal damage for the first time, the unit cannot die or use offensive abilities for <eventColor>{KEEPER'S_MARK_DESCRIPTION>NumTurns}</eventColor> <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist>"
+    "description": "<bulletlist><bullet>Gains [hyperlink,GLOBAL.PROPERTIES.FAITHFUL]Faithful[/hyperlink].</bullet><bullet>When taking fatal damage for the first time, the unit cannot die or use offensive abilities for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>"
   },
   {
     "id": "HERO_SKILLS@ORDER_04",
@@ -90196,12 +90196,12 @@
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_BARBARIC_WARLORD",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n ",
     "name": "Barbaric Warlord Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BERSERKER_GREATAXE]Berserker greataxe[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BERSERKER_GREATAXE]Berserker's Greataxe[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Berserker's Greataxe"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_BLOODBLADE",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLOODBLADE]Bloodblade[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLOODBLADE]Slayer Sword[/hyperlink]</bullet></bulletlist>",
     "name": "Slayer Sword",
     "unlock": "Slayer Sword Hero Origin"
   },
@@ -90212,19 +90212,19 @@
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_CAPTAINS_AXE_AND_SHIELD",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BATTLEAXE]Battleaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CAPTAIN_SHIELD]Captain shield[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.BATTLEAXE]Battle Axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.CAPTAIN_SHIELD]Captain's Shield[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Captain's Axe and Shield"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_CAPTAINS_BLADE_AND_SHOT",
     "name": "Captain Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_PISTOL]Reaver pistol[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INSPIRING_PRESENCE_APPLY_TO_ALL_UNITS]Inspiring Presence[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.REAVER_PISTOL]Pistol and Sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INSPIRING_PRESENCE_APPLY_TO_ALL_UNITS]Inspiring Presence[/hyperlink]</bullet></bulletlist>",
     "origin_name": "<Pantheon></Pantheon> Captain's Blade and Shot"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_CESTUS",
     "name": "Martial Cestus Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.PANTHEON_CESTUS]Pantheon cestus[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.PANTHEON_CESTUS]Martial Cestus[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Martial Cestus"
   },
   {
@@ -90235,20 +90235,20 @@
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_CROWMASTER",
     "name": "Crowmaster Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CROWMASTER_BOW]Crowmaster bow[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CROWMASTER_BOW]Crowmaster's Bow[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Crowmaster’s Bow"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_CRYOMANCER",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n  \n Unlock <eventColor>{EquipmentTemplate}</eventColor>.",
     "name": "Cryomancer Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYOMANCER_STAFF]Cryomancer staff[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.CRYOMANCER_STAFF]Cryomancer's Staff[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Cryomancer's Staff"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_DEMONSLAYER",
     "name": "Umbral Demonslayer Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_BOW]Umbral bow[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_BOW]Umbral Bow[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Umbral Bow",
     "origin_skill_description": "This unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.FIEND_SLAYER]Fiend Slayer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.UMBRAL_DEMON_SLAYER]Umbral Demon Slayer[/hyperlink]</bullet></bulletlist>",
     "origin_skill_name": "Demonslayer"
@@ -90257,7 +90257,7 @@
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_DRUID",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n ",
     "name": "Druid Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.DRUID_STAFF]Druid staff[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.DRUID_STAFF]Druid's Staff[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Druid's Staff"
   },
   {
@@ -90272,13 +90272,13 @@
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_GEOMANCER",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n ",
     "name": "Geomancer Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.EARTHSHAKER_HAMMER]Earthshaker hammer[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.EARTHSHAKER_HAMMER]Earthshaker's Hammer[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Earthshaker's Hammer"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_GIANTSLAYERSPEAR",
     "name": "Giant Hunter Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.GIANTSLAYERS_SPEAR]Giantslayers spear[/hyperlink]</bullet></bulletlist>"
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.GIANTSLAYERS_SPEAR]Giantslayer's Spear[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_GIANTSLAYER_SPEAR",
@@ -90287,52 +90287,52 @@
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_GOLDSEEKERPICKAXE",
     "name": "Goldseeker Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseekers pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_SHIELD]Goldseekers shield[/hyperlink]</bullet></bulletlist>"
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_PICKAXE]Goldseeker's Pickaxe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GOLDSEEKERS_SHIELD]Goldseeker's Shield[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_HUNTERS_CROSSBOW",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.HUNTER_CROSSBOW]Hunter crossbow[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.HUNTER_CROSSBOW]Hunter's Crossbow[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Hunter's Crossbow"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_HUNTERS_MAGELOCK",
     "name": "Hunter Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAVY_MAGELOCK_RIFLE]Heavy magelock rifle[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.GIANT_SLAYER]Giant Slayer[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAVY_MAGELOCK_RIFLE]Magelock Rifle[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.GIANT_SLAYER]Giant Slayer[/hyperlink]</bullet></bulletlist>",
     "origin_name": "<Pantheon></Pantheon> Hunter's Magelock"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_KNIGHT",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n ",
     "name": "Tyrant Knight Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_LONGSWORD]Feudal longsword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TYRANT_SHIELD]Tyrant shield[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_LONGSWORD]Feudal Longsword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.TYRANT_SHIELD]Tyrant's Shield[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Tyrant's Sword and Shield"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_LASHER",
     "name": "Umbral Lasher Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.LASHER_SWORD]Lasher sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_SHIELD]Umbral shield[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.LASHER_SWORD]Umbral Sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_SHIELD]Umbral Shield[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Lasher's Sword and Shield"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_LITHORITEORB",
     "name": "Volatile Summoner Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite orb[/hyperlink]</bullet></bulletlist>"
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.LITHORITE_ORB]Lithorite Orb[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_MAGMAORB",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MAGMA_ORB]Magma orb[/hyperlink]</bullet></bulletlist>"
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.MAGMA_ORB]Magma Orb[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_NECROMANCER",
     "description": "Unlock <eventColor>{BackgroundTrait}</eventColor>.\n ",
     "name": "Necromancer Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_NECROMANCY]Staff necromancy[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_NECROMANCY]Staff of Necromancy[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Staff of Necromancy"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_SHATTERBLADES",
     "name": "Shatter Skirmisher Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatter blades[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.SHATTER_BLADES]Shatterblades[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Shatterblades"
   },
   {
@@ -90342,25 +90342,25 @@
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_TITANS_GREATBOW",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titans greatbow[/hyperlink]</bullet></bulletlist>"
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.TITANS_GREATBOW]Titan's Greatbow[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_UMBRAL_DIRECASTER",
     "name": "Umbral Direcaster Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_STAFF]Umbral staff[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_STAFF]Umbral Staff[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Umbral Staff"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_UMBRAL_WARRIOR",
     "hero_skill_description": "<bulletlist><bullet>Unit creates [hyperlink,GLOBAL.UmbralTaintHazard]Umbral Taint[/hyperlink] as it moves.</bullet><bullet>This unit is immune to [hyperlink,GLOBAL.PROPERTIES.SHADOW_SICKNESS]Umbral Malady[/hyperlink].</bullet></bulletlist>",
     "name": "Umbral Warrior Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_GREATAXE]Umbral greataxe[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.UMBRAL_GREATAXE]Umbral Greataxe[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Umbral Greataxe"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@HERO_BACKGROUND_VETERAN",
     "name": "Veteran Hero Origin",
-    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.VETERAN_PIKE]Veteran pike[/hyperlink]</bullet></bulletlist>",
+    "origin_description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.EQUIPMENT.VETERAN_PIKE]Veteran's Pike[/hyperlink]</bullet></bulletlist>",
     "origin_name": "Veteran's Pike"
   },
   {
@@ -90373,7 +90373,7 @@
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@INFUSION_GENERIC",
-    "description": "Unlocks the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FEARLESS_UPGRADE]Fearless upgrade[/hyperlink] Item [hyperlink,GLOBAL.InfusionConcept]Infusion[/hyperlink] in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink].<br><br>Can be applied to the following item types:<bulletlist><bullet>Trinket</bullet></bulletlist>Requires the following [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink]:<bulletlist><bullet>1 <rainbowclover></rainbowclover> [hyperlink,GLOBAL.TOKENDEFINITION.RAINBOW_CLOVER_TOKEN]Rainbow Clover[/hyperlink]</bullet></bulletlist>"
+    "description": "Unlocks the [hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FEARLESS_UPGRADE]Fearless[/hyperlink] Item [hyperlink,GLOBAL.InfusionConcept]Infusion[/hyperlink] in the [hyperlink,GLOBAL.ItemForgeConcept]Item Forge[/hyperlink].<br><br>Can be applied to the following item types:<bulletlist><bullet>Trinket</bullet></bulletlist>Requires the following [hyperlink,GLOBAL.MagicMaterialConcept]Magic Materials[/hyperlink]:<bulletlist><bullet>1 <rainbowclover></rainbowclover> [hyperlink,GLOBAL.TOKENDEFINITION.RAINBOW_CLOVER_TOKEN]Rainbow Clover[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "META_EMPIRE@PROGRESSION_ITEM@INNATE_SPELL_JAMMER_INFUSION",
@@ -98289,7 +98289,7 @@
     "body_lore": "\"Noble <eventColor>{PlayerLeader.TitleName}</eventColor>, a dark era has befallen Event House. My people are famished; the harvests failed and our storehouses lie empty. Mothers can not feed their children, my city guard is mutinous... I fear many of my proud citizens will starve before this sad time is over.\"",
     "button_0": "\"Event City will help you <food></food> through this famine.\" <goodact></goodact>",
     "button_1": "\"Event City will help you <food></food>... for a price.\" <gold></gold>",
-    "button_2": "\"I have nothing to spare for Event House. [relationLvl-3/] Find another solution.\"",
+    "button_2": "\"I have nothing to spare for Event House. <relationLvl-3></relationLvl-3> Find another solution.\"",
     "button_3": "\"If your people are starving, they are better off under my care.\"",
     "title": "Event House in Peril"
   },
@@ -100852,7 +100852,7 @@
     "body_footer": "The prison warden chokes off the <<G:pitiful sputterings,EventUnit>>. \"What should we do with this spy from treacherous Event House?\"",
     "body_header": "A EventUnit<eventColor>{man/woman}</eventColor> lies before you, raw agony reflected in <<o:EventUnit>> face. \"Please... I'll do anything. Please don't kill me!\"",
     "body_lore": "Your prison warden yanks the <<G:iron leash,EventUnit>>. \"Caught spying for <eventColor>{EventHouse}</eventColor>!\" An audible gasp echoes through the chamber. Every courtier expresses their shock, saying they would never do such a thing, not for any reward. The spy continues to plead. \"<eventColor>{EventHouseLord}</eventColor> will kill my family. Please! I am no one. I meant no harm to your vast empire.\"",
-    "button_0": "Hang <<P:EventUnit>> from the gate <evilact></evilact> as a message [relationLvl-3/] to <eventColor>{EventHouse}</eventColor>.",
+    "button_0": "Hang <<P:EventUnit>> from the gate <evilact></evilact> as a message <relationLvl-3></relationLvl-3> to <eventColor>{EventHouse}</eventColor>.",
     "button_1": "Discretely contact <eventColor>{EventHouseLord}</eventColor> to barter a ransom <gold></gold>.",
     "button_2": "End <<o:EventUnit>> life. <<Co:EventUnit>> traitorous body joins my loyal undead warriors. <shadowboon></shadowboon>",
     "button_3": "Use <<P:EventUnit>> to feed favorable information <relationLvl3></relationLvl3> to <eventColor>{EventHouseLord}</eventColor>.",
@@ -107880,7 +107880,7 @@
   },
   {
     "id": "TOME_DEMON_GATE@SKILL2",
-    "description": "Target one of your <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] [hyperlink,GLOBAL.PvEVassalConcept]Vassals[/hyperlink]:<bulletlist><bullet>Summon 2 random [hyperlink,GLOBAL.PROPERTIES.FIEND]Fiends[/hyperlink] under your control, one will be Tier III and the other Tier IV.</bullet><bullet>The [hyperlink,GLOBAL.PvEVassalConcept]Vassal[/hyperlink] loses:<bulletlist><bullet>A [hyperlink,GLOBAL.VassalagePhaseConcept]Vassalage Phase[/hyperlink] diplomatic stage.</bullet><bullet>1 <population></population> [hyperlink,GLOBAL.PopulationConcept]Population[/hyperlink].</bullet></bulletlist></bullet></bulletlist>Cannot be cast on a <eventColor>{GLOBAL.PactOfVassalageLvl-3Concept.Hyperlink}</eventColor>.",
+    "description": "Target one of your <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] [hyperlink,GLOBAL.PvEVassalConcept]Vassals[/hyperlink]:<bulletlist><bullet>Summon 2 random [hyperlink,GLOBAL.PROPERTIES.FIEND]Fiends[/hyperlink] under your control, one will be Tier III and the other Tier IV.</bullet><bullet>The [hyperlink,GLOBAL.PvEVassalConcept]Vassal[/hyperlink] loses:<bulletlist><bullet>A [hyperlink,GLOBAL.VassalagePhaseConcept]Vassalage Phase[/hyperlink] diplomatic stage.</bullet><bullet>1 <population></population> [hyperlink,GLOBAL.PopulationConcept]Population[/hyperlink].</bullet></bulletlist></bullet></bulletlist>Cannot be cast on a <rs_vassalage-3></rs_vassalage-3> [hyperlink,GLOBAL.PactOfVassalageLvl-3Concept]Denying Tributary[/hyperlink].",
     "name": "Demonic Summoning"
   },
   {
@@ -109936,7 +109936,7 @@
   },
   {
     "id": "TOME_SUPREMACY@TOME",
-    "gameplay_description": "Lead your people to glorious victory. Specialize in increasing <eventColor>{GLOBAL.UnitMoraleConcept.Hyperlink.}</eventColor> and managing a big empire.",
+    "gameplay_description": "Lead your people to glorious victory. Specialize in increasing <happiness></happiness> [hyperlink,GLOBAL.UnitMoraleConcept]Morale[/hyperlink] and managing a big empire.",
     "lore_author": "Inioch, Emperor of the Elven Court",
     "lore_description": "\"We, who seek to shepherd and guide our people, are gifted with glorious purpose. This righteous glory surges from our very being, permeating into the flesh and spirit of our subjects, and inspiring them to greatness! Victory, for those on this divine path, is not a possibility, but a certainty.\"",
     "name": "Tome of Supremacy"
@@ -110506,27 +110506,27 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE1",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SPIRIT_ORB]Spirit orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.SPIRIT_ORB]Spirit Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitBattleMage></unitBattleMage> Mage: Spirit Orb"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE2",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FIRE_ORB]Fire orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FIRE_ORB]Fire Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitBattleMage></unitBattleMage> Mage: Fire Orb"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE3",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LIGHTNING_ORB]Lightning orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LIGHTNING_ORB]Lightning Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitBattleMage></unitBattleMage> Mage: Lightning Orb"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE4",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.POISON_ORB]Poison orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.POISON_ORB]Poison Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitBattleMage></unitBattleMage> Mage: Blight Orb"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE5",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FROST_ORB]Frost orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FROST_ORB]Frost Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitBattleMage></unitBattleMage> Mage: Frost Orb"
   },
   {
@@ -110535,15 +110535,15 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@BATTLEMAGE_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LIGHTNING_ORB]Lightning orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassMage]Hero Class: Elementalist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.LIGHTNING_ORB]Lightning Orb[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@DARK_SWORD_CROSSBOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.DARK_CROSSBOW_SWORD]Dark crossbow sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.DARK_CROSSBOW_SWORD]Sword and Crossbow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@FEUDAL_SWORD_CROSSBOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_CROSSBOW_SWORD]Feudal crossbow sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_CROSSBOW_SWORD]Sword and Crossbow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitRanged></unitRanged> Ranger: Sword and Crossbow"
   },
   {
@@ -110553,7 +110553,7 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@HIGH_SWORD_CROSSBOW",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HIGH_CROSSBOW_SWORD]High crossbow sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HIGH_CROSSBOW_SWORD]Sword and Crossbow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE",
@@ -110599,47 +110599,47 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@RANGED_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_BOW]Godir bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRanger]Hero Class: Ranger[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_BOW]Godir Bow[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "<unitRanged></unitRanged> Ranger: Godir Bow"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD2",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.INDUSTRIOUS_HAMMER]Industrious hammer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.INDUSTRIOUS_HAMMER]Industrious Hammer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Axe and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_BARBARIAN",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BARBARIAN_AXE]Barbarian axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink].</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BARBARIAN_AXE]Barbarian Axe[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink].</bullet></bulletlist>",
     "name": "Axe and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_DARK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.DARK_CLEAVER]Dark cleaver[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.DARK_CLEAVER]Dark Cleaver[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Sword and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_FEUDAL",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_LONGSWORD]Feudal longsword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_SHIELD]Feudal shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_LONGSWORD]Feudal Longsword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.FEUDAL_SHIELD]Feudal Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Sword and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_HIGH",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HIGH_SCIMITAR]High scimitar[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HIGH_SCIMITAR]High Scimitar[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Sword and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_INDUSTRIOUS",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.INDUSTRIOUS_HAMMER]Industrious hammer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.INDUSTRIOUS_HAMMER]Industrious Hammer[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Shield and Hammer"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_MYSTIC",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.MYSTIC_MACE]Mystic mace[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.MYSTIC_MACE]Mystic Mace[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.WOODEN_SHIELD]Wooden Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Mace and Shield"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHIELD_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_SWORD]Godir sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_SHIELD]Godir shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Head helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Hero Class: Defender[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_SWORD]Godir Sword[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_SHIELD]Godir Shield[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.HEAD_HELMET]Helmet[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>",
     "name": "Godir Sword and Shield"
   },
   {
@@ -110664,42 +110664,42 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHOCK5",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLADED_GREATMACE]Bladed greatmace[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLADED_GREATMACE]Mystic Mace[/hyperlink]</bullet></bulletlist>",
     "name": "<unitShock></unitShock> Warrior: Bladed Mace"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHOCK6",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDeathKnight]Hero Class: Death Knight[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLADED_GREATMACE]Bladed greatmace[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDeathKnight]Hero Class: Death Knight[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.BLADED_GREATMACE]Mystic Mace[/hyperlink]</bullet></bulletlist>",
     "name": "Death Knight Bladed Mace"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SHOCK_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_GREATAXE]Godir greataxe[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Hero Class: Warrior[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.GODIR_GREATAXE]Godir Greataxe[/hyperlink]</bullet></bulletlist>",
     "name": "<unitShock></unitShock> Warrior: Godir Greataxe"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT1",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of spirit[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of Spirit[/hyperlink]</bullet></bulletlist>",
     "name": "<unitSupport></unitSupport> Ritualist: Spirit Staff"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT2",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FIRE]Staff of fire[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FIRE]Staff of Fire[/hyperlink]</bullet></bulletlist>",
     "name": "<unitSupport></unitSupport> Ritualist: Fire Staff"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT3",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_LIGHTNING]Staff of lightning[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_LIGHTNING]Staff of Lightning[/hyperlink]</bullet></bulletlist>",
     "name": "<unitSupport></unitSupport> Ritualist: Lightning Staff"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT4",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_POISON]Staff of poison[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_POISON]Staff of Blight[/hyperlink]</bullet></bulletlist>",
     "name": "<unitSupport></unitSupport> Ritualist: Blight Staff"
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT5",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FROST]Staff of frost[/hyperlink]</bullet></bulletlist>",
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FROST]Staff of Frost[/hyperlink]</bullet></bulletlist>",
     "name": "<unitSupport></unitSupport> Ritualist: Frost Staff"
   },
   {
@@ -110709,7 +110709,7 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@SUPPORT_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of spirit[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of Spirit[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "TRAITS_CHARACTERS@TRAITS@FATIGUED",
@@ -114598,7 +114598,7 @@
   },
   {
     "id": "UNIT_UPGRADES_CORE@FLYING_STAFF",
-    "name_tooltip": "[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FLYING_STAFF_UPGRADE]Flying staff upgrade[/hyperlink]"
+    "name_tooltip": "[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FLYING_STAFF_UPGRADE]Flying Staff[/hyperlink]"
   },
   {
     "id": "UNIT_UPGRADES_CORE@FOREST_WALK",
@@ -118507,7 +118507,7 @@
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@ELDRITCH@RELIC_COSMOS",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_THE_COSMOS]Relic of the cosmos[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink], <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink], and <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DESPERATE_ANGUISH]Desperate Anguish[/hyperlink], an ability that makes a unit demoralized and stuns them.</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>A [hyperlink,GLOBAL.EQUIPMENT.RELIC_OF_THE_COSMOS]Relic of the Cosmos[/hyperlink], a long range weapon that deals <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink], <damageFrost></damageFrost> [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink], and <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DESPERATE_ANGUISH]Desperate Anguish[/hyperlink], an ability that makes a unit demoralized and stuns them.</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER",
@@ -118519,27 +118519,27 @@
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT1",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of spirit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of Spirit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT2",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FIRE]Staff of fire[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FIRE]Staff of Fire[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT3",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_LIGHTNING]Staff of lightning[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_LIGHTNING]Staff of Lightning[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT4",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_POISON]Staff of poison[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_POISON]Staff of Blight[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT5",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FROST]Staff of frost[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_FROST]Staff of Frost[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_CHARACTERS@SUPPORT_WK",
-    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of spirit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
+    "description": "[hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] starts with:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Hero Class: Ritualist[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT.STAFF_OF_SPIRIT]Staff of Spirit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.HeroMountConcept]Hero Mount[/hyperlink]</bullet></bulletlist>"
   },
   {
     "id": "EVOLVED@TRAITS_BACKGROUND_PANTHEON@CROWMASTER",
@@ -122701,9 +122701,9 @@
   {
     "id": "DLC@SILVERSEAS@FORM_TRAITS@TRANSFORMATION",
     "DLC": "SILVERSEAS",
-    "description": "Target race gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast movement upgrade[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Incompatible with transformations that give [hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] or disable mounts.</bullet><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>",
+    "description": "Target race gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast Movement[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Incompatible with transformations that give [hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Flying[/hyperlink] or disable mounts.</bullet><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>",
     "name": "Merfolk Transformation",
-    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast movement upgrade[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>"
+    "prop_description": "Unit has:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.MERFOLK]Merfolk[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.EQUIPMENT_UPGRADES.FAST_MOVEMENT_UPGRADE]Fast Movement[/hyperlink].</bullet><bullet>When on the water units lose their legs and gain a merfolk tail.</bullet></bulletlist><br>Special notes:<bulletlist><bullet>Mounted units lose their mounts.</bullet><bullet>Heroes lose their mount equipment slots.</bullet></bulletlist>"
   },
   {
     "id": "DLC@SILVERSEAS@FORM_TRAITS_2",
@@ -125496,7 +125496,7 @@
     "body_header": "The Hydromancers are swallowed by the sea they worshiped. <eventColor>{EventHero}</eventColor> turns <<o:EventHero>> attention to the giant pearl.",
     "body_lore": "<eventColor>{EventHero.FirstName}</eventColor> studies the magical inscriptions on the pearl's pedestal and the Hydromancers' spellbook to learn that the mad magicians found the unstable pearl in the heart of the ocean. It has the potential to become any Magic Material once the Hydromancers' ritual is completed. <eventColor>{EventHero.FirstName}</eventColor> adds the last ingredient, utters the final words, forcing the pearl into its ultimate form.",
     "button_0": "Collect the cache of Binding Fragments. <bindingfragments></bindingfragments>",
-    "button_1": "Take the [hyperlink,GLOBAL.EQUIPMENT.SUMMON_WHIRLPOOL_WAND]Summon whirlpool wand[/hyperlink] <item></item> that summons whirlpools in combat.",
+    "button_1": "Take the [hyperlink,GLOBAL.EQUIPMENT.SUMMON_WHIRLPOOL_WAND]Wand of Whirlpools[/hyperlink] <item></item> that summons whirlpools in combat.",
     "button_2": "Claim the stockpile of mana <mana></mana> that the Hydromancers left behind.",
     "button_3": "Read a page <knowledge></knowledge> from the Hydromancy spellbook.",
     "title": "The Shaping of Water: Aftermath"
@@ -125674,7 +125674,7 @@
     "button_2": "Accept timber <structureprod></structureprod> for <eventColor>{EventCity}</eventColor>.",
     "button_3": "Smuggle armaments <unitprod></unitprod> into <eventColor>{EventCity}</eventColor>.",
     "button_4": "Take clandestine scrolls <knowledge></knowledge> of lore.",
-    "button_5": "Forcefully <evilact></evilact> take all resources <food></food><structureprod></structureprod><unitprod></unitprod><knowledge></knowledge> from <eventColor>{EventHouse}</eventColor>. [relationLvl-2/]",
+    "button_5": "Forcefully <evilact></evilact> take all resources <food></food><structureprod></structureprod><unitprod></unitprod><knowledge></knowledge> from <eventColor>{EventHouse}</eventColor>. <relationLvl-2></relationLvl-2>",
     "title": "Greasing the Wheels"
   },
   {
@@ -127259,7 +127259,7 @@
     "button_0": "Give it to the Captain for clout. <relationLvl3></relationLvl3>",
     "button_1": "Sell it to the Captain for gold. <gold></gold>",
     "button_2": "Sell it to the Captain for power. <mana></mana>",
-    "button_3": "Actually keep the <eventColor>{EventArtifact}</eventColor> <item></item> and the fame <influence></influence> of its forging for yourself. [relationLvl-3/]",
+    "button_3": "Actually keep the <eventColor>{EventArtifact}</eventColor> <item></item> and the fame <influence></influence> of its forging for yourself. <relationLvl-3></relationLvl-3>",
     "title": "A Welcome Forgery: Completed"
   },
   {

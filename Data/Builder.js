@@ -90,7 +90,7 @@ function StatusIconRules() {
     style.id = "status-icons";
     style.textContent =
         [...icons.keys()].map((tag) => CSS.escape(tag)).join(",\n") +
-        " {\n    max-width: 30px;\n    top: 7px;\n    position: relative;\n    margin-top: -10px;\n}\n" +
+        " {\n    max-width: 30px;\n    top: 7px;\n    position: relative;\n    margin-top: -10px;\n    --card-top: 0;\n}\n" +
         [...icons].map(([tag, icon]) => `${CSS.escape(tag)} { content: url(/evolved/Icons/UnitIcons/${icon}.png); }`).join("\n");
     document.head.prepend(style);
 }
@@ -491,12 +491,16 @@ function AddTagIconsForStatusEffects(text, onlyGameLinks = false) {
 // A link that starts with an icon (the game's "<flank></flank> Flanking", 2,500 of them) had the space after it
 // underlined: the icon gets a gap of its own instead (.link-icon), as one the game wrote with none does
 // ("<crit></crit>Critical Hit Chance" stood against its word). An ability's link, its icon before its tooltip's span,
-// has its gap already
+// has its gap already. And a number set against the icon of the word after it ("+10<reputation8></reputation8> Alignment",
+// some 350 texts, where thousands have a space) gets the space the others have; an amount alone (a cost's
+// "50<gold></gold> 20<mana></mana>") stays as it is
 function LinkIconGaps(text) {
-    return text.replace(
-        /(<span style="color:white; ?text-decoration:underline">)<(\w+)><\/\2>(?:\s+|(?=[^<\s]))/g,
-        '$1<$2 class="link-icon"></$2>'
-    );
+    return text
+        .replace(
+            /(<span style="color:white; ?text-decoration:underline">)<(\w+)><\/\2>(?:\s+|(?=[^<\s]))/g,
+            '$1<$2 class="link-icon"></$2>'
+        )
+        .replace(/(\d%?(?:<\/\w+>)*)(?=<(?!br>|span>)([\w-]+)><\/\2>\s*(?:<span style="color:white|<hyperlink>|[A-Za-z]))/g, "$1 ");
 }
 
 // A link never opens the text it stands in. An ability's name is linked wherever it stands, so Strengthened's own

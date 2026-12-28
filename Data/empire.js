@@ -1,6 +1,6 @@
 // What the Empire pages share (Pantheon Tree, Destiny Traits, Faction Traits, Artifacts), and Search's cards for them: the
 // Spells and Heroes pages' cards and board (SbCard, HbCard, WmBoard). The things are the dump's where it has them (Traits.json:
-// form, society and destiny traits), else aow4_diff_tools' files: Relics.json (spells.py), FactionCreation.json (ruler types,
+// form, society and destiny traits), else aow4_diff_tools' files: Relics.json (artifacts.py), FactionCreation.json (ruler types,
 // cultures, forms, prophecies: factions.py), TraitExtras.json (what can't go together: factions.py), DestinyTraits.json (a
 // destiny trait's event: destinytraits.py) and PantheonTree.json (pantheon.py). Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
 
@@ -23,55 +23,54 @@ function EmIcon(tag) {
 
 // ------------------------------------------------------------------------------------------------------------- Artifacts
 
-// the Artifacts page's tabs, by DLC: their ids are the old page's, which a unit's origins link to (ArtifactTab in Builder.js)
-const EM_ARTIFACT_TABS = [
-    ["Giants", "GIANTKINGS", "Giant Kings"],
-    ["Fractured", "RISEFROMRUIN", "Rise from Ruin"],
-    ["Secret", "SECRETSOFTHEARCHMAGES", "Secret Spells"],
-    ["SilverSeas", "SILVERSEAS", "Silver Seas"]
-];
+// the Artifacts page's tabs: a DLC's each, those with artifacts (a tab's id is ArtifactTab's, Builder.js), named by the
+// DLC but for the Secrets of the Archmages', whose artifacts the game calls secret scrolls
+const EM_ARTIFACT_LABELS = { GIANTKINGS: "Giant Kings", RISEFROMRUIN: "Rise from Ruin", SECRETSOFTHEARCHMAGES: "Secret Spells", SILVERSEAS: "Silver Seas" };
 
+// the game's artifacts (Relics.json, aow4_diff_tools' artifacts.py)
 function EmArtifacts() {
-    return jsonRelics.map((r) => {
-        const text = EmText(r.extraLookup) || {};
-        const dlc = (r.DLC || "").trim();
-        const spells = (r.spell || []).map((s) => s.id);
-        // a secret scroll's text names its spell with a placeholder the game fills: the spell's name, as a link
-        const names = spells.map((id) => jsonSpellBook.spells.find((s) => s.id === id)?.name).filter(Boolean);
-        const description = (text.description || "").replace(/\{GLOBAL\.[^}]*\.Hyperlink\}/g, () => names.map((n) => "<hyperlink>" + n + "</hyperlink>").join(", "));
-        return {
-            id: r.id,
-            name: text.name || r.name,
-            icon: r.icon,
-            dlc,
-            tab: EM_ARTIFACT_TABS.find(([, key]) => key === dlc)?.[0] || "Giants",
-            description,
-            lore: text.lore,
-            property: r.unlock,
-            spells,
-            units: (r.unit_unlock || []).map((u) => u.id)
-        };
-    });
+    return jsonRelics.map((r) => ({
+        ...r,
+        dlc: r.DLC,
+        tab: ArtifactTab(r),
+        spells: (r.spell || []).map((s) => s.id),
+        units: (r.unit_unlock || []).map((u) => u.id)
+    }));
+}
+
+// where an artifact comes from, a line of its card's foot: what gives it, and past the dot the realm trait whose region it
+// is, the Free Captain who asks for the quest, the Ancient Wonder's story that ends with it
+function EmArtifactSource(s) {
+    const link = (page, text) => '<a href="/evolved/HTML/' + page + '" target="_blank">' + text + "</a>";
+    if (s.kind === "Fated Region") return s.kind + ": " + s.name + " · " + link("RealmTraits.html#" + WmRealmSlug(s.realm_trait), s.realm_trait);
+    if (s.kind === "House Trade") return link("FreeCities.html#fc-" + s.dwelling, s.kind + ": " + s.name);
+    if (s.kind === "Quest") {
+        const captain = jsonFreeCities.find((c) => c.id === s.dwelling);
+        return s.kind + (s.name ? ": " + s.name : "") + (captain ? " · " + link("FreeCities.html#fc-" + captain.id, HbPlain(FreeCityName(captain))) : "");
+    }
+    return SbSource(s) + (s.story ? " · " + s.story : "");
 }
 
 function EmArtifactCard(a) {
-    const scroll = a.tab === "Secret";
-    const card = HbCard(a.name, (scroll ? "<spellbutton></spellbutton> Secret Scroll" : "<artifact></artifact> Artifact"), "/evolved/Icons/RelicIcons/" + a.icon + ".png", {
+    const card = HbCard(a.name, "<artifact></artifact> Artifact", "/evolved/Icons/RelicIcons/" + a.icon + ".png", {
         dlc: a.dlc,
-        description: a.description
+        description: a.description,
+        markup: WmGameText
     });
     card.classList.add("em-card");
     // what a link to it names (a spell's source, a unit's origin): WmTabs opens its tab and scrolls to it
     card.id = "ar-" + a.id;
-    // a menhir's blessing: the unit property its text links to, spelled out
-    if (a.property) {
-        const property = EmText(a.property);
-        const name = a.description.match(/RELIC_UNIT_PROP\]([^[]+)\[/)?.[1] || "Unit property";
-        if (property?.description) card.append(EmPassive(name, property.description));
-    }
+    // what it alone gives its owner's units, a menhir's blessing, spelled out
+    for (const p of a.properties || []) card.append(EmPassive(p.name, p.text, null, WmGameText));
     if (a.spells.length) card.append(SpellList(a.spells, a.spells.length === 1 ? "Unlocks Spell" : "Unlocks Spells"));
     if (a.units.length) card.append(WmUnitList("Unlocks", a.units));
-    if (a.lore) card.append(WmElement("div", "wm-lore em-lore", WmMarkup(a.lore)));
+    if (a.lore) card.append(WmElement("div", "wm-lore em-lore", WmGameText(a.lore)));
+    // the bond a quest or a trade takes, and the trade's cost
+    const facts = a.sources.flatMap((s) => [
+        ...(s.bond ? ["<b>Requires</b> " + s.bond] : []),
+        ...(s.cost ? ["<b>Cost</b> " + SbAmounts(s.cost)] : [])
+    ]);
+    card.append(HbFoot(a.sources.map((s) => '<div class="sb-source"><span>' + EmArtifactSource(s) + "</span></div>").join(""), facts, WmGameText));
     return card;
 }
 
@@ -85,8 +84,9 @@ function EmPassive(name, text, icon, markup = WmMarkup) {
 
 function EmArtifactsPage() {
     const artifacts = EmArtifacts();
+    const dlcs = [...new Set(artifacts.map((a) => a.dlc))];
     WmBoard(
-        EM_ARTIFACT_TABS.map(([id, key, label]) => [id, '<img class="em-tab-logo" src="' + dlcMap[key].src + '" alt="" /> ' + label]),
+        dlcs.map((dlc) => [ArtifactTab({ DLC: dlc }), '<img class="em-tab-logo" src="' + dlcMap[dlc]?.src + '" alt="" /> ' + (EM_ARTIFACT_LABELS[dlc] || dlc)]),
         artifacts,
         { tabsOf: (a) => [a.tab], makeCard: EmArtifactCard, sorts: [{ id: "name", label: "Name", order: (a, b) => a.name.localeCompare(b.name) }] }
     );

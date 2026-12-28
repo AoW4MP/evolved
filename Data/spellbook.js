@@ -50,7 +50,8 @@ const SB_SOURCE_PAGE = {
         const relic = jsonRelics.find((r) => r.name === s.name);
         return "Artifacts.html" + (relic ? "?type=" + ArtifactTab(relic) + "&#ar-" + relic.id : "");
     },
-    "Secret Spell": () => "Artifacts.html?type=Secret&",
+    // the hero skill of a ruler who ascended with a secret scroll
+    "Secret Spell": (s) => "HeroSkillsList.html#" + AnchorId("hs", s.name),
     // an Ascension skill's page is Ascension's, by where the skill comes from (HeroSkillSources.json)
     "Hero Skill": (s) => {
         const skill = jsonHeroSkillsLocalized.find((h) => h.name === s.name && !jsonHeroSkillSources?.left_out?.some((o) => o.id === h.id));

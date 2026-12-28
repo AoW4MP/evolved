@@ -76,7 +76,7 @@ const SEARCH_WORDS = {
     infusions: (e) => [e.name, e.description, e.kind, SearchAbilities(e.abilities), (e.unlock_requirements || []).map((r) => r.token_name)],
     ambitions: (e) => [e.name, e.screen_description, e.ambitions.map((g) => [g.screen_description, g.reward_properties.map((r) => [r.name, AmbitionRewardText(r)])])],
     governors: (e) => [e.name, e.variant, e.tab, e.level_data.map((l) => l.effect_description)],
-    artifacts: (e) => [e.name, e.description, e.lore, EmText(e.property)?.description, e.spells.map((id) => jsonSpellBook.spells.find((x) => x.id === id)?.name), e.units],
+    artifacts: (e) => [e.name, e.description, e.lore, (e.properties || []).map((p) => [p.name, p.text]), e.sources.map((s) => [s.name, s.realm_trait, s.story]), e.spells.map((id) => jsonSpellBook.spells.find((x) => x.id === id)?.name), e.units],
     factionTraits: (e) => EmFactionWords(e),
     // a tome by what its card shows, its skills' names too ("ignite" finds the Tome of Pyromancy); not its lore, which the
     // card doesn't show ("burning" found the Tome of Exaltation by "the burning flame of your wrath")

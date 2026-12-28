@@ -1,111 +1,258 @@
 [
  {
-  "icon": "soulcursed_cauldron",
-  "name": "Soulcursed Cauldron",
   "id": "soulcursed_cauldron",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@SOULCURSED_CAULDRON",
+  "resid": "4256312597754",
+  "name": "Soulcursed Cauldron",
+  "icon": "soulcursed_cauldron",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the <span style=\"color:white\">Soulcurse of Gluttony</span> spell.</bullet><bullet>Whenever you cast a soulcurse spell there is a 25% chance of your ruler gaining some [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink].<bulletlist><bullet>The amount of [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] gained this way scales with the tier of the cast soulcurse spell.</bullet><bullet>When multiple of these extra soulcurse casting effects could trigger, their triggering chance is summed up, but a maximum of 1 effects triggers.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“Commence, malediction, enforcer of doom<br>Creep inside your victim, cause festering wound<br>At first quenchless hunger, a well-fed starvation“",
   "spell": [
    {
     "id": "soulcurse_of_gluttony"
    }
   ],
-  "DLC": "GIANTKINGS "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Famished Fields",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "soulcursed_mirror",
-  "name": "Soulcursed Mirror",
   "id": "soulcursed_mirror",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@SOULCURSED_MIRROR",
+  "resid": "4256312597765",
+  "name": "Soulcursed Mirror",
+  "icon": "soulcursed_mirror",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the <span style=\"color:white\">Soulcurse of Pride</span> spell.</bullet><bullet>Whenever you cast a soulcurse spell, there is a 25% chance of gaining some <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink].<bulletlist><bullet>The amount of <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] gained this way scales with the tier of the cast soulcurse spell.</bullet><bullet>When multiple of these extra soulcurse casting effects could trigger, their triggering chance is summed up, but a maximum of 1 effects triggers.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“In treacherous reflections, the third hex will hide<br>The memento of what was, a broken pride<br>Untouchable Kjörnoe, your powers undying<br>Will consume this offering, this wretched soul, crying”",
   "spell": [
    {
     "id": "soulcurse_of_pride"
    }
   ],
-  "DLC": "GIANTKINGS "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Mount Godkeep",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "soulcursed_grail",
-  "name": "Soulcursed Grail",
   "id": "soulcursed_grail",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@SOULCURSED_GRAIL",
+  "resid": "4256312597613",
+  "name": "Soulcursed Grail",
+  "icon": "soulcursed_grail",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the <span style=\"color:white\">Soulcurse of Greed</span> spell.</bullet><bullet>Whenever you cast a soulcurse spell there is a 25% chance of gaining some <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].<bulletlist><bullet>The amount of gold gained this way scales with the tier of the cast soulcurse spell.</bullet><bullet>When multiple of these extra soulcurse casting effects could trigger, their triggering chance is summed up, but a maximum of 1 effects triggers.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“Second, greed beyond measure, aureate intoxication<br>No agony may lift the curse you deliver<br>No pleading ends the unhallowed soul-shiver”",
   "spell": [
    {
     "id": "soulcurse_of_greed"
    }
   ],
-  "DLC": "GIANTKINGS "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Gilded Wastes",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "menhir_of_storms",
-  "name": "Menhir of Storms",
   "id": "menhir_of_storms",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@MENHIR_OF_STORMS",
-  "unlock": "DLC@GIANTKINGS@RELIC@MENHIR_OF_STORMS@UNIT_PROP",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597155",
+  "name": "Menhir of Storms",
+  "icon": "menhir_of_storms",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Adds 4 <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points[/hyperlink] and the [hyperlink,GLOBAL.UNITS.STORM_GIANT]Storm Giant[/hyperlink] unit to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>All non-hero [hyperlink,GLOBAL.PROPERTIES.GIANT]Giants[/hyperlink]  and Demigiants you control gain [hyperlink,GLOBAL.PROPERTIES.TSR_CSP_RELIC_UNIT_PROP]Blessing of Storms[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Yet Thagnokar stood, mountain in the storm<br>His hammer he swung, crushing foe after foe<br>Draconic distress, celestial woe\"",
+  "properties": [
+   {
+    "name": "Blessing of Storms",
+    "text": "Unit has:<bulletlist><bullet>+3 <damageLightning></damageLightning> [hyperlink,GLOBAL.LightningDamageConcept]Lightning Damage[/hyperlink] on base attacks, [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]increased[/hyperlink] for Single Shot attacks.</bullet><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+5 <defenselightning></defenselightning> [hyperlink,GLOBAL.LightningResistanceConcept]Lightning Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.ATTUNEMENT_FORTUNE]Attunement: Fortune[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_ELECTRIFY]Status Effect Immunity: Electrified[/hyperlink]</bullet></bulletlist>"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Crystalstorm Plateau",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "menhir_of_rock",
-  "name": "Menhir of Rock",
   "id": "menhir_of_stone",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@MENHIR_OF_STONE",
-  "unlock": "DLC@GIANTKINGS@RELIC@MENHIR_OF_STONE@UNIT_PROP",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597341",
+  "name": "Menhir of Rock",
+  "icon": "menhir_of_rock",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Adds 4 <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points[/hyperlink] and the [hyperlink,GLOBAL.UNITS.ROCK_GIANT]Rock Giant[/hyperlink] unit to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>All non-hero [hyperlink,GLOBAL.PROPERTIES.GIANT]Giants[/hyperlink]  and Demigiants you control gain [hyperlink,GLOBAL.PROPERTIES.TSR_HOE_RELIC_UNIT_PROP]Blessing of Rock[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Thagnokar fell, ground down like a stone<br>Myrrida his flesh, Myrrida his bone<br>Remember, my kindred, our blood that drenched<br>These hallowed rune-rocks from Titan's Henge\"",
+  "properties": [
+   {
+    "name": "Blessing of Rock",
+    "text": "Unit has:<bulletlist><bullet>+20% damage.</bullet><bullet>+2 <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.EXPEDITED_MOUNTAIN]Mountain Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.CAVE_WALK]Cave Walk[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_BLEEDING]Status Effect Immunity: Bleeding[/hyperlink]</bullet></bulletlist>"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Hall of Enigmas",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "menhir_of_fire",
-  "name": "Menhir of Fire",
   "id": "menhir_of_fire",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@MENHIR_OF_FIRE",
-  "unlock": "DLC@GIANTKINGS@RELIC@MENHIR_OF_FIRE@UNIT_PROP",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597261",
+  "name": "Menhir of Fire",
+  "icon": "menhir_of_fire",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Adds 4 <recruitmentPoints></recruitmentPoints> [hyperlink,GLOBAL.RecruitmentPointsConcept]Recruitment Points[/hyperlink] and the [hyperlink,GLOBAL.UNITS.FIRE_GIANT]Fire Giant[/hyperlink] unit to the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink].</bullet><bullet>All non-hero [hyperlink,GLOBAL.PROPERTIES.GIANT]Giants[/hyperlink]  and Demigiants you control gain [hyperlink,GLOBAL.PROPERTIES.TSR_MS_RELIC_UNIT_PROP]Blessing of Flame[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Baleful the fire that shook Titan's Henge<br>Flaring the light of Archon revenge<br>Gaping the maws of the Lindworm's swarm\"",
+  "properties": [
+   {
+    "name": "Blessing of Flame",
+    "text": "Unit has:<bulletlist><bullet>+3 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink] on base attacks, [hyperlink,GLOBAL.EnchantingNonRepeatingConcept]increased[/hyperlink] for Single Shot attacks.</bullet><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]</bullet><bullet>+5 <defensefire></defensefire> [hyperlink,GLOBAL.FireResistanceConcept]Fire Protection[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.VENGEFUL_FLAMES]Vengeful Flames[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.STATUS_EFFECT_IMMUNITY_BURNING]Status Effect Immunity: Burning[/hyperlink]</bullet></bulletlist>"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Molten Scar",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "lithorine_globe",
-  "name": "Lithorite Astrolabe",
   "id": "lithorine_globe",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@LITHORITE_GLOBE",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597724",
+  "name": "Lithorite Astrolabe",
+  "icon": "lithorine_globe",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks Eternal Studies in your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink], which converts the city's <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] into <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink].</bullet></bulletlist>",
+  "lore": "“To escape righteous order, we must square the circle<br>To flee dragon fire, perform one true miracle<br>Transcending our souls into crystalline cages<br>Giant Kings no longer, become Eternal Sages”",
+  "sources": [
+   {
+    "kind": "House Trade",
+    "name": "Crystal Dwelling",
+    "dwelling": "crystal_dwelling",
+    "bond": "<rs_eternal></rs_eternal> [hyperlink,GLOBAL.CrystalDwellingEternalPactConcept]Eternal Pact[/hyperlink]",
+    "cost": [
+     [
+      750,
+      "mana"
+     ]
+    ]
+   }
+  ]
  },
  {
-  "icon": "lithorine_prism",
-  "name": "Lithorite Prism",
   "id": "lithorine_prism",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@LITHORITE_PRISM",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597713",
+  "name": "Lithorite Prism",
+  "icon": "lithorine_prism",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink] gain:<bulletlist><bullet>+20 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] if you have an <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>+10 <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] if you have a <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>+10 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] if you have a <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>+10 <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] if you have a <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>+10 <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] if you have a <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>+10 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] if you have an <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink] [hyperlink,GLOBAL.TomeConcept]Tome[/hyperlink] in your library.</bullet><bullet>For dual affinity [hyperlink,GLOBAL.TomeConcept]Tomes[/hyperlink] these bonuses are halved.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“From the depths of history, chronicled proof<br>In libraries we collect knowledge unbound<br>The cosmic secrets concealed below ground”",
+  "sources": [
+   {
+    "kind": "House Trade",
+    "name": "Crystal Dwelling",
+    "dwelling": "crystal_dwelling",
+    "bond": "<rs_crystal></rs_crystal> [hyperlink,GLOBAL.CrystalDwellingCrystalPactConcept]Crystal Pact[/hyperlink]",
+    "cost": [
+     [
+      500,
+      "mana"
+     ]
+    ]
+   }
+  ]
  },
  {
-  "icon": "lithorine_scroll",
-  "name": "Lithorite Scroll",
   "id": "lithorine_scroll",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@LITHORITE_SCROLL",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597706",
+  "name": "Lithorite Scroll",
+  "icon": "lithorine_scroll",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>+1 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]</bullet><bullet>+1 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]</bullet><bullet>+1 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]</bullet><bullet>+1 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]</bullet><bullet>+1 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]</bullet><bullet>+1 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]</bullet></bulletlist>",
+  "lore": "“There is music in these crystals, listen<br>Let the chimes of forgotten days glisten<br>Discerning the notes is reading the truth“",
+  "sources": [
+   {
+    "kind": "House Trade",
+    "name": "Crystal Dwelling",
+    "dwelling": "crystal_dwelling",
+    "bond": "<rs_stone></rs_stone> [hyperlink,GLOBAL.CrystalDwellingStonePactConcept]Stone Pact[/hyperlink]",
+    "cost": [
+     [
+      300,
+      "mana"
+     ]
+    ]
+   }
+  ]
  },
  {
-  "icon": "flowrock_cornucopia",
-  "name": "Flowrock Cornucopia",
   "id": "flowrock_cornucopia",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@FLOWROCK_CORNUCOPIA",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597985",
+  "name": "Flowrock Cornucopia",
+  "icon": "flowrock_cornucopia",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the production of the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] [hyperlink,GLOBAL.SpecialImprovementConcept]Special Province Improvement[/hyperlink] in your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] receives the following buffs:<bulletlist><bullet>+10 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>+5 <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] per adjacent <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farm[/hyperlink] or <forester></forester> [hyperlink,GLOBAL.ForesterConcept]Forester[/hyperlink].</bullet><bullet>Counts as a <farm></farm> [hyperlink,GLOBAL.FarmConcept]Farm[/hyperlink] and <forester></forester> [hyperlink,GLOBAL.ForesterConcept]Forester[/hyperlink] in addition to its other types.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“I pledge my protection to the survivors<br>Of the Urwilderness’ clutches<br>To herd them is my charge, to feed them, my duty”",
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Colonnade Garden",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "flowrock_crest",
-  "name": "Flowrock Crest",
   "id": "flowrock_crest",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@FLOWROCK_CREST",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597995",
+  "name": "Flowrock Crest",
+  "icon": "flowrock_crest",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the production of the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] [hyperlink,GLOBAL.SpecialImprovementConcept]Special Province Improvement[/hyperlink] in your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] receives the following buffs:<bulletlist><bullet>+10 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>+3 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] per adjacent <mine></mine> [hyperlink,GLOBAL.MineConcept]Mine[/hyperlink] or <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink].</bullet><bullet>Counts as a <mine></mine> [hyperlink,GLOBAL.MineConcept]Mine[/hyperlink] in addition to its other types.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“The shelter I carve bears the weight of civilization<br>I shall build grand and I shall build firm<br>In richness all dwell who enter my halls”",
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Deepglitter Chambers",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "flowrock_scales",
-  "name": "Flowrock Scales",
   "id": "flowrock_scales",
-  "extraLookup": "DLC@GIANTKINGS@RELIC@FLOWROCK_SCALES",
-  "DLC": "GIANTKINGS "
+  "resid": "4256312597993",
+  "name": "Flowrock Scales",
+  "icon": "flowrock_scales",
+  "DLC": "GIANTKINGS",
+  "description": "<bulletlist><bullet>Unlocks the production of the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] [hyperlink,GLOBAL.SpecialImprovementConcept]Special Province Improvement[/hyperlink] in your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>The [hyperlink,GLOBAL.STRUCTURE_UPGRADES.GIANT_FORUM_SPI]<quarry></quarry> Giant Forum[/hyperlink] receives the following buffs:<bulletlist><bullet>+10 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>+3 <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] per adjacent <conduit></conduit> [hyperlink,GLOBAL.ConduitConcept]Conduit[/hyperlink] or <researchpost></researchpost> [hyperlink,GLOBAL.ResearchPostConcept]Research Post[/hyperlink].</bullet><bullet>Counts as a <conduit></conduit> [hyperlink,GLOBAL.ConduitConcept]Conduit[/hyperlink] and <researchpost></researchpost> [hyperlink,GLOBAL.ResearchPostConcept]Research Post[/hyperlink] in addition to its other types.</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "“Where equality reigns among races, large and small<br>With wisdom I must forge and hammer the law<br>All this I swear by the blood of Gudfjalla<br>Let the Titans be the judges of this Giant King”",
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Trinity Island",
+    "realm_trait": "Legends of Myrrida"
+   }
+  ]
  },
  {
-  "icon": "anti_essence",
-  "name": "Anti Essence Elixir",
   "id": "anti_essence",
-  "extraLookup": "DLC@RISEFROMRUIN@RELIC@ANTI_ESSENCE",
+  "resid": "5257039971263",
+  "name": "Anti Essence Elixir",
+  "icon": "anti_essence",
+  "DLC": "RISEFROMRUIN",
+  "description": "<bulletlist><bullet>Unlocks the spell <span style=\"color:white\">Mend Fracture</span>.</bullet><bullet>Unlocks the <caststrategic></caststrategic> [hyperlink,GLOBAL.RaceTransformationConcept]Race Transformation[/hyperlink] spell <span style=\"color:white\">Fractured Transformation</span>.</bullet><bullet>Unlocks the spell <span style=\"color:white\">Detonate Infestation</span>.</bullet></bulletlist>",
+  "lore": "\"The blood taints the shore, of a home lost and sore<br>Blood that carries the curse, that the Unmakers wore<br>All they touched fell undone, all they touched fractured and tore<br>The future, the land, our own; flesh, life, and more, more, more...\"",
   "spell": [
    {
     "id": "detonate_infestation"
@@ -117,25 +264,43 @@
     "id": "mend_fracture"
    }
   ],
-  "DLC": "RISEFROMRUIN "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Great Worm Lake",
+    "realm_trait": "Echoes of The Fracturing"
+   }
+  ]
  },
  {
-  "icon": "essence_sheath",
-  "name": "Essence Sheath",
   "id": "essence_sheath",
+  "resid": "5377299054718",
+  "name": "Essence Sheath",
+  "icon": "essence_sheath",
+  "DLC": "RISEFROMRUIN",
+  "description": "<bulletlist><bullet>Unlocks the spell <span style=\"color:white\">Mend Fracture</span>.</bullet><bullet>Restoring a [hyperlink,GLOBAL.RuinedNodeConcept]Ruined Node[/hyperlink] is 20% cheaper. Scales with the amount of [hyperlink,GLOBAL.ArtifactConcept]Artifacts[/hyperlink] of the [hyperlink,GLOBAL.UnmakersLoreConcept]Unmakers[/hyperlink] owned by the player.</bullet><bullet>Receive additional +3 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] and +3 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] in [hyperlink,GLOBAL.AstralBarrensConcept]Astral Barrens[/hyperlink] and [hyperlink,GLOBAL.SandConcept]Sand[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Ruins rise from the red sands, ghosts that still follow commands<br>There is a siege frozen in time, yet only one side withstands<br>Like a tapestry of our past, when we could call home these lost lands\"",
   "spell": [
    {
     "id": "mend_fracture"
    }
   ],
-  "extraLookup": "DLC@RISEFROMRUIN@RELIC@ESSENCE_SHEATH",
-  "DLC": "RISEFROMRUIN "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Phantom Hills",
+    "realm_trait": "Echoes of The Fracturing"
+   }
+  ]
  },
  {
-  "icon": "well_tear",
-  "name": "Tear of the Well",
   "id": "well_tear",
-  "extraLookup": "DLC@RISEFROMRUIN@RELIC@WELL_TEAR",
+  "resid": "5257039971145",
+  "name": "Tear of the Well",
+  "icon": "well_tear",
+  "DLC": "RISEFROMRUIN",
+  "description": "<bulletlist><bullet>Unlocks the spell <span style=\"color:white\">Mend Fracture</span>.</bullet><bullet>Unlocks the spell <span style=\"color:white\">Tear Fracture</span>.</bullet><bullet>Unlocks the spell <span style=\"color:white\">Irradiant Flare</span>.</bullet></bulletlist>",
+  "lore": "\"Down in the underground, lies a place by doom bound<br>Irradiating taint, contamination crowned<br>Seek it not, there are secrets, better lost than found\"",
   "spell": [
    {
     "id": "tear_fracture"
@@ -147,12 +312,22 @@
     "id": "irradiant_flare"
    }
   ],
-  "DLC": "RISEFROMRUIN "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Core of Contamination",
+    "realm_trait": "Echoes of The Fracturing"
+   }
+  ]
  },
  {
-  "icon": "wind_rose",
-  "name": "Devouring Wind Rose",
   "id": "wind_rose",
+  "resid": "5257039971243",
+  "name": "Devouring Wind Rose",
+  "icon": "wind_rose",
+  "DLC": "RISEFROMRUIN",
+  "description": "<bulletlist><bullet>Unlocks the spell <span style=\"color:white\">Mend Fracture</span>.</bullet><bullet>Player gains [hyperlink,GLOBAL.BackfireTailwindsConcept]Backfire Tailwinds[/hyperlink].</bullet><bullet>Unlocks the spell <span style=\"color:white\">Divert Devouring Winds</span>.</bullet><bullet>All your [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.SAND_WALK]Sand Walk[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Three Fractures devour, all magic and power<br>Heed not the wind's murmur, from the gone Wizard's Tower<br>Which whispers doomed secrets, of the world's darkest hour\"",
   "spell": [
    {
     "id": "divert_devouring_winds"
@@ -161,187 +336,318 @@
     "id": "mend_fracture"
    }
   ],
-  "extraLookup": "DLC@RISEFROMRUIN@RELIC@WIND_ROSE",
-  "DLC": "RISEFROMRUIN "
+  "sources": [
+   {
+    "kind": "Fated Region",
+    "name": "Crackling Mesa",
+    "realm_trait": "Echoes of The Fracturing"
+   }
+  ]
  },
  {
-  "icon": "blue_scroll",
-  "name": "Secret Scroll of Artica",
   "id": "scroll_artica",
+  "resid": "5257039972121",
+  "name": "Secret Scroll of Artica",
+  "icon": "blue_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Artica's Ice Age</span>.",
   "spell": [
    {
     "id": "articas_ice_age"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@ARTICA",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Artica's Heart"
+   }
+  ]
  },
  {
-  "icon": "purple_scroll",
-  "name": "Secret Scroll of Bhajif",
   "id": "scroll_bhajif",
+  "resid": "5257039972129",
+  "name": "Secret Scroll of Bhajif",
+  "icon": "purple_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Bhajif's Disruption</span>.",
   "spell": [
    {
     "id": "bhajifs_disruption"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@BHAJIF",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Bhajif's Regret"
+   }
+  ]
  },
  {
-  "icon": "blue_scroll",
-  "name": "Secret Scroll of Frikka",
   "id": "scroll_frikka",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@FRIKKA",
+  "resid": "5257039972133",
+  "name": "Secret Scroll of Frikka",
+  "icon": "blue_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Frikka's Revelation</span>.",
   "spell": [
    {
     "id": "frikkas_revelation"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Frikka's Deception"
+   }
+  ]
  },
  {
-  "icon": "red_scroll",
-  "name": "Secret Scroll of Yaka",
   "id": "scroll_yaka",
+  "resid": "5257039972147",
+  "name": "Secret Scroll of Yaka",
+  "icon": "red_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Yaka's Feline Infusion</span>.",
   "spell": [
    {
     "id": "yakas_feline_infusion"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@YAKA",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Yaka's Bastards"
+   }
+  ]
  },
  {
-  "icon": "blue_scroll",
-  "name": "Secret Scroll of Nimue",
   "id": "scroll_nimue",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@NIMUE",
+  "resid": "5257039972143",
+  "name": "Secret Scroll of Nimue",
+  "icon": "blue_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Nimue's Failure</span>.",
   "spell": [
    {
     "id": "nimues_failure"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES ",
   "unit_unlock": [
    {
     "id": "direcaster"
    }
+  ],
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Nimue's Obsession"
+   }
   ]
  },
  {
-  "icon": "purple_scroll",
-  "name": "Secret Scroll of Noctus",
   "id": "scroll_noctus",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@NOCTUS",
+  "resid": "5257039972145",
+  "name": "Secret Scroll of Noctus",
+  "icon": "purple_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Noctus' Mastery</span>.",
   "spell": [
    {
     "id": "noctus_mastery"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Noctus' Darkest Night"
+   }
+  ]
  },
  {
-  "icon": "yellow_scroll",
-  "name": "Secret Scroll of Ydgaard",
   "id": "scroll_ydgaard",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@YDGAARD",
+  "resid": "5257039972149",
+  "name": "Secret Scroll of Ydgaard",
+  "icon": "yellow_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Ydgaard's Trade</span>.",
   "spell": [
    {
     "id": "ydgaards_trade"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Ydgaard's Greed"
+   }
+  ]
  },
  {
-  "icon": "red_scroll",
-  "name": "Secret Scroll of Cinren",
   "id": "scroll_cinren",
+  "resid": "5257039972131",
+  "name": "Secret Scroll of Cinren",
+  "icon": "red_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Cinren's Temptation</span>.",
   "spell": [
    {
     "id": "cinrens_temptation"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@CINREN",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Cinren's Carousal"
+   }
+  ]
  },
  {
-  "icon": "orange_scroll",
-  "name": "Secret Scroll of Karissa",
   "id": "scroll_karissa",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@KARISSA",
+  "resid": "5257039972137",
+  "name": "Secret Scroll of Karissa",
+  "icon": "orange_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Karissa's Immolation</span>.",
   "spell": [
    {
     "id": "karissas_immolation"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Karissa's Rekindling"
+   }
+  ]
  },
  {
-  "icon": "green_scroll",
-  "name": "Secret Scroll of Zaethyl",
   "id": "scroll_zaethyl",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@ZAETHYL",
+  "resid": "5257039972153",
+  "name": "Secret Scroll of Zaethyl",
+  "icon": "green_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Zaethyl's Paradise</span>.",
   "spell": [
    {
     "id": "zaethyls_paradise"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Zaethyl's Sanctuary"
+   }
+  ]
  },
  {
-  "icon": "purple_scroll",
-  "name": "Secret Scroll of Belbedor",
   "id": "scroll_belbedor",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@BELBEDOR",
+  "resid": "5257039972127",
+  "name": "Secret Scroll of Belbedor",
+  "icon": "purple_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Belbedor's Folly</span>.",
   "spell": [
    {
     "id": "belbedors_folly"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Ancient Wonder",
+    "name": "Shrouded Arcanum",
+    "tab": "Silver",
+    "story": "Belbedor's Folly"
+   }
+  ]
  },
  {
-  "icon": "green_scroll",
-  "name": "Secret Scroll of Thulyana",
   "id": "scroll_thulyana",
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@HAM",
+  "resid": "5257039972139",
+  "name": "Secret Scroll of Thulyana",
+  "icon": "green_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Thulyana's Contortion</span>.",
   "spell": [
    {
     "id": "thulyanas_contortion"
    }
   ],
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Story Realm",
+    "name": "Burrow Downs",
+    "dlc": "SECRETSOFTHEARCHMAGES"
+   }
+  ]
  },
  {
-  "icon": "blue_scroll",
-  "name": "Secret Scroll of Ysariel",
   "id": "scroll_ysariel",
+  "resid": "5257039972151",
+  "name": "Secret Scroll of Ysariel",
+  "icon": "blue_scroll",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Ysariel's Fallen Form</span>.",
   "spell": [
    {
     "id": "ysariels_fallen_form"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@YSARIEL",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Story Realm",
+    "name": "The Azh'Ruun Pit",
+    "dlc": "SECRETSOFTHEARCHMAGES"
+   }
+  ]
  },
  {
-  "icon": "horn_of_mercy",
-  "name": "Horn of Mercy",
   "id": "horn_of_mercy",
+  "resid": "5257039972135",
+  "name": "Horn of Mercy",
+  "icon": "horn_of_mercy",
+  "DLC": "SECRETSOFTHEARCHMAGES",
+  "description": "Unlocks the spell: <span style=\"color:white\">Fanfare of Mercy</span>.",
   "spell": [
    {
     "id": "fanfare_of_mercy"
    }
   ],
-  "extraLookup": "DLC@SECRETSOFTHEARCHMAGES@ARTIFACT@GABRIEL",
-  "DLC": "SECRETSOFTHEARCHMAGES "
+  "sources": [
+   {
+    "kind": "Story Realm",
+    "name": "Evermore",
+    "dlc": "SECRETSOFTHEARCHMAGES"
+   }
+  ]
  },
  {
-  "icon": "head_of_ceaseless_laments",
-  "name": "Head of Ceaseless Laments",
   "id": "head_of_ceaseless_laments",
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@ACCURSED_HEAD",
+  "resid": "5377299056264",
+  "name": "Head of Ceaseless Laments",
+  "icon": "head_of_ceaseless_laments",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>Unlocks recruitment of the [hyperlink,GLOBAL.UNITS.ACCURSED_WISP]Accursed Wisp[/hyperlink] and [hyperlink,GLOBAL.UNITS.ACCURSED_LAMENTER]Accursed Lamenter[/hyperlink] in all of your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink].</bullet><bullet>Your [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] and [hyperlink,GLOBAL.HeroConcept]Heroes[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.DAMNED_BODY]Damned Body[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.DAMNED_CONDUIT]Damned Conduit[/hyperlink], and [hyperlink,GLOBAL.PROPERTIES.DIRGE_OF_THE_DAMNED]Dirge of the Damned[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Oh my Queen, you look mean,<br>Sing no woeful song.<br>For your head, wicked, dead,<br>Paid accursed wrong.\"",
   "unit_unlock": [
    {
     "id": "accursed_wisp"
@@ -350,52 +656,113 @@
     "id": "accursed_lamenter"
    }
   ],
-  "DLC": "SILVERSEAS "
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "",
+    "dwelling": "avaricious_pirate_shadow",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "conch_of_fair_winds",
-  "name": "Conch of Fair Winds",
   "id": "conch_of_fair_winds",
+  "resid": "5278514808448",
+  "name": "Conch of Fair Winds",
+  "icon": "conch_of_fair_winds",
+  "DLC": "SILVERSEAS",
+  "description": "Unlocks the spell: <span style=\"color:white\">Gust of the Seven Seas</span>.",
+  "lore": "\"Blow once the conch for the homeless at sea,<br>Blow deep for the winds that'll carry us free,<br>Though ports forsake us, where'er we roam,<br>May fair winds bear us to fairer shores home.\"",
   "spell": [
    {
     "id": "gust_of_the_seven_seas"
    }
   ],
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@WIND_CONCH",
-  "DLC": "SILVERSEAS "
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "",
+    "dwelling": "heroic_pirate_order",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "free_captains_demonic_contract",
-  "name": "Free Captain's Demonic Contract",
   "id": "free_captains_demonic_contract",
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@DEMONIC_CONTRACT",
-  "DLC": "SILVERSEAS "
+  "resid": "5278514808450",
+  "name": "Free Captain's Demonic Contract",
+  "icon": "free_captains_demonic_contract",
+  "DLC": "SILVERSEAS",
+  "description": "At the start of water combat, a random pirate unit with [hyperlink,GLOBAL.PROPERTIES.DEMONKIN]Demonkin[/hyperlink] joins you in battle.",
+  "lore": "\"For lies we signed, for gold we sold,<br>For vengeance pledged our souls once bold,<br>Now murder, reap, and pillage untold,<br>Our Nether Master us does scold!<br>\"",
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "Freedom Ain't Free, Captain",
+    "dwelling": "bloodthirsty_pirate_chaos",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "hoarfrozen_paw",
-  "name": "Hoarfrozen Paw",
   "id": "hoarfrozen_paw",
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@FROZEN_PAW",
-  "DLC": "SILVERSEAS "
+  "resid": "5377299056467",
+  "name": "Hoarfrozen Paw",
+  "icon": "hoarfrozen_paw",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>You have +50 <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink] and +50 <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink].</bullet><bullet>Whenever you cast a strategic spell, the [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink] of your [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] is affected by the following:<bulletlist><bullet>Alter land provinces to [hyperlink,GLOBAL.SnowConcept]Snow[/hyperlink] and [hyperlink,GLOBAL.FrozenWasteConcept]Ice[/hyperlink].<bulletlist><bullet>Loses [hyperlink,GLOBAL.ChasmConcept]Chasm[/hyperlink], [hyperlink,GLOBAL.SwampConcept]Swamp[/hyperlink], [hyperlink,GLOBAL.AshlandsConcept]Ashlands[/hyperlink], [hyperlink,GLOBAL.SandConcept]Sand[/hyperlink], [hyperlink,GLOBAL.CavernFloorConcept]Cavern Floor[/hyperlink], and [hyperlink,GLOBAL.GloomTerrainConcept]Gloom[/hyperlink].</bullet></bulletlist></bullet><bullet>All [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] in the [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink] gain [hyperlink,GLOBAL.PROPERTIES.WHITEOUT_UNIT_PROP]Whiteout[/hyperlink] for 2 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist></bullet></bulletlist>",
+  "lore": "\"At the realm's black end, death whites out the sea,<br>Hark, the Doomray cometh, me boys.<br>When the wind dies out and stars cease to be,<br>The Doomray cometh—for you and me!\"",
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "The Doomray Cometh",
+    "dwelling": "bloodthirsty_pirate_astral",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "jade_of_prosperous_reign",
-  "name": "Jade of Prosperous Reign",
   "id": "jade_of_prosperous_reign",
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@JADE_PROSPEROUS_REIGN",
-  "DLC": "SILVERSEAS "
+  "resid": "5377299056465",
+  "name": "Jade of Prosperous Reign",
+  "icon": "jade_of_prosperous_reign",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>[hyperlink,GLOBAL.TradeRouteConcept]Trade Routes[/hyperlink] between your [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink]  and [hyperlink,GLOBAL.OutpostConcept]Outposts[/hyperlink] grant +3 <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink].</bullet><bullet>When obtaining this <artifact></artifact> [hyperlink,GLOBAL.ArtifactConcept]Artifact[/hyperlink] for the first time, you unlock 2 random high Tier [hyperlink,GLOBAL.EmpireSkillConcept]Empire Skills[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"Jade crowned the Emperor, gold blessed his reign,<br>His harbors knew plenty, his folk knew no pain,<br>Till Greed spread its wings and took all for its hoard—<br>Sail wary, ye fortunate: here dragons bound aboard.\"",
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "Family Overboard!",
+    "dwelling": "avaricious_pirate_materium",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "compass_of_bounteous_coasts",
-  "name": "Compass of Bounteous Coasts",
   "id": "compass_of_bounteous_coasts",
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@COMPASS",
-  "DLC": "SILVERSEAS "
+  "resid": "5377299056469",
+  "name": "Compass of Bounteous Coasts",
+  "icon": "compass_of_bounteous_coasts",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>Rewards from [hyperlink,GLOBAL.PickupConcept]Pickups[/hyperlink] on the water are increased by +100%.</bullet><bullet>Every 4-6 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink], a new [hyperlink,GLOBAL.PickupConcept]Pickup[/hyperlink] is revealed in a water province close to your [hyperlink,GLOBAL.DomainConcept]Domain[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"No north it shows, no course it keeps,<br>It points to gold past bluest deeps!<br>So sail off me Jack, where'er it boasts,<br>To treasure, adventure, and bounteous coasts!\"",
+  "sources": [
+   {
+    "kind": "Quest",
+    "name": "Where Truest Treasure Rests",
+    "dwelling": "heroic_pirate_nature",
+    "bond": "<rs_bloodbond></rs_bloodbond> [hyperlink,GLOBAL.PirateDwellingBloodBondConcept]Blood Bond[/hyperlink]"
+   }
+  ]
  },
  {
-  "icon": "heart_of_the_maer",
-  "name": "Heart of the Maer",
   "id": "heart_of_the_maer",
+  "resid": "5257039972717",
+  "name": "Heart of the Maer",
+  "icon": "heart_of_the_maer",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>Unlocks the <span style=\"color:white\">Nevermoor's Curse</span> <caststrategic></caststrategic> [hyperlink,GLOBAL.MajorRaceTransformationConcept]Major Race Transformation[/hyperlink].</bullet><bullet>Unlocks the recruitment of [hyperlink,GLOBAL.UNITS.GHOST_SHIP_UNIT]Ghost Ships[/hyperlink] in all your cities.</bullet><bullet>Yields +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"If I could dream, I would dream of you,<br>But I cannot rest, nor moor once more,<br>And sometimes I abhor this life I woo,<br>For you were the price this dream called for.\"",
   "spell": [
    {
     "id": "nevermoors_curse"
@@ -406,13 +773,22 @@
     "id": "ghost_ship"
    }
   ],
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@MAER_HEART",
-  "DLC": "SILVERSEAS "
+  "sources": [
+   {
+    "kind": "Oceanic Happening",
+    "name": "The Nevermoor",
+    "tab": "OceanicMajor"
+   }
+  ]
  },
  {
-  "icon": "the_rotten_gold",
-  "name": "The Rotten Gold",
   "id": "the_rotten_gold",
+  "resid": "5257039972729",
+  "name": "The Rotten Gold",
+  "icon": "the_rotten_gold",
+  "DLC": "SILVERSEAS",
+  "description": "<bulletlist><bullet>Unlocks the <span style=\"color:white\">Goldtouched</span> and <span style=\"color:white\">Wightborn</span> [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink].</bullet><bullet>Units with <span style=\"color:white\">Goldtouched</span> or <span style=\"color:white\">Wightborn</span> will gain [hyperlink,GLOBAL.PROPERTIES.GOLDEN_CURSE]Golden Curse[/hyperlink].</bullet><bullet>Killing unit reward increases an additional 6 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] per [hyperlink,GLOBAL.UnitTierConcept]Unit tier[/hyperlink].</bullet></bulletlist>",
+  "lore": "\"The curse falls upon you, the gold thickens fast,<br>Your fingers twitch turning to skeletal hands,<br>Damnation is killing you, but won't let you die,<br>Another hexed soul for My'dhas' gold pile.\"",
   "spell": [
    {
     "id": "goldtouched"
@@ -421,7 +797,12 @@
     "id": "wightborn"
    }
   ],
-  "extraLookup": "DLC@SILVERSEAS@ARTIFACT@ROTTEN_GOLD",
-  "DLC": "SILVERSEAS "
+  "sources": [
+   {
+    "kind": "Oceanic Happening",
+    "name": "The Cursed Gold",
+    "tab": "OceanicMajor"
+   }
+  ]
  }
 ]

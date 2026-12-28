@@ -3615,10 +3615,10 @@ function CheckIfInArtifacts(unitID) {
     return jsonRelics.filter((relic) => relic.unit_unlock?.some((u) => u.id === unitID));
 }
 
-// the Artifacts page's tab of an artifact, by its DLC
+// the Artifacts page's tab of an artifact, by its DLC: upstream's tab ids, a DLC they don't have its own
 function ArtifactTab(relic) {
     const tabs = { GIANTKINGS: "Giants", RISEFROMRUIN: "Fractured", SECRETSOFTHEARCHMAGES: "Secret", SILVERSEAS: "SilverSeas" };
-    return tabs[(relic.DLC || "").trim()] || "Giants";
+    return tabs[relic.DLC] || relic.DLC;
 }
 
 // a wonder's, landmark's or happening's page (SpellBook.json's sites), at its card (AnchorId)

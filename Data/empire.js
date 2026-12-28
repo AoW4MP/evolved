@@ -432,11 +432,11 @@ function EmFactionPage() {
         [...(e.affinities || []), ...[...(e.subcultures || []), ...(e.subtypes || [])].flatMap(EmAffinities)].some((a) => a.name === name) || e.affinity?.[0] === name;
     WmBoard(
         [
-            ["Form", "<unit></unit> Form Traits"],
-            ["Society", "<empiregeneral></empiregeneral> Society Traits"],
-            // the eye on the game's prophecy quests (TabIcons/prophecy.png)
+            // all in the tabs' bronze: a unit's banner, the general skills' crown, the eye on the game's prophecy quests, a crown
+            ["Form", '<img src="/evolved/Icons/Interface/TabIcons/army.png" alt="" /> Form Traits'],
+            ["Society", '<img src="/evolved/Icons/Interface/TabIcons/society.png" alt="" /> Society Traits'],
             ["Prophecy", '<img src="/evolved/Icons/Interface/TabIcons/prophecy.png" alt="" /> Prophecies'],
-            ["Rulers", "<unitruler></unitruler> Ruler Types"],
+            ["Rulers", '<img src="/evolved/Icons/Interface/TabIcons/presence.png" alt="" /> Ruler Types'],
             ["Cultures", '<img src="/evolved/Icons/Interface/TabIcons/culture.png" alt="" /> Cultures']
         ],
         things,

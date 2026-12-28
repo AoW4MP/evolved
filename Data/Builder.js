@@ -63,13 +63,13 @@ function buildAbilityTagCache() {
 // A status effect named in a text has its icon, the game's (its ability's, Icons/UnitIcons/<icon>.png), wherever its
 // name opens it: icons.css had rules for 40 names by hand, so Remorse stood bare beside Weakened in Willbreaker's list,
 // as 237 others did. A name that opens something else (the Fire Hex a hero casts) has none, as abilities and passives
-// have none in text. Put before icons.css, whose rules win (Dominated's mindcontrolled.png, Hyper-Awareness's badge).
+// have none in text. Put before icons.css, whose rules win (Steadfast's and Hyper-Awareness's badges).
 // A name that opens a status is marked (opensStatus), for the game's links by it to something else (StatusLinkNamesOther).
 // A status whose picture is a bare emblem in the passives' gold or silver has no icon (StatusEffects.json's emblem,
 // aow4_diff_tools' statuseffects.py): Heavy Charge Strike's "Heavy Charges ignore Charge Resistance" had its gold shield,
 // large and loose on the line beside Frozen's and Burning's badges, a dark disc each (the maintainer, 2026-12-22: "Charge
 // Resistance does not show an icon in-game and it is too large on the website, which looks off"); so had Holy Aura's
-// wings, Control Loss Immunity's and Zeal's emblems. icons.css's own badges stay (Steadfast's, Regeneration's)
+// wings, Control Loss Immunity's and Zeal's emblems. icons.css's own badge for Steadfast stays
 function StatusIconRules() {
     if (typeof jsonStatusEffects === "undefined") return;
     const statuses = new Set(jsonStatusEffects.effects.map((e) => e.slug));
@@ -311,23 +311,10 @@ function AbilityLinkInOtherWords(words) {
         .replacement.replace(`<span class="statusEffectHandler">${one}<`, `<span class="statusEffectHandler" data-ability="${one}">${words}<`);
 }
 
-const UNIT_ROLE_NAMES = [
-    "Shock Unit",
-    "Shield Unit",
-    "Fighter Unit",
-    "Magic Fighter Unit",
-    "Support Unit",
-    "Battle Mage Unit",
-    "Skirmisher Unit",
-    "Scout Unit",
-    "Polearm Unit",
-    "Ranged Unit",
-    "Mythic Unit",
-    "Tower",
-    "Siegecraft",
-    "Civilian",
-    "Settler Unit"
-];
+// a unit's classes, the passives by name ("Shock Unit", "Tower"): AbilityExtras.json's unit_classes, the game's
+function IsUnitClass(name) {
+    return jsonAbilityExtras.unit_classes.some((c) => c.name === name);
+}
 // a class's icon: the game's white text icon
 function RoleIcon(name) {
     return "/evolved/Icons/Text/" + name.replaceAll(" ", "_").toLowerCase() + ".png";
@@ -380,7 +367,7 @@ function UnitTooltip(resid) {
     const loc = jsonUnitsLocalized.find((u) => u.resid === unit.resid) ?? unit;
     const ability = (entry) => findBy(jsonUnitAbilitiesLocalized, "slug", entry.slug);
     const passives = (unit.secondary_passives || []).map(ability).filter(Boolean);
-    const role = passives.find((p) => UNIT_ROLE_NAMES.includes(p.name));
+    const role = passives.find((p) => IsUnitClass(p.name));
     const movement = UNIT_MOVEMENT_NAMES.map((name) => passives.find((p) => p.name === name)).find(Boolean);
     const about = jsonConceptTooltipsLocalized?.[ConceptKeyByName(loc.name)]?.description;
     const link = (a) =>
@@ -958,35 +945,14 @@ function ShowSpellFromLink() {
     }
 }
 
+// the text icon of a unit's class, among its secondary passives: "Magic Fighter Unit" is <unitMagicFighter>
 function getUnitTypeTag(passivesList) {
-    // Mapping slugs to their corresponding HTML tags
-    const slugToTag = {
-        "000003e300004ea6": "<unitFighter></unitFighter>",
-        "000003bd000028b7": "<unitShock></unitShock>",
-        "000003e600000492": "<unitSkirmisher></unitSkirmisher>",
-        "000003bd000020c0": "<unitSupport></unitSupport>",
-        "000003fe00000060": "<unitScout></unitScout>",
-        "0000039f000016f1": "<unitRanged></unitRanged>",
-        "0000049700003951": "<unitMagicFighter></unitMagicFighter>",
-        "000003e300004c86": "<unitBattlemage></unitBattlemage>",
-        "0000039f000016f2": "<unitPolearm></unitPolearm>",
-        "0000039f000016f0": "<unitShield></unitShield>",
-        "0000041b00001910": "<unitTower></unitTower>",
-        "000003fe00000020": "<unitSiegecraft></unitSiegecraft>",
-        "000003e300004e9f": "<unitMythic></unitMythic>",
-        "000003fe000000c6": "<unitSettler></unitSettler>",
-        "000003ec000021b1": "<unitCivilian></unitCivilian>"
-    };
-
-    // Loop through the passives list and return the appropriate tag
-    for (let i = 0; i < passivesList.length; i++) {
-        const tag = slugToTag[passivesList[i].slug];
-        if (tag) {
-            return tag; // Return the tag if found
-        }
+    for (const { slug } of passivesList) {
+        const unitClass = jsonAbilityExtras.unit_classes.find((c) => c.slug === slug);
+        if (!unitClass) continue;
+        const tag = "unit" + unitClass.name.replace(/ Unit$/, "").replaceAll(" ", "");
+        return `<${tag}></${tag}>`;
     }
-
-    // Return an empty string if no matching tag is found
     return "";
 }
 
@@ -1389,7 +1355,7 @@ function addUnitTypeIcon(a, holder, origin) {
     iconName = unitAbilityEN.name;
 
     if (origin !== "") {
-        if (UNIT_ROLE_NAMES.includes(iconName)) {
+        if (IsUnitClass(iconName)) {
             const unitRole = origin.querySelector("img#unit_role"); // no need for [0]
             const unitType = iconsrc;
 
@@ -1763,7 +1729,7 @@ function GetAbilityToolTip(ability, uniqueMedal, { gameText = false } = {}) {
     let abilityIcon = element.querySelector("#abilityIcon");
     ClipOpaqueAbilityIcon(abilityIcon);
     let abilityBackground = GetAbilityBackground(ability.damage);
-    abilityIcon.setAttribute("src", "/evolved/Icons/UnitIcons/" + ability.icon + ".png");
+    abilityIcon.setAttribute("src", AbilityIconSrc(ability.icon));
     abilityIcon.style.backgroundImage = "url(/evolved/Icons/Interface/" + abilityBackground + ".png";
 
     // accuracy range and actions
@@ -1784,10 +1750,11 @@ function GetAbilityToolTip(ability, uniqueMedal, { gameText = false } = {}) {
 
     let actions = element.querySelector("#abilityAction");
     actions.innerHTML = ability.actionPoints;
-    let actionPointName = LookUpActionPointsName(ability.actionPoints);
-    actions.innerHTML += actionPointName
-        ? "<br>" + '<span style="color: lightskyblue; font-size:14px">' + actionPointName + "</span>"
-        : "";
+    const cost = ActionPointsOf(ability);
+    if (cost) {
+        actions.innerHTML += '<br><span style="color: lightskyblue; font-size:14px">' + cost.name + "</span>";
+        actions.title = cost.text;
+    }
 
     // description
 
@@ -1880,27 +1847,14 @@ function GetAbilityToolTip(ability, uniqueMedal, { gameText = false } = {}) {
     return element;
 }
 
-function LookUpActionPointsName(string) {
-    if (string != undefined) {
-        if (string.indexOf("<repeatingaction>") != -1) {
-            return "Repeating";
-        }
-        if (string.indexOf("<fullaction>") != -1) {
-            return "Full Action";
-        }
-        if (string.indexOf("<fullactioncontinue>") != -1) {
-            return "Full Action Continue";
-        }
-        if (string.indexOf("<freeaction>") != -1) {
-            return "Free Action";
-        }
-        if (string.indexOf("<leaveoneaction>") != -1) {
-            return "Leave One";
-        }
-        if (string.indexOf("<singleuseaction>") != -1) {
-            return "Single Action";
-        }
-    }
+// what an ability costs to use, by its icon: {tag, name, text}, the game's words (AbilityExtras.json's actions)
+function ActionPointsOf(ability) {
+    return jsonAbilityExtras.actions.find(({ tag }) => ability.actionPoints?.includes(`<${tag}>`));
+}
+
+// an ability's picture; none for the few the game has none for either (the City Barge's Moving City)
+function AbilityIconSrc(icon) {
+    return icon ? "/evolved/Icons/UnitIcons/" + icon + ".png" : "/evolved/Icons/Interface/empty.png";
 }
 
 function addPassiveslot(a, div, enchant) {
@@ -1926,7 +1880,7 @@ function addPassiveslot(a, div, enchant) {
     tex.setAttribute("onclick", "");
     tex.innerHTML = abilityName;
 
-    imag.setAttribute("src", "/evolved/Icons/UnitIcons/" + abilityIcon + ".png");
+    imag.setAttribute("src", AbilityIconSrc(abilityIcon));
     imag.setAttribute("onerror", "this.setAttribute('src','" + errorImage + "')");
     imag.setAttribute("width", "40");
     imag.setAttribute("height", "40");
@@ -1957,9 +1911,9 @@ function CreatePassiveSlotToolTip(abilityIcon, abilityName, abilityDescr) {
 
     // game-tip: at an ability tooltip's width (style.css)
     spa.innerHTML =
-        '<div class="game-tip"><div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="/evolved/Icons/UnitIcons/' +
-        abilityIcon +
-        '.png"><p style="color: #d7c297;">' +
+        '<div class="game-tip"><div class="abilityHighLighter"><img style="float:left; position:relative; top:-7px; height:30px; width:30px" src="' +
+        AbilityIconSrc(abilityIcon) +
+        '"><p style="color: #d7c297;">' +
         abilityName.toUpperCase() +
         "</p>" +
         "</div>" +
@@ -3684,13 +3638,12 @@ function addLevelUpInfo(units, a, holder) {
     const xp = jsonUnitExtras[units.resid]?.medal_xp ?? [];
     const evolveTargets = EvolveTargetsOf(units);
 
-    const medals = [
-        { name: "Soldier", icon: "medal_soldier", rewards: units.medal_rewards_2 },
-        { name: "Veteran", icon: "medal_veteran", rewards: units.medal_rewards_3 },
-        { name: "Elite", icon: "medal_elite", rewards: units.medal_rewards_4 },
-        { name: "Champion", icon: "medal_champion", rewards: units.medal_rewards_5 },
-        { name: "Legend", icon: "medal_legend", rewards: units.medal_rewards_6 }
-    ];
+    // the ranks' names are the game's (AbilityExtras.json's medals), the icons the site's by the same words
+    const medals = Object.entries(jsonAbilityExtras.medals).map(([rank, name]) => ({
+        name,
+        icon: "medal_" + name.toLowerCase(),
+        rewards: units["medal_rewards_" + rank]
+    }));
 
     medals.forEach((medal, i) => {
         addMedalEntry(medal.name, medal.icon, (xp[i] ?? 0) - (xp[i - 1] ?? 0), levelup);
@@ -3772,18 +3725,15 @@ function showSiegeProject(id, showOrigin, divOrigin) {
     });
 
     // everything below here is the unique logic for this card type
-    const tierSpell = backtraceTomeOriginAndTier(siegeProject, showOrigin, divOrigin);
     const modName = divOrigin.querySelector("#modname");
+    modName.innerHTML += SpellTierMarkup(findBy(jsonSpellBook.siege, "id", siegeProject.id));
+    if ("DLC" in siegeProject && showOrigin) modName.append(AddDLCTag(siegeProject.DLC));
+}
 
-    if (tierSpell) {
-        const [tierNum] = tierSpell.split(",");
-        modName.innerHTML += `<span class="spell_tier" style="color:white;font-size:15px"> Tier ${romanize(tierNum)}</span>`;
-        if ("DLC" in siegeProject && showOrigin) {
-            modName.append(AddDLCTag(siegeProject.DLC));
-        }
-    } else {
-        modName.innerHTML += `<span class="spell_tier" style="color:white;font-size:15px"> Tier -</span>`;
-    }
+// a spell's or siege project's tier after its name, as on its page: the spell book's, its tome's (none for a culture's, a
+// ruler's or a hero skill's)
+function SpellTierMarkup(entry) {
+    return entry?.tier ? `<span class="spell_tier" style="color:white;font-size:15px"> Tier ${romanize(entry.tier)}</span>` : "";
 }
 
 function showTome(a, divOrigin) {
@@ -4795,23 +4745,8 @@ function showSpell(a, showOrigin, divOrigin) {
 
         let imagelink = modCard.querySelector("#modicon");
         imagelink.setAttribute("src", SpellIconSrc(spellFound));
-        let tierSpell = backtraceTomeOriginAndTier(spellFoundEN, showOrigin, modCard);
-
-        if (tierSpell != undefined) {
-            let splitspell = tierSpell.split(",");
-            if (Number(splitspell[0])) {
-                modName.innerHTML +=
-                    '<span class="spell_tier" style="color:white;font-size:15px">  Tier ' +
-                    romanize(splitspell[0]) +
-                    "</span>";
-            }
-            if ("DLC" in spellFound && showOrigin) {
-                let newDivForMount = AddDLCTag(spellFound.DLC);
-                modName.append(newDivForMount);
-            }
-        } else {
-            modName.innerHTML += '<span class="spell_tier" style="color:white;font-size:15px"> Tier - </span>';
-        }
+        modName.innerHTML += SpellTierMarkup(findBy(jsonSpellBook.spells, "id", spellFoundEN.id));
+        if ("DLC" in spellFound && showOrigin) modName.append(AddDLCTag(spellFound.DLC));
         return modCard;
     }
 }
@@ -4882,10 +4817,6 @@ function AscensionSpells(id) {
     const name = id in jsonTomeExtras.ascensions && jsonHeroSkills.find((s) => s.id === id)?.name;
     if (!name) return [];
     return [...new Set(jsonSpellBook.spells.filter((e) => e.sources.some((s) => s.kind === "Hero Skill" && s.name === name)).map((e) => e.id))];
-}
-function AscensionOfSpell(spellId) {
-    const names = (jsonSpellBook.spells.find((e) => e.id === spellId)?.sources || []).filter((s) => s.kind === "Hero Skill").map((s) => s.name);
-    return names.length ? jsonHeroSkills.find((s) => names.includes(s.name) && s.id in jsonTomeExtras.ascensions) : undefined;
 }
 
 // a hero skill on a tome card's Initial Bonus list: its name, and its ability's card on hover, else its passive's
@@ -5319,92 +5250,6 @@ function AddDLCTag(dlcname) {
         "text-transform: none;width: 1px;left: -32px;position: relative;margin-left: 30px;height: 20px;float: left;"
     );
     return newDivForMount;
-}
-
-function backtraceTomeOriginAndTier(spell, showorigin, modCard) {
-    let tomespells = findParentByNested(jsonTomes, "skills", "name", spell.name);
-    if (tomespells != undefined) {
-        if (showorigin) {
-            const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
-            const tomeOriginName = modCard.querySelector("#originTomeName");
-            const originTomeTier = modCard.querySelector("#originTomeTier");
-            if ("affinities" in tomespells) {
-                tomeOriginAff.innerHTML = showAffinitySymbols(tomespells);
-            }
-            originTomeTier.innerHTML += romanize(tomespells.tier);
-            tomeOriginName.innerHTML += tomespells.name;
-
-            const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
-            tomeOriginIcon.setAttribute("src", "/evolved/Icons/TomeIcons/" + tomespells.icon + ".png");
-            const wrap = tomeOriginName.innerHTML;
-            tomeOriginName.innerHTML =
-                '<a href="/evolved/HTML/Spells.html?tome=' + tomespells.id + '" target="_blank">' + wrap + "</a>";
-
-            return tomespells.tier + "," + tomespells.id;
-        } else {
-            return tomespells.tier + "," + tomespells.id;
-        }
-    }
-
-    let artifactSpells = findParentByNested(jsonRelics, "spell", "id", spell.id);
-    if (artifactSpells != undefined) {
-        if (showorigin) {
-            const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
-            const tomeOriginName = modCard.querySelector("#originTomeName");
-            const originTomeTier = modCard.querySelector("#originTomeTier");
-            tomeOriginAff.innerHTML = "Artifact";
-
-            tomeOriginName.innerHTML += artifactSpells.name;
-
-            const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
-            tomeOriginIcon.setAttribute("src", "/evolved/Icons/RelicIcons/" + artifactSpells.icon + ".png");
-            const wrap = tomeOriginName.innerHTML;
-            tomeOriginName.innerHTML = '<a href="/evolved/HTML/Artifacts.html?type=' + ArtifactTab(artifactSpells) + "&#ar-" + artifactSpells.id + '">' + wrap + "</a>";
-
-            return " ," + artifactSpells.id;
-        } else {
-            return " ," + artifactSpells.id;
-        }
-    }
-    let ascendedSpells = AscensionOfSpell(spell.id);
-    if (ascendedSpells != undefined) {
-        if (showorigin) {
-            const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
-            const tomeOriginName = modCard.querySelector("#originTomeName");
-            const originTomeTier = modCard.querySelector("#originTomeTier");
-
-            let ascendedSpellsName = findBy(jsonHeroSkills, "id", ascendedSpells.id);
-            tomeOriginName.innerHTML += ascendedSpellsName.name;
-
-            const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
-            tomeOriginIcon.setAttribute("src", "/evolved/Icons/UnitIcons/" + ascendedSpellsName.icon + ".png");
-            const wrap = tomeOriginName.innerHTML;
-            tomeOriginName.innerHTML = '<a href="/evolved/HTML/HeroSkills.html#' + AnchorId("hs", ascendedSpellsName.name) + '">' + wrap + "</a>";
-
-            return ascendedSpells.id;
-        } else {
-            return ascendedSpells.id;
-        }
-    }
-    let ExtraSpellsLookup = findParentByNested(jsonExtraSpellsLookup, "spell", "id", spell.id);
-    if (ExtraSpellsLookup != undefined) {
-        if (showorigin) {
-            const tomeOriginAff = modCard.querySelector("#originTomeAffinities");
-            const tomeOriginName = modCard.querySelector("#originTomeName");
-            const originTomeTier = modCard.querySelector("#originTomeTier");
-
-            tomeOriginName.innerHTML += ExtraSpellsLookup.name;
-
-            const tomeOriginIcon = modCard.querySelector("#originTomeIcon");
-            tomeOriginIcon.setAttribute("src", "/evolved/Icons/" + ExtraSpellsLookup.icon + ".png");
-            // tomeOriginName.innerHTML =
-            //     '<a href="/evolved/HTML/Landmarks.html">' + wrap + "</a>";
-
-            return ExtraSpellsLookup.id;
-        } else {
-            return ExtraSpellsLookup.id;
-        }
-    }
 }
 
 function backtraceStructureToTomeNameAndTier(structure) {

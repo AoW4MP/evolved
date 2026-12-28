@@ -5,8 +5,9 @@
 // what a player meets in the game: what a unit in play, a hero skill, item or infusion a player can get, or a unit's
 // medal has, or what the game gives otherwise, not what is only in its files (Data/GEN/AbilitiesInPlay.json,
 // aow4_diff_tools/inplay.py). Which are status effects, and what the game says of each (negative or positive, stacks,
-// counters, dispellable), is Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py). Style/abilities.css,
-// Data/worldmap.js, Data/spellbook.js and Data/heroes.js go with it.
+// counters, dispellable), is Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py). What an ability costs to use, the
+// medal ranks and which passives are a unit's type or class is Data/GEN/AbilityExtras.json (abilities.py too), in the
+// game's words. Style/abilities.css, Data/worldmap.js, Data/spellbook.js and Data/heroes.js go with it.
 
 // the damage an attack deals, by its icon tag in the dump, in the game's order
 const AB_DAMAGE = [
@@ -16,15 +17,6 @@ const AB_DAMAGE = [
     ["Lightning", "damagelightning"],
     ["Spirit", "damagespirit"],
     ["Blight", "damageblight"]
-];
-// what an ability costs to use, by its icon tag in the dump
-const AB_ACTIONS = [
-    ["Single Action", "singleuseaction", "Ends the unit's turn unless it has Action Points left"],
-    ["Repeating", "repeatingaction", "Can be used again while Action Points last"],
-    ["Full Action", "fullaction", "Uses all of the unit's Action Points"],
-    ["Full Action Continue", "fullactioncontinue", "Uses all Action Points, but the unit can still move"],
-    ["Leave One", "leaveoneaction", "Leaves one Action Point"],
-    ["Free Action", "freeaction", "Uses no Action Points"]
 ];
 // an active ability's kind, by its requisites (the game's: Melee, Missile, Magic...): a tab each
 const AB_KINDS = [
@@ -37,47 +29,6 @@ const AB_KINDS = [
     ["Movement", "<mp></mp> Movement"],
     ["Other", "<casttactical></casttactical> Other"]
 ];
-// the medal ranks a unit's rewards come at (medal_rewards_2 ... _6)
-const AB_RANKS = { 2: "Soldier", 3: "Veteran", 4: "Elite", 5: "Champion", 6: "Legend" };
-// a unit's type and class among its secondary passives (the small icons by its name), by slug, which the Passives page
-// leaves out: the Units menu's Types and Class pages group the units by them, and a unit card's icon, or a link to one, shows
-// its text. The game writes them in one group of texts (UPGRADES_CORE_UNITPROPERTIES@); the classes are the Units menu's
-// Class pages', with Settler and Civilian (getUnitTypeTag). The other secondary passives are a unit's movement, terrain,
-// size and the like (Floating, Forest Walk, Large Target, Cannot be Displaced, Magic Origin, Cavalry: written as
-// requisites), on the Units tab
-const AB_UNIT_TYPES = new Set([
-    "000003fe00000018", // Animal
-    "0000048b00000406", // Accursed Fiend
-    "000003e3000059af", // Celestial
-    "000003e3000071ff", // Construct
-    "000003e30000426c", // Dragon
-    "000003e300004968", // Elemental
-    "000003e300004802", // Ethereal
-    "000003fe0000001c", // Fey
-    "000003fe000000c2", // Infernal Fiend
-    "0000049700003d5f", // Penguin
-    "000003e3000051e7", // Plant
-    "000004150000025b", // Spider
-    "0000049700000cbe", // Umbral Demon
-    "000003e500001a37" // Undead
-]);
-const AB_UNIT_CLASSES = new Set([
-    "000003e300004ea6", // Fighter
-    "0000039f000016f0", // Shield
-    "0000039f000016f2", // Polearm
-    "000003bd000028b7", // Shock
-    "0000049700003951", // Magic Fighter
-    "000003e600000492", // Skirmisher
-    "0000039f000016f1", // Ranged
-    "000003e300004c86", // Battle Mage
-    "000003bd000020c0", // Support
-    "000003fe00000060", // Scout
-    "000003e300004e9f", // Mythic
-    "000003fe00000020", // Siegecraft
-    "0000041b00001910", // Tower
-    "000003fe000000c6", // Settler
-    "000003ec000021b1" // Civilian
-]);
 const AB_BY_NAME = (a, b) => AbName(a).localeCompare(AbName(b));
 
 function AbName(e) {
@@ -103,12 +54,11 @@ function AbCard(e, type) {
 
 // ------------------------------------------------------------------------------------------------------------- Lists
 
-// the dump's abilities and the linked ones; not upstream's hand-made tooltips (ExtraToolTips.json), the unit card's
-// resistance lines (a unit's resistances: "<xpCol>Frost Protection</xpCol>" for each level, with no text) or the
-// placeholder of a deprecated unit
+// the dump's abilities and the linked ones; not the unit card's resistance lines (a unit's resistances: "<xpCol>Frost
+// Protection</xpCol>" for each level, with no text) or the placeholder of a deprecated unit
 function AbAll() {
-    const extra = new Set(jsonExtraTooltips);
-    return jsonUnitAbilitiesLocalized.filter((a) => !extra.has(a) && a.name && !/^<(xpCol|fireCol)>/.test(a.name) && !/DEPRECATED/.test(a.name));
+    const deprecated = new Set(jsonAbilityExtras.deprecated.map((p) => p.slug));
+    return jsonUnitAbilitiesLocalized.filter((a) => a.name && !/^<(xpCol|fireCol)>/.test(a.name) && !deprecated.has(a.slug));
 }
 
 let abStatus = null;
@@ -135,7 +85,8 @@ function AbOnce(list, key) {
 let abUsers = null;
 // what nothing in play holds and the game gives nowhere a player meets it: by slug (aow4_diff_tools/inplay.py)
 let abLeftOut = new Set();
-// of the abilities no unit has from the start, what gives them in play, by slug: [{kind, id}] (inplay.py's given_by)
+// of the abilities no unit has from the start, and the status effects that share their name with another, what gives them in
+// play, by slug: [{kind, id}] (inplay.py's given_by)
 let abGivenBy = {};
 let abSources = null;
 // what the lists need: the Heroes pages' hero skill sources and what is left out of play. Search waits for this alone,
@@ -182,7 +133,7 @@ function AbUsers() {
                 get(a.slug).lists.add(key);
             }
         }
-        for (const [rank, name] of Object.entries(AB_RANKS)) {
+        for (const [rank, name] of Object.entries(jsonAbilityExtras.medals)) {
             for (const a of u["medal_rewards_" + rank] || []) get(a.slug).medals.push([u.id, name]);
         }
     }
@@ -219,17 +170,35 @@ function AbUsers() {
 }
 
 let abSkillHeadings = null;
-// a hero skill's name, with its heading (its class, ruler or signature's) where skills a player can get share the name
-// and not the heading: the Death Knight's and the Warlock's Curse
+// whose a hero skill is: its heading (its class, ruler or signature's), or the rulers an affinity skill is kept to
+function AbSkillOf(s) {
+    return s.heading || s.keptTo || "";
+}
+
+// a hero skill's name, with whose it is where skills a player can get share the name and not that: the Death Knight's and
+// the Warlock's Curse, the Dragon Lords' and Giant Kings' Ancient of Earth
 function AbSkillName(s) {
     if (!abSkillHeadings) {
         abSkillHeadings = new Map();
         for (const x of HbSkills(abSources, { all: true })) {
             if (!abSkillHeadings.has(x.name)) abSkillHeadings.set(x.name, new Set());
-            abSkillHeadings.get(x.name).add(x.heading);
+            abSkillHeadings.get(x.name).add(AbSkillOf(x));
         }
     }
-    return abSkillHeadings.get(s.name)?.size > 1 && s.heading ? s.name + ' <span class="ab-of">(' + s.heading + ")</span>" : s.name;
+    return abSkillHeadings.get(s.name)?.size > 1 && AbSkillOf(s) ? s.name + ' <span class="ab-of">(' + AbSkillOf(s) + ")</span>" : s.name;
+}
+
+let abUnitCopies = null;
+// the sub-cultures whose copy of a unit has one of these, where another's has not: the three Oathsworn Sealbearers, one
+// unit in the game, have a Seal Bolts each
+function AbSubcultures(id, slugs) {
+    if (!abUnitCopies) {
+        abUnitCopies = new Map();
+        for (const u of jsonUnits.filter(HasSubculture)) abUnitCopies.set(u.id, [...(abUnitCopies.get(u.id) || []), u]);
+    }
+    const copies = abUnitCopies.get(id) || [];
+    const having = copies.filter((u) => ["abilities", "primary_passives", "secondary_passives"].some((k) => (u[k] || []).some((a) => slugs.includes(a.slug))));
+    return having.length < copies.length ? having.map((u) => u.sub_culture_name).join(", ") : "";
 }
 
 // what has any of an ability's copies, each once; a hero skill by its name and heading (the Death Knight's and the
@@ -241,7 +210,7 @@ function AbUsersOf(slugs) {
         if (!u) continue;
         u.units.forEach((id) => all.units.add(id));
         u.medals.forEach(([id, rank]) => all.medals.set(id, rank));
-        u.skills.forEach((s) => all.skills.has(s.name + "|" + s.heading) || all.skills.set(s.name + "|" + s.heading, s));
+        u.skills.forEach((s) => all.skills.has(s.name + "|" + AbSkillOf(s)) || all.skills.set(s.name + "|" + AbSkillOf(s), s));
         u.items.forEach((i) => all.items.has(i.name) || all.items.set(i.name, i));
         u.infusions.forEach((i) => all.infusions.has(i.name) || all.infusions.set(i.name, i));
         u.spells.forEach((id) => all.spells.add(id));
@@ -271,7 +240,14 @@ function AbGiven(e) {
 function AbUsersParts(card, slugs, { medal = false } = {}) {
     const users = AbUsersOf(slugs);
     const units = [...users.units];
-    if (units.length) card.append(WmUnitList("Units", units));
+    if (units.length) {
+        const list = WmUnitList("Units", units);
+        list.querySelectorAll(".wm-unit").forEach((link, i) => {
+            const whose = AbSubcultures(units[i], slugs);
+            if (whose) link.append(WmElement("span", "ab-of", " (" + whose + ")"));
+        });
+        card.append(list);
+    }
     const gained = [...users.gained].filter((id) => !users.units.has(id));
     if (gained.length) card.append(WmUnitList("Gained in play by", gained));
     if (users.medals.size && (medal || users.byMedal)) {
@@ -380,9 +356,12 @@ function AbActiveCard(e) {
 
 // a passive's tabs: a unit's (its own, its movement, size...), a hero's (a skill's, an item's, an infusion's), a Champion
 // medal's (a unit's medal reward that names it: not the +10 Hit Points every unit's medals give). None for a unit's type
-// or class
+// or class (Animal, Fighter: AbilityExtras.json's unit_types and unit_classes, the small icons by its name): the Units
+// menu's Types and Class pages group the units by them, and a unit card's icon, or a link to one, shows its text. The other
+// secondary passives are a unit's movement, terrain, size and the like (Floating, Forest Walk, Large Target, Cannot be
+// Displaced, Magic Origin, Cavalry), on the Units tab
 function AbPassiveTabs(e, users) {
-    if (e.slugs.some((s) => AB_UNIT_TYPES.has(s) || AB_UNIT_CLASSES.has(s))) return [];
+    if ([...jsonAbilityExtras.unit_types, ...jsonAbilityExtras.unit_classes].some((p) => e.slugs.includes(p.slug))) return [];
     const tabs = [];
     if (users.units.size) tabs.push("Units");
     if (users.skills.size || users.items.size || users.infusions.size) tabs.push("Heroes");
@@ -410,7 +389,8 @@ function AbPassives() {
 const AB_PASSIVE_TYPES = { Units: "Unit Passive", Heroes: "Hero Passive", Medals: "Champion Medal" };
 
 function AbPassiveCard(e) {
-    const card = AbCard(e, AB_PASSIVE_TYPES[e.tabs[0]]);
+    const both = e.tabs.includes("Units") && e.tabs.includes("Heroes");
+    const card = AbCard(e, both ? "Unit and Hero Passive" : AB_PASSIVE_TYPES[e.tabs[0]]);
     AbUsersParts(card, e.slugs, { medal: true });
     return card;
 }
@@ -471,9 +451,9 @@ async function AbActivesPage() {
             },
             {
                 holder: "actions",
-                buttons: AB_ACTIONS.filter(([, tag]) => actives.some((e) => e.actionPoints.includes("<" + tag + ">"))).map(([name, tag, title]) => ({
+                buttons: jsonAbilityExtras.actions.filter(({ tag }) => actives.some((e) => e.actionPoints.includes("<" + tag + ">"))).map(({ name, tag, text }) => ({
                     label: "<" + tag + "></" + tag + ">",
-                    title: name + ": " + title,
+                    title: name + ": " + text,
                     test: (e) => e.actionPoints.includes("<" + tag + ">")
                 }))
             }

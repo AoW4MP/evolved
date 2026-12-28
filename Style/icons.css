@@ -1,203 +1,12 @@
-/* Shared styles for all status effect tags */
-strengthened,
-decaying,
-weakened,
-wet,
-berserked,
-berserk,
-bolstered_defense,
-bolstered_resistance,
-sundered_defense,
-sundered_resistance,
-burning,
-frozen,
-chilled,
-bleeding,
-ghostfire,
-poisoned,
-blinded,
-blind,
-immobilized,
-slowed,
-diseased,
-marked,
-stunned,
-condemned,
-electrified,
-distracted,
-regeneration,
-dominated,
-fortune,
-misfortune,
-insanity,
-infectious_insanity,
-gilded,
-disrupted,
-demoralized,
-static_charge,
-status_protection,
-awakened,
-hastened,
+/* A status effect's icon by its name in a text is the game's (Builder.js, StatusIconRules). By hand only what that leaves
+   out: Steadfast, whose own picture is a bare emblem, and Hyper-Awareness, whose name opens a passive first */
 steadfast,
-grace,
-hyper-awareness,
-constricted {
+hyper-awareness {
     max-width: 30px;
     top: 7px;
     position: relative;
     margin-top: -10px;
     --card-top: 0;
-}
-
-/* Unique content property for each tag */
-strengthened {
-    content: url(/evolved/Icons/StatusEffects/strengthened.png);
-}
-
-decaying {
-    content: url(/evolved/Icons/StatusEffects/decaying.png);
-}
-
-weakened {
-    content: url(/evolved/Icons/StatusEffects/weakened.png);
-}
-
-wet {
-    content: url(/evolved/Icons/StatusEffects/wet.png);
-}
-
-berserked,
-berserk {
-    content: url(/evolved/Icons/StatusEffects/berserk.png);
-}
-
-bolstered_defense {
-    content: url(/evolved/Icons/StatusEffects/bolstereddefense.png);
-}
-
-sundered_resistance {
-    content: url(/evolved/Icons/StatusEffects/sunderedresistance.png);
-}
-
-sundered_defense {
-    content: url(/evolved/Icons/StatusEffects/sundereddefense.png);
-}
-
-bolstered_resistance {
-    content: url(/evolved/Icons/StatusEffects/bolsteredresistance.png);
-}
-
-bleeding {
-    content: url(/evolved/Icons/StatusEffects/bleeding.png);
-}
-
-frozen {
-    content: url(/evolved/Icons/StatusEffects/frozen.png);
-}
-
-chilled {
-    content: url(/evolved/Icons/StatusEffects/chilled.png);
-}
-
-burning {
-    content: url(/evolved/Icons/StatusEffects/burning.png);
-}
-
-ghostfire {
-    content: url(/evolved/Icons/StatusEffects/ghostfire.png);
-}
-
-poisoned {
-    content: url(/evolved/Icons/StatusEffects/poisoned.png);
-}
-
-blinded,
-blind {
-    content: url(/evolved/Icons/StatusEffects/blinded.png);
-}
-
-immobilized {
-    content: url(/evolved/Icons/StatusEffects/immobilized.png);
-}
-
-slowed {
-    content: url(/evolved/Icons/StatusEffects/slowed.png);
-}
-
-diseased {
-    content: url(/evolved/Icons/StatusEffects/diseased.png);
-}
-
-marked {
-    content: url(/evolved/Icons/StatusEffects/marked.png);
-}
-
-stunned {
-    content: url(/evolved/Icons/StatusEffects/stunned.png);
-}
-
-condemned {
-    content: url(/evolved/Icons/StatusEffects/condemned.png);
-}
-
-electrified {
-    content: url(/evolved/Icons/StatusEffects/electrified.png);
-}
-
-distracted {
-    content: url(/evolved/Icons/StatusEffects/distracted.png);
-}
-
-regeneration {
-    content: url(/evolved/Icons/StatusEffects/regeneration.png);
-}
-
-dominated {
-    content: url(/evolved/Icons/StatusEffects/mindcontrolled.png);
-}
-
-misfortune {
-    content: url(/evolved/Icons/StatusEffects/misfortune.png);
-}
-
-fortune {
-    content: url(/evolved/Icons/StatusEffects/fortune.png);
-}
-
-insanity {
-    content: url(/evolved/Icons/StatusEffects/insanity.png);
-}
-
-infectious_insanity {
-    content: url(/evolved/Icons/StatusEffects/infectiousinsanity.png);
-}
-
-gilded {
-    content: url(/evolved/Icons/StatusEffects/gilded.png);
-}
-
-disrupted {
-    content: url(/evolved/Icons/StatusEffects/disrupted.png);
-}
-
-demoralized {
-    content: url(/evolved/Icons/StatusEffects/demoralized.png);
-}
-
-static_charge {
-    content: url(/evolved/Icons/StatusEffects/staticcharge.png);
-}
-
-status_protection {
-    content: url(/evolved/Icons/StatusEffects/statusprotection.png);
-}
-
-awakened {
-    content: url(/evolved/Icons/StatusEffects/awaken.png);
-}
-
-hastened {
-    content: url(/evolved/Icons/StatusEffects/hastened.png);
 }
 
 steadfast {
@@ -208,14 +17,6 @@ steadfast {
    not the passive's bare eye (000003E10000139A) */
 hyper-awareness {
     content: url(/evolved/Icons/UnitIcons/0000049700002A38.png);
-}
-
-grace {
-    content: url(/evolved/Icons/StatusEffects/grace.png);
-}
-
-constricted {
-    content: url(/evolved/Icons/StatusEffects/constricted.png);
 }
 
 /* ///////////////////////////////////// status effect tags */
@@ -534,7 +335,7 @@ unitTower {
 }
 
 unitSettler {
-    content: url(/evolved/Icons/Text/settler.png);
+    content: url(/evolved/Icons/Text/settler_unit.png);
 }
 
 unitSiegecraft {

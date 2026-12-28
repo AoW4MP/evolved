@@ -71,7 +71,7 @@ const SEARCH_WORDS = {
     happenings: (e) => [e.name, e.category, e.sub, e.description, e.story?.text, e.story?.options, e.events?.map((v) => [v.text, v.options.map((o) => o.text)]), e.units],
     wonders: (e) => [e.name, e.tier, e.description, e.lore, e.units, e.stories.map((s) => [s.title, s.names])],
     materials: (e) => [e.name, e.description, e.lore, e.combat?.name, e.combat?.description, e.set?.name, e.set?.category, e.set?.description],
-    heroSkills: (e) => [e.name, e.description, e.heading, e.className, e.ruler, SearchAbilities(e.abilities), e.from.map((f) => f.name)],
+    heroSkills: (e) => [e.name, e.description, e.heading, e.keptTo, e.className, e.ruler, SearchAbilities(e.abilities), e.from.map((f) => f.name)],
     heroItems: (e) => [e.name, e.description, HB_SLOTS[e.slot], SearchAbilities(e.ability_slugs), HbItemSourceLines(e)],
     infusions: (e) => [e.name, e.description, e.kind, SearchAbilities(e.abilities), (e.unlock_requirements || []).map((r) => r.token_name)],
     ambitions: (e) => [e.name, e.screen_description, e.ambitions.map((g) => [g.screen_description, g.reward_properties.map((r) => [r.name, AmbitionRewardText(r)])])],
@@ -167,7 +167,6 @@ const abilityNamesChecked = document.getElementById("abilityNamesCheck");
 const abilityDescriptionChecked = document.getElementById("abilityDescriptionCheck");
 const resistancesChecked = document.getElementById("resistancesCheck");
 
-const deprecatedCheckList = ["000003e300005fe2", "000003e300005fe5", "000003e300005fe7", "000003e300005fe6"];
 const invalidUnitCheckList = ["fracture", "townsman"];
 
 function normalizeText(str) {
@@ -247,7 +246,7 @@ function searchData(keywords) {
 
 // a unit no player meets: one nothing in the game fields, or the maintainer's unused warships (UnitExtras.json's unused,
 // aow4_diff_tools' unitextras.py: the Siege Trebuchet, the Siege Vehicle Ballista...), Fracture and the Townsman, or one
-// with the "DEPRECATED UNIT!" passive (the class base units, the old Naga units, Elya...)
+// with the "DEPRECATED UNIT!" passive (AbilityExtras.json's deprecated: the class base units, the old Naga units, Elya...)
 function depCheckResID(resid) {
     if ((jsonUnitExtras[resid] || {}).unused) return true;
     let unitEN = findBy(jsonUnits, "resid", resid);
@@ -257,7 +256,7 @@ function depCheckResID(resid) {
     let unit = findBy(jsonUnitsLocalized, "resid", resid);
     if (unit != undefined) {
         for (let l = 0; l < unit.primary_passives.length; l++) {
-            if (deprecatedCheckList.includes(unit.primary_passives[l].slug)) {
+            if (jsonAbilityExtras.deprecated.some((p) => p.slug === unit.primary_passives[l].slug)) {
                 return true;
             }
         }

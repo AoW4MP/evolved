@@ -491,6 +491,8 @@ function HbSkills(sources, { all = false } = {}) {
         } else if (affinity.has(String(s.resid))) {
             skill.kind = "Affinity";
             skill.heading = "";
+            // one only some rulers can have: the Dragon Lords' and Giant Kings' own Ancient of Earth
+            skill.keptTo = (sources.kept_to?.[s.resid] || []).join(" or ");
         } else if (skill.from.some((f) => f.kind === "Ascension")) {
             skill.kind = "Ascension";
             skill.heading = "";
@@ -512,7 +514,7 @@ function HbSkillType(s) {
     if (s.kind === "Class") return HbClassIcon(s.className) + " " + s.className + " Skill";
     if (s.kind === "Ruler") return "<unitruler></unitruler> " + s.ruler + " Skill";
     if (s.kind === "Signature") return "Signature Skill" + (s.heading && s.heading !== "Other" ? " · " + s.heading : "");
-    if (s.kind === "Affinity") return "Affinity Skill";
+    if (s.kind === "Affinity") return "Affinity Skill" + (s.keptTo ? " · " + s.keptTo : "");
     if (s.kind === "Ascension") return "<pantheon></pantheon> Ascension Skill";
     return "Hero Skill";
 }

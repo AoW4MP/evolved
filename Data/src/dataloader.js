@@ -38,11 +38,13 @@ function fetchJsonTexts(filePaths) {
                     throw new Error(`Network response was not ok: ${response.statusText}`);
                 }
                 // a mod's own resources have resids past what a JS number holds exactly, and nearby ones
-                // round to the same number (Bone Dragon Ritual and Bone Horror Ritual): keep those as text
+                // round to the same number (Bone Dragon Ritual and Bone Horror Ritual): keep those as text.
+                // And a quotation mark a text writes with a backslash is the mark alone: Crushing Anguish's "Morale of
+                // \"Low\" or worse" showed its backslashes
                 return response.text().then((text) =>
-                    text.replace(/("resid":\s*)(-?\d{16,})\b/g, (all, key, n) =>
-                        Number.isSafeInteger(Number(n)) ? all : key + '"' + n + '"'
-                    )
+                    text
+                        .replace(/("resid":\s*)(-?\d{16,})\b/g, (all, key, n) => (Number.isSafeInteger(Number(n)) ? all : key + '"' + n + '"'))
+                        .replaceAll('\\\\\\"', '\\"')
                 );
             })
         )
@@ -139,15 +141,14 @@ async function GetAllData(selectedLang) {
         "FactionCreation.json",
         "TraitExtras.json",
         "StatusEffects.json",
-        "ExtraToolTips.json",
         "all_spawnsets_strategic.json",
         "FreeCities.json",
         "DestinyTraits.json",
         "Relics.json",
         "PantheonTree.json",
-        "ExtraLookSpellsOrigin.json",
         "StructurePredictions.json",
         "LinkedAbilities.json",
+        "AbilityExtras.json",
         "SpellBook.json",
         "AffinityAttacks.json",
         "UnitExtras.json",
@@ -210,15 +211,14 @@ async function GetAllData(selectedLang) {
             "jsonFactionCreation",
             "jsonTraitExtras",
             "jsonStatusEffects",
-            "jsonExtraTooltips",
             "jsonSpawnSetsStrat",
             "jsonFreeCities",
             "jsonDestinyTraits",
             "jsonRelics",
             "jsonPantheon",
-            "jsonExtraSpellsLookup",
             "jsonStructurePredictions",
             "jsonLinkedAbilities",
+            "jsonAbilityExtras",
             "jsonSpellBook",
             "jsonAffinityAttacks",
             "jsonUnitExtras",
@@ -441,6 +441,11 @@ function AddExtraData() {
     for (const ability of jsonLinkedAbilities) {
         if (dumpAbilityNames.has(ability.name)) for (const tag of ability.tags || []) abilityLinkSlugs.set("GLOBAL.PROPERTIES." + tag, ability.slug);
     }
+    // a description the dump lost words of is the game's (AbilityExtras.json's texts, aow4_diff_tools' abilities.py): Dire
+    // Queen's "+25 Hit Points per defending Penguin at the start of combat" lacked its Penguin
+    for (const abilities of [jsonUnitAbilities, jsonUnitAbilitiesLocalized]) {
+        for (const ability of abilities) ability.description = jsonAbilityExtras.texts[ability.slug] ?? ability.description;
+    }
     RestoreDumpLinks(dumps.map((d) => window[d]), jsonAllFromPO);
     RestoreDumpLinks(dumps.map((d) => window[d + "Localized"]), jsonAllFromPOLocalized);
     // the spell book's texts are the dump's
@@ -464,9 +469,6 @@ function AddExtraData() {
 
     jsonUnitAbilities = [...jsonUnitAbilities, ...extraAbilities];
     jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized, ...extraAbilities];
-
-    jsonUnitAbilities = [...jsonUnitAbilities, ...jsonExtraTooltips];
-    jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized, ...jsonExtraTooltips];
 
     // the abilities the game's texts link to that the dump leaves out (Paragon of Strife's Infernal Blaze), from
     // abilities.py in aow4_diff_tools. The dump's texts lose their links ("The Fire Bomb ability"), so one is linked

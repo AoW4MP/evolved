@@ -6125,6 +6125,14 @@
     "description": "All [hyperlink,GLOBAL.UNITS.SHRIEKING_BAT]Shrieking Bats[/hyperlink] have their attacks affect all targets in a 1-hex area of their primary target and have [hyperlink,GLOBAL.PROPERTIES.DEMOLISHER]Demolisher[/hyperlink].",
     "image": "0000049300000FB0"
   },
+  "GLOBAL.PROPERTIES.ELDRITCH_BREACH": {
+    "name": "Eldritch Breach",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.ELDRITCH_BREACH",
+    "displayHtml": "Eldritch Breach",
+    "description": "Abilities ignore up to 3 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].",
+    "image": "0000049700000A6E"
+  },
   "GLOBAL.PROPERTIES.ELDRITCH_GAZE": {
     "name": "Eldritch Gaze",
     "icon": null,
@@ -6140,6 +6148,30 @@
     "displayHtml": "Eldritch Lure",
     "description": "Non-[hyperlink,GLOBAL.PROPERTIES.ETHEREAL]Ethereal[/hyperlink] [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] in this [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink]:<bulletlist><bullet>Suffer [hyperlink,GLOBAL.PROPERTIES.DISTRACTED]Distracted[/hyperlink]</bullet><bullet>Cannot regenerate and lose 6 [hyperlink,GLOBAL.HitPointConcept]<hp></hp> Hit Points[/hyperlink] per <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] in the [hyperlink,GLOBAL.WorldMapConcept]World Map[/hyperlink].</bullet></bulletlist>",
     "image": "0000049300001609"
+  },
+  "GLOBAL.PROPERTIES.ELDRITCH_RULER_CHAOTIC_CHANNELING": {
+    "name": "Chaos Channeling",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.ELDRITCH_RULER_CHAOTIC_CHANNELING",
+    "displayHtml": "Chaos Channeling",
+    "description": "<casttactical></casttactical> [hyperlink,GLOBAL.DamageSpellConcept]Damage Spells[/hyperlink] have a base 90% chance of applying a [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effect[/hyperlink].",
+    "image": "0000049700000B14"
+  },
+  "GLOBAL.PROPERTIES.ELDRITCH_RULER_EXPERT_CHANNELING": {
+    "name": "Expert Channeling",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.ELDRITCH_RULER_EXPERT_CHANNELING",
+    "displayHtml": "Expert Channeling",
+    "description": "<bulletlist><bullet><caststrategic></caststrategic> [hyperlink,GLOBAL.EnemyArmySpellConcept]Enemy Army Spells[/hyperlink] cost 30% less <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink]</bullet><bullet><casttactical></casttactical> [hyperlink,GLOBAL.DamageSpellConcept]Damage Spells[/hyperlink] cost 30% less <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink]</bullet><bullet><casttactical></casttactical> [hyperlink,GLOBAL.DebuffSpellConcept]Debuff Spells[/hyperlink] cost 30% less <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink]</bullet></bulletlist>",
+    "image": "0000049700000B10"
+  },
+  "GLOBAL.PROPERTIES.ELDRITCH_RULER_SAVANT_CHANNELING": {
+    "name": "Savant Channeling",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.ELDRITCH_RULER_SAVANT_CHANNELING",
+    "displayHtml": "Savant Channeling",
+    "description": "Forgotten Tome [hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] abilities deal +25% damage.",
+    "image": "0000049700000D42"
   },
   "GLOBAL.PROPERTIES.ELDRITCH_WAKE": {
     "name": "Eldritch Wake",
@@ -6372,6 +6404,22 @@
     "displayHtml": "Champion Seal of Fire",
     "description": "At the start of the turn, this unit sustains 15 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink].<br><br>If the unit dies while under this effect, it explodes dealing 30 <damageFire></damageFire> [hyperlink,GLOBAL.FireDamageConcept]Fire Damage[/hyperlink] to adjacent friendly units.",
     "image": "000004970000107F"
+  },
+  "GLOBAL.PROPERTIES.FLESHSCULPT": {
+    "name": "Fleshsculpt",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.FLESHSCULPT",
+    "displayHtml": "Fleshsculpt",
+    "description": "At the start of combat, conjure a [hyperlink,GLOBAL.UNITS.FLESH_GOLEM]Flesh Abomination[/hyperlink].",
+    "image": "0000049700000D8A"
+  },
+  "GLOBAL.PROPERTIES.FLESHWEAVE": {
+    "name": "Fleshweave",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.FLESHWEAVE",
+    "displayHtml": "Fleshweave",
+    "description": "At the start of combat, conjure 2 [hyperlink,GLOBAL.UNITS.FLESHLING]Fleshlings[/hyperlink].",
+    "image": "0000049700000ACA"
   },
   "GLOBAL.PROPERTIES.FORGEFATHER_PROPERTY": {
     "name": "The Forgefather",
@@ -6721,6 +6769,14 @@
     "description": "[hyperlink,GLOBAL.MagicConcept]Magic[/hyperlink] attacks and [hyperlink,GLOBAL.DebuffConcept]Debuff[/hyperlink] abilities:<bulletlist><bullet>Ignore up to 1 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink].</bullet><bullet>Gain +10% damage.</bullet></bulletlist>",
     "image": "0000048D00000CC3"
   },
+  "GLOBAL.PROPERTIES.MANIPULATOR": {
+    "name": "Manipulator",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.MANIPULATOR",
+    "displayHtml": "Manipulator",
+    "description": "The following abilities target an additional target within 3 hexes of the initial target:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.ENTHRALL]Eldritch Mind Control[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DELIRIUM]Delirium[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.DESPERATE_ANGUISH]Desperate Anguish[/hyperlink]</bullet></bulletlist>",
+    "image": "0000049700000D43"
+  },
   "GLOBAL.PROPERTIES.MARTYR": {
     "name": "Martyr",
     "icon": null,
@@ -6775,6 +6831,14 @@
     "globalName": "GLOBAL.PROPERTIES.MIGHT_MAKES_RIGHT_DUMMY",
     "displayHtml": "Might Makes Right",
     "description": "The houses of this realm respect strength above all. They will grow more loyal to proven conquerors.<bulletlist><bullet>Conquering <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] grants +10 [hyperlink,GLOBAL.HouseInfluenceConcept]<allegiance></allegiance> Allegiance[/hyperlink] with all other <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink].</bullet><bullet>[hyperlink,GLOBAL.PvEVassalConcept]Vassals[/hyperlink] gain +2 Allegiance Levels when first vassalized through conquest.</bullet><bullet><allegiance></allegiance> [hyperlink,GLOBAL.InfluenceConcept]Whispering Stone Strength[/hyperlink] is reduced by -50%.</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.MINDREND": {
+    "name": "Mindrend",
+    "icon": null,
+    "globalName": "GLOBAL.PROPERTIES.MINDREND",
+    "displayHtml": "Mindrend",
+    "description": "Deal 70% more damage against targets afflicted with [hyperlink,GLOBAL.PROPERTIES.MADNESS]Madness[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.INSANITY]Insanity[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.REMORSE]Remorse[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.BERSERK]Berserk[/hyperlink], or other mental [hyperlink,GLOBAL.NegativeStatusEffectConcept]Negative Status Effects[/hyperlink].",
+    "image": "0000049700000A72"
   },
   "GLOBAL.PROPERTIES.MISTY": {
     "name": "Misty",

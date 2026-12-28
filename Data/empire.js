@@ -491,9 +491,11 @@ const EM_PANTHEON_KINDS = [
 ];
 // the kinds whose card shows their picture large: what they unlock is that look
 const EM_PANTHEON_PICTURES = new Set(["weapon", "armor", "trinket", "outfit", "banner"]);
-// the game places a node at its Position, in units of which nodes stand 80 to 100 apart; the site at three quarters of
-// that, as upstream's file did, a node 50px wide
+// the game places a node at its Position, in units of which nodes stand 80 to 100 apart, and draws them at 0.42px a unit
+// (PantheonItemTreeScreen.xaml); the site at three quarters of a pixel, as upstream's file placed them, its art all the
+// game's at that scale (Style/empire.css): a node 60px wide
 const EM_PANTHEON_SCALE = 0.75;
+const EM_PANTHEON_GAME_SCALE = 0.42;
 
 function EmPantheonKindName(kind) {
     return EM_PANTHEON_KINDS.find(([k]) => k === kind)?.[2] || kind;
@@ -517,7 +519,8 @@ function EmPantheonParts(things) {
 // the Pantheon's pages, the game's: [{id, label, things, sections: [{title, fields: [[thing]]}]}]. A page's base game tree is
 // drawn a part at a time, from the game's left to its right (where two start at one place, the smaller first: Page 2's two
 // banners above its ring), which a window too narrow for them all wraps; its DLC trees after it, side by side in a part of
-// their own ("DLC Outfits", as upstream had them). The site's card stands for what an unlock gives where it has one: the
+// their own ("DLC Outfits", as upstream had them; in the game's order, the data's: Dragon Lords, Eldritch Realms, Giant
+// Kings, which the game stacks in two columns). The site's card stands for what an unlock gives where it has one: the
 // society trait's, the Item Forge's infusion's, the mount's
 function EmPantheonPages() {
     const traits = EmTraits();
@@ -584,10 +587,11 @@ function EmPantheonNode(p, x, y) {
     return node;
 }
 
-// a tree's nodes where the game places them, joined by the game's lines: a node's to those it opens (its Connections)
+// a tree's nodes where the game places them, joined by the game's lines: a node's to those it opens (its Connections).
+// A node is 80 of the game's units across (the room the hover's growth and a DLC badge take round it: PAD)
 function EmPantheonField(things) {
-    const PAD = 10;
-    const NODE = 50;
+    const PAD = 12;
+    const NODE = 80 * EM_PANTHEON_SCALE;
     const minX = Math.min(...things.map((p) => p.x));
     const minY = Math.min(...things.map((p) => p.y));
     const at = new Map(things.map((p) => [p.id, { x: (p.x - minX) * EM_PANTHEON_SCALE + PAD, y: (p.y - minY) * EM_PANTHEON_SCALE + PAD }]));
@@ -603,6 +607,7 @@ function EmPantheonField(things) {
             line.style.top = y1 + "px";
             line.style.width = Math.hypot(x2 - x1, y2 - y1) + "px";
             line.style.transform = "rotate(" + Math.atan2(y2 - y1, x2 - x1) + "rad)";
+            line.ends = [p.id, id];
             field.append(line);
         }
     }
@@ -626,14 +631,134 @@ function EmPantheonSection(section) {
     return element;
 }
 
+// the game's background of the Pantheon screen (MagicBackgroundV, UI/Game/CustomElements/MagicBackgroundView.xaml), a
+// moment of it: a radial gradient (#272238 at the middle to #111113 at the edge), swirls (MagicFX_Swirl_A or _B, 512px at
+// 1.25 to 2.16 times, turned any way, a fifth opaque at most) and embers (4 to 16px at 0.75 to 1.25 times, 0.4 at most),
+// 60 of each on the game's panel (some 2580 by 850 of its pixels at 1080p), a band of black at 66% at either side, all
+// tinted #00FF88 (noesis:TintEffect). The game mixes them in linear light, as a screen sends it (sRGB's colours to the
+// power of 2.4, roughly), not in the colours themselves, as a browser does: so mixed, the dark gradient takes much more
+// of the swirls' blue. The site does the same: each picture is drawn alone on a scratch canvas, turned and sized by the
+// browser, and mixed into the light of a grid of cells 3px wide (the backdrop is soft), which the browser stretches over
+// the panel. Sizes are the
+// game's pixels at the trees' scale (0.75px a unit where the game has 0.42). The game's swirls drift and fade; here they
+// hold still, placed by a fixed seed, the same each time and at the same share of the panel when the window changes.
+// Pictures: aow4_diff_tools' pantheon.py (Icons/Interface/MagicFX)
+let emPantheonFx = null;
+function EmPantheonFx() {
+    emPantheonFx ??= Promise.all(
+        ["MagicFX_Swirl_A", "MagicFX_Swirl_B", "MagicFX_Ember"].map(
+            (name) =>
+                new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = "/evolved/Icons/Interface/MagicFX/" + name + ".png";
+                })
+        )
+    );
+    return emPantheonFx;
+}
+
+const EM_PANTHEON_LINEAR = Float32Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4));
+
+async function EmPantheonBackdrop(board, canvas, seed) {
+    const [swirlA, swirlB, ember] = await EmPantheonFx();
+    const [w, h] = [board.clientWidth, board.clientHeight];
+    if (!w || !h) return;
+    const CELL = 3;
+    const [cols, rows] = [Math.ceil(w / CELL), Math.ceil(h / CELL)];
+    const lin = EM_PANTHEON_LINEAR;
+    // a game pixel in the site's pixels, and in cells
+    const px = EM_PANTHEON_SCALE / EM_PANTHEON_GAME_SCALE;
+    const k = px / CELL;
+    // each cell's light (red, green, blue), from the gradient: its colours mixed in linear light
+    const light = new Float32Array(cols * rows * 3);
+    const [inner, outer] = [[0x27, 0x22, 0x38], [0x11, 0x11, 0x13]].map((c) => c.map((v) => lin[v]));
+    for (let y = 0, i = 0; y < rows; y++)
+        for (let x = 0; x < cols; x++, i += 3) {
+            const d = Math.min(1, Math.hypot(((x + 0.5) / cols) * 2 - 1, ((y + 0.5) / rows) * 2 - 1));
+            for (let c = 0; c < 3; c++) light[i + c] = inner[c] + (outer[c] - inner[c]) * d;
+        }
+    // a fixed sequence of numbers from 0 to 1 (mulberry32)
+    let state = seed >>> 0;
+    const random = () => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const scratch = document.createElement("canvas");
+    const sctx = scratch.getContext("2d", { willReadFrequently: true });
+    const draw = (img, size, opacity, out) => {
+        const [cx, cy, angle] = [random() * (cols + 2 * out) - out, random() * (rows + 2 * out) - out, random() * Math.PI * 2];
+        if (!img || !opacity) return;
+        const reach = (size / 2) * (Math.abs(Math.cos(angle)) + Math.abs(Math.sin(angle)));
+        const [x0, y0] = [Math.max(0, Math.floor(cx - reach)), Math.max(0, Math.floor(cy - reach))];
+        const [x1, y1] = [Math.min(cols, Math.ceil(cx + reach)), Math.min(rows, Math.ceil(cy + reach))];
+        if (x1 <= x0 || y1 <= y0) return;
+        scratch.width = x1 - x0;
+        scratch.height = y1 - y0;
+        sctx.imageSmoothingQuality = "high";
+        sctx.translate(cx - x0, cy - y0);
+        sctx.rotate(angle);
+        sctx.drawImage(img, -size / 2, -size / 2, size, size);
+        const data = sctx.getImageData(0, 0, x1 - x0, y1 - y0).data;
+        for (let y = y0, j = 0; y < y1; y++)
+            for (let x = x0, i = (y * cols + x0) * 3; x < x1; x++, i += 3, j += 4) {
+                const a = (data[j + 3] / 255) * opacity;
+                if (a) for (let c = 0; c < 3; c++) light[i + c] += (lin[data[j + c]] - light[i + c]) * a;
+            }
+    };
+    // as many to a game pixel as on the game's panel; swirls also from up to 300 game pixels outside the panel, a swirl's
+    // cloud's reach, so that a panel smaller than the game's is as covered as the middle of the game's
+    const many = (out) => Math.round((60 * (cols + 2 * out) * (rows + 2 * out)) / (k * k) / (2580 * 850));
+    for (let i = many(300 * k); i--; ) draw(random() < 0.5 ? swirlA : swirlB, 512 * (1.25 + random() * 0.91) * k, random() * 0.2, 300 * k);
+    for (let i = many(0); i--; ) draw(ember, (4 + random() * 12) * (0.75 + random() * 0.5) * k, random() * 0.4, 0);
+    // the black at either side, and the tint, which multiplies the light: none of its red, all of its green and 40% of its
+    // blue for the tint's #88 (measured on the game's screen: its clouds are 1.2 to 1.3 times as blue as green)
+    const tint = [0, 1, 0.4];
+    const srgb = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+    canvas.width = cols;
+    canvas.height = rows;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(cols, rows);
+    for (let y = 0, i = 0, j = 0; y < rows; y++)
+        for (let x = 0; x < cols; x++, i += 3, j += 4) {
+            const t = (x + 0.5) / cols;
+            const side = 1 - 0.66 * (t < 0.33 ? 1 - t / 0.33 : t > 0.66 ? (t - 0.66) / 0.34 : 0);
+            for (let c = 0; c < 3; c++) image.data[j + c] = srgb(light[i + c] * side * tint[c]);
+            image.data[j + 3] = 255;
+        }
+    ctx.putImageData(image, 0, 0);
+}
+
+// the game's heading: "Pantheon Rewards (found/all)", where the game counts what is owned
+function EmPantheonHeading(found, all) {
+    return (EmText("INTERFACE@TEXT")?.pantheon_rewards || "Pantheon Rewards") + " (" + found + "/" + all + ")";
+}
+
 async function EmPantheonPage() {
     await HbLoadItemSources();
     const pages = EmPantheonPages();
     const things = pages.flatMap((p) => p.things);
-    const entries = pages.map(({ id, label, things, sections }) => {
+    const entries = pages.map(({ id, label, things, sections }, index) => {
         const panel = WmElement("div", "em-pan-page");
         const board = WmElement("div", "em-pan-board");
+        const canvas = WmElement("canvas", "em-pan-backdrop");
+        const heading = WmElement("div", "em-pan-heading", EmPantheonHeading(things.length, things.length));
+        heading.dataset.page = id;
+        board.append(canvas, heading);
         for (const s of sections) board.append(EmPantheonSection(s));
+        // drawn when the page is shown and again when its panel changes size (a window that wraps its parts otherwise)
+        let pending = false;
+        new ResizeObserver(() => {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(() => {
+                pending = false;
+                EmPantheonBackdrop(board, canvas, 4 + index);
+            });
+        }).observe(board);
         // a window too narrow for the tree scrolls it alone, as the Empire Tree's
         const scroll = WmElement("div", "em-pan-scroll");
         scroll.append(board);
@@ -642,20 +767,27 @@ async function EmPantheonPage() {
     });
     WmTabs(entries);
 
-    // the search and a kind's button ring what they find in gold and fade the rest; the tabs count what is found
+    // the search and a kind's button leave what they find as it is and draw the rest as the game's locked nodes and lines;
+    // the tabs and the headings count what is found
     let typed = [];
     let kind = null;
     function Light() {
         const asked = Boolean(kind || typed.length);
         const lit = {};
+        const found = new Set();
         for (const p of things) {
             const on = (!kind || p.kind === kind) && typed.every((w) => p.node.dataset.search.includes(w));
             p.node.classList.toggle("em-pan-dim", !on);
-            p.node.classList.toggle("em-pan-lit", on && asked);
-            if (on) lit[p.page] = (lit[p.page] || 0) + 1;
+            if (on) {
+                found.add(p.id);
+                lit[p.page] = (lit[p.page] || 0) + 1;
+            }
         }
         document.querySelectorAll("#tabs .wm-tab").forEach((t) => (t.querySelector(".wm-count").textContent = lit[t.dataset.id] || 0));
-        document.querySelectorAll(".em-pan-line").forEach((l) => l.classList.toggle("em-pan-dim", asked));
+        for (const page of pages)
+            document.querySelector('.em-pan-heading[data-page="' + page.id + '"]').textContent = EmPantheonHeading(lit[page.id] || 0, page.things.length);
+        // a line as the game's unlocked one between two nodes found, else as its locked one
+        document.querySelectorAll(".em-pan-line").forEach((l) => l.classList.toggle("em-pan-dim", asked && !l.ends.every((id) => found.has(id))));
     }
     document.getElementById("filterInput").addEventListener("input", (event) => {
         typed = event.target.value.toLowerCase().split(/\s+/).filter(Boolean);

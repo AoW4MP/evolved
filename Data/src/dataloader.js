@@ -143,7 +143,7 @@ async function GetAllData(selectedLang) {
         "FreeCities.json",
         "DestinyTraits.json",
         "Relics.json",
-        "Pantheon_Tree.json",
+        "PantheonTree.json",
         "ExtraLookSpellsOrigin.json",
         "StructurePredictions.json",
         "LinkedAbilities.json",

@@ -1,8 +1,8 @@
 // What the Empire pages share (Pantheon Tree, Destiny Traits, Faction Traits, Artifacts), and Search's cards for them: the
 // Spells and Heroes pages' cards and board (SbCard, HbCard, WmBoard). The things are the dump's where it has them (Traits.json:
 // form, society and destiny traits), else the site's own files: Relics.json (aow4_diff_tools' spells.py), FactionCreation.json
-// (ruler types, cultures, prophecies), DestinyTraits.json (what a destiny trait asks) and Pantheon_Tree.json. Their texts are
-// all.json's. Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
+// (ruler types, cultures, prophecies), DestinyTraits.json (what a destiny trait asks) and PantheonTree.json (aow4_diff_tools'
+// pantheon.py). Their texts are all.json's. Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
 
 const EM_AFFINITIES = [
     ["Astral", "arcana", "empirearcana"],
@@ -126,7 +126,7 @@ function EmTraits() {
                 incompatible: (t.incompatible_society_traits || []).map((i) => i.name),
                 affinities,
                 alignment,
-                // the society traits the faction creator doesn't show at first are the Pantheon's (Pantheon_Tree.json has them all)
+                // the society traits the faction creator doesn't show at first are the Pantheon's (PantheonTree.json has them all)
                 pantheon: t.type === "society" && !t.front_end,
                 units: jsonStructurePredictions?.traits?.[t.id] || []
             };
@@ -474,172 +474,171 @@ function EmFactionPage() {
 
 // ------------------------------------------------------------------------------------------------------------- Pantheon Tree
 
-// the Pantheon's rewards by kind: [id, the button's label]. A node's kind is read from its id and picture, as upstream did
+// the Pantheon's unlocks by kind, the game's (PantheonTree.json, aow4_diff_tools' pantheon.py: what each unlocks, by the links
+// it holds; were guessed here from upstream's ids and pictures, which named the Item Forge's armor trinkets):
+// [kind, the button's label, what a card calls one]
 const EM_PANTHEON_KINDS = [
-    ["trait", "Society Traits"],
-    ["origin", "Origins"],
-    ["infusion", "Infusions"],
-    ["mount", "Mounts"],
-    ["weapon", "Weapons"],
-    ["trinket", "Trinkets"],
-    ["outfit", "Outfits"],
-    ["banner", "Banners"],
-    ["realm", "Realms"]
+    ["trait", "Society Traits", "Society Trait"],
+    ["origin", "Origins", "Ruler Origin"],
+    ["infusion", "Infusions", "Infusion"],
+    ["mount", "Mounts", "Mount"],
+    ["weapon", "Weapons", "Item Forge Weapon"],
+    ["armor", "Armor", "Item Forge Armor"],
+    ["trinket", "Trinkets", "Item Forge Trinket"],
+    ["outfit", "Outfits", "Outfit"],
+    ["banner", "Banners", "Banner Icon"],
+    ["realm", "Realms", "Realm"]
 ];
-const EM_PANTHEON_KIND_NAMES = {
-    trait: "Society Trait",
-    origin: "Ruler Origin",
-    infusion: "Infusion",
-    mount: "Mount",
-    weapon: "Item Forge Weapon",
-    trinket: "Item Forge Trinket",
-    outfit: "Outfit",
-    banner: "Banner Icon",
-    realm: "Realm"
-};
-// the two pages of the Pantheon, and the parts of a page upstream laid out apart; only some are named
-const EM_PANTHEON_SECTIONS = {
-    "Page 1 Realms": "Realms",
-    "Page 1 Extra's": "DLC Outfits"
-};
+// the kinds whose card shows their picture large: what they unlock is that look
+const EM_PANTHEON_PICTURES = new Set(["weapon", "armor", "trinket", "outfit", "banner"]);
+// the game places a node at its Position, in units of which nodes stand 80 to 100 apart; the site at three quarters of
+// that, as upstream's file did, a node 50px wide
+const EM_PANTHEON_SCALE = 0.75;
 
-function EmPantheonKind(x) {
-    for (const k of ["trait", "origin", "infusion", "weapon", "trinket"]) if (x.id.endsWith("_" + k)) return k;
-    if (x.id.endsWith("_mount") || x.icon.endsWith("_mount")) return "mount";
-    if (x.icon.endsWith("_banner")) return "banner";
-    if (x.id.endsWith("_outfit") || x.icon.endsWith("_outfit")) return "outfit";
-    if (x.tree_name.endsWith("Realms")) return "realm";
-    return "outfit";
+function EmPantheonKindName(kind) {
+    return EM_PANTHEON_KINDS.find(([k]) => k === kind)?.[2] || kind;
 }
 
-function EmPantheonThings() {
-    const names = EmText("META_EMPIRE@PROGRESSION_ITEM") || {};
+// the nodes a tree's lines join, each part apart: [[thing]]
+function EmPantheonParts(things) {
+    const at = new Map(things.map((p) => [p.id, p]));
+    const root = new Map(things.map((p) => [p.id, p.id]));
+    const find = (id) => (root.get(id) === id ? id : find(root.get(id)));
+    for (const p of things) for (const id of p.next) if (at.has(id)) root.set(find(id), find(p.id));
+    const parts = new Map();
+    for (const p of things) {
+        const r = find(p.id);
+        if (!parts.has(r)) parts.set(r, []);
+        parts.get(r).push(p);
+    }
+    return [...parts.values()];
+}
+
+// the Pantheon's pages, the game's: [{id, label, things, sections: [{title, fields: [[thing]]}]}]. A page's base game tree is
+// drawn a part at a time, from the game's left to its right (where two start at one place, the smaller first: Page 2's two
+// banners above its ring), which a window too narrow for them all wraps; its DLC trees after it, side by side in a part of
+// their own ("DLC Outfits", as upstream had them). The site's card stands for what an unlock gives where it has one: the
+// society trait's, the Item Forge's infusion's, the mount's
+function EmPantheonPages() {
     const traits = EmTraits();
     const infusions = HbInfusions();
     const items = HbItems();
-    const bare = (id) => id.replace(/^_pantheon___/, "").replace(/__(good|evil)act__$/, "");
-    return jsonPantheon.map((x) => {
-        const kind = EmPantheonKind(x);
-        const text = EmText(x.extraLookup) || {};
-        let name = text.origin_name || text.trait_name || text.name || names[x.id] || x.id;
-        let description = text.origin_description || "";
-        if (kind === "realm") {
-            const realm = EmText(x.extraLookupExplicit) || {};
-            name = realm[x.suffix] || name;
-            description = realm.subtitle || "";
-        } else if (x.extraLookupExplicit) {
-            name = EmText(x.extraLookupExplicit)?.[x.suffix] || name;
+    const has = (x, id) => (x.ids || [x.id]).includes(id);
+    return jsonPantheon.pages.map((page, index) => {
+        const id = "Page" + (index + 1);
+        const thingsOf = (tree) =>
+            tree.nodes.map((n) => ({
+                ...n,
+                icon: "/evolved/Icons/PantheonTree/" + n.icon,
+                page: id,
+                trait: n.trait && traits.find((t) => t.id === n.trait),
+                infusion: n.infusion && infusions.find((u) => u.pantheon && has(u, n.infusion)),
+                item: n.item && items.find((i) => has(i, n.item))
+            }));
+        const sections = [];
+        const dlc = [];
+        for (const tree of page.trees) {
+            const things = thingsOf(tree);
+            if (tree.dlc) {
+                dlc.push(things);
+                continue;
+            }
+            const left = (part) => Math.min(...part.map((p) => p.x));
+            const top = (part) => Math.min(...part.map((p) => p.y));
+            const parts = EmPantheonParts(things).sort((a, b) => left(a) - left(b) || top(a) - top(b) || a.length - b.length);
+            for (const part of parts) sections.push({ title: part.every((p) => p.kind === "realm") ? "Realms" : "", fields: [part] });
         }
-        name = HbPlain(name);
-        const thing = {
-            id: x.id,
-            kind,
-            name,
-            icon: "/evolved/Icons/Pantheon/" + x.icon + ".png",
-            dlc: (x.DLC || "").trim(),
-            page: x.tree_name.startsWith("Page 2") ? "Page2" : "Page1",
-            section: x.tree_name,
-            x: x.tree_pos_x,
-            y: x.tree_pos_y,
-            required: (x.required_skills || []).map((r) => r.id),
-            description
-        };
-        // the thing itself, where the site has its card: the society trait, the Item Forge's infusion, the mount
-        if (kind === "trait") thing.trait = traits.find((t) => bare(t.id) === x.icon || bare(t.id) + "_trait" === x.id || t.plain === name);
-        // an infusion by its id among the Pantheon's ("fearless_infusion" is fearless_infusion_equipment_upgrade, "nullify_infusion"
-        // defense_mode_nullify_infusion_equipment_upgrade): the Pantheon calls it "Fearless Passive Item Infusion"
-        const base = x.id.replace(/_infusion$/, "");
-        // or by that name less its kind ("innate_spelljammer_infusion" is Innate Spell Jammer, "banshee_wail_infusion" Wail of the Banshee)
-        const plain = name.replace(/ (Passive|Active Ability)( Item)? Infusion$/, "").toLowerCase();
-        if (kind === "infusion")
-            thing.infusion = infusions.find((u) => u.pantheon && ((u.ids || [u.id]).some((id) => id.includes(base)) || u.name.toLowerCase() === plain));
-        // "Inferno Hound Exotic Mount" is the Inferno Hound Mount
-        const mount = name.toLowerCase().replace(" exotic", "");
-        if (kind === "mount") thing.item = items.find((i) => i.slot === "Mount" && i.name.toLowerCase() === mount);
-        if (thing.trait) thing.name = thing.trait.plain;
-        return thing;
+        if (dlc.length) sections.push({ title: dlc.flat().every((p) => p.kind === "outfit") ? "DLC Outfits" : "DLC", fields: dlc });
+        return { id, label: "Page " + (index + 1), things: sections.flatMap((s) => s.fields.flat()), sections };
     });
 }
 
+// an unlock's card: the site's card of what it gives, else the game's text of it (its Pantheon tooltip), with its origin's
+// loadout, the Pantheon level it needs (a realm), its picture
 function EmPantheonCard(p) {
     if (p.trait) return EmTraitCard(p.trait);
     if (p.infusion) return HbInfusionCard(p.infusion);
     if (p.item) return HbItemCard(p.item);
-    const card = HbCard(p.name, "<pantheon></pantheon> " + EM_PANTHEON_KIND_NAMES[p.kind], p.icon, { dlc: p.dlc, description: p.description });
+    // an Item Forge type by its category in the forge (One Handed, Shield, Head, Wand)
+    const category = p.forge_type && hbItemSources?.forge_types?.[p.forge_type]?.category;
+    const type = "<pantheon></pantheon> " + (category ? "Item Forge: " + category : EmPantheonKindName(p.kind));
+    const card = HbCard(p.name, type, p.icon, { dlc: p.dlc, description: p.text, markup: WmGameText });
     card.classList.add("em-card");
-    // a cosmetic is its picture: shown large
-    if (!p.description) card.append(WmElement("div", "em-pan-picture", '<img src="' + p.icon + '" alt="" />'));
+    if (p.origin) card.append(HbPart(p.origin.name, WmGameText(p.origin.text)));
+    // the game's words: "Requires Pantheon level"
+    if (p.level) card.append(WmElement("div", "em-pan-level", (EmText("INTERFACE@TEXT")?.required_pantheon_level || "Requires Pantheon level") + " " + p.level));
+    if (EM_PANTHEON_PICTURES.has(p.kind)) card.append(WmElement("div", "em-pan-picture", '<img src="' + p.icon + '" alt="" />'));
     return card;
 }
 
 // a node of the tree, every kind in the same slot (the kind buttons find a kind), its card on hover
-function EmPantheonNode(p) {
+function EmPantheonNode(p, x, y) {
     const node = WmElement("div", "em-pan-node", '<img src="' + p.icon + '" alt="" />');
-    node.style.left = p.x + "px";
-    node.style.top = p.y + "px";
+    node.style.left = x + "px";
+    node.style.top = y + "px";
     if (p.dlc && dlcMap[p.dlc]) node.append(WmElement("span", "em-pan-dlc", '<img src="' + dlcMap[p.dlc].src + '" alt="" />'));
     const tip = document.createElement("span");
     tip.append(EmPantheonCard(p));
-    node.dataset.search = (p.name + " " + EM_PANTHEON_KIND_NAMES[p.kind] + " " + tip.textContent).toLowerCase();
+    node.dataset.search = (p.name + " " + EmPantheonKindName(p.kind) + " " + tip.textContent).toLowerCase();
     addTooltipListeners(node, tip);
     return node;
 }
 
-// a part of a page: its nodes where the data places them, joined by lines to the nodes they follow
-function EmPantheonSection(name, things) {
+// a tree's nodes where the game places them, joined by the game's lines: a node's to those it opens (its Connections)
+function EmPantheonField(things) {
     const PAD = 10;
     const NODE = 50;
     const minX = Math.min(...things.map((p) => p.x));
     const minY = Math.min(...things.map((p) => p.y));
-    const at = new Map(things.map((p) => [p.id, { x: p.x - minX + PAD, y: p.y - minY + PAD }]));
-    const section = WmElement("div", "em-pan-section");
-    if (EM_PANTHEON_SECTIONS[name]) section.append(WmElement("div", "em-pan-title", EM_PANTHEON_SECTIONS[name]));
+    const at = new Map(things.map((p) => [p.id, { x: (p.x - minX) * EM_PANTHEON_SCALE + PAD, y: (p.y - minY) * EM_PANTHEON_SCALE + PAD }]));
     const field = WmElement("div", "em-pan-field");
     for (const p of things) {
-        for (const id of p.required) {
-            const from = at.get(id);
-            if (!from) continue;
-            const to = at.get(p.id);
+        const from = at.get(p.id);
+        for (const id of p.next) {
+            const to = at.get(id);
+            if (!to) continue;
             const [x1, y1, x2, y2] = [from.x + NODE / 2, from.y + NODE / 2, to.x + NODE / 2, to.y + NODE / 2];
             const line = WmElement("div", "em-pan-line");
             line.style.left = x1 + "px";
             line.style.top = y1 + "px";
             line.style.width = Math.hypot(x2 - x1, y2 - y1) + "px";
             line.style.transform = "rotate(" + Math.atan2(y2 - y1, x2 - x1) + "rad)";
-            line.dataset.from = id;
-            line.dataset.to = p.id;
             field.append(line);
         }
     }
     for (const p of things) {
-        const node = EmPantheonNode({ ...p, ...at.get(p.id) });
-        p.node = node;
-        field.append(node);
+        const { x, y } = at.get(p.id);
+        p.node = EmPantheonNode(p, x, y);
+        field.append(p.node);
     }
     field.style.width = Math.max(...[...at.values()].map((v) => v.x)) + NODE + PAD + "px";
     field.style.height = Math.max(...[...at.values()].map((v) => v.y)) + NODE + PAD + "px";
-    section.append(field);
-    return section;
+    return field;
+}
+
+// a part of a page, its title if it has one, its trees side by side
+function EmPantheonSection(section) {
+    const element = WmElement("div", "em-pan-section");
+    if (section.title) element.append(WmElement("div", "em-pan-title", section.title));
+    const row = WmElement("div", "em-pan-row");
+    for (const things of section.fields) row.append(EmPantheonField(things));
+    element.append(row);
+    return element;
 }
 
 async function EmPantheonPage() {
     await HbLoadItemSources();
-    const things = EmPantheonThings();
-    const pages = [
-        ["Page1", "Page 1"],
-        ["Page2", "Page 2"]
-    ];
-    const entries = pages.map(([id, label]) => {
-        const here = things.filter((p) => p.page === id);
+    const pages = EmPantheonPages();
+    const things = pages.flatMap((p) => p.things);
+    const entries = pages.map(({ id, label, things, sections }) => {
         const panel = WmElement("div", "em-pan-page");
         const board = WmElement("div", "em-pan-board");
-        const sections = [...new Set(here.map((p) => p.section))];
-        for (const s of sections) board.append(EmPantheonSection(s, here.filter((p) => p.section === s)));
+        for (const s of sections) board.append(EmPantheonSection(s));
         // a window too narrow for the tree scrolls it alone, as the Empire Tree's
         const scroll = WmElement("div", "em-pan-scroll");
         scroll.append(board);
         panel.append(scroll);
-        return { id, label, count: here.length, panel };
+        return { id, label, count: things.length, panel };
     });
     WmTabs(entries);
 

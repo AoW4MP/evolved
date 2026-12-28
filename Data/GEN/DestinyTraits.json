@@ -1,102 +1,407 @@
-[
- {
-  "id": "mark_of_the_hoard",
-  "quest" : "STORY_EVENT@1064_1168",
-  "trigger": [
-   {
-    "entry": "Have over 1000 + (25 x Current Turn Number) <gold></gold> Gold stored"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_conflux",
-  "quest" : "STORY_EVENT@991_4844",
-  "trigger": [
-   {
-    "entry": "Have over 1000 + (25 x Current Turn Number) <mana></mana> Mana stored"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_dove",
-  "quest" : "STORY_EVENT@1064_1155",
-  "trigger": [
-   {
-    "entry": "Has Met Other Players"
-   },
-   {
-    "entry": "Has equal or over a 'High' <influence></influence> Imperium Stored"
-   },
-   {
-    "entry": "No wars with Free City or Rulers"
-   },
-   {
-    "entry": "No battles for 5 or more turns"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_butcher",
-  "quest" : "STORY_EVENT@991_4877",
-  "trigger": [
-   {
-    "entry": "Has equal or over a 'High' Imperium Amount"
-   },
-   {
-    "entry": "8 or more recent battles"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_owl",
-  "quest" : "STORY_EVENT@1064_1171",
-  "trigger": [
-   {
-    "entry": "'High' <research></research> Knowledge income"
-   },
-   {
-    "entry": "3 or more Ancient Wonders in domain"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_wildspeaker",
-  "quest" : "STORY_EVENT@991_4859",
-  "trigger": [
-   {
-    "entry": "5 or more <hyperlink>Animal</hyperlink> type units"
-   },
-   {
-    "entry": "<hyperlink>Animal</hyperlink> type units make up 25+% of your total units"
-   }
-  ]
- },
- {
-  "id": "mark_of_the_tower",
-  "quest" : "STORY_EVENT@991_4848",
-  "trigger": [
-  {
-    "entry": "Has equal or over a 'High' <influence></influence> Imperium Stored"
-   },
-   {
-    "entry": "Have 1 or more Cities of your race with a 'Town Hall IV' structure "
-   },
-   {
-    "entry": "Have 3 or less Cities of your race"
-   }
-  ]
- },
-
- {
-  "id": "mark_of_the_sword",
-  "quest" : "STORY_EVENT@991_4852",
-  "trigger": [
-   {
-    "entry": "3 or more wars with ruler or free city"
-   },
-   {
-    "entry": "Max of 1: Defensive pact/ Alliance with Ruler; Free city with Cooperation or higher"
-   }
-  ]
+{
+ "generated": "2026-12-28 19:59",
+ "build": "build 127936 (exe of 2026-12-10)",
+ "mod": "AoW 4 Evolved",
+ "first_turns": 13,
+ "traits": {
+  "mark_of_the_dove": {
+   "title": "Swords to Plowshares",
+   "also": [],
+   "needs": [
+    "No ongoing <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] that you declared on a ruler or a <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink]",
+    "No battle for 5 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]",
+    "A High amount of <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] stored (High grows with your income, army and cities)",
+    "You have met another ruler"
+   ],
+   "text": [
+    "The <eventColor>chairman/chairwoman</eventColor> of the <eventColor>(your race)</eventColor> Council approaches you in a calm, trance-like state.",
+    "\"Over time, we <eventColor>(your race)</eventColor> have learned to abhor the violence that dominates this realm. We seek to lead a more secluded life, protecting what we have built if we must, but otherwise abandoning the grand battles and plots which only bring the horrors of forceful conflict upon the land and its people.\"",
+    "\"Will you sanctify the code of pacifism we have compiled, o <eventColor>Leader</eventColor> of the <eventColor>(your race)</eventColor>, so that we all may openly strive for peace?\""
+   ],
+   "options": [
+    {
+     "text": "\"Your wisdom pleases me. The <eventColor>(your race)</eventColor> shall be known as a peace-loving people.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Dove",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"I must forbid <influence></influence> such pacifism. Your ideals, while noble, would bring doom upon the <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Costs High <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"You have been lulled by the vanities of peace. War and violence <evilact></evilact> shall return to dictate the fates <happiness></happiness> of the <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      },
+      {
+       "text": "-5 [hyperlink,GLOBAL.AlignmentConcept]Alignment[/hyperlink]",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_hoard": {
+   "title": "Wealth Beyond Measure",
+   "also": [],
+   "needs": [
+    "1000 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] stored, plus 25 for each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] so far (2000 on turn 40)"
+   ],
+   "text": [
+    "The chairman of the <eventColor>(your race)</eventColor> Council approaches you with a glimmer of greed in his eyes.",
+    "\"These are truly blessed times for us <eventColor>(your race)</eventColor>. We prosper as things of beauty and worth are kept safe within the divine treasury of your making, o <eventColor>Leader</eventColor>. Other empires look at us with envy, for they can only dream of the material bliss we safeguard and enjoy.\"",
+    "\"By decree of our Council, we wish to establish a custom of pilgrimage to the imperial hoard, so that all <eventColor>(your race)</eventColor> may marvel at its glittering beauty.\""
+   ],
+   "options": [
+    {
+     "text": "\"Proceed as you desire. The worth of gold shall truly be known to all <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Hoard",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"If gold is so dear to the Council, surely a generous donation <gold></gold> would change your minds.\"",
+     "notes": [
+      {
+       "text": "Costs High <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"Worshiping riches is folly <happiness></happiness>. I will not encourage the greed of the <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_owl": {
+   "title": "Delvers of Secrets",
+   "also": [],
+   "needs": [
+    "A High <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income (High grows with your income, army and cities)",
+    "3 or more [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonders[/hyperlink] in your [hyperlink,GLOBAL.DomainConcept]Domain[/hyperlink]"
+   ],
+   "text": [
+    "The <eventColor>chairman/chairwoman</eventColor> of the <eventColor>(your race)</eventColor> Council comes before you, an ornate book in their hands.",
+    "\"This,\" the <eventColor>chairman/chairwoman</eventColor> says with pathos, \"is the legacy of the <eventColor>(your race)</eventColor>. In ages past, tribes, kingdoms and entire realms have disappeared into the mists of time, their knowledge seemingly lost forever. But with great dedication and spellcraft, much that was forgotten can be rediscovered, like runic messages carved deeply into the hidden roots of this world.\"",
+    "\"We have compiled a book of tutelage, ready for transcription, so that all <eventColor>(your race)</eventColor> may be guided to study the past.\""
+   ],
+   "options": [
+    {
+     "text": "\"You are wise. This ancient knowledge will reshape the <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Owl",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"The past is not comprehensible to the masses. Let me enlighten <knowledge></knowledge> you...\"",
+     "notes": [
+      {
+       "text": "Costs High <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"I forbid <happiness></happiness> such dwelling in the past. Shape rather the future, ere all the <eventColor>(your race)</eventColor> have turned to dust.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_conflux": {
+   "title": "Arcane Applications",
+   "also": [],
+   "needs": [
+    "1000 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] stored, plus 25 for each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] so far (2000 on turn 40)"
+   ],
+   "text": [
+    "With crackling noise and a bright blue flash, the <eventColor>chairman/chairwoman</eventColor> of the <eventColor>(your race)</eventColor> Council emerges before your throne.",
+    "\"My <eventColor>Leader</eventColor>!\" the <eventColor>chairman/chairwoman</eventColor> exclaims wheezingly, still staggered by excitement. \"Your proficiency in the arcane is inspiring! We <eventColor>(your race)</eventColor> look up to your wizardry in awe, and the abundant mana you harness lets us humbly follow your example: farmers animate their scythes to reap the harvest, builders make wood and stone light like a feather in the wind.\"",
+    "\"The ease of magic has become omnipresent in our lives. Now we wish to inscribe our humble applications into a tome for all <eventColor>(your race)</eventColor> to study.\""
+   ],
+   "options": [
+    {
+     "text": "\"I concur. All mana shall flow freely for the <eventColor>(your race)</eventColor>.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Conflux",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"The currents of magic are capricious. The Council's share <mana></mana> is all I can spare.\"",
+     "notes": [
+      {
+       "text": "Costs High <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"The <eventColor>(your race)</eventColor> <happiness></happiness> mustn't waste my magic wealth for inanities.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"This tome of yours <knowledge></knowledge> could serve a greater purpose. I demand it for myself!\"",
+     "notes": [
+      {
+       "text": "Costs High <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-450 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      },
+      {
+       "text": "Medium <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink]",
+       "good": true
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_tower": {
+   "title": "Privileged Position",
+   "also": [],
+   "needs": [
+    "A High amount of <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] stored (High grows with your income, army and cities)",
+    "At least 1 [hyperlink,GLOBAL.CityConcept]City[/hyperlink] of your race with a Town Hall IV",
+    "No more than 3 [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink] of your race"
+   ],
+   "text": [
+    "Gesturing towards the balcony of your throne room, the <eventColor>chairman/chairwoman</eventColor> of the <eventColor>(your race)</eventColor> Council requests a private audience.",
+    "\"Oh <eventColor>Leader</eventColor>,\" the <eventColor>chairman/chairwoman</eventColor> says with a lavish smile, \"what a sight it is to behold <eventColor>your city</eventColor> at sunset. The refined architecture, the grand squares and towers—clearly the expression of civilization has peaked within our fair cities.\"",
+    "\"The aesthetic standards of the <eventColor>(your race)</eventColor> cities should be held in the highest esteem, so that their splendor becomes well-known throughout the realm.\""
+   ],
+   "options": [
+    {
+     "text": "\"Indeed, the <eventColor>(your race)</eventColor> shall be known for their sublime architecture.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Tower",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"Aesthetics are a privilege. The council hall shall be grand <influence></influence>, but not the huts of the common folk.\"",
+     "notes": [
+      {
+       "text": "Costs High <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"You should not indulge yourselves <happiness></happiness> with vanity buildings. First and foremost our cities must accommodate my empire.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_sword": {
+   "title": "Sons/Daughters of War",
+   "also": [],
+   "needs": [
+    "3 or more <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]Wars[/hyperlink] with rulers or <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink]",
+    "No more than 1 on good terms with you: rulers with a <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pact[/hyperlink] or an <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Alliance[/hyperlink], and <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] better than <rs_neutral></rs_neutral> [hyperlink,GLOBAL.IndependentCityNeutralConcept]Neutral[/hyperlink] (vassals too)"
+   ],
+   "text": [
+    "With confidence the <eventColor>chairman/chairwoman</eventColor> of the <eventColor>(your race)</eventColor> Council walks towards your throne, their weapon lifted high.",
+    "\"Hail <eventColor>Leader</eventColor>!\" the <eventColor>chairman/chairwoman</eventColor> shouts. \"What a glorious age of the <eventColor>(your race)</eventColor> is at its dawn! Tempered by battle and molded through victory our people have cleaved their new destiny into the lines of our enemies.\"",
+    "\"We <eventColor>(your race)</eventColor> are the vessels of war. All shall hear our battle cry and despair!\""
+   ],
+   "options": [
+    {
+     "text": "\"Go forth, my armies! All <eventColor>(your race)</eventColor> shall bask in blood!\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Sword",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"You deem yourselves ready, yet you are not. Train well <unitprod></unitprod> and we shall talk again.\"",
+     "notes": [
+      {
+       "text": "Costs Low <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"After each war, there comes a time of peace <happiness></happiness> and prosperity.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_wildspeaker": {
+   "title": "Primal Bond",
+   "also": [],
+   "needs": [
+    "5 or more <hyperlink>Animal</hyperlink> units"
+   ],
+   "text": [
+    "The chairman of the <eventColor>(your race)</eventColor> Council approaches your throne, a young <eventColor>Animal</eventColor> cuddled within their arms.",
+    "\"<eventColor>Animals</eventColor> are magnificent creatures, my <eventColor>Leader</eventColor>,\" the chairman says with a caring smile. \"Did you know about their <eventColor>(habits)</eventColor>? There is so much to learn from bonding with the animals of the wild, and we <eventColor>(your race)</eventColor> nurture all of them with great passion.\"",
+    "\"With this bestiary compendium the Council wishes to encourage all <eventColor>(your race)</eventColor> to seek out companionship with their kindred animal.\""
+   ],
+   "options": [
+    {
+     "text": "\"All life is sacred. The <eventColor>(your race)</eventColor> may embrace the creatures of this realm!\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Wildspeaker",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"My <eventColor>Animal</eventColor> <unit></unit> I gift to the Council, but more I must forbid.\"",
+     "notes": [
+      {
+       "text": "You lose the Animal",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"You mustn't forget <happiness></happiness> that the place of animals is below, not among us.\"",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      }
+     ]
+    }
+   ]
+  },
+  "mark_of_the_butcher": {
+   "title": "Gore Galore",
+   "also": [
+    {
+     "title": "Mayhem Begets Carnage",
+     "story_realm": true,
+     "dlc": "SECRETSOFTHEARCHMAGES"
+    }
+   ],
+   "needs": [
+    "A High amount of <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink] stored (High grows with your income, army and cities)",
+    "8 or more battles in the last 7 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]"
+   ],
+   "text": [
+    "Wrapped in bloody bandages, the chairman of the <eventColor>(your race)</eventColor> Council greets you with pride.",
+    "\"Strength and blood, <eventColor>Leader</eventColor>!\" the <eventColor>chairman/chairwoman</eventColor> exclaims with a raised fist. \"The weak fall on the battlefield. The frail are culled like vermin in their holes. No tactic is too gruesome when it wins a battle. We <eventColor>(your race)</eventColor> adapt, adopt our enemies' strengths—and we triumph.\"",
+    "\"The Council has collected your general's most effective tactics, so that all <eventColor>(your race)</eventColor> may be drilled for victory.\""
+   ],
+   "options": [
+    {
+     "text": "\"Do whatever it takes. The <eventColor>(your race)</eventColor> shall be feared for their ruthlessness.\"",
+     "notes": [
+      {
+       "text": "Gains Mark of the Butcher",
+       "good": true
+      }
+     ]
+    },
+    {
+     "text": "\"Glory to the Council <influence></influence>, but the military training you leave to me.\"",
+     "notes": [
+      {
+       "text": "Costs High <influence></influence> [hyperlink,GLOBAL.ImperiumConcept]Imperium[/hyperlink]",
+       "good": false
+      }
+     ]
+    },
+    {
+     "text": "\"Victory turns to defeat <happiness></happiness> if it makes us abandon our principles.\" <goodact></goodact>",
+     "notes": [
+      {
+       "text": "Costs Medium <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink]",
+       "good": false
+      },
+      {
+       "text": "-300 [hyperlink,GLOBAL.IndependentCityRelationConcept]Relations[/hyperlink] with the <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] of your race",
+       "good": false
+      },
+      {
+       "text": "+10 [hyperlink,GLOBAL.AlignmentConcept]Alignment[/hyperlink]",
+       "good": true
+      }
+     ]
+    }
+   ]
+  }
  }
-]
+}

@@ -1,8 +1,8 @@
 // What the Empire pages share (Pantheon Tree, Destiny Traits, Faction Traits, Artifacts), and Search's cards for them: the
 // Spells and Heroes pages' cards and board (SbCard, HbCard, WmBoard). The things are the dump's where it has them (Traits.json:
 // form, society and destiny traits), else the site's own files: Relics.json (aow4_diff_tools' spells.py), FactionCreation.json
-// (ruler types, cultures, prophecies), DestinyTraits.json (what a destiny trait asks) and PantheonTree.json (aow4_diff_tools'
-// pantheon.py). Their texts are all.json's. Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
+// (ruler types, cultures, prophecies), DestinyTraits.json (a destiny trait's event: aow4_diff_tools' destinytraits.py) and
+// PantheonTree.json (its pantheon.py). Their texts are all.json's. Style/empire.css, Data/heroes.js, Data/worldmap.js and Data/spellbook.js go with it.
 
 const EM_AFFINITIES = [
     ["Astral", "arcana", "empirearcana"],
@@ -164,7 +164,7 @@ function EmTraitCard(t) {
     const card = HbCard(t.name, EmTraitType(t), t.icon, { dlc: t.dlc, description: t.lore });
     card.classList.add("em-card");
     if (t.effects.length) card.append(HbPart("Effects", WmMarkup(EmBullets(t.effects))));
-    if (t.kind === "destiny") EmDestinyQuest(t, card);
+    if (t.kind === "destiny") EmDestinyEvent(t, card);
     const bonuses = t.bonuses.map(EmBonus).filter(Boolean);
     if (bonuses.length) card.append(HbPart("Starting Bonus", WmMarkup(EmBullets(bonuses))));
     if (t.incompatible.length) card.append(HbPart("Incompatible With", WmMarkup(t.incompatible.join(", ")), "em-incompatible"));
@@ -177,15 +177,29 @@ function EmTraitCard(t) {
     return card;
 }
 
-// how a destiny trait comes: its quest and what that asks (DestinyTraits.json)
-function EmDestinyQuest(t, card) {
-    const trigger = findBy(jsonDestinyTriggers, "id", t.id);
-    if (!trigger) return;
-    // "EventUnit <eventColor>{Sons/Daughters}</eventColor> of War": the quest's name either way
-    const title = (EmText(trigger.quest)?.title || "").replace(/^EventUnit\s*/, "").replace(/\{([^}]*)\}/g, "$1");
-    const part = HbPart("Gained by", "<quest></quest> Quest: " + HbPlain(title), "em-quest");
-    part.append(WmElement("div", "em-needs", WmMarkup("When all of these hold:" + EmBullets(trigger.trigger.map((e) => e.entry)))));
+// how a destiny trait comes, by Data/GEN/DestinyTraits.json (aow4_diff_tools' destinytraits.py): the race council's event,
+// what must hold for it, the other events that give it, and the event itself under a fold, with what its choices give and
+// cost, as the Happenings'
+function EmDestinyEvent(t, card) {
+    const e = jsonDestinyTraits.traits[t.id];
+    if (!e) return;
+    const part = HbPart("Gained by", "<quest></quest> Event: " + e.title);
+    const when = "After the first " + jsonDestinyTraits.first_turns + " turns, when all of these hold:";
+    part.append(WmElement("div", "em-needs", when + WmGameText(EmBullets(e.needs))));
+    for (const other of e.also) {
+        const dlc = dlcMap[other.dlc]?.text.replace(/^Part of the | DLC$/g, "");
+        const where = (other.story_realm ? ", in a story realm" : "") + (dlc ? " of " + dlc : "");
+        part.append(WmElement("div", "em-needs", "<quest></quest> Also by the event " + other.title + where));
+    }
     card.append(part);
+    const story = WmElement("details", "wm-story", "<summary>The event and its choices</summary>" + e.text.map((p) => "<p>" + WmGameText(p) + "</p>").join(""));
+    for (const o of e.options) {
+        const row = WmElement("div", "wm-story-option", WmGameText(o.text));
+        const notes = o.notes.map((n) => '<span class="' + (n.good ? "wm-reward" : "wm-cost") + '">' + WmGameText(n.text) + "</span>");
+        row.append(WmElement("div", "wm-notes", notes.join("")));
+        story.append(row);
+    }
+    card.append(story);
 }
 
 function EmDestinyPage() {

@@ -5078,20 +5078,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         descriptionDiv.innerHTML += "</bulletlist>";
     }
 
-    if (originalTrait.type == "destiny") {
-        const trigger = findBy(jsonDestinyTriggers, "id", originalTrait.id);
-        if (trigger != undefined) {
-            const questTitle = findBy(jsonAllFromPOLocalized, "id", trigger.quest).title;
-
-            descriptionDiv.innerHTML += "<br><span class='mod_name'>TRIGGERS: </span><br>";
-            descriptionDiv.innerHTML += "<quest></quest> " + "<span class='loreText'> Quest: " + questTitle + "</span>";
-            descriptionDiv.innerHTML += "<br><span class='loreText'><bulletlist>Need all of the following: </span><br>";
-            for (const entry of trigger.trigger) {
-                descriptionDiv.innerHTML += "<bullet>" + entry.entry + "</bullet>";
-            }
-        }
-    }
-
     if ("description" in currentTrait || "extraLookup" in currentTrait) {
         if ("extraLookup" in currentTrait) {
             const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup);

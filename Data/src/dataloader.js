@@ -211,7 +211,7 @@ async function GetAllData(selectedLang) {
             "jsonExtraTooltips",
             "jsonSpawnSetsStrat",
             "jsonFreeCities",
-            "jsonDestinyTriggers",
+            "jsonDestinyTraits",
             "jsonRelics",
             "jsonPantheon",
             "jsonExtraSpellsLookup",

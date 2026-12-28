@@ -159,8 +159,45 @@
                 // its text's bullets 27px apart, as an ability's (Might Makes Right), and its icons on their words' lines
                 // (Builder.js)
                 if (local.description) BulletStruts(tip.querySelector(".et-tip-type + div"));
+                EtIconGaps(tip);
                 GlueTextIcons(tip);
                 return tip.outerHTML;
+            }
+
+            // an icon straight after a number or word, as the dump writes "500<bindingessence></bindingessence>" (the Rite
+            // of the Armorer, Fruitful Integration's "-2<turn></turn>"), a space's gap from it (.et-icon-gap), as the
+            // icons after a space (the maintainer, 2026-12-28: "The icons are not spaced correctly from the text in front
+            // of them"); stood against it. And one straight before a word ("<medalGold></medalGold>Rank", Seeing Stones'
+            // "<minorcity></minorcity>Free Cities"), but a link's own (.link-icon, LinkIconGaps) and a status effect's
+            // before its name, which have theirs. Not at a line's start, nor after "non-" (Summoning Bonds' "non-Magic
+            // Origin" has the site's icon for Magic Origin, which shows none)
+            function EtIconGaps(tip) {
+                const word = /[\p{L}\p{N}%]/u;
+                for (const icon of tip.querySelectorAll("*")) {
+                    if (!(icon instanceof HTMLUnknownElement) || icon.firstChild || ["BULLET", "BULLETLIST", "HYPERLINK"].includes(icon.nodeName)) continue;
+                    if (word.test(EtCharBy(icon, tip, -1))) icon.classList.add("et-icon-gap");
+                    if (!icon.classList.contains("link-icon") && !icon.nextElementSibling?.matches(".statusEffectHandler") && word.test(EtCharBy(icon, tip, 1)))
+                        icon.classList.add("et-icon-gap-after");
+                }
+            }
+
+            // the character shown just before a node (way -1) or after it (1), "" across a line break or a block's edge
+            function EtCharBy(node, root, way) {
+                const sibling = way < 0 ? "previousSibling" : "nextSibling";
+                const inner = way < 0 ? "lastChild" : "firstChild";
+                let n = node;
+                while (n !== root) {
+                    if (!n[sibling]) {
+                        n = n.parentNode;
+                        if (n === root || ["DIV", "BULLET", "BULLETLIST"].includes(n.nodeName)) return "";
+                        continue;
+                    }
+                    n = n[sibling];
+                    while (n[inner] && n.nodeName !== "BR") n = n[inner];
+                    if (["BR", "DIV", "BULLET", "BULLETLIST"].includes(n.nodeName)) return "";
+                    if (n.nodeType === Node.TEXT_NODE && n.data.length) return way < 0 ? n.data.at(-1) : n.data[0];
+                }
+                return "";
             }
 
             // a cost as the game writes it, "500 [icon] Imperium", the resource a link to its concept
@@ -317,6 +354,12 @@
     }
     .et-tip-cost {
         margin-top: 14px;
+    }
+    .et-icon-gap {
+        margin-left: 0.25em;
+    }
+    .et-icon-gap-after {
+        margin-right: 0.25em;
     }
     /* the requirement and a rite's cooldown in the game's grey, as its counter there ("Turns until available:", "On
        cooldown:") and "Incompatible skills:" (the maintainer, 2026-12-27: "That aligns with the in-game unlock counter") */

@@ -24,31 +24,6 @@
       
 
         <script>
-            
-            
-            var dragonDisableList = ["Ranger"];
-            var giantDisableList = ["Ranger"];
-            var eldritchDisableList = ["Warrior", "Defender", "Spellblade", "DeathKnight", "Ranger"];
-          
-                    // GetLocalData();
-
-                    
-                
-
-            function populateSelect(id, items) {
-                const select = document.getElementById(id);
-                items.forEach((item) => {
-                    const option = document.createElement("option");
-                    option.value = item;
-                    option.textContent = item;
-                    option.classList = "ClassSelector";
-                    option.setAttribute("id", item.replaceAll(" ", ""));
-                    select.appendChild(option);
-                });
-            }
-            
-          
-
             function HandlePage() {
                 // each time the trees are made: their columns without their empty left margins, and all of them made to fit
                 const hbbUpdatePage = UpdatePage;
@@ -65,156 +40,13 @@
                 };
                 window.addEventListener("resize", HbbFit);
                 
-                // Get the dropdown element
-                    const dropdownOrigin = document.getElementById("actionDropdownOrigin");
-                    const dropdownOriginDragon = document.getElementById("actionDropdownOriginDragon");
-                    const dropdownOriginGiant = document.getElementById("actionDropdownOriginGiant");
-                
-                document.getElementById('selectionsBackdrop').addEventListener('click', closePanel);
-                    // hide dragon type
-                    document.getElementById("actionDropdownOriginDragonHolder").style.display = "none";
-                    // hide giant type
-                    document.getElementById("actionDropdownOriginGiantHolder").style.display = "none";
-
-                    const dropdown = document.getElementById("actionDropdownClass");
-                    // Add an event listener for when the value changes
-                    dropdownOrigin.addEventListener("change", function () {
-                        rulerSubType = "";
-                        document.getElementById("actionDropdownOriginDragonHolder").style.display = "none";
-                        document.getElementById("actionDropdownOriginGiantHolder").style.display = "none";
-                        // Get the selected value
-                        const selectedValue = dropdownOrigin.value;
-                        rulerOrigin = selectedValue;
-
-                        // disable all class bits and t hen turn on the right ones
-                        document.querySelectorAll(".ClassSelector").forEach((el) => {
-                            el.disabled = false;
-                        });
-
-                        if (selectedValue == "Dragon") {
-                            rulerSubType = "OrderDragon";
-                            // show the dragon selection
-                            document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                            // dont leave ranger
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (dragonDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-                            //   document.getElementById("Ranger").disabled = true;
-                            if (rulerClass == "Ranger") {
-                                rulerClass = "Warrior";
-                            }
-                        }
-                        if (selectedValue.indexOf("Giant") != -1) {
-                            // show the dragon selection
-                            document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-
-                            rulerSubType = "GiantFire";
-                            // dont leave ranger
-
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (giantDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-
-                            if (rulerClass == "Ranger") {
-                                rulerClass = "Warrior";
-                            }
-                        }
-                        if (selectedValue == "Eldritch") {
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (eldritchDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-                            // no defender, ranger, or warrior?
-                            if (
-                                rulerClass == "Ranger" ||
-                                rulerClass == "Warrior" ||
-                                rulerClass == "Defender" ||
-                                rulerClass == "Spellblade" ||
-                                rulerClass == "Death Knight"
-                            ) {
-                                rulerClass = "Ritualist";
-                                document.getElementById("actionDropdownClass").value = "Ritualist";
-                            }
-                        }
-
-                        ResetAll();
-
-                        //UpdatePage();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    // Add an event listener for when the value changes
-                    dropdownOriginDragon.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdownOriginDragon.value;
-                        rulerSubType = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    dropdownOriginGiant.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdownOriginGiant.value;
-                        rulerSubType = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    // Add an event listener for when the value changes
-                    dropdown.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdown.value;
-                        rulerClass = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-                // dynamic load classes
-                var classesList = [];
-               // if (showBetaTooltip.checked) {
-                   // document.getElementById("Notes").innerHTML = "Elementalist unlock lines have errors, read the skills";
-                  //  document.getElementById("shareSection").style.display= "none";
-                  //  shareSection
-                    classesList = [
-                        "Warrior",
-                        "Defender",
-                        "Ranger",
-                        "Elementalist",
-                        "Ritualist",
-                        "Warlock",
-                        "Spellblade",
-                        "Death Knight",
-                        "Battlesaint"
-                    ];
-               // } else {
-                //    classesList = ["Warrior", "Defender", "Ranger", "Mage", "Ritualist", "Spellblade", "Death Knight"];
-                //}
-                populateSelect("actionDropdownClass", classesList);
+                document.getElementById("selectionsBackdrop").addEventListener("click", closePanel);
                 if (searchKeyword) {
                     TestLoad(searchKeyword);
                 } else {
                     ResetAll();
-                    // UpdatePage();
                 }
                 HbbPickers();
-                
-                
-                
-                // if (showBetaTooltip.checked) {
-    // Combine the original jsonData with the beta entries
-   // jsonHeroSkills = [...jsonHeroSkills, ...extraSkills];
-      //  jsonHeroSkillsLocalized = [...jsonHeroSkillsLocalized, ...extraSkills];
-//}   
-        //        jsonUnitAbilities = [...jsonUnitAbilities,...extraAbilities];
-        //        jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized,...extraAbilities];
             }
 
             // Copy Share Link: the link to the hero as it is now, in the field and on the clipboard
@@ -228,74 +60,66 @@
                 });
             }
 
-            // The hero's ruler type, dragon type or clan, and class as rows of buttons. Each sets its select and tells it, as
-            // choosing in the select did (HandlePage's listeners: the trees are made again); the selects stay, hidden, as
-            // Hero.js reads and sets them (a shared link's hero). HbbSync shows what they hold: the chosen buttons, the
-            // classes a ruler type can't be, the dragon types for a Dragon Lord, the clans for a Giant King
-            const HBB_RULERS = {
-                Champion: ["champion", "Champion"],
-                Wizard: ["wizard_king", "Wizard King"],
-                Dragon: ["dragon_lord", "Dragon Lord"],
-                Eldritch: ["eldritch_sovereign", "Eldritch Sovereign"],
-                Giant: ["giant_king", "Giant King"],
-                Vampire: ["elder_vampire", "Elder Vampire"],
-                // a hero who isn't the ruler: the Champion's tree without Command (SetUpTreeNodes in Hero.js)
-                Hero: ["", "Hero"]
-            };
-            const HBB_DRAGONS = {
-                OrderDragon: ["order", "Order"],
-                AstralDragon: ["arcana", "Astral"],
-                NatureDragon: ["nature", "Nature"],
-                ChaosDragon: ["chaos", "Chaos"],
-                MateriumDragon: ["matter", "Materium"],
-                ShadowDragon: ["shadow", "Shadow"]
-            };
-            const HBB_CLANS = {
-                GiantFire: ["fire_giant_king", "Fire"],
-                GiantFrost: ["frost_giant_king", "Frost"],
-                GiantStorm: ["storm_giant_king", "Storm"],
-                GiantRock: ["rock_giant_king", "Rock"]
-            };
-            const HBB_CLASS_ICONS = {
-                Warrior: "classWarrior",
-                Defender: "classDefender",
-                Ranger: "classRanger",
-                Elementalist: "classMage",
-                Ritualist: "classRitualist",
-                Warlock: "classWarlock",
-                Spellblade: "classSpellblade",
-                "Death Knight": "classDeathknight",
-                Battlesaint: "classBattlesaint"
-            };
+            // The hero's ruler type, dragon type or clan, and class as rows of buttons, all from the game's data: the rulers and
+            // their types from HeroSkillSources.json's builder (Hero.js), the classes from its own list, their pictures and the
+            // classes a ruler type can't be from FactionCreation.json, as in the Faction Creator. A choice makes the trees
+            // again (ResetAll)
+            const HbbCreation = (type, name) => jsonFactionCreation.find((x) => x.type === type && x.name === name);
+            // a ruler type's kind of ruler, as the game names it (Dragon Lord), and the classes it can't be
+            const HbbBarred = () => (HbbCreation("Ruler Origin", BuilderRuler().ruler)?.incompatible || []).map((x) => x.name);
+
+            function HbbChip(holder, value, html, choose) {
+                const button = document.createElement("button");
+                button.className = "wm-sort hbb-chip";
+                button.dataset.value = value;
+                button.innerHTML = html;
+                button.onclick = () => {
+                    if (button.classList.contains("selected")) return;
+                    choose();
+                    // a class the ruler type can't be (a Dragon Lord is no Ranger) makes way for the first it can
+                    if (HbbBarred().includes(rulerClass)) rulerClass = jsonHeroSkillSources.classes.find((c) => !HbbBarred().includes(c.name)).name;
+                    ResetAll();
+                    HbbSync();
+                };
+                document.getElementById(holder).append(button);
+                return button;
+            }
+
+            const HbbPortrait = (entry) => '<img src="/evolved/Icons/FactionCreation/' + entry.icon + '.png" alt="" />';
 
             function HbbPickers() {
-                const row = (holder, selectId, labels) => {
-                    const select = document.getElementById(selectId);
-                    for (const option of select.options) {
-                        const button = document.createElement("button");
-                        button.className = "wm-sort hbb-chip";
-                        button.dataset.value = option.value;
-                        button.innerHTML = labels(option.value, option.textContent);
-                        button.onclick = () => {
-                            if (option.disabled || select.value === option.value) return;
-                            select.value = option.value;
-                            select.dispatchEvent(new Event("change"));
-                            HbbSync();
-                        };
-                        document.getElementById(holder).append(button);
-                    }
-                };
-                const portrait = (id) => '<img src="/evolved/Icons/FactionCreation/' + id + '.png" alt="" />';
-                row("hbbRulers", "actionDropdownOrigin", (v, text) => (v === "Hero" ? "<hero></hero>" : portrait(HBB_RULERS[v][0])) + HBB_RULERS[v][1]);
-                // Hero, not a ruler type, set a little apart from them
-                document.querySelector('#hbbRulers .hbb-chip[data-value="Hero"]').classList.add("hbb-chip-apart");
-                row("hbbDragons", "actionDropdownOriginDragon", (v) => "<" + HBB_DRAGONS[v][0] + "></" + HBB_DRAGONS[v][0] + ">" + HBB_DRAGONS[v][1]);
-                row("hbbGiants", "actionDropdownOriginGiant", (v) => portrait(HBB_CLANS[v][0]) + HBB_CLANS[v][1]);
-                row("hbbClasses", "actionDropdownClass", (v, text) => {
-                    const tag = HBB_CLASS_ICONS[v];
-                    return (tag ? "<" + tag + "></" + tag + ">" : "") + text;
-                });
+                for (const name of new Set(jsonHeroSkillSources.builder.rulers.map((r) => r.ruler))) {
+                    const link = RulerLink(name);
+                    const origin = HbbCreation("Ruler Origin", name);
+                    const button = HbbChip("hbbRulers", link, (origin ? HbbPortrait(origin) : "<hero></hero>") + name, () => {
+                        rulerOrigin = link;
+                        // the first of its types, as the game lists them
+                        rulerSubType = BuilderTypes(link)[0].type ? RulerLink(BuilderTypes(link)[0].type) : "";
+                    });
+                    // a hero, not a ruler type, set a little apart from them
+                    if (!origin) button.classList.add("hbb-chip-apart");
+                }
+                for (const c of jsonHeroSkillSources.classes)
+                    HbbChip("hbbClasses", c.name, "<" + c.icon + "></" + c.icon + ">" + c.name, () => (rulerClass = c.name));
                 HbbSync();
+            }
+
+            // the ruler's types, by the words that tell them apart: a Dragon Lord's six by affinity (Order), a Giant King's
+            // clans by element (Storm)
+            function HbbTypes() {
+                const types = BuilderTypes(rulerOrigin).filter((r) => r.type);
+                const holder = document.getElementById("hbbTypes");
+                holder.innerHTML = "";
+                document.getElementById("hbbTypePick").hidden = !types.length;
+                const shared = types.map((r) => r.type.split(" ")).reduce((a, b) => a.filter((w) => b.includes(w)), (types[0]?.type || "").split(" "));
+                for (const { type } of types) {
+                    const entry = HbbCreation("SubType", type);
+                    const word = type.split(" ").filter((w) => !shared.includes(w)).join(" ");
+                    // the affinity's own icon, not the empire's
+                    const icon = entry.affinity ? entry.affinity.replaceAll("empire", "") : HbbPortrait(entry);
+                    HbbChip("hbbTypes", RulerLink(type), icon + word, () => (rulerSubType = RulerLink(type)));
+                    document.getElementById("hbbTypeLabel").textContent = entry.affinity ? "Affinity" : "Clan";
+                }
             }
 
             // A ruler's or class's tree starts 10-155px into its column (the skills' places in the data): its column is pulled
@@ -352,39 +176,18 @@
                 space.style.zoom = scale < 1 ? String(scale) : "";
             }
 
+            // the buttons as the hero is: the chosen ones, the types of its ruler, the classes it can't be; and the trees'
+            // headings, which name them
             function HbbSync() {
-                // what Hero.js holds, which a ruler type can change without its select (a Dragon Lord's Ranger is a Warrior)
-                if (typeof rulerOrigin !== "undefined" && rulerOrigin) document.getElementById("actionDropdownOrigin").value = rulerOrigin;
-                if (typeof rulerClass !== "undefined" && rulerClass) document.getElementById("actionDropdownClass").value = rulerClass;
-                if (typeof rulerSubType !== "undefined" && rulerSubType) {
-                    for (const id of ["actionDropdownOriginDragon", "actionDropdownOriginGiant"]) {
-                        const select = document.getElementById(id);
-                        if ([...select.options].some((o) => o.value === rulerSubType)) select.value = rulerSubType;
-                    }
-                }
-                const origin = document.getElementById("actionDropdownOrigin").value;
-                // the classes the ruler type can't be, as choosing it marks them (a hero opened from a link too)
-                const barred = { Dragon: dragonDisableList, Giant: giantDisableList, Eldritch: eldritchDisableList }[origin] || [];
-                document.querySelectorAll(".ClassSelector").forEach((o) => (o.disabled = barred.includes(o.id)));
-                const mark = (holder, selectId) => {
-                    const select = document.getElementById(selectId);
+                HbbTypes();
+                const barred = HbbBarred();
+                for (const [holder, chosen] of [["hbbRulers", rulerOrigin], ["hbbTypes", rulerSubType], ["hbbClasses", rulerClass]])
                     document.querySelectorAll("#" + holder + " .hbb-chip").forEach((b) => {
-                        const option = [...select.options].find((o) => o.value === b.dataset.value);
-                        b.classList.toggle("selected", select.value === b.dataset.value);
-                        b.disabled = !!option?.disabled;
+                        b.classList.toggle("selected", b.dataset.value === chosen);
+                        b.disabled = holder === "hbbClasses" && barred.includes(b.dataset.value);
                     });
-                };
-                mark("hbbRulers", "actionDropdownOrigin");
-                mark("hbbDragons", "actionDropdownOriginDragon");
-                mark("hbbGiants", "actionDropdownOriginGiant");
-                mark("hbbClasses", "actionDropdownClass");
-                document.getElementById("hbbDragonPick").hidden = origin !== "Dragon";
-                document.getElementById("hbbGiantPick").hidden = origin !== "Giant";
-                // the trees' headings name them
-                const sub = origin === "Dragon" ? document.getElementById("actionDropdownOriginDragon") : origin === "Giant" ? document.getElementById("actionDropdownOriginGiant") : null;
-                const ruler = sub ? sub.options[sub.selectedIndex].textContent : HBB_RULERS[origin]?.[1] || origin;
-                document.getElementById("hbbRulerLabel").textContent = ruler + " Skills";
-                document.getElementById("hbbClassLabel").textContent = document.getElementById("actionDropdownClass").value + " Skills";
+                document.getElementById("hbbRulerLabel").textContent = (BuilderRuler().type || BuilderRuler().ruler) + " Skills";
+                document.getElementById("hbbClassLabel").textContent = rulerClass + " Skills";
             }
         </script>
 
@@ -411,13 +214,12 @@
                 <a class="wm-sort fc-list-link" href="/evolved/HTML/HeroSkillsList.html">Skill List</a>
             </div>
 
-            <!-- the hero: ruler type (and dragon type or clan) and class as buttons (HbbPickers), which set the selects
-                 Hero.js reads and sets; the build's skill points left, the level it needs, and its name. A row each, its
-                 name in a column before it, so that the rows start at one edge -->
+            <!-- the hero: ruler type (and dragon type or clan) and class as buttons (HbbPickers); the build's skill points left,
+                 the level it needs, and its name. A row each, its name in a column before it, so that the rows start at one
+                 edge -->
             <div class="hbb-picks">
                 <div class="hbb-pick"><span class="wm-label">Ruler</span><div id="hbbRulers" class="wm-choices"></div></div>
-                <div class="hbb-pick" id="hbbDragonPick"><span class="wm-label">Affinity</span><div id="hbbDragons" class="wm-choices"></div></div>
-                <div class="hbb-pick" id="hbbGiantPick"><span class="wm-label">Clan</span><div id="hbbGiants" class="wm-choices"></div></div>
+                <div class="hbb-pick" id="hbbTypePick" hidden><span class="wm-label" id="hbbTypeLabel"></span><div id="hbbTypes" class="wm-choices"></div></div>
                 <div class="hbb-pick"><span class="wm-label">Class</span><div id="hbbClasses" class="wm-choices"></div></div>
                 <div class="hbb-pick">
                     <label class="wm-label" for="buildNameInput">Build</label>
@@ -441,37 +243,6 @@
                         />
                     </div>
                 </div>
-            </div>
-
-            <div hidden>
-                <select id="actionDropdownOrigin">
-                    <option id="Champion" value="Champion">Champion</option>
-                    <option id="Wizard" value="Wizard">Wizard King</option>
-                    <option id="Dragon" value="Dragon">Dragon Lord</option>
-                    <option id="Eldritch" value="Eldritch">Eldritch Sovereign</option>
-                    <option id="Giant" value="Giant">Giant King</option>
-                    <option id="Vampire" value="Vampire">Elder Vampire</option>
-                    <option id="Hero" value="Hero">Hero</option>
-                </select>
-                <div id="actionDropdownOriginDragonHolder">
-                    <select id="actionDropdownOriginDragon">
-                        <option id="orderDragon" value="OrderDragon">Order Dragon</option>
-                        <option id="astralDragon" value="AstralDragon">Astral Dragon</option>
-                        <option id="natureDragon" value="NatureDragon">Nature Dragon</option>
-                        <option id="chaosDragon" value="ChaosDragon">Chaos Dragon</option>
-                        <option id="materiumDragon" value="MateriumDragon">Materium Dragon</option>
-                        <option id="shadowDragon" value="ShadowDragon">Shadow Dragon</option>
-                    </select>
-                </div>
-                <div id="actionDropdownOriginGiantHolder">
-                    <select id="actionDropdownOriginGiant">
-                        <option id="GiantFire" value="GiantFire">Fire Giant King</option>
-                        <option id="GiantFrost" value="GiantFrost">Frost Giant King</option>
-                        <option id="GiantStorm" value="GiantStorm">Storm Giant King</option>
-                        <option id="GiantRock" value="GiantRock">Rock Giant King</option>
-                    </select>
-                </div>
-                <select id="actionDropdownClass"></select>
             </div>
 
             <!-- the trees: the ruler's, the class's and the signature skills, side by side; scrolling alone where the window

@@ -75,17 +75,8 @@ function addOrSubtract(extraAffinity, add) {
     return extraAffinity;
 }
 
-const extraTomesForTheorycrafting = [];
-
-let theorycraftTomesAdded = false;
-
 function SetRandomStart(overwriteParameter) {
     document.getElementById("selectionsBackdrop").addEventListener("click", toggleOriginButtons);
-    if (!theorycraftTomesAdded) {
-        jsonTomes.push(...extraTomesForTheorycrafting);
-        jsonTomesLocalized.push(...extraTomesForTheorycrafting);
-        theorycraftTomesAdded = true;
-    }
     if (searchKeyword != undefined && !overwriteParameter) {
         RebuildFromParam(searchKeyword);
         RecalculateStats(true);
@@ -531,36 +522,13 @@ function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
     if (isInvalid && currentTomeList.indexOf(origin) !== currentTomeList.lastIndexOf(origin)) {
         spa.innerHTML += '<p style="color:#e05252;margin-top:8px;font-weight:bold;">Already in the tome path</p>';
     } else if (isInvalid && origin.tier >= 2) {
-        var req = tomeRequirements[origin.tier];
-        var partialList = currentTomeList.slice(0, index);
-        var partialAffinity = GetAffinityTotalFromList(
-            GetCurrentChoiceList(),
-            partialList,
-            currentSubType,
-            currentSubCulture,
-            currentSubSociety1,
-            currentSubSociety2
-        );
-        var tomeCountOk = partialList.length >= req.minTomes;
-        var affinityOk =
-            req.minAffinity === 0 || GetAffinityMatches(partialAffinity, origin.affinities, req.minAffinity - 1);
-
-        var warnHtml = '<p style="color:#e05252;margin-top:8px;font-weight:bold;">Requirements not met!</p>';
-        if (!tomeCountOk) {
-            warnHtml += '<p style="color:#e05252;">Needs ' + req.minTomes + " tomes before this one</p>";
-        }
-        if (!affinityOk && "affinities" in origin) {
-            var affinityIcons = origin.affinities
-                .split(", ")
-                .map(function (p) {
-                    var match = p.match(/<\w+><\/\w+>/);
-                    return match ? match[0] : "";
-                })
-                .filter(function (p) {
-                    return p !== "";
-                });
-            warnHtml += '<p style="color:#e05252;">Needs ' + req.minAffinity + "+ " + affinityIcons.join(" ") + "</p>";
-        }
+        const path = currentTomeList.slice(0, index);
+        const tier = jsonTomeExtras.tiers[origin.tier];
+        const warn = (text) => '<p style="color:#e05252;">' + text + "</p>";
+        let warnHtml = '<p style="color:#e05252;margin-top:8px;font-weight:bold;">Requirements not met!</p>';
+        if (path.length < tier.tomes) warnHtml += warn("Needs " + tier.tomes + " tomes before this one");
+        if (TierFull(origin, path)) warnHtml += warn("Only " + tier.most + " tome of tier " + ["", "I", "II", "III", "IV", "V"][origin.tier]);
+        if (!TomeAffinityMet(origin, PathAffinity(path))) warnHtml += warn("Needs " + TomeRequirementText(origin));
         spa.innerHTML += warnHtml;
     }
 
@@ -1261,93 +1229,50 @@ function SetSkillPreview(span, origin) {
     }
 }
 
-var RangerClassList = [
-    "blowgun",
-    "bow",
-    "crossbow",
-    "heavy_magelock_rifle",
-    "sword_and_crossbow",
-    "pantheon_crowmasters_bow",
-    "pantheon_hunters_crossbow",
-    "pantheon_umbral_demonslayers_bow",
-    "godir_bow"
-];
-var DefenderClassList = [
-    "axe_and_shield",
-    "glaive",
-    "handaxe_and_shield",
-    "mace_and_shield",
-    "reaver_halberd",
-    "hammer_and_shield",
-    "spear",
-    "sword_and_shield",
-    "materium_dragon",
-    "order_dragon",
-    "pantheon_lashers_sword_and_shield",
-    "pantheon_captains_axe_and_shield",
-    "godir_sword_and_shield",
-    "pantheon_tyrants_sword_and_shield",
-    "pantheon_veterans_pike"
-];
-var MageClassList = [
-    "blight_orb",
-    "fire_orb",
-    "frost_orb",
-    "lightning_orb",
-    "spirit_orb",
-    "pantheon_orb_of_necromancy",
-    "relic_of_mind",
-    "relic_of_havoc",
-    "relic_of_the_cosmos",
-    "astral_dragon"
-];
-var WarriorClassList = [
-    "bladed_mace",
-    "cestus",
-    "flaming_greatclub",
-    "greataxe",
-    "greatsword",
-    "lance",
-    "lance_of_glory",
-    "pantheon_martial_cestus",
-    "chaos_dragon",
-    "shadow_dragon",
-    "pantheon_umbral_warriors_greataxe",
-    "pantheon_berserkers_axe",
-    "pantheon_earthshakers_hammer",
-    "pantheon_slayer_sword",
-    "godir_greataxe"
-];
-var RitualistClassList = [
-    "blight_staff",
-    "fire_staff",
-    "lightning_staff",
-    "purging_staff",
-    "spirit_staff",
-    "staff_of_the_primal_spirit",
-    "druids_staff",
-    "relic_of_flesh",
-    "nature_dragon",
-    "pantheon_cryomancers_staff",
-    "pantheon_umbral_direcasters_staff",
-    "pantheon_druids_staff"
-];
+// the class an old link's ruler had, by the starting weapon or dragon type it names: links from before a ruler's class was a
+// choice of its own. What those links hold, not the game's data: it has no such loadouts any more. By the class's id
+const OLD_LOADOUT_CLASSES = {
+    ranger: [
+        "blowgun", "bow", "crossbow", "heavy_magelock_rifle", "sword_and_crossbow", "pantheon_crowmasters_bow",
+        "pantheon_hunters_crossbow", "pantheon_umbral_demonslayers_bow", "godir_bow"
+    ],
+    defender: [
+        "axe_and_shield", "glaive", "handaxe_and_shield", "mace_and_shield", "reaver_halberd", "hammer_and_shield", "spear",
+        "sword_and_shield", "materium_dragon", "order_dragon", "pantheon_lashers_sword_and_shield",
+        "pantheon_captains_axe_and_shield", "godir_sword_and_shield", "pantheon_tyrants_sword_and_shield", "pantheon_veterans_pike"
+    ],
+    warrior: [
+        "bladed_mace", "cestus", "flaming_greatclub", "greataxe", "greatsword", "lance", "lance_of_glory",
+        "pantheon_martial_cestus", "chaos_dragon", "shadow_dragon", "pantheon_umbral_warriors_greataxe",
+        "pantheon_berserkers_axe", "pantheon_earthshakers_hammer", "pantheon_slayer_sword", "godir_greataxe"
+    ],
+    ritualist: [
+        "blight_staff", "fire_staff", "lightning_staff", "purging_staff", "spirit_staff", "staff_of_the_primal_spirit",
+        "druids_staff", "relic_of_flesh", "nature_dragon", "pantheon_cryomancers_staff", "pantheon_umbral_direcasters_staff",
+        "pantheon_druids_staff"
+    ]
+};
 
-function GetClassFromWeaponId(id) {
-    if (RangerClassList.includes(id)) {
-        return "Ranger";
-    } else if (DefenderClassList.includes(id)) {
-        return "Defender";
-    } else if (MageClassList.includes(id)) {
-        return "Mage";
-    } else if (WarriorClassList.includes(id)) {
-        return "Warrior";
-    } else if (RitualistClassList.includes(id)) {
-        return "Ritualist";
-    }
-    {
-        return "Mage";
-    }
+// its class in FactionCreation.json: a Mage's, now named Elementalist, for the orbs, the relics and anything else
+function OldLoadoutClass(loadout) {
+    const id = Object.keys(OLD_LOADOUT_CLASSES).find((c) => OLD_LOADOUT_CLASSES[c].includes(loadout)) || "mage";
+    return jsonFactionCreation.find((x) => x.type === "Class" && x.id === id);
+}
+
+// the spell a tome's skill gives. The dump leaves the link out of Call young Dragon and the Architect's Conjure Elemental:
+// those by their name
+function TomeSpellId(skill) {
+    return skill.spell_slug || (/Spell/.test(skill.type) ? jsonSpells.find((s) => s.name === skill.name)?.id : undefined);
+}
+
+// the version a tome gives of a spell with several under one id (SpellBook.json's, in the dump's words): Ancestral Harmony
+// names a Primal culture's own animal, and Conjure Elemental summons the spirit of the Architects' affinity
+function TomeSpell(id, tome) {
+    const versions = jsonSpells.filter((s) => s.id === id);
+    const words = (text) => text.replace(/<[^>]*>|\s+/g, "");
+    const own = jsonSpellBook.spells.filter((s) => s.id === id && s.sources.some((x) => x.kind === "Tome" && x.id === tome.id));
+    const version = own.find((s) => s.variant && currentSubCulture?.name?.endsWith(s.variant)) || own[0];
+    return versions.find((s) => version && words(s.description) === words(version.description)) || versions[0];
 }
 
 function SetTomePreview(span, origin) {
@@ -1465,11 +1390,7 @@ function SetTomePreview(span, origin) {
             }
             // normal spell
             else {
-                // call young dragon failing? loc will fail here
-                if (origin.skills[index].name == "Call young Dragon") {
-                    origin.skills[index].spell_slug = "call_young_dragon";
-                }
-                const spellEN = findBy(jsonSpells, "id", origin.skills[index].spell_slug);
+                const spellEN = findBy(jsonSpells, "id", TomeSpellId(origin.skills[index]));
                 const spell = findBy(jsonSpellsLocalized, "resid", spellEN.resid);
                 span.innerHTML += '<bullet> <img width="20px" src="' + SpellIconSrc(spell) + '">' + spell.name + "</bullet>";
             }
@@ -1513,21 +1434,14 @@ function CollectAllPartsForOverview(fromload) {
     var ExtraTomelist = [];
     ExtraTomelist.push(...currentTomeList);
 
-    for (let v = 0; v < jsonTomes.length; v++) {
-        if (currentSubCulture != "") {
-            // the culture's tome: the sub-culture's ("Oathsworn - Strife", "Reaver - Federated" for Federate), or the
-            // culture's own where its sub-cultures have none (the Architect's)
-            const tome = jsonTomes[v].name;
-            if (tome === currentCulture.name || (tome.startsWith(currentCulture.name + " - ") && tome.includes(currentSubCulture.name))) {
-                // if subcutlure
-                ExtraTomelist.push(jsonTomes[v]);
-            }
-        } else {
-            if (jsonTomes[v].name.indexOf(currentCulture.name) != -1) {
-                ExtraTomelist.push(jsonTomes[v]);
-            }
-        }
-    }
+    // the culture's tome (TomeExtras.json): its sub-culture's, or the culture's own where its sub-cultures have none (the
+    // Architect's)
+    ExtraTomelist.push(
+        ...jsonTomes.filter((tome) => {
+            const { culture, sub_culture } = TomeExtra(tome);
+            return culture === currentCulture.name && (!sub_culture || sub_culture === currentSubCulture.name);
+        })
+    );
 
     ExtraTomelist.sort((a, b) => a.tier - b.tier);
     // from all tomes
@@ -1535,8 +1449,9 @@ function CollectAllPartsForOverview(fromload) {
         if ("skills" in ExtraTomelist[index]) {
             for (let i = 0; i < ExtraTomelist[index].skills.length; i++) {
                 // found a spell
-                if ("spell_slug" in ExtraTomelist[index].skills[i]) {
-                    listOfAllCurrentSpellsSlugs.push(ExtraTomelist[index].skills[i], ExtraTomelist[index]);
+                const spell_slug = TomeSpellId(ExtraTomelist[index].skills[i]);
+                if (spell_slug) {
+                    listOfAllCurrentSpellsSlugs.push({ ...ExtraTomelist[index].skills[i], spell_slug }, ExtraTomelist[index]);
                 }
                 if ("unit_slug" in ExtraTomelist[index].skills[i]) {
                     listOfAllCurrentUnitSlugs.push(ExtraTomelist[index].skills[i], ExtraTomelist[index]);
@@ -1725,7 +1640,7 @@ function CreateSpellIcon(listEntry, colorEntry) {
 
     // get spell already
 
-    var spellData = jsonSpells.find((entry) => entry.id == listEntry.spell_slug);
+    var spellData = TomeSpell(listEntry.spell_slug, colorEntry);
     const listEntryLoc = findBy(jsonSpellsLocalized, "resid", spellData.resid);
 
     text.innerHTML = " " + listEntryLoc.name;
@@ -1742,7 +1657,7 @@ function CreateSpellIcon(listEntry, colorEntry) {
     const iDiv = fragment.firstElementChild;
 
     document.getElementById("hiddentooltips").appendChild(iDiv);
-    var toolTip = showSpell(listEntry.spell_slug, false, iDiv).firstElementChild;
+    var toolTip = showSpell(spellData, false, iDiv).firstElementChild;
 
     var newSpan = document.createElement("div");
 
@@ -2085,203 +2000,60 @@ function ShowSiegeProjectsOverview(list) {
     container.appendChild(section);
 }
 
-function checkIfT5(jsonEntries) {
-    // Check if an entry with t5 already exists
-    const entryExists = jsonEntries.some((entry) => entry.tier === 5);
+// What a tome asks of an empire is the game's, in TomeExtras.json (aow4_diff_tools' tomes.py): its tier's number of tomes
+// before it and most of the tier ("tiers": one of tier V), its affinities ("requirement": a list of which any one will do),
+// and the traits that waive those of a tier's tomes once the empire has enough of all six ("waivers": Empire of the Cosmos)
 
-    // If not, add the new entry
-    return entryExists;
+// an empire's affinities with a tome path, by their text icons ({empirechaos: 4})
+function PathAffinity(path) {
+    const total = GetAffinityTotalFromList(GetCurrentChoiceList(), path, currentSubType, currentSubCulture, currentSubSociety1, currentSubSociety2);
+    return Object.fromEntries([...total.matchAll(/<(empire\w+)><\/\1>\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]));
 }
 
-// Source of truth for tier unlock requirements.
-const tomeRequirements = {
-    2: { minTomes: 2, minAffinity: 0 },
-    3: { minTomes: 4, minAffinity: 3 },
-    4: { minTomes: 6, minAffinity: 6 },
-    5: { minTomes: 8, minAffinity: 8 }
-};
-
-// If pathLength is provided, simulates the path up to that index.
-// Used to show which tomes are valid when inserting a new one in the middle of the list.
-function GetNextSetOfTomes(pathLength) {
-    var savedTomeList, savedAffinityTotal, affinitySummary, savedAffinityHtml;
-    if (pathLength !== undefined) {
-        savedTomeList = currentTomeList;
-        savedAffinityTotal = currentAffinityTotal;
-        affinitySummary = document.getElementById("currentAffinity");
-        savedAffinityHtml = affinitySummary.innerHTML;
-
-        currentTomeList = savedTomeList.slice(0, pathLength);
-        currentAffinityTotal = GetAffinityTotalFromList(
-            GetCurrentChoiceList(),
-            currentTomeList,
-            currentSubType,
-            currentSubCulture,
-            currentSubSociety1,
-            currentSubSociety2
-        );
-        affinitySummary.innerHTML = affinityToDisplayHtml(currentAffinityTotal);
-    }
-
-    var listOfNextTomes = [];
-
-    for (let i = 0; i < jsonTomes.length; i++) {
-        // all tier 1
-        if (jsonTomes[i].tier === 1) {
-            if (!isInArray(currentTomeList, jsonTomes[i])) {
-                listOfNextTomes.push(jsonTomes[i]);
-            }
-        }
-    }
-
-    if (currentTomeList.length >= tomeRequirements[2].minTomes) {
-        // allow tier 2 tomes
-        for (let i = 0; i < jsonTomes.length; i++) {
-            if (jsonTomes[i].tier === 2) {
-                if (!isInArray(currentTomeList, jsonTomes[i])) {
-                    listOfNextTomes.push(jsonTomes[i]);
-                }
-            }
-        }
-    }
-    if (currentTomeList.length >= tomeRequirements[3].minTomes) {
-        // allow tier 3 tomes
-        for (let i = 0; i < jsonTomes.length; i++) {
-            if (jsonTomes[i].tier === 3) {
-                // 3 affinity
-                if (
-                    GetAffinityMatches(
-                        currentAffinityTotal,
-                        jsonTomes[i].affinities,
-                        tomeRequirements[3].minAffinity - 1
-                    ) ||
-                    checkEmpireOfCosmos(1)
-                ) {
-                    if (!isInArray(currentTomeList, jsonTomes[i])) {
-                        listOfNextTomes.push(jsonTomes[i]);
-                    }
-                }
-            }
-        }
-    }
-    if (currentTomeList.length >= tomeRequirements[4].minTomes) {
-        // allow tier 4 tomes
-        for (let i = 0; i < jsonTomes.length; i++) {
-            if (jsonTomes[i].tier === 4) {
-                // 6 affinity
-                if (
-                    GetAffinityMatches(
-                        currentAffinityTotal,
-                        jsonTomes[i].affinities,
-                        tomeRequirements[4].minAffinity - 1
-                    ) ||
-                    checkEmpireOfCosmos(2)
-                ) {
-                    if (!isInArray(currentTomeList, jsonTomes[i])) {
-                        listOfNextTomes.push(jsonTomes[i]);
-                    }
-                }
-            }
-        }
-    }
-    if (currentTomeList.length >= tomeRequirements[5].minTomes) {
-        // allow tier 5 tomes
-        for (let i = 0; i < jsonTomes.length; i++) {
-            if (jsonTomes[i].tier === 5) {
-                // tome of cosmos exception
-                if (jsonTomes[i].id == "tome_of_the_cosmos") {
-                    // requirement 2 of each OR 6 in 3
-                    if (tomeOfCosmosCheck()) {
-                        if (!checkIfT5(currentTomeList)) {
-                            if (!isInArray(currentTomeList, jsonTomes[i])) {
-                                listOfNextTomes.push(jsonTomes[i]);
-                            }
-                        }
-                    }
-                } else {
-                    // 8 affinity
-                    if (
-                        GetAffinityMatches(
-                            currentAffinityTotal,
-                            jsonTomes[i].affinities,
-                            tomeRequirements[5].minAffinity - 1
-                        ) ||
-                        checkEmpireOfCosmos(3)
-                    ) {
-                        // check if we dont already have a t5, we can only have 1
-                        if (!checkIfT5(currentTomeList)) {
-                            if (!isInArray(currentTomeList, jsonTomes[i])) {
-                                listOfNextTomes.push(jsonTomes[i]);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    if (pathLength !== undefined) {
-        currentTomeList = savedTomeList;
-        currentAffinityTotal = savedAffinityTotal;
-        affinitySummary.innerHTML = savedAffinityHtml;
-    }
-
-    return listOfNextTomes;
+// one requirement: some affinities together, or a number of them at a value each
+function AffinityMet(asks, affinity) {
+    const has = asks.of.map((a) => affinity[a] || 0);
+    if (asks.total) return has.reduce((a, b) => a + b, 0) >= asks.total;
+    return has.filter((n) => n >= asks.value).length >= asks.any;
 }
 
-function tomeOfCosmosCheck() {
-    // no empire of cosmos here
-
-    if (hasAllAffinitiesForEmpireOfCosmos(2) || hasAtleastThreeCosmos(6)) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-function hasAtleastThreeCosmos(number) {
-    const html = document.getElementById("currentAffinity").innerHTML;
-
-    const affinities = ["empirematter", "empirearcana", "empirechaos", "empirenature", "empireorder", "empireshadow"];
-
-    let count = 0;
-
-    for (const affinity of affinities) {
-        const regex = new RegExp(`<${affinity}big></${affinity}big>\\s*(\\d+)`);
-        const match = html.match(regex);
-
-        if (match && parseInt(match[1], 10) >= number) {
-            count++;
-        }
-    }
-
-    return count >= 3;
-}
-function checkEmpireOfCosmos(tierCheck) {
-    // no empire of cosmos here
-    if (currentSociety1.id != "empire_of_the_cosmos" && currentSociety2.id != "empire_of_the_cosmos") {
-        return false;
-    }
-
-    if (hasAllAffinitiesForEmpireOfCosmos(tierCheck)) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-function hasAllAffinitiesForEmpireOfCosmos(number) {
-    const html = document.getElementById("currentAffinity").innerHTML;
-
-    // List of affinity tags
-    const affinities = ["empirematter", "empirearcana", "empirechaos", "empirenature", "empireorder", "empireshadow"];
-
-    // Check if each affinity has a number >= 1 after it
-    return affinities.every((affinity) => {
-        const regex = new RegExp(`<${affinity}big></${affinity}big>\\s*(\\d+)`);
-        const match = html.match(regex);
-        return match && parseInt(match[1], 10) >= number;
+function TomeAffinityMet(tome, affinity) {
+    const asks = jsonTomeExtras.tomes[tome.id]?.requirement;
+    if (!asks || asks.some((a) => AffinityMet(a, affinity))) return true;
+    return [currentSociety1, currentSociety2].some((trait) => {
+        const waiver = jsonTomeExtras.waivers[trait?.id]?.[tome.tier];
+        return waiver && AffinityMet(waiver, affinity);
     });
+}
+
+// "3+ [Chaos] [Shadow]", "2+ each of [the six] or 6+ of any 3"
+function TomeRequirementText(tome) {
+    const icons = (asks) => asks.of.map((a) => "<" + a + "></" + a + ">").join(" ");
+    return jsonTomeExtras.tomes[tome.id].requirement
+        .map((a) => {
+            if (a.total) return a.total + "+ " + icons(a);
+            if (a.any < a.of.length) return a.value + "+ of any " + a.any;
+            return a.value + "+ " + (a.any > 1 ? "each of " : "") + icons(a);
+        })
+        .join(" or ");
+}
+
+// whether a path has all the tomes of a tome's tier it can
+function TierFull(tome, path) {
+    const { most } = jsonTomeExtras.tiers[tome.tier];
+    return !!most && path.filter((t) => t.tier === tome.tier).length >= most;
+}
+
+// the tomes an empire is offered next, a tier after the other; with pathLength, after that many of its path's tomes (to
+// insert one in the middle)
+function GetNextSetOfTomes(pathLength = currentTomeList.length) {
+    const path = currentTomeList.slice(0, pathLength);
+    const affinity = PathAffinity(path);
+    return Object.entries(jsonTomeExtras.tiers).flatMap(([tier, { tomes }]) =>
+        path.length < tomes
+            ? []
+            : jsonTomes.filter((t) => t.tier === Number(tier) && !isInArray(path, t) && !TierFull(t, path) && TomeAffinityMet(t, affinity))
+    );
 }
 
 // Returns the indices in currentTomeList of tomes whose requirements are no longer satisfied (e.g. after a mid-path removal or a change in ruler or culture).
@@ -2296,51 +2068,6 @@ function GetInvalidTomeIndices() {
     return invalid;
 }
 
-function GetAffinityMatches(affinityTotal, substringToCount, number) {
-    // if not mixed affinity
-    var moreThanNumber = false;
-    if (substringToCount.indexOf("2") != -1) {
-        var empireType = substringToCount.split(" ")[1];
-
-        affinityTotal = affinityTotal.replaceAll("  ", " ");
-
-        // Use a regular expression to find the tag and extract the number
-        const match = affinityTotal.match(new RegExp(`${empireType}\\s*(\\d+)`));
-
-        // Extract the number from the match result
-        const numberMatch = match ? parseInt(match[1]) : null;
-        // Use a regular expression to find all occurrences of the substring
-
-        // Check if the number of occurrences is greater than 4
-        moreThanNumber = numberMatch > number;
-    } else {
-        // mixed affinity
-        // split to both type
-        subSubtStringToCount = substringToCount.split(", ");
-
-        numberMatches = [];
-
-        for (let index = 0; index < subSubtStringToCount.length; index++) {
-            var empireType = subSubtStringToCount[index].split(" ")[1];
-
-            affinityTotal = affinityTotal.replaceAll("  ", " ");
-
-            // Use a regular expression to find the tag and extract the number
-            const match = affinityTotal.match(new RegExp(`${empireType}\\s*(\\d+)`));
-            numberMatches.push(match ? parseInt(match[1]) : 0);
-        }
-
-        var finalNumber = 0;
-        for (let index = 0; index < numberMatches.length; index++) {
-            finalNumber += numberMatches[index];
-        }
-
-        moreThanNumber = finalNumber > number;
-    }
-
-    return moreThanNumber;
-}
-
 function GetAllOrigins() {
     var listOfAllOrigins = [];
 
@@ -2349,7 +2076,6 @@ function GetAllOrigins() {
             listOfAllOrigins.push(jsonFactionCreation[i]);
         }
     }
-    listOfAllOrigins.sort((a, b) => a.id - b.id);
     return listOfAllOrigins;
 }
 
@@ -2361,7 +2087,6 @@ function GetAllCultures() {
             listOfAllOrigins.push(jsonFactionCreation[i]);
         }
     }
-    listOfAllOrigins.sort((a, b) => a.id - b.id);
     return listOfAllOrigins;
 }
 
@@ -2373,7 +2098,6 @@ function GetAllForms() {
             listOfAllOrigins.push(jsonFactionCreation[i]);
         }
     }
-    listOfAllOrigins.sort((a, b) => a.id - b.id);
     return listOfAllOrigins;
 }
 
@@ -2397,26 +2121,16 @@ function GetAllSocietyTraits() {
     for (let i = 0; i < jsonFactionCreation2.length; i++) {
         if (jsonFactionCreation2[i].type === "society") {
             if (jsonFactionCreation2[i].enabled === true) {
-                if (jsonFactionCreation2[i].id != "guardians_of_nature__goodact__") {
-                    listOfAllOrigins.push(jsonFactionCreation2[i]);
-                }
+                listOfAllOrigins.push(jsonFactionCreation2[i]);
             }
         }
     }
-    listOfAllOrigins.sort((a, b) => a.id - b.id);
     return listOfAllOrigins;
 }
 
+// the Ascensions and Secret Spells, the hero skills the game's Pantheon gives a ruler (HeroSkillSources.json)
 function GetAllAscensions() {
-    var listOfAllOrigins = [];
-
-    for (let i = 0; i < jsonHeroSkills.length; i++) {
-        if (jsonHeroSkills[i].name.indexOf("Ascension") != -1 || jsonHeroSkills[i].name.indexOf("Secret Spell") != -1) {
-            listOfAllOrigins.push(jsonHeroSkills[i]);
-        }
-    }
-    listOfAllOrigins.sort((a, b) => a.name - b.name);
-    return listOfAllOrigins;
+    return jsonHeroSkills.filter((s) => (jsonHeroSkillSources.skills[s.id] || []).some((x) => x.kind === "Ascension" || x.kind === "Secret Spell"));
 }
 
 function GetAllAmbitions() {
@@ -2427,7 +2141,6 @@ function GetAllAmbitions() {
             listOfAllOrigins.push(jsonHeroAmbitions[i]);
         }
     }
-    listOfAllOrigins.sort((a, b) => a.name - b.name);
     return listOfAllOrigins;
 }
 
@@ -2441,7 +2154,6 @@ function GetAllSubTypes() {
             }
         }
     }
-    listOfAllSubTypes.sort((a, b) => a.id - b.id);
     return listOfAllSubTypes;
 }
 
@@ -2481,7 +2193,6 @@ function GetAllSubProphecySetups(entry) {
             }
         }
     }
-    listOfAllSubTypes.sort((a, b) => a.id - b.id);
     return listOfAllSubTypes;
 }
 function GetAllClasses() {
@@ -2492,7 +2203,6 @@ function GetAllClasses() {
             listofallClasses.push(jsonFactionCreation[i]);
         }
     }
-    listofallClasses.sort((a, b) => a.id - b.id);
     return listofallClasses;
 }
 
@@ -2981,22 +2691,16 @@ function reversLookUp(code) {
     // 6 = loadout
     // old loadout, new subtype
     var lookUp = splitcode[6];
-    var TempReplacementForClass = "";
+    let oldClass;
     if (lookUp != "s") {
-        var numbernew = jsonBuilderLookUp[hexToDecimal(lookUp)].id;
-
-        for (let index = 0; index < jsonFactionCreation.length; index++) {
-            if (jsonFactionCreation[index].id === numbernew) {
-                var newBit = jsonFactionCreation[index];
-            }
+        const id = jsonBuilderLookUp[hexToDecimal(lookUp)].id;
+        const subType = jsonFactionCreation.find((x) => x.type === "SubType" && x.id === id);
+        if (subType) {
+            currentSubType = subType;
+            SetButtonInfo(document.getElementById("originButtonSubType"), currentSubType, "SubType");
         }
-        if (newBit.name.indexOf("Dragon") != -1 || newBit.name.indexOf("Giant") != -1) {
-            currentSubType = newBit;
-            var originButton = document.getElementById("originButtonSubType");
-            SetButtonInfo(originButton, currentSubType, "SubType");
-        }
-        // ctry to find equivalent for class later one
-        TempReplacementForClass = GetClassFromWeaponId(newBit.id);
+        // the class, if the link has none (below)
+        oldClass = OldLoadoutClass(id);
     }
     // 7 = tomes
     var newList = [];
@@ -3052,13 +2756,8 @@ function reversLookUp(code) {
         currentClass = newBit;
         var originButton = document.getElementById("originButtonClass");
         SetButtonInfo(originButton, currentClass, "Class");
-    } else if (TempReplacementForClass != "") {
-        for (let index = 0; index < jsonFactionCreation.length; index++) {
-            if (jsonFactionCreation[index].name === TempReplacementForClass) {
-                var newBit = jsonFactionCreation[index];
-            }
-        }
-        currentClass = newBit;
+    } else if (oldClass) {
+        currentClass = oldClass;
         var originButton = document.getElementById("originButtonClass");
         SetButtonInfo(originButton, currentClass, "Class");
     }

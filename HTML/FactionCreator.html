@@ -496,15 +496,9 @@
         </style>
 
         <script>
-            const namePrefixes = ["Arcane", "Feral", "Divine", "Cursed", "Mystic"];
-            const nameTypes = ["Warlord", "Summoner", "Champion", "Sorcerer", "Guardian"];
-
-            const placeHolderTomes = [];
-
             function HandlePage() {
                 FcTabs();
                 FcRows();
-                jsonTomes = [...jsonTomes, ...placeHolderTomes];
                 SetRandomStart();
                 // Evolved's Builds List (Data/builds.js): the publish form, filled in when a build was opened from the list
                 BdOpenBuild(BdPublishPanel(document.getElementById("publish")));

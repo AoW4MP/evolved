@@ -4663,8 +4663,9 @@ function SpellSpawnChances(id, spawns, offers) {
         .map(({ entry, heading }) => ConvertSpawnTable(entry, heading, offers?.[entry.category]));
 }
 
+// a is a spell's id, or the spell itself where several share the id (the Faction Creator's TomeSpell)
 function showSpell(a, showOrigin, divOrigin) {
-    let spellFoundEN = findBy(jsonSpells, "id", a);
+    let spellFoundEN = a?.id ? a : findBy(jsonSpells, "id", a);
     // if it cant find th EN one, try loc one
     if (spellFoundEN == undefined) {
         spellFoundEN = findBy(jsonSpellsLocalized, "id", a);
@@ -4719,7 +4720,7 @@ function showSpell(a, showOrigin, divOrigin) {
         }
         descriptionDiv.innerHTML = description;
 
-        const chances = SpellSpawnChances(a);
+        const chances = SpellSpawnChances(spellFoundEN.id);
         if (chances) {
             const info = document.createElement("DIV");
             info.innerHTML =

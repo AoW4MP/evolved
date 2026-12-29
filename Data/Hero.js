@@ -1,52 +1,59 @@
 searchParams = new URLSearchParams(window.location.search);
 searchKeyword = searchParams.get("u");
 
+// The hero being built: the ruler type and its dragon type or clan, as a share link writes them (RulerLink), and the class.
+// What a ruler starts with and is offered is the game's, in Data/GEN/HeroSkillSources.json (aow4_diff_tools'
+// heroskills.py): its "builder" has the points and each ruler's starting skills, signature skills level by level and a
+// dragon's breaths (BuilderRuler), its "trees" whose tree each skill is in (TreeSkills)
 var rulerOrigin = "Champion";
 var rulerClass = "Warrior";
-var rulerSubType = "OrderDragon";
+var rulerSubType = "";
 let currentSelectedSkillsArray = [];
 var currentsignatureSelectionsArray = [];
-// A hero's skill points, as the game gives them (Global Hero Settings, read with aow4_diff_tools; 2026-11-19): 1 a level
-// from level 2 to 20 (the default most; none at level 1), 19. A signature skill (levels 4, 8, 12, 16) costs none, and
-// each one picked gives a point, for one of the two skills behind it (the maintainer's word on the game): 23 with all
-// four (RecountSkillPoints); a ruler whose starting skill can be refunded has a point more (STARTING_SKILL_POINT)
-const HERO_SKILL_POINTS = 19;
-// the starting skills a ruler is made with, which cost no point and can't be refunded ("Can Be Respecced" false): the
-// Champion's, Wizard King's and Dragon Lord's are on their ruler's unit, Enthralling Presence is in every Eldritch
-// Sovereign's loadout. The others' cost a point and can be refunded: an Elder Vampire's is its class's, which
-// ResetSkills presets (the "Vampire Lord - Starting Hero Skill Script" learns it as respeccable: Draining Bite for a
-// melee class, Siphon Blood for the others); a Giant King's is its loadout's, by its weapon (an obelisk's Conjure Sword,
-// an axe's or warhammer's Hurl), and an Eldritch Sovereign has a second, its loadout's (Delirium, Eldritch Rituals,
-// Eldritch Phase I or Desperate Anguish): the builder doesn't know the loadout, so these are left to be chosen. A hero
-// has none
-const FREE_STARTING_SKILLS = { Champion: 4273492481388, Wizard: 5111011084976, Dragon: 4273492487240, Eldritch: 5046586576674 };
-// the rulers made with a starting skill that can be refunded, by their loadout (above), have its point from level 1: 20,
-// and each skill a level earlier than a ruler whose starting skill is free or a hero (the maintainer's word on the game,
-// 2026-12-06; the skills' "Can Be Respecced", read with aow4_diff_tools)
-const STARTING_SKILL_POINT = { Giant: 1, Eldritch: 1, Vampire: 1 };
-// the levels the signature skills come at, slot by slot (every Signature Hero Skill Path's, read with aow4_diff_tools)
-const SIGNATURE_LEVELS = [4, 8, 12, 16];
-// the classes the game tags HeroClassRange.MeleeClass (their Archetypes): an Elder Vampire of these starts with Draining
-// Bite, of the others (RangedClass) with Siphon Blood
-const VAMPIRE_MELEE_CLASSES = ["Warrior", "Defender", "Death Knight", "Spellblade"];
-const VAMPIRE_DRAINING_BITE = 5046586584708;
-const VAMPIRE_SIPHON_BLOOD = 5046586584725;
-var currentSkillPoints = HERO_SKILL_POINTS;
+var currentSkillPoints = 0;
 
-const exclusionListElementalistDisplines = [5222680233915, 5222680233899, 5222680233884, 5222680233875];
-const exclusionListElementalistFinalSkills = [5222680234221, 5222680234241, 5222680234248, 5222680234256];
+// how a share link writes a ruler, kept as the first links did; any other ruler is its name without spaces (OrderDragon)
+const RULER_LINKS = {
+    "Wizard King": "Wizard",
+    "Dragon Lord": "Dragon",
+    "Eldritch Sovereign": "Eldritch",
+    "Giant King": "Giant",
+    "Elder Vampire": "Vampire",
+    "Storm Giant King": "GiantStorm",
+    "Frost Giant King": "GiantFrost",
+    "Rock Giant King": "GiantRock",
+    "Fire Giant King": "GiantFire"
+};
+// the type a link from before it named one stood for
+const OLD_LINK_TYPES = { Dragon: "OrderDragon", Giant: "GiantFire" };
+
+function RulerLink(name) {
+    return RULER_LINKS[name] || name.replaceAll(" ", "");
+}
+
+// a kind of ruler's entries in the game's data: one, or one for each dragon type or clan
+function BuilderTypes(link) {
+    return jsonHeroSkillSources.builder.rulers.filter((r) => RulerLink(r.ruler) === link);
+}
+
+// the entry of the ruler (or the hero) being built
+function BuilderRuler() {
+    const its = BuilderTypes(rulerOrigin);
+    return its.find((r) => r.type && RulerLink(r.type) === rulerSubType) || its[0];
+}
+
+// the skills a ruler is made with: the free ones, which can't be refunded, and an Elder Vampire's by its class. A Giant
+// King's is its loadout's, by its weapon, and an Eldritch Sovereign has a second, its loadout's too: the builder doesn't
+// know the loadout, so these are left to be chosen, with the point they are worth (RecountSkillPoints). A hero has none
+function StartingSkills() {
+    const ruler = BuilderRuler();
+    return [...ruler.free, ...(ruler.start?.[rulerClass] ? [ruler.start[rulerClass]] : [])];
+}
 
 var signature1 = "";
 var signature2 = "";
 var signature3 = "";
 var signature4 = "";
-
-var astralDragon = 4995046967543;
-var chaosDragon = 4995046967544;
-var materiumDragon = 4995046967545;
-var natureDragon = 4995046967546;
-var orderDragon = 4995046967547;
-var shadowDragon = 4995046967548;
 
 // Function to convert a number to hexadecimal
 // Function to convert a hexadecimal string to a number
@@ -66,8 +73,7 @@ function GetQuickLinkHero() {
     var code = "";
     // 0 origin
 
-    // if no formtraits
-    if (rulerOrigin == "Dragon" || rulerOrigin == "Giant") {
+    if (BuilderRuler().type) {
         code += rulerOrigin + ":" + rulerSubType + ",";
     } else {
         code += rulerOrigin + ",";
@@ -125,7 +131,6 @@ function ResetAll() {
     ResetSkills();
 
     ResetSignatures();
-    currentSkillPoints = HERO_SKILL_POINTS;
     UpdatePage();
 
     SetStartingSkillsSelection();
@@ -144,40 +149,10 @@ function SetStartingSkillsSelection() {
 }
 
 function ResetSkills() {
-    currentSkillPoints += currentSelectedSkillsArray.length;
-
-    if (rulerOrigin == "Champion") {
-        //command
-
-        currentSelectedSkillsArray = [4273492481388];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Wizard") {
-        // channeling ritual
-        currentSelectedSkillsArray = [5111011084976];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Dragon") {
-        // lesser dragon breath
-        currentSelectedSkillsArray = [4273492487240];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Eldritch") {
-        // enthralling presence
-        currentSelectedSkillsArray = [5046586576674];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Giant") {
-        // its loadout's, by its weapon (an obelisk's Conjure Sword, an axe's or warhammer's Hurl), which the builder
-        // doesn't know: left to be chosen, as the Eldritch Sovereign's loadout skill
-        currentSelectedSkillsArray = [];
-    } else if (rulerOrigin == "Vampire") {
-        // its class's: Draining Bite for a melee class, Siphon Blood for the others
-        currentSelectedSkillsArray = [VAMPIRE_MELEE_CLASSES.includes(rulerClass) ? VAMPIRE_DRAINING_BITE : VAMPIRE_SIPHON_BLOOD];
-    } else if (rulerOrigin == "Hero") {
-        currentSelectedSkillsArray = [];
-        // no preset skills
-    }
+    currentSelectedSkillsArray = StartingSkills();
 }
 
 function ResetSignatures() {
-    currentSkillPoints += currentsignatureSelectionsArray.length;
     currentsignatureSelectionsArray = [];
     signature1 = "";
     signature2 = "";
@@ -186,50 +161,18 @@ function ResetSignatures() {
 }
 
 function LookupCode(code) {
-    currentSkillPoints = HERO_SKILL_POINTS;
     code = code.replaceAll("%20", " ");
     var splitcode = code.split(",");
 
-    // 0 = currentOrigin
-    var origin = splitcode[0];
-    // check for dragon type
-    var originSplitForDragon = origin.split(":");
-    if (originSplitForDragon[0] != undefined) {
-        // we have a dragon
-        rulerOrigin = originSplitForDragon[0];
+    // 0 = the ruler, with its dragon type or clan ("Dragon:OrderDragon")
+    const [origin, type] = splitcode[0].split(":");
+    rulerOrigin = BuilderTypes(origin).length ? origin : "Champion";
+    rulerSubType = type || OLD_LINK_TYPES[rulerOrigin] || "";
 
-        if (originSplitForDragon[1] != undefined) {
-            // a saved splitorigin
-            rulerSubType = originSplitForDragon[1];
-            if (rulerOrigin == "Dragon") {
-                document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginDragon").value = rulerSubType;
-            } else if (rulerOrigin == "Giant") {
-                document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginGiant").value = rulerSubType;
-            }
-        } else {
-            if (rulerOrigin == "Dragon") {
-                rulerSubType = "OrderDragon";
-                document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginDragon").value = rulerSubType;
-            } else if (rulerOrigin == "Giant") {
-                rulerSubType = "GiantFire";
-                document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginGiant").value = rulerSubType;
-            }
-        }
-    } else {
-        rulerOrigin = origin;
-    }
-
-    var dropdownOrigin = (document.getElementById("actionDropdownOrigin").value = rulerOrigin);
-
-    // 1 = currentClass
-    var rclass = splitcode[1];
-
-    rulerClass = rclass;
-    var dropdownClass = (document.getElementById("actionDropdownClass").value = rulerClass);
+    // 1 = the class, by its name or, in a link from before the Mage was named Elementalist, the game's id for it
+    const classes = jsonFactionCreation.filter((x) => x.type === "Class");
+    const id = splitcode[1].toLowerCase().replaceAll(" ", "");
+    rulerClass = (classes.find((x) => x.name === splitcode[1]) || classes.find((x) => x.id === id) || classes[0]).name;
 
     UpdatePage();
 
@@ -322,8 +265,8 @@ function UpdatePage() {
     treespace.innerHTML = "";
     holder2.innerHTML = "";
     treespace2.innerHTML = "";
-    SetUpTreeNodes(rulerOrigin, rulerSubType, 0, "white", holder, treespace);
-    SetUpTreeNodes(rulerClass, null, 0, "white", holder2, treespace2);
+    for (const skill of TreeSkills("Ruler")) BuildSkillTreeEntry(skill, 0, holder, treespace);
+    for (const skill of TreeSkills("Class")) BuildSkillTreeEntry(skill, 0, holder2, treespace2);
     SetUpSignatures(0);
     UpdateSkillPoints();
 
@@ -387,7 +330,7 @@ function SetBaseSignatureChoices(leftPos, topPost, row, sig, slot) {
     setSignatureSelection(skill, newNode, slot, holder, treespace);
 }
 
-function SetSkillData(nodeElement, skill, rulerSubType, choice) {
+function SetSkillData(nodeElement, skill, choice) {
     nodeElement.innerHTML = "";
     var img = document.createElement("IMG");
     img.className = "empireNodeIcon";
@@ -415,7 +358,7 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
             img.setAttribute("height", "100px");
         }
     } else if ("abilities" in skill) {
-        var skill3 = ReturnSkillItself(skillLoc.abilities[0].slug, rulerSubType);
+        var skill3 = ReturnSkillItself(skillLoc.abilities[0].slug);
 
         if ("range" in skill3) {
             img.setAttribute("height", "65px");
@@ -433,14 +376,14 @@ function SetSkillData(nodeElement, skill, rulerSubType, choice) {
 
     // create description span
     var spa = document.createElement("SPAN");
-    spa.innerHTML = SkillTooltipHtml(skill, rulerSubType);
+    spa.innerHTML = SkillTooltipHtml(skill);
 
     addTooltipListeners(img, spa);
 }
 
 // a skill's tooltip, spaced as the game's (builds.css' .hbb-tip): its name, its text on the next line (the abilities of
 // one the dump gives no text); a signature skill's ends with what it unlocks and what unlocks it
-function SkillTooltipHtml(skill, rulerSubType) {
+function SkillTooltipHtml(skill) {
     const skillLoc = jsonHeroSkillsLocalized.find((entry) => entry.resid === skill.resid) || skill;
     let html = '<span class="hbb-tip-title">' + skillLoc.name.toUpperCase() + "</span>";
 
@@ -452,7 +395,7 @@ function SkillTooltipHtml(skill, rulerSubType) {
     const unlocks = skill.type == "signature" ? SignatureUnlocksText(skill) : "";
 
     if (skillLoc.description == undefined) {
-        html += '<div class="hbb-tip-abilities">' + GetSkillData(skillLoc, rulerSubType) + "</div>";
+        html += '<div class="hbb-tip-abilities">' + GetSkillData(skillLoc) + "</div>";
     } else {
         var description = skillLoc.description;
         description = description.replaceAll("<bulletlist></bullet>", "<bulletlist>");
@@ -475,7 +418,7 @@ function SkillTooltipHtml(skill, rulerSubType) {
 // a hero skill's tooltip by its resid, for a link to it in another's ("Unlocks:"), with the hero's own abilities
 function HeroSkillTooltip(resid) {
     const skill = jsonHeroSkills.find((s) => String(s.resid) === String(resid));
-    return skill ? SkillTooltipHtml(skill, rulerSubType) : "";
+    return skill ? SkillTooltipHtml(skill) : "";
 }
 
 // a skill's name as the game links it in a tooltip: underlined, its own tooltip on top when hovered (tooltips.js'
@@ -517,291 +460,21 @@ function ChooseSignatures(slot, nodeElement, evt) {
     BuildChoicesPanel(listOfSkills, nodeElement, slot, evt);
 }
 
+// the signature skills a slot offers: those the game offers the ruler at its level (a tag filter each: every Dragon Lord's
+// Aspects, then the Transformations and their own Primal Dragon...), without the ones picked in the other slots, nor those
+// that ask for a skill no slot before it has (Enthraller for Mindbreaker). One that asks for an affinity is offered: the
+// builder doesn't know the empire's
 function GetAllAvailableSignatureSkills(slot) {
-    const listOfFirstChoice = ["Mindbreaker", "Fleshweaver", "Madcaster"];
-    const listOfSecondChoiceMindbreaker = ["Enthraller", "Mind Devourer"];
-    const listOfSecondChoiceFleshweaver = ["Puppeteer", "Fleshsculptor"];
-    const listOfSecondChoiceMadcaster = ["Cosmic Caster", "Havoc Caster"];
-    const dragonBreathIDList = [
-        "4273492487959",
-        "4273492488409",
-        "4273492488425",
-        "4273492488436",
-        "4273492488449",
-        "4273492488460"
-    ];
-    const GiantFirstRuneList = [
-        "Reflecting Rune",
-        "Critical Rune",
-        "Damage Rune",
-        "Vitality Rune",
-        "Guard Rune",
-        "Dispelling Rune"
-    ];
-
-    const GiantSecondRuneList = [
-        "Cascading Rune",
-        "Fury Rune",
-        "Brawn Rune",
-        "Life Rune",
-        "Safeguard Rune",
-        "Disruption Rune"
-    ];
-
-    const listOfFirstChoiceVampire = ["Hemomancer", "Nightsworn", "Dreadful", "Desecrator"];
-
-    const listOfSecondChoiceVampire = [
-        "Nightlord",
-        "Reaper",
-        "Vampiric Rage",
-        "Profane Body Mastery",
-        "Marrow Drinker",
-        "Defiler"
-    ];
-    const listOfThirdChoiceVampire = [
-        "Blood Communion",
-        "Exsanguinate",
-        "Bloodblight",
-        "Tormenting Mist",
-        "Festering Spine",
-        "Gravemarch"
-    ];
-    const listOfFourthChoiceVampire = ["Supernatural Speed", "Rosebound Noble", "Curse to Undeath"];
-
-    var listOfSkills = [];
-    for (var s = 0; s < jsonHeroSkills.length; s++) {
-        if (jsonHeroSkills[s].type == "signature") {
-            if ((rulerOrigin == "Champion" || rulerOrigin == "Wizard" || rulerOrigin == "Hero") && jsonHeroSkills[s].DLC == undefined) {
-                if (slot === 1 && jsonHeroSkills[s].name.indexOf("Initiate") != -1) {
-                    listOfSkills.push(jsonHeroSkills[s]);
-                }
-
-                if (
-                    slot === 2 &&
-                    (jsonHeroSkills[s].name.indexOf("Initiate") != -1 || jsonHeroSkills[s].name.indexOf("Adept") != -1)
-                ) {
-                    if (jsonHeroSkills[s].resid != signature1) {
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                }
-                if (
-                    slot === 3 &&
-                    (jsonHeroSkills[s].name.indexOf("Initiate") != -1 ||
-                        jsonHeroSkills[s].name.indexOf("Adept") != -1 ||
-                        jsonHeroSkills[s].name.indexOf("Master") != -1)
-                ) {
-                    if (jsonHeroSkills[s].resid != signature1 && jsonHeroSkills[s].resid != signature2) {
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                }
-                if (
-                    slot === 4 &&
-                    (jsonHeroSkills[s].name.indexOf("Initiate") != -1 ||
-                        jsonHeroSkills[s].name.indexOf("Adept") != -1 ||
-                        jsonHeroSkills[s].name.indexOf("Master") != -1 ||
-                        jsonHeroSkills[s].name.indexOf("Paragon") != -1)
-                ) {
-                    if (
-                        jsonHeroSkills[s].resid != signature1 &&
-                        jsonHeroSkills[s].resid != signature2 &&
-                        jsonHeroSkills[s].resid != signature3
-                    ) {
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                }
-            } else if (rulerOrigin == "Dragon") {
-                if (jsonHeroSkills[s].DLC == "DRAGONLORDS ") {
-                    // first slot : aspect
-                    if (slot === 1 && jsonHeroSkills[s].name.indexOf("Aspect") != -1) {
-                        // check required
-
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                    // second slot : transfomration
-                    if (
-                        slot === 2 &&
-                        (jsonHeroSkills[s].name.indexOf("Transformation") != -1 ||
-                            jsonHeroSkills[s].name.indexOf("Primal") != -1)
-                    ) {
-                        if (jsonHeroSkills[s].name.indexOf("Primal") != -1) {
-                            if (jsonHeroSkills[s].required_skills[0].resid === lookupDragonAffinity(rulerSubType)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else {
-                            listOfSkills.push(jsonHeroSkills[s]);
-                        }
-                    }
-                    // third slot : breath
-                    if (slot === 3 && jsonHeroSkills[s].name.indexOf("breath") != -1) {
-                        if (jsonHeroSkills[s].required_skills[0].resid === lookupDragonAffinity(rulerSubType)) {
-                            listOfSkills.push(jsonHeroSkills[s]);
-                        }
-                    }
-                    // fourth slot: elder
-                    if (slot === 4 && jsonHeroSkills[s].name.indexOf("Elder") != -1) {
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                }
-            } else if (rulerOrigin == "Eldritch") {
-                if ("DLC" in jsonHeroSkills[s]) {
-                    if (jsonHeroSkills[s].DLC.indexOf("ELDRITCHREALMS") != -1) {
-                        if (slot == 1) {
-                            if (listOfFirstChoice.includes(jsonHeroSkills[s].name)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else if (slot == 2) {
-                            if (jsonHeroSkills[s].name.indexOf("Forgotten Tome") != -1) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else if (slot == 3) {
-                            // fleshweaver
-                            if (signature1 == "5046586575299") {
-                                if (listOfSecondChoiceFleshweaver.includes(jsonHeroSkills[s].name)) {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                            // madcaster
-                            if (signature1 == "5046586575303") {
-                                if (listOfSecondChoiceMadcaster.includes(jsonHeroSkills[s].name)) {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                            // mindbreaker
-                            if (signature1 == "5046586575294") {
-                                if (listOfSecondChoiceMindbreaker.includes(jsonHeroSkills[s].name)) {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                        } else if (slot == 4) {
-                            if (jsonHeroSkills[s].name.indexOf("Forgotten Tome") != -1) {
-                                if (signature2 != jsonHeroSkills[s].resid) {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                        }
-
-                        // forgotten tome
-                    }
-                }
-            } else if (rulerOrigin.indexOf("Giant") != -1) {
-                // one of the giants
-                if ("DLC" in jsonHeroSkills[s]) {
-                    if (jsonHeroSkills[s].DLC.indexOf("GIANTKINGS") != -1) {
-                        if (slot == 1) {
-                            if (
-                                GiantFirstRuneList.includes(jsonHeroSkills[s].name) &&
-                                jsonHeroSkills[s].id.indexOf("1") != -1
-                            ) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        }
-                        if (slot == 2) {
-                            if (
-                                GiantSecondRuneList.includes(jsonHeroSkills[s].name) &&
-                                jsonHeroSkills[s].id.indexOf("2") != -1
-                            ) {
-                                // check type
-                                if (jsonHeroSkills[s].name == "Cascading Rune") {
-                                    let listTocheck = ["fire", "frost", "storm", "rock"];
-                                    for (let k = 0; k < listTocheck.length; k++) {
-                                        if (
-                                            rulerSubType.toLowerCase().indexOf(listTocheck[k]) != -1 &&
-                                            jsonHeroSkills[s].id.indexOf(listTocheck[k]) != -1
-                                        ) {
-                                            listOfSkills.push(jsonHeroSkills[s]);
-                                        }
-                                    }
-                                } else {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                        }
-                        if (slot == 3) {
-                            if (
-                                GiantFirstRuneList.includes(jsonHeroSkills[s].name) &&
-                                jsonHeroSkills[s].id.indexOf("3") != -1
-                            ) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        }
-                        if (slot == 4) {
-                            if (jsonHeroSkills[s].name.indexOf("Grand ") != -1) {
-                                if (jsonHeroSkills[s].name == "Grand Cascading Rune") {
-                                    let listTocheck = ["fire", "frost", "storm", "rock"];
-                                    for (let k = 0; k < listTocheck.length; k++) {
-                                        if (
-                                            rulerSubType.toLowerCase().indexOf(listTocheck[k]) != -1 &&
-                                            jsonHeroSkills[s].id.indexOf(listTocheck[k]) != -1
-                                        ) {
-                                            listOfSkills.push(jsonHeroSkills[s]);
-                                        }
-                                    }
-                                } else {
-                                    listOfSkills.push(jsonHeroSkills[s]);
-                                }
-                            }
-                        }
-
-                        // forgotten tome
-                    }
-                }
-            } else if (rulerOrigin == "Vampire") {
-                if ("DLC" in jsonHeroSkills[s]) {
-                    if (jsonHeroSkills[s].DLC.indexOf("THRONESOFBLOOD") != -1) {
-                        if (slot == 1) {
-                            if (listOfFirstChoiceVampire.includes(jsonHeroSkills[s].name)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else if (slot == 2) {
-                            if (listOfSecondChoiceVampire.includes(jsonHeroSkills[s].name)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else if (slot == 3) {
-                            // fleshweaver
-                            if (listOfThirdChoiceVampire.includes(jsonHeroSkills[s].name)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else if (slot == 4) {
-                            if ("required_skills" in jsonHeroSkills[s]) {
-                                for (let j = 0; j < jsonHeroSkills[s].required_skills.length; j++) {
-                                    if (
-                                        jsonHeroSkills[s].required_skills[j].resid == signature3 &&
-                                        jsonHeroSkills[s].type == "signature"
-                                    ) {
-                                        listOfSkills.push(jsonHeroSkills[s]);
-                                    }
-                                }
-                            }
-
-                            // generic skills
-                            if (listOfFourthChoiceVampire.includes(jsonHeroSkills[s].name)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        }
-
-                        // forgotten tome
-                    }
-                }
-            }
-        }
-    }
-
-    return listOfSkills;
+    const picked = [signature1, signature2, signature3, signature4];
+    return BuilderRuler()
+        .slots[slot - 1].skills.filter((id) => !picked.some((p, i) => i !== slot - 1 && p === id) && SignatureOpen(id, picked.slice(0, slot - 1)))
+        .map((id) => ReturnHeroSkillItself(null, id))
+        .filter(Boolean);
 }
-function lookupDragonAffinity(type) {
-    if (type == "AstralDragon") {
-        return astralDragon;
-    } else if (type == "OrderDragon") {
-        return orderDragon;
-    } else if (type == "ChaosDragon") {
-        return chaosDragon;
-    } else if (type == "NatureDragon") {
-        return natureDragon;
-    } else if (type == "MateriumDragon") {
-        return materiumDragon;
-    } else if (type == "ShadowDragon") {
-        return shadowDragon;
-    }
+
+// whether the signature skills a skill asks for are among those picked before it
+function SignatureOpen(id, before) {
+    return (jsonHeroSkillSources.unlocked_by[id] || []).every((r) => !r.skill || before.includes(r.skill));
 }
 
 function BuildChoicesPanel(choiceslist, originButton, slot, evt) {
@@ -826,7 +499,7 @@ function BuildChoicesPanel(choiceslist, originButton, slot, evt) {
         const thisSkill = ReturnHeroSkillItself(null, choice.resid);
 
         choiceNode.innerHTML = thisSkill.name;
-        SetSkillData(choiceNode, thisSkill, undefined, choice);
+        SetSkillData(choiceNode, thisSkill, choice);
 
         choiceNode.addEventListener("click", () => {
             ClearAndSetSignature(thisSkill, originButton, slot);
@@ -852,6 +525,11 @@ function ClearAndSetSignature(chosenSkill, origin, slot) {
     else if (slot == 3) signature3 = value;
     else if (slot == 4) signature4 = value;
     SetBaseSignatureChoices(200, 100 + (slot - 1) * 200, 0, value, slot);
+    // a later slot's skill that asked for the one replaced goes too (Mind Devourer with Mindbreaker)
+    const now = [signature1, signature2, signature3, signature4];
+    now.forEach((later, i) => {
+        if (i >= slot && later && !SignatureOpen(later, now.slice(0, i))) ClearAndSetSignature(null, null, i + 1);
+    });
     if (!chosenSkill) closePanel();
     UpdateSkillPoints();
 }
@@ -866,8 +544,6 @@ function closePanel() {
 
 function setSignatureSelection(chosenSkill, origin, slot, holder, treespace) {
     closePanel();
-    var listOfFirstChoice = ["Mindbreaker", "Fleshweaver", "Madcaster"];
-
     SetSkillData(origin, chosenSkill);
 
     if (chosenSkill == undefined) {
@@ -958,73 +634,34 @@ function BuildLine(offset, targetnode, treespace, extraOffsetLeft, extraOffsetTo
     treespace.appendChild(connectionLine);
 }
 
-// A hero who isn't the ruler ("Hero") has the Champion's tree without the ruler's own skills: Command, and those that
-// require it (Coordinated Command, Decisive Command). The data marks none of them as the ruler's
-const HERO_RULER_ONLY = ["hs_champion_command"];
-function RulerOnlySkills() {
-    const out = new Set(jsonHeroSkills.filter((x) => HERO_RULER_ONLY.includes(x.id)).map((x) => String(x.resid)));
-    let grew = true;
-    while (grew) {
-        grew = false;
-        for (const x of jsonHeroSkills) {
-            if (!out.has(String(x.resid)) && (x.required_skills || []).some((r) => out.has(String(r.resid)))) {
-                out.add(String(x.resid));
-                grew = true;
-            }
-        }
-    }
-    return out;
+// the skills of a tree, "Class" or "Ruler", as the game's trees hold them: a clan's own for a Giant King; for a hero who
+// isn't the ruler the Champion's, without Command and the two skills behind it
+function TreeSkills(kind) {
+    const ruler = BuilderRuler();
+    const owner = kind === "Class" ? rulerClass : ruler.tree || ruler.ruler;
+    return jsonHeroSkills.filter((skill) => {
+        const tree = jsonHeroSkillSources.trees[skill.resid];
+        if (tree?.kind !== kind || tree.name !== owner) return false;
+        return kind === "Class" || ((!tree.type || tree.type === ruler.type) && !ruler.lacks?.includes(skill.resid));
+    });
 }
 
-function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
-    const rulerOnly = keyword === "Hero" ? RulerOnlySkills() : null;
-    if (rulerOnly) keyword = "Champion";
-    let overrideKeyword = keyword;
-    for (var s = 0; s < jsonHeroSkills.length; s++) {
-        let currentSkill = jsonHeroSkills[s];
-        if (rulerOnly && rulerOnly.has(String(currentSkill.resid))) continue;
-        // Check if the current skill is of the right class
-        if ("tree_name" in currentSkill) {
-            // check type
-
-            // manually add in the 2 mission giant kings parts
-            if (keyword == "Giant") {
-                if (currentSkill.resid == 5046586578724 || currentSkill.resid == 5046586579832) {
-                    BuildSkillTreeEntry(currentSkill, row, holder, treespace);
-                }
-            }
-
-            if (subtype == "GiantFrost") {
-                overrideKeyword = "Kings - Frost";
-            }
-            if (subtype == "GiantStorm") {
-                overrideKeyword = "Kings - Storm";
-            }
-            if (subtype == "GiantFire") {
-                overrideKeyword = "Kings - Fire";
-            }
-            if (subtype == "GiantRock") {
-                overrideKeyword = "Kings - Rock";
-            }
-
-            if (currentSkill.tree_name.indexOf(overrideKeyword) != -1) {
-                if (currentSkill.id.indexOf("unlinked") == -1) {
-                    BuildSkillTreeEntry(currentSkill, row, holder, treespace, undefined, subtype);
-                }
-            } else {
-                if ("group_name" in currentSkill) {
-                    if (currentSkill.group_name.indexOf(overrideKeyword) != -1) {
-                        if (currentSkill.id.indexOf("unlinked") == -1) {
-                            BuildSkillTreeEntry(currentSkill, row, holder, treespace, undefined, subtype);
-                        }
-                    }
-                }
-            }
-        }
-    }
+// whether a skill's tree joins it to one it requires: both in that tree (one of a clan's, or one all the Giant Kings share),
+// and the game draws a line (none from an Elementalist's Discipline to the skill at its end)
+function TreeLine(skill, required) {
+    const [a, b] = [skill, required].map((s) => jsonHeroSkillSources.trees[s.resid]);
+    if (!a || !b || a.name !== b.name || (a.type && b.type && a.type !== b.type)) return false;
+    return !jsonHeroSkillSources.builder.no_line[skill.resid]?.includes(required.resid);
 }
 
-function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, rulerSubType) {
+// whether the skills a skill requires are chosen: one of them, or all of those that need all (an Elementalist's Wildfire:
+// Elemental Mastery and the Discipline of Flames)
+function RequirementsMet(skill) {
+    const chosen = skill.required_skills.map((r) => !!document.getElementById(r.resid)?.classList.contains("activated"));
+    return jsonHeroSkillSources.builder.needs_all.includes(skill.resid) ? chosen.every(Boolean) : chosen.some(Boolean);
+}
+
+function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset) {
     var nodeHeight = 50;
 
     var left = 1;
@@ -1048,7 +685,7 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
     }
 
     if ("abilities" in currentSkill) {
-        let skill = ReturnSkillItself(currentSkill.abilities[0].slug, rulerSubType);
+        let skill = ReturnSkillItself(currentSkill.abilities[0].slug);
 
         if ("range" in skill) {
             form = "diamond";
@@ -1097,7 +734,7 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
         newNode.style.backgroundImage = "url('/evolved/Icons/Interface/" + abilityIconType + ".png";
     }
 
-    SetSkillData(newNode, currentSkill, rulerSubType);
+    SetSkillData(newNode, currentSkill);
 
     newNode.setAttribute("id", currentSkill.resid);
 
@@ -1123,17 +760,7 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
         currentSkill.required_skills.forEach((link) => {
             // Find the prerequisite node based on the name
             let targetNode = jsonHeroSkills.find((node) => node.resid === link.resid);
-            // elementalist skills withering blizzard and the other elemental end points, incorrect lines
-            // discipline lines to exclude array
-
-            if (targetNode) {
-                if (
-                    exclusionListElementalistDisplines.includes(targetNode.resid) &&
-                    exclusionListElementalistFinalSkills.includes(currentSkill.resid)
-                ) {
-                    targetNode = null;
-                    return;
-                }
+            if (targetNode && TreeLine(currentSkill, targetNode)) {
                 let connectionLine = document.createElement("DIV");
                 var extra = row * 200;
                 // Calculate the difference in x and y positions between the target and current node
@@ -1254,32 +881,8 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
                         // Get the corresponding DOM element for this other node
                         const relatedNode = document.getElementById(otherNode.resid);
                         if (relatedNode) {
-                            // check if its not the special elementalist nodes
-                            //
-                            if (
-                                exclusionListElementalistDisplines.includes(nodeData.resid) &&
-                                exclusionListElementalistFinalSkills.includes(otherNode.resid)
-                            ) {
-                                return;
-                            }
-                            // check if final skills have the right node 5222680234186 = elemental mastery
-                            const elemental_Mastery = 5222680234186;
-                            if (
-                                nodeData.resid == elemental_Mastery &&
-                                exclusionListElementalistFinalSkills.includes(otherNode.resid)
-                            ) {
-                                // get the required node data
-
-                                const secondRelatedNode = document.getElementById(otherNode.required_skills[1].resid);
-                                if (!secondRelatedNode.classList.contains("activated")) {
-                                    return;
-                                }
-                            }
-                            //
-                            // chec kif its not already activated
-                            if (!relatedNode.classList.contains("activated")) {
-                                // Change the color of the related node to blue
-                                relatedNode.classList.remove("activated");
+                            // it can be chosen now, if it needs no other
+                            if (!relatedNode.classList.contains("activated") && RequirementsMet(otherNode)) {
                                 relatedNode.classList.add("selectable");
                             }
                         }
@@ -1311,7 +914,7 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
         });
         if (allowedToDisable) {
             // a ruler's free starting skill can't be refunded; a Giant King's, which costs a point, can
-            if (Object.values(FREE_STARTING_SKILLS).some((r) => String(r) === String(nodeData.resid))) {
+            if (BuilderRuler().free.includes(nodeData.resid)) {
                 return;
             }
             deactivateNode(nodeElement, nodeData, isSig);
@@ -1328,14 +931,21 @@ function SignaturesPicked() {
 // skill not. Counted from the lists, as the old count by steps took the starting skill twice
 function PointSkills() {
     const chosen = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray].map(String));
-    chosen.delete(String(FREE_STARTING_SKILLS[rulerOrigin]));
+    BuilderRuler().free.forEach((r) => chosen.delete(String(r)));
     return chosen;
 }
 
-// the points left: the 19, the starting skill's point of a ruler that has one, and a point for each signature skill
-// picked, less a point for each skill that costs one
+// the point of a ruler whose starting skill can be refunded, from level 1: each skill comes a level earlier than to a ruler
+// whose starting skill is free, or to a hero (the maintainer's word on the game, 2026-12-06)
+function StartingPoint() {
+    return BuilderRuler().refund ? 1 : 0;
+}
+
+// the points left: the game's, 1 a level from level 2 to 20, the starting skill's point of a ruler that has one, and a
+// point for each signature skill picked (it costs none, and gives one for a skill behind it: the maintainer's word on the
+// game), less a point for each skill that costs one
 function RecountSkillPoints() {
-    currentSkillPoints = HERO_SKILL_POINTS + (STARTING_SKILL_POINT[rulerOrigin] || 0) + SignaturesPicked().length - PointSkills().size;
+    currentSkillPoints = jsonHeroSkillSources.builder.points + StartingPoint() + SignaturesPicked().length - PointSkills().size;
 }
 
 // the lowest level the build can be had at: a level for each point it spends from level 2, less the points it has
@@ -1343,8 +953,8 @@ function RecountSkillPoints() {
 // signature slot it uses, which by then has given all their points
 function RequiredLevel() {
     const slots = [signature1, signature2, signature3, signature4];
-    const signatureLevel = Math.max(1, ...slots.map((s, i) => (s !== "" && s !== undefined && s !== null ? SIGNATURE_LEVELS[i] : 1)));
-    const levelPoints = PointSkills().size - (STARTING_SKILL_POINT[rulerOrigin] || 0) - SignaturesPicked().length;
+    const signatureLevel = Math.max(1, ...slots.map((s, i) => (s !== "" && s !== undefined && s !== null ? BuilderRuler().slots[i].level : 1)));
+    const levelPoints = PointSkills().size - StartingPoint() - SignaturesPicked().length;
     return Math.max(signatureLevel, levelPoints + 1);
 }
 
@@ -1432,14 +1042,8 @@ function deactivateNode(newNode, nodeData, isSig) {
     // Find all nodes that list this node in their required_skills
     jsonHeroSkills.forEach((otherNode) => {
         if (otherNode.required_skills && otherNode.required_skills.some((req) => req.resid === nodeData.resid)) {
-            // Check if any of the required skills for this node are still active
-            const anyRequiredActive = otherNode.required_skills.some((req) => {
-                let requiredNodeElement = document.getElementById(req.resid);
-                return requiredNodeElement && requiredNodeElement.classList.contains("activated");
-            });
-
-            // If none of the required skills are active, reset the color
-            if (!anyRequiredActive) {
+            // no longer to be chosen without the skills it requires
+            if (!RequirementsMet(otherNode)) {
                 const relatedNode = document.getElementById(otherNode.resid);
                 if (relatedNode) {
                     relatedNode.classList.remove("selectable");
@@ -1478,68 +1082,13 @@ function deactivateNode(newNode, nodeData, isSig) {
     });
 }
 
-function ReturnSkillItself(lookup, subTypeOverride) {
-    for (let j in jsonUnitAbilitiesLocalized) {
-        if (jsonUnitAbilitiesLocalized[j].slug === lookup) {
-            let originalSkill = jsonUnitAbilitiesLocalized[j];
-            let skill = {
-                ...originalSkill,
-                modifiers: originalSkill.modifiers ? originalSkill.modifiers.map((mod) => ({ ...mod })) : undefined
-            };
-            const eldritchAncientOne = ["0000041b0000113a"];
-            const dropdownOrigin = document.getElementById("actionDropdownOrigin");
-            if (
-                eldritchAncientOne.includes(skill.slug) &&
-                (dropdownOrigin.value == "Eldritch" || dropdownOrigin.value == "Vampire")
-            ) {
-                skill.name = "Ancient One";
-                skill.description =
-                    skill.description.split("</bullet>")[1] + "</bullet>" + skill.description.split("</bullet>")[2];
-                skill.description = skill.description.replace("+30", "+20");
-            }
-            if (
-                eldritchAncientOne.includes(skill.slug) &&
-                (dropdownOrigin.value == "Dragon" || dropdownOrigin.value == "Giant")
-            ) {
-                  skill.description =skill.description.split("</bullet>")[1] + "</bullet>" + skill.description.split("</bullet>")[2];
-                skill.description = skill.description.replace("+30", "+20");
-            }
-
-            if (subTypeOverride !== undefined) {
-                // Shallow clone of skill — safe for top-level edits
-
-                // A Dragon Lord's breath (Lesser, Cone, Line, Comet) by its dragon type: the dump has the Materium one alone
-                // (Physical, Bleeding). The game's plugins for each type ("Cone Breath - Order Plugin"...: aow4_diff_tools,
-                // 2026-11-19) deal the same damage in their type's channel and inflict their type's status effect, at the
-                // Materium one's chance (60% for the Lesser, 90% for the others), Order's Distracted 30 points lower and for 1
-                // turn. Matched by the start of its slug: the old list named slugs the dump no longer has
-                // ("limited_breath_ability_000003BD00002895"), so every type read as Materium; and Shadow's was Slowed
-                const breathOf = {
-                    AstralDragon: ["lightning", "Electrified", 0, 3],
-                    ChaosDragon: ["fire", "Burning", 0, 3],
-                    NatureDragon: ["blight", "Poisoned", 0, 3],
-                    OrderDragon: ["spirit", "Distracted", -30, 1],
-                    ShadowDragon: ["frost", "Chilled", 0, 3]
-                }[subTypeOverride];
-                const isBreath = /^(limited|cone|line|comet)_breath_ability/.test(skill.slug);
-
-                if (isBreath && breathOf) {
-                    const [channel, status, chanceDelta, turns] = breathOf;
-                    skill.damage = (skill.damage || "").replaceAll("physical", channel);
-                    if (skill.modifiers && skill.modifiers[0]) {
-                        const chance = Number(((skill.modifiers[0].description || "").match(/(\d+)%/) || [])[1] || 0) + chanceDelta;
-                        skill.modifiers[0].name = status;
-                        skill.modifiers[0].description =
-                            "Base " + chance + "% chance of inflicting " + status + " for " + turns + " <turn></turn> " + (turns === 1 ? "Turn" : "Turns") + ".";
-                    }
-                }
-
-                return skill; // ✅ Return modified copy
-            }
-
-            return skill; // No subtype override, return original
-        }
-    }
+// an ability by its slug; a Dragon Lord's breath as their dragon breathes it (the builder data's breaths: the dump has a
+// Materium Dragon's alone, Physical and Bleeding)
+function ReturnSkillItself(lookup) {
+    const ability = jsonUnitAbilitiesLocalized.find((a) => a.slug === lookup);
+    const breath = BuilderRuler().breaths?.[lookup];
+    if (!ability || !breath) return ability;
+    return { ...ability, damage: breath.damage, modifiers: breath.modifiers.map((m, i) => ({ ...ability.modifiers?.[i], ...m })) };
 }
 
 function ReturnHeroSkillItself(lookup, resid) {
@@ -1561,7 +1110,7 @@ function ReturnHeroSkillItself(lookup, resid) {
 // a skill's abilities, one block each with a blank line between: a passive's text ends inside its line, so a <br> after
 // it only ended that line, and the next passive's name stood against it (Nightsworn's Increased Upkeep under Night
 // Creature), where an attack's card, a block, got the blank line
-function GetSkillData(a, subtype) {
+function GetSkillData(a) {
     if (!("abilities" in a)) return "";
-    return a.abilities.map((ability) => "<div>" + GetAbilityInfo(ReturnSkillItself(ability.slug, subtype)).innerHTML + "</div>").join("<br>");
+    return a.abilities.map((ability) => "<div>" + GetAbilityInfo(ReturnSkillItself(ability.slug)).innerHTML + "</div>").join("<br>");
 }

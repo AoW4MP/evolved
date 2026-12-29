@@ -1,15 +1,33 @@
 {
- "generated": "2026-12-17 20:02",
+ "generated": "2026-12-29 08:42",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "tomes": {
   "tome_of_the_weaver": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature",
+      "empireshadow"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_corruption": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow",
+      "empirearcana"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -22,6 +40,15 @@
    }
   },
   "tome_of_eternal_ice": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -49,6 +76,32 @@
    }
   },
   "tome_of_the_cosmos": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana",
+      "empireshadow",
+      "empirenature",
+      "empirechaos",
+      "empirematter",
+      "empireorder"
+     ],
+     "value": 2,
+     "any": 6
+    },
+    {
+     "of": [
+      "empirearcana",
+      "empirechaos",
+      "empirematter",
+      "empirenature",
+      "empireorder",
+      "empireshadow"
+     ],
+     "value": 6,
+     "any": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -88,6 +141,15 @@
    }
   },
   "tome_of_the_warlord": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -100,12 +162,30 @@
    }
   },
   "tome_of_the_crimson_reign": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos",
+      "empireshadow"
+     ],
+     "total": 6
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_torment": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -118,18 +198,45 @@
    }
   },
   "tome_of_the_revenant": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder",
+      "empireshadow"
+     ],
+     "total": 6
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_the_archon": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_prophecies": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana",
+      "empireorder"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -145,6 +252,15 @@
    }
   },
   "tome_of_geomancy": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana",
+      "empirematter"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -160,6 +276,15 @@
    "kind": "Pact"
   },
   "tome_of_calamity": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos",
+      "empireshadow"
+     ],
+     "total": 6
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -169,6 +294,15 @@
    }
   },
   "tome_of_prosperity": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder",
+      "empirenature"
+     ],
+     "total": 6
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -193,6 +327,15 @@
    "kind": "Pact"
   },
   "tome_of_the_stormborne": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature",
+      "empirearcana"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -288,6 +431,15 @@
    "sub_culture": "Aristocracy"
   },
   "tome_of_the_cleansing_flame": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder",
+      "empirechaos"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -321,6 +473,15 @@
    }
   },
   "tome_of_severing": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow",
+      "empirematter"
+     ],
+     "total": 6
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -339,6 +500,15 @@
    }
   },
   "tome_of_the_dreadnought": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter",
+      "empirechaos"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -348,12 +518,30 @@
    }
   },
   "tome_of_the_goddess_of_nature": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_the_creator": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -363,18 +551,45 @@
    }
   },
   "tome_of_the_golden_realm": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_transmutation": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_terramancy": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -396,24 +611,60 @@
    }
   },
   "tome_of_the_god_emperor": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_exaltation": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_supremacy": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_sanctuary": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -438,18 +689,45 @@
    }
   },
   "tome_of_the_eternal_lord": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_oblivion": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_the_reaper": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -459,12 +737,30 @@
    }
   },
   "tome_of_the_cold_dark": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_the_great_transformation": {
+   "requirement": [
+    {
+     "of": [
+      "empireshadow"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -486,18 +782,45 @@
    }
   },
   "tome_of_the_archmage": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_the_astral_mirror": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_astral_convergence": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -510,6 +833,15 @@
    }
   },
   "tome_of_teleportation": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -522,6 +854,15 @@
    }
   },
   "tome_of_amplification": {
+   "requirement": [
+    {
+     "of": [
+      "empirearcana"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -540,6 +881,15 @@
    }
   },
   "tome_of_paradise": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -561,6 +911,15 @@
    }
   },
   "tome_of_cycles": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -616,6 +975,15 @@
    "sub_culture": "Imperial"
   },
   "tome_of_dragons": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature",
+      "empirechaos"
+     ],
+     "total": 3
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -632,6 +1000,15 @@
    }
   },
   "tome_of_the_chaos_lord": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 8,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -641,18 +1018,45 @@
    }
   },
   "tome_of_the_demon_gate": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_chaos_channeling": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_pandemonium": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -680,6 +1084,15 @@
    }
   },
   "tome_of_natures_wrath": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -691,12 +1104,30 @@
    "sub_culture": "Cult of Tyranny"
   },
   "tome_of_vigor": {
+   "requirement": [
+    {
+     "of": [
+      "empirenature"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
    }
   },
   "tome_of_subjugation": {
+   "requirement": [
+    {
+     "of": [
+      "empireorder"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -727,6 +1158,15 @@
    }
   },
   "tome_of_devastation": {
+   "requirement": [
+    {
+     "of": [
+      "empirechaos"
+     ],
+     "value": 3,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
@@ -736,9 +1176,76 @@
    "kind": "General"
   },
   "tome_of_the_crucible": {
+   "requirement": [
+    {
+     "of": [
+      "empirematter"
+     ],
+     "value": 6,
+     "any": 1
+    }
+   ],
    "casting_points": {
     "tactical": 5,
     "strategic": 5
+   }
+  }
+ },
+ "tiers": {
+  "1": {
+   "tomes": 0
+  },
+  "2": {
+   "tomes": 2
+  },
+  "3": {
+   "tomes": 4
+  },
+  "4": {
+   "tomes": 6
+  },
+  "5": {
+   "most": 1,
+   "tomes": 8
+  }
+ },
+ "waivers": {
+  "empire_of_the_cosmos": {
+   "3": {
+    "of": [
+     "empirearcana",
+     "empirechaos",
+     "empirematter",
+     "empirenature",
+     "empireorder",
+     "empireshadow"
+    ],
+    "value": 1,
+    "any": 6
+   },
+   "4": {
+    "of": [
+     "empirearcana",
+     "empirechaos",
+     "empirematter",
+     "empirenature",
+     "empireorder",
+     "empireshadow"
+    ],
+    "value": 2,
+    "any": 6
+   },
+   "5": {
+    "of": [
+     "empirearcana",
+     "empirechaos",
+     "empirematter",
+     "empirenature",
+     "empireorder",
+     "empireshadow"
+    ],
+    "value": 3,
+    "any": 6
    }
   }
  },

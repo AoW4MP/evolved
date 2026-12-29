@@ -85,9 +85,7 @@ function BdDecode(code) {
     const subtype = parts[6] && parts[6] !== "s" ? find(parts[6], jsonFactionCreation) : undefined;
     let heroClass = parts[9] && parts[9] !== "s" ? find(parts[9], jsonFactionCreation) : undefined;
     // an old code has the starting weapon where the dragon type is, and no class
-    if (!heroClass && subtype && !/Dragon|Giant|Vampire/.test(subtype.name)) {
-        heroClass = jsonFactionCreation.find((x) => x.type === "Class" && x.name === GetClassFromWeaponId(subtype.id));
-    }
+    if (!heroClass && parts[6] && parts[6] !== "s") heroClass = OldLoadoutClass(id(parts[6]));
     const extras = (parts[8] || "").split("").map(Number);
     const [ruler, race] = (parts[12] || "").split(":");
     const word = (w, none) => {
@@ -108,7 +106,7 @@ function BdDecode(code) {
         culture,
         subculture,
         origin,
-        subtype: subtype && /Dragon|Giant|Vampire/.test(subtype.name) ? subtype : undefined,
+        subtype: subtype?.type === "SubType" ? subtype : undefined,
         tomes: (parts[7] || "").split(":").filter(Boolean).map((h) => find(h, jsonTomes)).filter(Boolean),
         heroClass,
         ascension: parts[10] && parts[10] !== "a" ? find(parts[10], jsonHeroSkills) : undefined,
@@ -377,8 +375,6 @@ function BdSay(holder, text, bad) {
 
 // ------------------------------------------------------------------------------------------------------------- the list page
 
-const BD_RULERS = ["champion", "wizard_king", "dragon_lord", "eldritch_sovereign", "giant_king", "elder_vampire"];
-
 async function BdListPage() {
     const panels = document.getElementById("panels");
     const key = BdKeyPanel(document.getElementById("buildTools"));
@@ -428,7 +424,7 @@ function BdBoard(models) {
     const tabs = [["current", (dlcMap[dlc] ? "<" + dlc + "></" + dlc + "> " : "") + (dataset || "This Version")], ["mine", "<favourite></favourite> My Builds"]];
     if (models.some((m) => !m.current)) tabs.push(["older", "<turn></turn> Older Versions"]);
     const cultures = jsonFactionCreation.filter((e) => e.type === "Culture").sort((a, b) => a.name.localeCompare(b.name));
-    const rulers = BD_RULERS.map((id) => jsonFactionCreation.find((e) => e.id === id)).filter(Boolean);
+    const rulers = jsonFactionCreation.filter((e) => e.type === "Ruler Origin");
     const byName = (a, b) => a.title.localeCompare(b.title);
     const onDelete = async (m, button) => {
         if (!confirm('Delete "' + m.title + '" from the Builds List? This can\'t be undone.')) return;

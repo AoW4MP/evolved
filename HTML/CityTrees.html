@@ -250,13 +250,15 @@
                 const visible = VisibleStructures(sel);
                 const tree = document.getElementById("cityTree");
                 tree.innerHTML = "";
-                // the roots, what a city starts with, are keyed by their resids as the buildings: Town Hall I is the
-                // city's, the Throne the tower's
+                // the roots, what a city starts with, are keyed by their resids as the buildings. Town Hall I heads the
+                // city; the Throne stands with the fortifications (the maintainer, 2026-12-29: "Please move it to
+                // Fortifications"), as it makes enemies besiege the city like the walls and gives Fortification Health
                 const root = (section) => treeLinks.roots.find((r) => r.section === section)?.key;
+                if (root("throne")) visible.push({ resid: root("throne"), section: "fortification", line: "fortification", parents: [] });
                 tree.append(
                     DrawSection("City", "city", root("city"), visible),
                     DrawSection("Fortifications", "fortification", null, visible),
-                    DrawSection(sel.vampire ? "Vampire Castle" : "Wizard's Tower", "throne", root("throne"), visible)
+                    DrawSection(sel.vampire ? "Vampire Castle" : "Wizard's Tower", "throne", null, visible)
                 );
                 if (sel.tomes) tree.append(DrawTomes(visible));
                 DrawConnectors();
@@ -292,14 +294,13 @@
                 members.forEach(columnOf);
                 if (section === "throne" && members.length) {
                     // the tower has no Town Hall columns: a building that needs the Throne alone (Desecration
-                    // Chambers) joins the first building that needs a Town Hall too, and they start at the second
-                    // column, after the Throne
-                    const first = members.filter((s) => primary.get(s.resid) === rootKey);
+                    // Chambers) joins the first building that needs a Town Hall too, and they start at the first column
+                    const first = members.filter((s) => !primary.get(s.resid));
                     const starts = first.filter((s) => s.th).map((s) => column.get(s.resid));
                     if (starts.length) {
                         for (const s of first) if (!s.th) column.set(s.resid, Math.min(...starts));
                     }
-                    const shift = Math.min(...members.map((s) => column.get(s.resid))) - 2;
+                    const shift = Math.min(...members.map((s) => column.get(s.resid))) - 1;
                     for (const s of members) column.set(s.resid, column.get(s.resid) - shift);
                 }
 
@@ -390,7 +391,7 @@
                 }
 
                 if (rootKey) {
-                    // Town Hall I is one of the city's Town Halls, the Throne the first of the tower's row
+                    // Town Hall I is one of the city's Town Halls
                     const line = lines[0];
                     const rootNode = PlaceNode(StructureNode({ resid: rootKey, line }), rowOf.get(rootKey), 1, rootKey);
                     rootNode.dataset.line = line;

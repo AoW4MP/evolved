@@ -453,8 +453,11 @@ error, warning or missing file, before and after.
 On the local server, until drawn: Animals 1.04s to 0.38s, Feudal 0.64s to 0.39s, Active Abilities 0.90s to 0.72s, the home
 page 0.35s to 0.33s. Left as they are: a page's own cards (Active Abilities, Passives, Hero Equipment and Skill List draw
 0.3-0.5s of cards, every tab's, as their search works across tabs), the Builds List's wait for its store (1.5-2.4s, Google
-Apps Script), Google Analytics (its id, G-CC3NE8PT7K, is upstream's: it counts visits in that site's account), `all.json`'s
-size (1.7 MB as sent) and the pictures' (tome icons are 512px, shown at 22-167px).
+Apps Script), `all.json`'s size (1.7 MB as sent) and the pictures' (tome icons are 512px, shown at 22-167px).
+
+Google Analytics is gone from every page (2026-12-29, the maintainer: "Yes, remove Google Analytics"): its id was
+upstream's, so it counted the visits in that site's account. A page taken from upstream has it at its top (`gtag`): leave
+it out.
 
 ### City Tree
 

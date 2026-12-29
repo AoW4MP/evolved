@@ -173,7 +173,14 @@ both take the whole text from one function, `StructureText`: the description, wi
 unlocks as Search does. The Tomes pages' and wonders' small structure cards (`SbStructureCard`) have the Boost Requirements too. Search shows a card for each building of a name whose text or
 owner differs (`returnStructure`: the three Oathsworn Paragon Quarters, both Shrines of Fulfilled Promise), where it showed the first. All 215 buildings of the City
 Tree are found in Search with the same card. Three Town Halls no city builds, the plain II to IV every culture has its own in place of, are now in `unobtainable`
-(`only_replaced` in `citytree.py`), 43 in all. Town Hall I and the Throne are only in the City Tree, as the dump leaves them out.
+(`only_replaced` in `citytree.py`), 43 in all.
+Town Hall I and the Throne, the two structures a city starts with, are on the site since later that day (the maintainer: "Throne isn't in the City Tree actually, or
+searchable. It's a real structure, but only one City (the Throne City) gets it. It should at least show up in Search."). The dump leaves both out; `citytree.py` writes
+them as the dump writes the others (`StructurePredictions.json`'s `starting`: name, picture, text, +10 Fortification Health and the income, no cost) and `AddExtraData`
+puts them first in the structure lists, so every page has them: Search finds them ("Throne City" too, the Throne's owner), and the Throne is the first building
+of the City Tree's Wizard's Tower or Vampire Castle, the Foundation and the Desecration Chambers hanging from it. The City Tree draws both as any building
+(`StructureNode`); its own code for Town Hall I's income (`RootNode`) is gone, and that income is in the game's order of resources (Food, Production, Draft, City
+Stability). A card without a cost has no "Build Cost:" line.
 
 `Data/Builder.js`: `GetChampionMedalText` finds a unit's Champion medal effect for an ability. Upstream only matched a
 medal named after the ability ("Champion Heal"); the Sealbearer's one medal for all three seals ("Champion Seals") has

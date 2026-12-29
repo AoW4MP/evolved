@@ -4324,8 +4324,10 @@ function BulletBefore(line, text) {
 }
 
 // Whose a city building is: the tome that unlocks it, or its culture ("Feudal"), with the sub-culture where not all of the
-// culture's have it ("Feudal: Monarchy"; StructurePredictions.json's cultures). "" for one every city can build
+// culture's have it ("Feudal: Monarchy"; StructurePredictions.json's cultures). The Throne's is the Throne City, the one
+// city that has it. "" for one every city can build
 function StructureOwner(structure) {
+    if (structure.owner) return structure.owner;
     const tome = backtraceStructureToTomeNameAndTier(structure.id);
     if (tome) return tome[0].split("<br>").pop().trim();
     return (jsonStructurePredictions.cultures[String(structure.resid)] || []).map((who) => who.map(PoText).join(": ")).join(", ");
@@ -4411,7 +4413,8 @@ function showStructure(a, showOrigin, divOrigin) {
 
     let cost = divOrigin.querySelector("#modcost");
     cost.classList.add("spell_cost"); // beside structure_cost, which places it
-    cost.innerHTML = "Build Cost: " + structureLoc.cost;
+    // Town Hall I and the Throne are there from the start: they have none
+    cost.innerHTML = structureLoc.cost ? "Build Cost: " + structureLoc.cost : "";
 
     if ("DLC" in structureEN) {
         let newDivForMount = AddDLCTag(structureEN.DLC);

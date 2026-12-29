@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 11:20",
+ "generated": "2026-12-29 12:27",
  "build": "build 127936 (exe of 2026-12-10)",
  "mod": "AoW 4 Evolved",
  "hidden": [
@@ -86,6 +86,7 @@
   "4282082401405": "COLONYUPGRADES_STRATEGIC@HELPTEXT_TOWNHALL",
   "4282082401520": "COLONYUPGRADES_STRATEGIC@HELPTEXT_GOLD",
   "4286377362297": "COLONYUPGRADES_STRATEGIC@HELPTEXT_KNOWLEDGE",
+  "4286377362398": "COLONYUPGRADES_STRATEGIC@HELPTEXT_TOWNHALL",
   "4389456578758": "COLONYUPGRADES_STRATEGIC@HELPTEXT_FORTIFICATIONHEALTH",
   "4389456578775": "COLONYUPGRADES_STRATEGIC@HELPTEXT_FORTIFICATIONHEALTH",
   "4389456578782": "COLONYUPGRADES_STRATEGIC@HELPTEXT_FORTIFICATIONHEALTH",
@@ -1198,5 +1199,30 @@
     "DLC@RISEFROMRUIN@CULTURE_NOMAD@NOMAD@NAME"
    ]
   ]
- }
+ },
+ "starting": [
+  {
+   "id": "town_hall_i_town_center",
+   "resid": 4286377362398,
+   "name": "Town Hall I: Town Center",
+   "icon": "000003AD00002DC7",
+   "description": "",
+   "prediction_description": "<bulletlist><bullet>+30 <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] income</bullet><bullet>+20 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income</bullet><bullet>+20 <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] income</bullet><bullet>+10 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] income</bullet></bulletlist>",
+   "requirement_description": "",
+   "cost": "",
+   "is_sector_upgrade": false
+  },
+  {
+   "id": "throne",
+   "resid": 4045859194453,
+   "name": "Throne",
+   "icon": "0000034C00000411",
+   "description": "An [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] can only have one Throne. If your [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] is defeated in [hyperlink,GLOBAL.CombatConcept]Combat[/hyperlink], they will respawn here after 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]. If your [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] is defeated and your Throne is taken, your [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] is defeated.",
+   "prediction_description": "<bulletlist><bullet>+10 <garrison></garrison> [hyperlink,GLOBAL.FortificationHealthConcept]Fortification Health[/hyperlink]</bullet><bullet>+120 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] income</bullet><bullet>+20 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] income</bullet><bullet>+60 <knowledge></knowledge> [hyperlink,GLOBAL.KnowledgeConcept]Knowledge[/hyperlink] income</bullet></bulletlist>",
+   "requirement_description": "",
+   "cost": "",
+   "is_sector_upgrade": false,
+   "owner": "Throne City"
+  }
+ ]
 }

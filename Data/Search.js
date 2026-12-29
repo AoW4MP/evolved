@@ -407,6 +407,7 @@ function returnStructure(fieldToSearch) {
     for (const struct of jsonStructureUpgradesLocalized) {
         // Name check
         checkAndAdd(struct, struct.name);
+        checkAndAdd(struct, struct.owner); // the Throne's, "Throne City"
         checkAndAdd(struct, Sanitize(struct.description || ""));
         checkAndAdd(struct, Sanitize(struct.prediction_description || ""));
     }

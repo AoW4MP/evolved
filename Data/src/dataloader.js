@@ -414,6 +414,12 @@ function AddExtraData() {
     }
     RestoreDumpLinks(dumps.map((d) => window[d]), jsonAllFromPO);
     RestoreDumpLinks(dumps.map((d) => window[d + "Localized"]), jsonAllFromPOLocalized);
+    // the two structures the dump leaves out, Town Hall I and the Throne, as the dump writes the others
+    // (StructurePredictions.json's starting, aow4_diff_tools' citytree.py; the maintainer, 2026-12-29: the Throne "isn't in
+    // the City Tree actually, or searchable. It's a real structure"), first, so that Search shows the Throne before all that
+    // only mentions it
+    jsonStructureUpgrades = [...jsonStructurePredictions.starting, ...jsonStructureUpgrades];
+    jsonStructureUpgradesLocalized = [...jsonStructurePredictions.starting, ...jsonStructureUpgradesLocalized];
     // the spell book's texts are the dump's
     RestoreDumpLinks([jsonSpellBook.spells, jsonSpellBook.siege], jsonAllFromPOLocalized);
 

@@ -250,13 +250,13 @@
                 const visible = VisibleStructures(sel);
                 const tree = document.getElementById("cityTree");
                 tree.innerHTML = "";
-                // the roots are keyed by their resids, as the buildings: Town Hall I is the city's
-                const cityRoot = treeLinks.roots.find((r) => r.section === "city");
+                // the roots, what a city starts with, are keyed by their resids as the buildings: Town Hall I is the
+                // city's, the Throne the tower's
+                const root = (section) => treeLinks.roots.find((r) => r.section === section)?.key;
                 tree.append(
-                    DrawSection("City", "city", cityRoot && cityRoot.key, visible),
+                    DrawSection("City", "city", root("city"), visible),
                     DrawSection("Fortifications", "fortification", null, visible),
-                    // the dump has nothing on the Throne itself, so this section has no root node
-                    DrawSection(sel.vampire ? "Vampire Castle" : "Wizard's Tower", "throne", null, visible)
+                    DrawSection(sel.vampire ? "Vampire Castle" : "Wizard's Tower", "throne", root("throne"), visible)
                 );
                 if (sel.tomes) tree.append(DrawTomes(visible));
                 DrawConnectors();
@@ -291,15 +291,15 @@
                 }
                 members.forEach(columnOf);
                 if (section === "throne" && members.length) {
-                    // the tower has no Town Hall columns: a building that needs nothing at all (Desecration
-                    // Chambers) joins the first building that does, and the section starts at the first column
-                    const starts = members.filter((s) => !primary.get(s.resid) && s.th).map((s) => column.get(s.resid));
+                    // the tower has no Town Hall columns: a building that needs the Throne alone (Desecration
+                    // Chambers) joins the first building that needs a Town Hall too, and they start at the second
+                    // column, after the Throne
+                    const first = members.filter((s) => primary.get(s.resid) === rootKey);
+                    const starts = first.filter((s) => s.th).map((s) => column.get(s.resid));
                     if (starts.length) {
-                        for (const s of members) {
-                            if (!primary.get(s.resid) && !s.th) column.set(s.resid, Math.min(...starts));
-                        }
+                        for (const s of first) if (!s.th) column.set(s.resid, Math.min(...starts));
                     }
-                    const shift = Math.min(...members.map((s) => column.get(s.resid))) - 1;
+                    const shift = Math.min(...members.map((s) => column.get(s.resid))) - 2;
                     for (const s of members) column.set(s.resid, column.get(s.resid) - shift);
                 }
 
@@ -390,9 +390,10 @@
                 }
 
                 if (rootKey) {
-                    const root = treeLinks.roots.find((r) => r.key === rootKey);
-                    const rootNode = PlaceNode(RootNode(root), rowOf.get(rootKey), 1, rootKey);
-                    rootNode.dataset.line = "townhall";
+                    // Town Hall I is one of the city's Town Halls, the Throne the first of the tower's row
+                    const line = lines[0];
+                    const rootNode = PlaceNode(StructureNode({ resid: rootKey, line }), rowOf.get(rootKey), 1, rootKey);
+                    rootNode.dataset.line = line;
                     grid.append(rootNode);
                 }
                 for (const s of members) {
@@ -463,51 +464,6 @@
 
             function TomeName(s) {
                 return (s.tome && tomeByResid.get(String(s.tome))?.name) || "";
-            }
-
-            // a root's income as the game words and orders it
-            const ROOT_INCOME = {
-                "Unit Production": ["unitprod", "GLOBAL.UnitProductionConcept", "Draft"],
-                Happiness: ["happiness", "GLOBAL.CityStabilityConcept", "City Stability"],
-                Food: ["food", "GLOBAL.FoodConcept", "Food"],
-                "Structure Production": ["structureprod", "GLOBAL.StructureProductionConcept", "Production"],
-                Gold: ["gold", "GLOBAL.GoldConcept", "Gold"],
-                Mana: ["mana", "GLOBAL.ManaConcept", "Mana"],
-                Knowledge: ["knowledge", "GLOBAL.KnowledgeConcept", "Knowledge"],
-                Imperium: ["influence", "GLOBAL.ImperiumConcept", "Imperium"]
-            };
-            const ROOT_INCOME_ORDER = Object.keys(ROOT_INCOME);
-
-            function RootNode(root) {
-                const name = GameText(root.name);
-                const node = NodeShell(name, "/evolved/Icons/" + root.icon + ".png", "townhall");
-                const tip = document.createElement("span");
-                tip.innerHTML = '<span style="color: #d7c297">' + name.toUpperCase() + "</span>";
-                // a root is the game's structure too (CityTreeLinks.json from citytree.py): its income, as the game
-                // lists it, its description, and its help text in yellow
-                let text = "";
-                if (root.income?.length) {
-                    const rank = (r) => (ROOT_INCOME_ORDER.indexOf(r) + 1 || 99);
-                    text += "<bulletlist>" + [...root.income].sort((a, b) => rank(a[0]) - rank(b[0]))
-                        .map(([resource, amount]) => {
-                            const [icon, concept, label] = ROOT_INCOME[resource] || [null, null, resource];
-                            return "<bullet>+" + amount + " " + (icon ? "<" + icon + "></" + icon + "> " : "") +
-                                (concept ? "[hyperlink," + concept + "]" + label + "[/hyperlink]" : label) + " income</bullet>";
-                        }).join("") + "</bulletlist>";
-                }
-                if (root.description) text += GameText(root.description);
-                if (text) tip.innerHTML += "<br>" + RebuildBulletLists(AddTagIconsForStatusEffects(text, true));
-                // its income icons on the node, as the other buildings show theirs
-                const resources = findResources(text);
-                if (resources.length) {
-                    const res = document.createElement("div");
-                    res.className = "ct-resources";
-                    res.innerHTML = '<span class="ct-plus">+</span><span class="ct-icons">' + resources.join("") + "</span>";
-                    node.querySelector(".ct-body").append(res);
-                }
-                tip.innerHTML += StructureHelp({ help: root.help });
-                addTooltipListeners(node, tip);
-                return node;
             }
 
             function StructureNode(s) {

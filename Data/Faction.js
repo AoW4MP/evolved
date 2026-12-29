@@ -1265,14 +1265,13 @@ function TomeSpellId(skill) {
     return skill.spell_slug || (/Spell/.test(skill.type) ? jsonSpells.find((s) => s.name === skill.name)?.id : undefined);
 }
 
-// the version a tome gives of a spell with several under one id (SpellBook.json's, in the dump's words): Ancestral Harmony
-// names a Primal culture's own animal, and Conjure Elemental summons the spirit of the Architects' affinity
+// the spell a tome gives, as the Spells pages have it (SpellBook.json). Of one with several versions under an id, the
+// tome's own: Ancestral Harmony names a Primal culture's animal, and Conjure Elemental summons the spirit of the
+// Architects' affinity
 function TomeSpell(id, tome) {
-    const versions = jsonSpells.filter((s) => s.id === id);
-    const words = (text) => text.replace(/<[^>]*>|\s+/g, "");
-    const own = jsonSpellBook.spells.filter((s) => s.id === id && s.sources.some((x) => x.kind === "Tome" && x.id === tome.id));
-    const version = own.find((s) => s.variant && currentSubCulture?.name?.endsWith(s.variant)) || own[0];
-    return versions.find((s) => version && words(s.description) === words(version.description)) || versions[0];
+    const versions = jsonSpellBook.spells.filter((s) => s.id === id);
+    const own = versions.filter((s) => s.sources.some((x) => x.kind === "Tome" && x.id === tome.id));
+    return own.find((s) => s.variant && currentSubCulture?.name?.endsWith(s.variant)) || own[0] || versions[0];
 }
 
 function SetTomePreview(span, origin) {
@@ -1417,6 +1416,8 @@ function CollectAllPartsForOverview(fromload) {
     var hd2 = document.getElementById("hoverDiv2");
     if (hd && hd.open) hd.close();
     if (hd2 && hd2.open) hd2.close();
+    // this page's tooltips have room for 500px of text
+    if (hd) hd.classList.add("wide");
 
     document.getElementById("hiddentooltips").innerHTML = "";
     document.getElementById("mainoverview").innerHTML = "";
@@ -1625,48 +1626,49 @@ function applyTextColor(element, colors) {
     element.insertBefore(colorBox, element.firstChild);
 }
 
-function CreateSpellIcon(listEntry, colorEntry) {
-    var spell = document.createElement("button");
-    if ("affinities" in colorEntry) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
+// an entry of the overview: its tome's colours, its icon and name, and its card on hover, the one its own page shows (made
+// when first wanted). tome: whose it is, named at the card's foot where the card doesn't say it; none for a culture's unit
+function OverviewEntry(label, icon, tome, card, says) {
+    const entry = document.createElement("button");
+    entry.className = "overview_list_entry";
+    if (tome) applyTextColor(entry, GetColors(tome.affinities));
+    if (icon) {
+        const img = document.createElement("img");
+        img.src = icon;
+        img.alt = "";
+        img.width = 25;
+        entry.append(img);
     }
+    entry.append(WmElement("div", "", label));
+    const tip = document.createElement("span");
+    entry.addEventListener(
+        "mouseenter",
+        () => {
+            if (tip.firstChild) return;
+            const made = card();
+            if (tome && !says) {
+                if (!made.querySelector(".sb-foot")) made.append(SbFoot({ sources: [] }, []));
+                made.querySelector(".sb-foot").prepend(SbSourceList([OverviewSource(tome)]));
+            }
+            tip.append(made);
+        },
+        true
+    );
+    addTooltipListeners(entry, tip);
+    return entry;
+}
 
-    spell.className = "overview_list_entry";
-    var text = document.createElement("div");
-    var tier = document.createElement("div");
-    text.innerHTML = " " + listEntry.name;
-    tier.innerHTML = romanize(listEntry.tier) + " ";
+// a tome as the source of what it gives (SbSource), as SpellBook.json writes a spell's
+function OverviewSource(tome) {
+    const affinities = Object.keys(SB_AFFINITIES).filter((a) => tome.affinities?.includes(SB_AFFINITIES[a]));
+    return { kind: "Tome", id: tome.id, name: tome.name, icon: tome.icon, tier: tome.tier, affinities };
+}
 
-    // get spell already
-
-    var spellData = TomeSpell(listEntry.spell_slug, colorEntry);
-    const listEntryLoc = findBy(jsonSpellsLocalized, "resid", spellData.resid);
-
-    text.innerHTML = " " + listEntryLoc.name;
-
-    var smallIcon = document.createElement("img");
-    smallIcon.setAttribute("src", SpellIconSrc(spellData));
-    smallIcon.setAttribute("width", "25px");
-    smallIcon.setAttribute("height", "25px");
-    spell.appendChild(tier);
-    spell.appendChild(smallIcon);
-    spell.appendChild(text);
-
-    const fragment = spell_card_template.content.cloneNode(true);
-    const iDiv = fragment.firstElementChild;
-
-    document.getElementById("hiddentooltips").appendChild(iDiv);
-    var toolTip = showSpell(spellData, false, iDiv).firstElementChild;
-
-    var newSpan = document.createElement("div");
-
-    newSpan.innerHTML = "<br>From: " + colorEntry.name;
-    toolTip.append(newSpan);
-    addTooltipListeners(smallIcon, toolTip);
-    document.getElementById("hoverDiv").classList.add("wide");
-
-    return spell;
+function CreateSpellIcon(listEntry, colorEntry) {
+    const spell = TomeSpell(listEntry.spell_slug, colorEntry);
+    const entry = OverviewEntry(spell.name, "/evolved/Icons/" + spell.icon, colorEntry, () => SbSpellCard(spell), true);
+    entry.querySelector("img").before(WmElement("div", "", romanize(listEntry.tier) + " "));
+    return entry;
 }
 
 function GetColors(affinity) {
@@ -1696,58 +1698,32 @@ function GetColors(affinity) {
 }
 
 function CreateUnitIcon(listEntry, colorEntry) {
-    const listEntryLoc = findBy(jsonUnitsLocalized, "resid", listEntry.resid);
-    var spell = document.createElement("button");
-    if (colorEntry != null) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
-    }
-    spell.className = "overview_list_entry";
-    var text = document.createElement("div");
-    text.innerHTML =
-        romanize(listEntry.tier) + " " + getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
+    const loc = findBy(jsonUnitsLocalized, "resid", listEntry.resid);
+    const label = romanize(listEntry.tier) + " " + getUnitTypeTag(listEntry.secondary_passives) + " " + loc.name;
+    return OverviewEntry(label, "", colorEntry, () => OverviewUnitCard(listEntry, loc));
+}
 
-    var allAbilities = document.createElement("span");
-
-    var emptyList = [];
-    allAbilities.innerHTML +=
-        '<span style="font-size: 16px;text-align:center"> ' + listEntryLoc.name.toUpperCase() + " <br></span> ";
-    allAbilities.innerHTML +=
-        '<span style="font-size: 20px ;display:flex" ><img  src="/evolved/Icons/Text/health.png" width="25 " height="25 ">' +
-        listEntry.hp +
-        '<img  src="/evolved/Icons/Text/armor.png" width="25 " height="25 ">' +
-        listEntry.armor +
-        '<img src="/evolved/Icons/Text/resistance.png" width="25 " height="25 ">' +
-        listEntry.resistance +
-        '<img src="/evolved/Icons/Text/mp.png" width="25 " height="25 ">' +
-        listEntry.mp +
-        '<img src="/evolved/Icons/Text/combat_speed.png" width="25 " height="25 ">' +
-        listEntry.combat_speed +
-        "</span><hr>";
-    if ("secondary_passives" in listEntry) {
-        for (let index = 0; index < listEntry.secondary_passives.length; index++) {
-            addUnitTypeIcon(listEntry.secondary_passives[index].slug, allAbilities, "");
-        }
-    }
-    for (let index = 0; index < listEntry.abilities.length; index++) {
-        addAbilityslot(listEntry.abilities[index].slug, allAbilities, emptyList);
-    }
-    if ("primary_passives" in listEntry) {
-        for (let index = 0; index < listEntry.primary_passives.length; index++) {
-            addPassiveslot(listEntry.primary_passives[index].slug, allAbilities, emptyList);
-        }
-    }
-
-    var newSpan = document.createElement("div");
-    if (colorEntry != null) {
-        newSpan.innerHTML = "<br>From: " + colorEntry.name;
-        allAbilities.append(newSpan);
-    }
-
-    addTooltipListeners(spell, allAbilities);
-
-    spell.appendChild(text);
-    return spell;
+// a unit in short: its class, its stats, its types, abilities and passives (each with its own tooltip) and its cost. Its
+// picture is the one a tome shows it by, else its class's
+function OverviewUnitCard(unit, loc) {
+    const kind = jsonAbilityExtras.unit_classes.find((c) => unit.secondary_passives?.some((p) => p.slug === c.slug));
+    const tag = getUnitTypeTag(unit.secondary_passives || []);
+    const drawn = jsonTomes.some((t) => t.skills?.some((s) => s.unit_slug === unit.id));
+    const icon = drawn ? "UnitUnlockIcons/" + unit.id : "Interface/DropdownIcons/" + SB_CLASS_ICONS[tag.match(/\w+/)?.[0]];
+    const card = SbCard({ name: loc.name, tier: unit.tier, description: "" }, tag + " " + (kind?.name || "Unit"), "/evolved/Icons/" + icon + ".png");
+    card.classList.add("fc-unit-card");
+    const stats = { hp: unit.hp, armor: unit.armor, resistance: unit.resistance, mp: unit.mp, combat_speed: unit.combat_speed };
+    const pictures = { hp: "health" };
+    card.querySelector(".sb-text").replaceWith(
+        WmElement("div", "fc-unit-stats", Object.entries(stats).map(([k, v]) => '<span><img src="/evolved/Icons/Text/' + (pictures[k] || k) + '.png" alt="" />' + v + "</span>").join(""))
+    );
+    const types = WmElement("div", "fc-unit-types");
+    for (const { slug } of unit.secondary_passives || []) addUnitTypeIcon(slug, types, "");
+    const abilities = WmElement("div", "fc-unit-abilities");
+    for (const { slug } of unit.abilities) addAbilityslot(slug, abilities, []);
+    for (const { slug } of unit.primary_passives || []) addPassiveslot(slug, abilities, []);
+    card.append(types, abilities, SbFoot({ sources: [] }, ["<b>Cost</b> " + unit.cost, "<b>Upkeep</b> " + unit.upkeep]));
+    return card;
 }
 
 function ShowUnitsOverview(list) {
@@ -1782,6 +1758,11 @@ function ShowUnitsOverview(list) {
 
 }
 
+function OverviewStructure(structure, tome) {
+    const loc = findBy(jsonStructureUpgradesLocalized, "resid", structure.resid);
+    return OverviewEntry(loc.name, "/evolved/Icons/UpgradeIcons/" + structure.icon + ".png", tome, () => SbStructureCard({ upgrade_slug: structure.id }));
+}
+
 function ShowUpgradesOverview(list) {
     var container = document.getElementById("mainoverview");
 
@@ -1798,31 +1779,7 @@ function ShowUpgradesOverview(list) {
     for (let index = 0; index < list.length; index += 2) {
         for (let i = 0; i < jsonStructureUpgrades.length; i++) {
             if (jsonStructureUpgrades[i].id == list[index].upgrade_slug) {
-                const loc = findBy(jsonStructureUpgradesLocalized, "resid", jsonStructureUpgrades[i].resid);
-                var spell = document.createElement("button");
-                var Color = GetColors(list[index + 1].affinities);
-                applyTextColor(spell, Color);
-                spell.className = "overview_list_entry";
-                var text = document.createElement("div");
-                text.innerHTML = " " + loc.name;
-                var smallIcon = document.createElement("img");
-                smallIcon.setAttribute("src", "/evolved/Icons/UpgradeIcons/" + jsonStructureUpgrades[i].icon + ".png");
-                smallIcon.setAttribute("width", "20px");
-                spell.appendChild(smallIcon);
-                spell.appendChild(text);
-                section.append(spell);
-                const iDiv = structure_card_template.content.cloneNode(true);
-                const element = iDiv.firstElementChild;
-
-                document.getElementById("hiddentooltips").appendChild(element);
-
-                var tooltip = showStructure(list[index].upgrade_slug, false, element).firstElementChild;
-                var newSpan = document.createElement("div");
-                if (list[index + 1] != null) {
-                    newSpan.innerHTML = "<br>From: " + list[index + 1].name;
-                    tooltip.append(newSpan);
-                }
-                addTooltipListeners(spell, tooltip);
+                section.append(OverviewStructure(jsonStructureUpgrades[i], list[index + 1]));
             }
         }
     }
@@ -1844,24 +1801,11 @@ function ShowPassivesOverview(list) {
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
-        var spell = document.createElement("button");
-        var Color = GetColors(list[index + 1].affinities);
-        applyTextColor(spell, Color);
-        spell.className = "overview_list_entry";
-        var text = document.createElement("div");
-        text.innerHTML = list[index].name;
-        spell.appendChild(text);
-        section.append(spell);
-        var spa = document.createElement("SPAN");
-        spa.innerHTML = list[index].type + "<br>";
-        spa.innerHTML += list[index].description;
-
-        var newSpan = document.createElement("div");
-        if (list[index + 1] != null) {
-            newSpan.innerHTML = "<br>From: " + list[index + 1].name;
-            spa.append(newSpan);
-        }
-        addTooltipListeners(spell, spa);
+        const passive = list[index], tome = list[index + 1];
+        const icon = TomeExtra(tome).skill_icons?.[passive.name];
+        const type = passive.type.includes("Empire Bonus") ? "<empire></empire> Empire Bonus" : passive.type;
+        const picture = icon ? "/evolved/Icons/TomeSkillIcons/" + icon + ".png" : "";
+        section.append(OverviewEntry(passive.name, picture, tome, () => SbCard(passive, type, picture)));
     }
 
     container.appendChild(section);
@@ -1894,42 +1838,7 @@ function ShowSPIOverview(list) {
 
         for (let i = 0; i < jsonStructureUpgrades.length; i++) {
             if (jsonStructureUpgrades[i].id == structureId) {
-                // get loc name
-                const loc = findBy(jsonStructureUpgradesLocalized, "resid", jsonStructureUpgrades[i].resid);
-
-                const spell = document.createElement("button");
-
-                const Color = GetColors(list[index + 1].affinities);
-                applyTextColor(spell, Color);
-                spell.className = "overview_list_entry";
-
-                const text = document.createElement("div");
-                text.innerHTML = loc.name;
-
-                const smallIcon = document.createElement("img");
-                smallIcon.setAttribute("src", "/evolved/Icons/UpgradeIcons/" + jsonStructureUpgrades[i].icon + ".png");
-                smallIcon.setAttribute("width", "20px");
-
-                spell.appendChild(smallIcon);
-                spell.appendChild(text);
-                section.append(spell);
-
-                const name = loc.name;
-                const spa = document.createElement("SPAN");
-
-                spa.innerHTML =
-                    '<span style="color: #deb887 ;text-transform: uppercase">' +
-                    name +
-                    "</span>" +
-                    GetStructure(loc.id).description;
-
-                const newSpan = document.createElement("div");
-                if (list[index + 1] != null) {
-                    newSpan.innerHTML = "<br>From: " + list[index + 1].name;
-                    spa.append(newSpan);
-                }
-
-                addTooltipListeners(spell, spa);
+                section.append(OverviewStructure(jsonStructureUpgrades[i], list[index + 1]));
                 break; // Done with this structureId
             }
         }
@@ -1952,49 +1861,9 @@ function ShowSiegeProjectsOverview(list) {
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
-        var slug = "";
-        for (let i = 0; i < jsonSiegeProjects.length; i++) {
-            if ("siege_project_slug" in list[index]) {
-                slug = list[index].siege_project_slug;
-            } else {
-                slug = list[index].name.replaceAll(" ", "_").toLowerCase();
-            }
-
-            if (jsonSiegeProjects[i].id == slug) {
-                const loc = findBy(jsonSiegeProjectsLocalized, "resid", jsonSiegeProjects[i].resid);
-                var spell = document.createElement("button");
-
-                var Color = GetColors(list[index + 1].affinities);
-                applyTextColor(spell, Color);
-                spell.className = "overview_list_entry";
-                var text = document.createElement("div");
-                text.innerHTML = loc.name;
-                var smallIcon = document.createElement("img");
-                smallIcon.setAttribute("src", "/evolved/Icons/SiegeProjectIcons/" + jsonSiegeProjects[i].icon + ".png");
-                smallIcon.setAttribute("width", "20px");
-                spell.appendChild(smallIcon);
-                spell.appendChild(text);
-                section.append(spell);
-
-                var name = loc.name;
-
-                var spa = document.createElement("SPAN");
-                spa.innerHTML =
-                    '<span style="color: #deb887 ;text-transform: uppercase">' +
-                    name +
-                    "<br>" +
-                    "</span>" +
-                    loc.description;
-
-                var newSpan = document.createElement("div");
-                if (list[index + 1] != null) {
-                    newSpan.innerHTML = "<br>From: " + list[index + 1].name;
-                    spa.append(newSpan);
-                }
-
-                addTooltipListeners(spell, spa);
-            }
-        }
+        const { siege_project_slug, name } = list[index];
+        const project = jsonSpellBook.siege.find((p) => p.id === siege_project_slug || p.name === name);
+        if (project) section.append(OverviewEntry(project.name, "/evolved/Icons/SiegeProjectIcons/" + project.icon, list[index + 1], () => SbSiegeCard(project), true));
     }
 
     container.appendChild(section);

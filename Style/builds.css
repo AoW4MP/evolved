@@ -1016,6 +1016,31 @@
     border-color: #6f8fb8;
 }
 
+/* a unit's card in the overview (OverviewUnitCard): its stats in a row, its types' icons, its abilities */
+.fc-unit-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 17px;
+}
+.fc-unit-stats > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.fc-unit-stats img {
+    width: 22px;
+    height: 22px;
+}
+.fc-unit-types {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+.fc-unit-types:empty {
+    display: none;
+}
+
 /* the pick-list: a card's frame */
 .fc-page ~ .selectionsHolder .selections,
 .selectionsHolder .selections {

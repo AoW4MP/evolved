@@ -662,8 +662,6 @@ function RequirementsMet(skill) {
 }
 
 function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset) {
-    var nodeHeight = 50;
-
     var left = 1;
     var top = 1;
 
@@ -1056,7 +1054,7 @@ function deactivateNode(newNode, nodeData, isSig) {
 
         if ("excluded_skills" in otherNode) {
             if (otherNode.excluded_skills && otherNode.excluded_skills.some((req) => req.resid === nodeData.resid)) {
-                const anyRequiredActive = otherNode.excluded_skills.some((req) => {
+                otherNode.excluded_skills.forEach(() => {
                     let requiredNodeElement = document.getElementById(otherNode.resid);
                     requiredNodeElement.classList.remove("blocked");
 

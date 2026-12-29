@@ -214,7 +214,7 @@ let bdEmRulers = null;
 let bdEmCultures = null;
 function BdTraitCard(t) {
     const e = (bdEmTraits ??= EmTraits()).find((x) => x.id === t.id);
-    return e ? EmTraitCard(e) : BdSmallCard(t.name, "Trait", "/evolved/Icons/FactionCreation/" + t.id + ".png");
+    return e ? EmTraitCard(e) : BdSmallCard(t.name, "Trait", "/evolved/Icons/TraitIcons/" + t.icon + ".png");
 }
 function BdRulerCard(o) {
     const e = (bdEmRulers ??= EmRulerTypes()).find((x) => x.id === o.id);

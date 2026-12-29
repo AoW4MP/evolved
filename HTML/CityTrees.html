@@ -535,16 +535,12 @@
 
                 const tip = document.createElement("span");
                 tip.innerHTML = '<span style="color: #d7c297">' + name.toUpperCase() + "</span><br>";
-                // the description and what the game predicts beyond it, as on every structure card. Its texts, as a
-                // root's, keep only the game's links, as on the World Map pages: the plain-text step linked words inside
-                // names ("Bolstering" in the Bolstering Matrix, "Spider" in the Tunneling Spider Den)
-                const description = StructureDescription(info);
-                // a list already ends its line; plain text ("+20 Gold income") needs one before Requirements
-                if (description) tip.innerHTML += AddTagIconsForStatusEffects(description, true) + (description.endsWith("</bulletlist>") ? "" : "<br>");
-                tip.innerHTML += StructureHelp(info);
-                // a single requirement often comes without a list: AsBulletList gives it its bullet
-                if (info.requirement_description) tip.innerHTML += "<br>Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.requirement_description), true);
-                if (info.boost_requirements) tip.innerHTML += "<br>Boost Requirements:" + AddTagIconsForStatusEffects(AsBulletList(info.boost_requirements), true);
+                // as its card in Search (StructureText), the units it unlocks and whose it is included
+                tip.innerHTML += StructureText(info);
+                const unlocks = jsonStructurePredictions.units[s.resid];
+                if (unlocks) tip.append(UnitUnlocksMenu(unlocks));
+                const owner = StructureOwner(info);
+                if (owner) tip.insertAdjacentHTML("beforeend", '<div class="structure-owner">' + owner + "</div>");
 
                 // whose building it is: the culture's emblem or the tome's icon
                 if (s.cultures) {
@@ -554,7 +550,6 @@
                     const badge = Badge(CultureIcon(culture));
                     badge.classList.add("ct-badge-culture");
                     body.append(badge);
-                    tip.innerHTML += "<br>" + GameText(culture.name);
                 }
                 if (s.tome && tomeByResid.has(String(s.tome))) {
                     const tome = tomeByResid.get(String(s.tome));
@@ -564,7 +559,6 @@
                     const colors = affinities.length <= 2 ? affinities.map((a) => AFFINITY_COLORS[a]).filter((c) => c) : [];
                     box.querySelector(".structureNodeTitle").style.backgroundImage =
                         "linear-gradient(to right, rgb(0,0,0,0), " + (colors.length ? colors : ["rgb(120, 120, 120)"]).join(", ") + ", rgb(0,0,0,0))";
-                    tip.innerHTML += "<br>" + tome.name;
                 }
                 addTooltipListeners(node, tip);
                 return node;

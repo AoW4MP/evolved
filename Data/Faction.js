@@ -1427,7 +1427,6 @@ function CollectAllPartsForOverview(fromload) {
     var listOfAllCurrentUnitSlugs = [];
     var listOfAllCurrentUpgradeSlugs = [];
     var listOfAllCurrentSPISlugs = [];
-    var listOfAllCurrentHeroSkillsSlugs = [];
     var listOfAllCurrentPassivesSlugs = [];
 
     var listOfAllCurrentSiegeProjectsSlugs = [];

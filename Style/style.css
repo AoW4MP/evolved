@@ -38,44 +38,6 @@ th {
     color: #f0f8ff;
 }
 
-.infusionsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 10px;
-}
-.rule-group {
-  border: 2px solid #444;
-  padding: 12px;
-  margin: 10px;
-  border-radius: 8px;
-  background: #1e1e1e;
-}
-
-.group-label {
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #ccc;
-}
-
-.group-children {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.rule-box {
-
-    width: fit-content;
-    display: flex;
-    /* align-items: center; */
-    gap: 6px;
-    /* padding: 8px 12px; */
-    /* background: #2a2a2a; */
-    /* border-radius: 6px; */
-    /* border: 1px solid #555; */
-    color: white;
-}
-
 .check {
   color: #4caf50;
   font-weight: bold;
@@ -93,63 +55,8 @@ td {
     color: #f0f8ff;
 }
 
-.endtd {
-    width: 500px;
-
-    height: 90px;
-    color: #f0f8ff;
-}
-
-.endtr {
-    min-width: 320px;
-    max-width: 4000px;
-    height: 120px;
-    color: #f0f8ff;
-}
-
-.hometd {
-    min-width: 400px;
-    max-width: 400px;
-    height: 90px;
-    color: #f0f8ff;
-    padding: 20px;
-    margin: 20px;
-    border: 1px solid #040605;
-}
-
-.homebullet {
-    margin-top: 5px;
-}
-
 ul {
     padding: 0;
-}
-
-.togglelink {
-    padding: 10px;
-}
-
-.homelink {
-    text-decoration: underline;
-    color: aqua;
-    font-size: 16px;
-}
-
-.item_card {
-    background-image: url(/evolved/Icons/tooltipBG.png);
-    font-size: 13px;
-    color: #bbcdf6;
-    width: 450px;
-    height: auto;
-    min-height: 400px;
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 4 10 4 10 fill;
-    text-shadow: 2px 2px 3px black;
-    box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.3);
 }
 
 .textblocktitle {
@@ -235,23 +142,6 @@ a {
 a:hover {
     color: aqua;
     text-decoration: underline;
-}
-
-.spinner {
-    border: 6px solid #00f5cf;
-    border-top: 6px solid #0a363f;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
-}
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
 }
 
 #menu {
@@ -464,10 +354,6 @@ a:hover {
     margin: -1.5px 3px -1.5px -3px;
 }
 
-#menu a.home {
-    background: #c00;
-}
-
 #menu a.prett {
     padding: 0 14px 0 7px;
 }
@@ -606,39 +492,12 @@ p {
     font-weight: lighter;
 }
 
-.techbackground {
-    position: relative;
-    display: contents;
-    width: inherit;
-}
-
-.endbackground {
-    position: relative;
-    display: contents;
-    width: 3000px;
-}
-
 .subCultureName {
     text-align: left;
     color: white;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-}
-
-.modunlock_icon {
-    padding-top: 10px;
-
-    display: table;
-    margin: 0 auto;
-}
-
-.modunlock_icon2 {
-    padding-top: 15px;
-
-    display: table;
-    margin: 0 auto;
-    margin-left: -5px;
 }
 
 .buttons {
@@ -697,28 +556,6 @@ p {
 
     padding: 10px;
     margin: 5px;
-}
-
-.cosmicHappeningPic {
-    height: 250px;
-    float: right;
-    background-size: contain;
-    mask-image: url(/evolved/Icons/Interface/CosmicHappeningPortal.png);
-    /* The image with alpha channel that will act as a mask */
-    mask-size: cover;
-    /* Adjust the mask size to fit the element */
-    -webkit-mask-image: url(/evolved/Icons/Interface/CosmicHappeningPortal.png);
-    /* Ensures compatibility with WebKit browsers */
-    -webkit-mask-size: cover;
-}
-
-.unit_description {
-    font-family: "Custom";
-    color: #fff4ad;
-    position: relative;
-    background-color: rgba(0, 0, 0, 0.2);
-    padding: 10px;
-    top: -20px;
 }
 
 .w3-container {
@@ -962,19 +799,16 @@ p {
     z-index: 2;
 }
 
-.w3-red,
-.w3-hover-red:hover {
+.w3-red {
     color: #fff !important;
     background-color: #4b1d63 !important;
 }
 
-.w3-btn,
 .w3-button:hover {
     background-color: darkslategrey;
     filter: brightness(150%);
 }
 
-.w3-btn,
 .w3-button {
     border: none;
     display: inline-block;
@@ -990,37 +824,6 @@ p {
     cursor: pointer;
     white-space: nowrap;
 }
-
- .blurred {
-        filter: blur(20px);
-     
-    }
-.unblurHolder{
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content: center;
-}
-.unblurclicker {
-    
-  
-   
-    height: 50px;
-    color: white;
-    position: absolute;
-    z-index: 20;
-    text-align: center;
-    border-style: solid;
-    border-width: 5px;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 10 10 10 10;
-    background-color: #0e0f0e;
-    padding:20px;
-}
-
-.unblurclicker:hover {
-    filter:brightness(2)
-}
 .mod_image {
     float: left;
     padding: 10px;
@@ -1030,23 +833,6 @@ p {
     background-size: 156px;
     background-repeat: no-repeat;
     background-position: center top -42px;
-}
-
-.smallerIcon {
-    left: -106px;
-    position: relative;
-    /* float: left; */
-    padding: 5px;
-    width: 90px;
-    overflow: visible;
-}
-
-.corner_icon {
-    float: left;
-    position: absolute;
-    padding-top: 30px;
-    padding-left: 30px;
-    max-width: 20px;
 }
 
 .unit_image {
@@ -1107,25 +893,6 @@ tab {
     margin-right: auto;
 }
 
-.generic-center {
-    height: auto;
-    color: white;
-    text-align: center;
-    margin: auto;
-    width: fit-content;
-}
-
-.unit_elite_skill {
-    overflow: hidden;
-    width: 328px;
-    height: 40px;
-    margin: 1px;
-    background-color: rgba(50, 50, 20, 0.8);
-    border-top: 1px solid white;
-    border-bottom: 1px solid white;
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
 .unit_passiveslot {
     overflow: hidden;
     width: 328px;
@@ -1167,40 +934,6 @@ tab {
     }
 }
 
-.unit_resistanceslot {
-    height: 40px;
-    position: relative;
-    width: auto;
-}
-
-/*  list stuff                                  */
-.list_abilityslot {
-    overflow: hidden;
-    width: 100%;
-    height: auto;
-    margin: 10px;
-    padding: 2px;
-    display: flex;
-    border-style: solid;
-    border-width: 5px;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 10 10 10 10;
-    background-color: #0e0f0e;
-}
-
-.list_abilityslotfilter {
-    overflow: hidden;
-    width: 100%;
-    height: auto;
-    margin: 1px;
-    display: flex;
-}
-
-/* Change the color of links on hover */
-.list_abilityslot:hover {
-    background-color: darkslategray;
-}
-
 .initialBonusText:hover {
     filter: brightness(150%);
 }
@@ -1237,10 +970,6 @@ tab {
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.origin_icon:hover {
-    border: 1px solid aqua;
-}
-
 /* Change the color of links on hover */
 .unit_abilityslot:hover {
     background-image: linear-gradient(
@@ -1267,22 +996,11 @@ tab {
     filter: brightness(150%);
 }
 
-/* Change the color of links on hover */
-.unit_elite_skill:hover {
-    background-color: darkslateblue;
-}
-
 .switch {
     position: relative;
     display: inline-block;
     width: auto;
     height: 34px;
-}
-
-/* Change the color of links on hover */
-.unit_resistanceslot:hover {
-    background-color: darkolivegreen;
-    filter: brightness(150%);
 }
 
 .unit_ability_holder {
@@ -1385,15 +1103,6 @@ tab {
 
 .unit_stat_icon:hover {
     filter: brightness(150%);
-}
-
-.unit_prod {
-    color: bisque;
-    font-size: 14px;
-    position: absolute;
-    top: -1px;
-    background-color: #15242e;
-    text-align: left;
 }
 
 .ability_damage {
@@ -1642,45 +1351,6 @@ tab {
     font-size: 14px;
 }
 
-.togglelink2 {
-    font-family: "Duru Sans", sans-serif;
-    padding-left: 10px;
-    margin-left: 5px;
-    text-transform: uppercase;
-    box-shadow: 0 0 2px 2px rgba(0, 100, 100, 0.3);
-    background-color: #051221;
-    padding: 5px;
-}
-
-.togglelink3 {
-    font-family: "Duru Sans", sans-serif;
-    padding-left: 10px;
-    text-transform: uppercase;
-    margin-left: 20px;
-    box-shadow: 0 0 2px 2px rgba(0, 100, 100, 0.3);
-    background-color: #030c29;
-    padding: 5px;
-}
-
-.togglelink {
-    font-family: "Duru Sans", sans-serif;
-    padding-left: 10px;
-    margin-left: 5px;
-    text-transform: uppercase;
-    box-shadow: 0 0 2px 2px rgba(0, 100, 100, 0.3);
-    background-color: #051221;
-    padding: 5px;
-}
-
-.tech_name {
-    font-size: 15px;
-    position: relative;
-    color: #f0f8ff;
-    text-align: center;
-    padding-left: 10px;
-    font-family: "Duru Sans", sans-serif;
-}
-
 .tooltip {
     color: #aadb9c;
     display: inline-block;
@@ -1696,44 +1366,6 @@ tab {
     box-shadow: inset 0 0 26px 26px rgb(5, 30, 45, 1);
     top: 0;
     left: 0;
-}
-
-.purpleshadow {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-     pointer-events: none;
-       box-shadow: inset 0 0 10px 10px rgb(39 23 48);
-    top: 0;
-    left: 0;
-}
-
-.preview_image_holder{
-    position:relative;
-     float: right;
-    max-width:200px;
-    max-height: 200px;
-}
-
-.preview_image {
-    float: right;
-    max-height: 200px;
-    max-width: 200px;
-  
-}
-
-.tomeUnlock {
-    background-color: rgb(5, 40, 60, 0.4);
-    font-size: 13px;
-    color: #bbcdf6;
-    text-align: left;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 4 500 4 10 fill;
-    text-shadow: 2px 2px 3px black;
-    box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.3);
-    width: 380px;
-    padding: 25px;
 }
 
 .itemAbility {
@@ -1759,10 +1391,6 @@ hr {
 .leftAbility {
     position: relative;
     float: left;
-}
-
-.rightAbility {
-    float: right;
 }
 
 .productionCost {
@@ -1878,20 +1506,6 @@ button.tablink > .unitListName img.subcultureIcon {
     border-image-slice: 10 10 10 10;
 }
 
-.button-event {
-   
-    background-color: #35260d;
-    color: #b8ac55;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    /* height: 30px; */
-    padding: 3px;
-    margin: 5px;
-    font-size: 15px;
-  
-}
-
 .button-random {
     background-color: #4b1d63;
     color: #fff;
@@ -1903,23 +1517,6 @@ button.tablink > .unitListName img.subcultureIcon {
     border-style: solid;
     border-image: url(/evolved/Icons/9slicetooltip.png);
     border-image-slice: 10 10 10 10;
-}
-
-.dlc-toggle {
-    background-color: #4b1d63;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    height: 30px;
-    border-width: 5px;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 10 10 10 10;
-}
-.dlc-toggle.enabled {
-    background-color: #210a2a;
-    color: #dd69fc;
 }
 
 .button-random:active {
@@ -2751,24 +2348,6 @@ html {
     z-index: -1;
 }
 
-.eventBodySegment{
-    padding: 10px;
-      font-size:15px;
-}
-
-.eventTitleSegment{
-    padding: 10px;
-    color: white;
-      font-size:18px;
-      font-family: "Decorative", sans-serif;
-}
-
-.eventLoreSegment{
-    padding: 10px;
-    color: aquamarine;
-    font-size:15px;
-}
-
 .hero-text {
     font-family: "Decorative", sans-serif;
     font-size: 35px;
@@ -2803,14 +2382,6 @@ html {
     overflow: hidden;
 }
 
-.combatEnchantment {
-    font-size: 12px;
-    padding: 0 0;
-    background-color: black;
-    display: none;
-    overflow: hidden;
-}
-
 /* Highlight Numbers (Settings): a text's numbers are always in these spans, and the setting's class on the page
    (settings.js) colours them and puts them in brackets, so switching it changes what is already shown */
 .highlight-numbers span.number-highlight {
@@ -2821,22 +2392,6 @@ html {
 }
 .highlight-numbers span.number-highlight::after {
     content: "]";
-}
-
-/* Basic spoiler style */
-.spoiler {
-  background-color: #2a2551;     /* hidden background */
-  color: transparent;         /* text hidden */
-  border-radius: 4px;
-  padding: 2px 4px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-/* When revealed */
-.spoiler.revealed {
-  color: inherit;             /* normal text color */
-  background-color: transparent;
 }
 
 
@@ -3108,4 +2663,15 @@ tooltipheader {
 .structure-help {
     color: #f2d24b;
     margin-top: 6px;
+}
+/* what it needs and what boosts it, and whose it is (StructureText, StructureOwner) */
+.structure-needs {
+    margin-top: 12px;
+}
+.structure-owner {
+    color: #d7c297;
+    margin-top: 10px;
+}
+#modtier .structure-owner {
+    margin-left: 10px;
 }

@@ -156,16 +156,6 @@ function expandTags(input) {
     return expanded;
 }
 
-function HideAll(cardClassName) {
-    let divs = document.getElementsByClassName(cardClassName);
-
-    for (let i = 0; i < divs.length; i++) {
-        let div = divs[i];
-        div.style.display = "none";
-    }
-    return divs;
-}
-
 function transformString(inputString) {
     // Remove the word "Property"
     let transformedString = inputString.replace("Property", "");

@@ -231,8 +231,6 @@ function searchData(keywords) {
     searchAll(test);
     let currenturl = window.location.href.split("?")[0];
 
-    const filterState = getActiveFilters(); // f = filters
-
     const params = new URLSearchParams();
     params.set("q", keywords);
     params.set("f", getActiveFilters()); // f = filters
@@ -374,8 +372,9 @@ function Sanitize(string) {
     return string;
 }
 
-// the structures found, by resid: one for each of the dump's ids, which aren't unique (the Outpost Teleporter, which nothing
-// builds, has the Teleporter improvement's id, and showStructure shows the first of an id), the first a search finds.
+// the structures found, by resid (the dump's ids aren't unique). Those of one id with the same card are shown once (the
+// Architects' Monuments, one per affinity); with another text or owner each has its own, as in the City Tree (the three
+// Oathsworn Paragon Quarters, of which only Strife's showed until 2026-12-29).
 // What no player can get is left out: StructurePredictions.json's unobtainable, from aow4_diff_tools' citytree.py (the
 // Focus Crystals, Rooms of Recall and Wood Conjurer the game switches off, the Hero Cap buildings, the Woodworker...)
 function returnStructure(fieldToSearch) {
@@ -384,8 +383,16 @@ function returnStructure(fieldToSearch) {
     const search = fieldToSearch.replaceAll("_", " ").toUpperCase();
     const unobtainable = jsonStructurePredictions?.unobtainable || {};
     const results = new Map();
+    const sharedIds = new Map();
+    for (const { id } of jsonStructureUpgrades) sharedIds.set(id, (sharedIds.get(id) || 0) + 1);
     const add = (structEN) => {
-        if (structEN && !(String(structEN.resid) in unobtainable) && !results.has(structEN.id)) results.set(structEN.id, structEN.resid);
+        if (!structEN || String(structEN.resid) in unobtainable) return;
+        let key = structEN.id;
+        if (sharedIds.get(key) > 1) {
+            const loc = findBy(jsonStructureUpgradesLocalized, "resid", structEN.resid);
+            key += StructureText(loc) + StructureOwner(loc) + loc.cost;
+        }
+        if (!results.has(key)) results.set(key, structEN.resid);
     };
 
     if (DLCCheck(fieldToSearch)) {

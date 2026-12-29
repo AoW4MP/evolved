@@ -2597,7 +2597,6 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
 
     let hp = unitCard.querySelector("p#hp");
 
-    let hpvalue = unitEN.hp;
     hp.innerHTML = unitEN.hp;
 
     // its Combat Speed, with the game's text for it, where the card once had its Critical Hit Chance
@@ -4172,8 +4171,6 @@ function GetAbilityInfo(ability) {
             }
         }
 
-        let abilityEncht = "";
-
         abilityRange = ability.range + "<range></range>";
         abilityAcc = ability.accuracy + "<accuracy></accuracy>";
 
@@ -4299,6 +4296,41 @@ function StructureHelp(structure) {
     return text ? '<div class="structure-help">' + AddTagIconsForStatusEffects(text) + "</div>" : "";
 }
 
+// All a structure's card says, wherever it is drawn (Search, a unit's origins, a link's tooltip, the City Tree's tooltips;
+// the maintainer, 2026-12-29: the cards in Search and in the City Tree "don't match. Both are missing texts the other
+// has"): what it does and predicts, the units a city can recruit from a Town Hall on, its help text, what it needs and what
+// boosts it. With the game's links alone: the plain-text step linked words inside names ("Bolstering" in the Bolstering
+// Matrix, "Spider" in the Tunneling Spider Den)
+function StructureText(structure) {
+    let text = StructureDescription(structure);
+    // by the tier the units are of (StructurePredictions.json's town_halls, the game's "Recruitable in cities with Town
+    // Hall III" on a unit)
+    const recruits = jsonStructurePredictions.town_halls[String(structure.resid)];
+    if (recruits) text = BulletBefore("Unlocks Tier " + recruits.map(romanize).join(" and ") + " Units", text);
+    const needs = (label, list) =>
+        list ? '<div class="structure-needs">' + AddTagIconsForStatusEffects(label + ":" + AsBulletList(list), true) + "</div>" : "";
+    return (
+        '<div class="structure-text">' + AddTagIconsForStatusEffects(text, true) + "</div>" +
+        StructureHelp(structure) +
+        needs("Requirements", structure.requirement_description) +
+        needs("[hyperlink,GLOBAL.BoostConcept]Boost[/hyperlink] Requirements", structure.boost_requirements)
+    );
+}
+
+// a line more at the top of the list a text starts with, or in a list of its own before it
+function BulletBefore(line, text) {
+    const bullet = "<bulletlist><bullet>" + line + "</bullet>";
+    return text.startsWith("<bulletlist>") ? bullet + text.slice("<bulletlist>".length) : bullet + "</bulletlist>" + text;
+}
+
+// Whose a city building is: the tome that unlocks it, or its culture ("Feudal"), with the sub-culture where not all of the
+// culture's have it ("Feudal: Monarchy"; StructurePredictions.json's cultures). "" for one every city can build
+function StructureOwner(structure) {
+    const tome = backtraceStructureToTomeNameAndTier(structure.id);
+    if (tome) return tome[0].split("<br>").pop().trim();
+    return (jsonStructurePredictions.cultures[String(structure.resid)] || []).map((who) => who.map(PoText).join(": ")).join(", ");
+}
+
 // a game text by its msgid ("CULTURE_FEUDAL@SUBCULTURE@MONARCHY@TOME_NAME"), "" if none: all.json's entry is the
 // msgid less its last part, the field that part in lower case
 function PoText(msgid) {
@@ -4341,15 +4373,6 @@ function showStructure(a, showOrigin, divOrigin) {
     let tomeNameandTier = backtraceStructureToTomeNameAndTier(structureEN.id);
     modName.className = "mod_name";
     let descriptionDiv = divOrigin.querySelector("#moddescription");
-    let description = "";
-    if (structureLoc.requirement_description != "") {
-        description += "<yellowText>Requirement: </yellowText><br>";
-        // a list already ends its line
-        description += AsBulletList(structureLoc.requirement_description) + "<br>";
-    }
-
-    description += "<yellowText>Description: </yellowText><br>";
-    description += StructureDescription(structureLoc);
 
     let imagelink = divOrigin.querySelector("#modicon");
 
@@ -4358,12 +4381,7 @@ function showStructure(a, showOrigin, divOrigin) {
     }
 
     imagelink.setAttribute("src", "/evolved/Icons/UpgradeIcons/" + structureLoc.icon + ".png");
-    // the units a city can recruit from this Town Hall on, by the tier they are of (StructurePredictions.json's town_halls,
-    // the game's "Recruitable in cities with Town Hall III"; was typed for II and III by the buildings' ids)
-    const recruits = jsonStructurePredictions.town_halls[String(structureEN.resid)];
-    if (recruits) description += "<br><br> Unlocks Tier " + recruits.map(romanize).join(" and ") + " Units";
-
-    descriptionDiv.innerHTML = AddTagIconsForStatusEffects(description) + StructureHelp(structureLoc);
+    descriptionDiv.innerHTML = StructureText(structureLoc);
 
     descriptionDiv.setAttribute("id", "modicon" + a);
 
@@ -4387,6 +4405,8 @@ function showStructure(a, showOrigin, divOrigin) {
         modName.innerHTML += "<br> <hyperlink><structure></structure> Province Improvement</hyperlink>";
     } else {
         tier.innerHTML = "<hyperlink><structure></structure> City Structure</hyperlink>";
+        const owner = StructureOwner(structureLoc);
+        if (owner) tier.innerHTML += ' <span class="structure-owner">' + owner + "</span>";
     }
 
     let cost = divOrigin.querySelector("#modcost");
@@ -4820,7 +4840,6 @@ function FindUnitsWithSecondaryPassive(trait) {
     let splitArrays = [];
     let currentArray = [];
 
-    let skip = false;
     if (unitsList.length > maxLength) {
         unitsList.forEach((item, index) => {
             currentArray.push(item);

@@ -255,8 +255,6 @@ unitMythic,
 unitSkirmisher,
 unitShock,
 unitTower,
-unitSiegecraft,
-unitCivilian,
 unitCavalry,
 unitPlant,
 unitConstruct,
@@ -336,14 +334,6 @@ unitTower {
 
 unitSettler {
     content: url(/evolved/Icons/Text/settler_unit.png);
-}
-
-unitSiegecraft {
-    content: url(/evolved/Icons/Text/siegecraft.png);
-}
-
-unitCivilian {
-    content: url(/evolved/Icons/Text/civilian.png);
 }
 unitAccursed {
     content: url(/evolved/Icons/Text/accursed.png);
@@ -480,8 +470,7 @@ empirenatureBig {
     position: relative;
 }
 
-empirearcanaBig,
-empireastralBig {
+empirearcanaBig {
     max-height: 25px;
     top: 3px;
     content: url(/evolved/Icons/Text/astral.png);
@@ -495,8 +484,7 @@ empireshadowBig {
     position: relative;
 }
 
-empirematterBig,
-empiremateriumBig {
+empirematterBig {
     max-height: 25px;
     top: 3px;
     content: url(/evolved/Icons/Text/materium.png);
@@ -756,12 +744,6 @@ landmark {
     content: url(/evolved/Icons/Text/Landmark_small.png);
     position: relative;
 }
-ancientwonder {
-    max-height: 20px;
-    top: 3px;
-    content: url(/evolved/Icons/Text/ancientwonder.png);
-    position: relative;
-}
 quest {
     max-height: 20px;
     top: 3px;
@@ -852,47 +834,6 @@ once {
     content: url(/evolved/Icons/Text/once.png);
     position: relative;
 }
-
-tierI {
-    max-width: 20px;
-    top: -2px;
-    content: url(/evolved/Icons/Text/tierI.png);
-    position: relative;
-}
-
-tierII {
-    max-width: 20px;
-    top: -2px;
-    content: url(/evolved/Icons/Text/tierII.png);
-    position: relative;
-}
-
-tierIII {
-    max-width: 20px;
-    top: -2px;
-    content: url(/evolved/Icons/Text/tierIII.png);
-    position: relative;
-}
-
-tierIV {
-    max-width: 20px;
-    top: -2px;
-    content: url(/evolved/Icons/Text/tierIV.png);
-    position: relative;
-}
-
-tierV {
-    max-width: 20px;
-    top: -2px;
-    content: url(/evolved/Icons/Text/tierV.png);
-    position: relative;
-}
-ench {
-    max-height: 20px;
-    top: 5px;
-    content: url(/evolved/Icons/Text/transform.png);
-    position: relative;
-}
 other {
     max-width: 20px;
     top: 5px;
@@ -955,19 +896,6 @@ medal_legend {
     max-width: 20px;
     top: 8px;
     content: url(/evolved/Icons/Text/medal_legend.png);
-    position: relative;
-}
-
-cosmetic {
-    max-height: 20px;
-    top: 3px;
-    content: url(/evolved/Icons/Interface/selector.png);
-    position: relative;
-}
-weaponskin {
-    max-height: 20px;
-    top: 3px;
-    content: url(/evolved/Icons/Text/weaponskin.png);
     position: relative;
 }
 
@@ -1236,14 +1164,6 @@ repeatingAction {
 singleUseAction {
     max-width: 40px;
     max-height: 20px;
-    content: url(/evolved/Icons/Text/single_action.png);
-    position: relative;
-    padding-left: 10px;
-    top: 6px;
-}
-
-singleAction {
-    max-width: 40px;
     content: url(/evolved/Icons/Text/single_action.png);
     position: relative;
     padding-left: 10px;

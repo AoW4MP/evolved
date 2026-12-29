@@ -124,11 +124,6 @@
                 <p class="mod_name" id="modname"></p>
 
                 <p style="padding-left: 10px; font-size: 15px" id="modtier"></p>
-
-                <div style="width: 150px; position: absolute; left: -162px; top: 10px">
-                    <p style="font-size: 15px" id="originTome"></p>
-                    <img id="originTomeIcon" height="100px" src="/evolved/Icons/Interface/empty.png" />
-                </div>
             </div>
             <div
                 style="
@@ -148,11 +143,7 @@
                     <div>
                         <p class="mod_description" id="moddescription">TestText</p>
                     </div>
-                   
-                   
                 </div>
-               <div class="preview_image_holder"> <div class="purpleshadow"></div> <img class="preview_image" id="structurepreview" src="/evolved/Icons/Interface/empty.png" /></div>
-                
             </div>
             <p class="structure_cost" id="modcost"></p>
 
@@ -160,7 +151,6 @@
             <div
                 id="affectUnitTypes"
                 style="float: right; display: grid; grid-template-columns: 200px 200px; font-size: 12px"></div>
-             <div id="event" ></div>
         </div>
     </div>
 </template>
@@ -191,75 +181,6 @@
             <div
                 id="affectUnitTypes"
                 style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -6px 0 0 110px; font-size: 15px"></div>
-        </div>
-    </div>
-</template>
-
-<template id="skill_card_template">
-    <div class="mod_card">
-        <div class="mod_image_holder">
-            <div class="spellStatsHighLighter">
-                <div style="display: flex; justify-content: space-between; width: 500px">
-                    <p class="mod_name" id="modname">Grounding Harness</p>
-                    <p class="spell_cost" style="font-size: 12px" id="modcost"></p>
-                </div>
-                <div style="display: flex; justify-content: space-between; width: 500px">
-                    <p class="spell_tier" style="padding-left: 10px; font-size: 13px" id="spell_tier">Tier: I</p>
-                    <p class="abilityLineSlot" style="padding-left: 10px; font-size: 13px" id="modupkeep"></p>
-                </div>
-            </div>
-            <div style="width: 150px; position: absolute; left: -162px; top: 10px">
-                <p style="font-size: 13px" id="originTome"></p>
-                <img id="originTomeIcon" height="100px" src="/evolved/Icons/Interface/empty.png" />
-            </div>
-            <div style="width: 100px; float: left; padding-top: 15px">
-                <img class="mod_image" id="modicon" src="/evolved/Icons/Interface/empty.png" />
-            </div>
-            <div style="position: relative; left: -98px; float: left">
-                <p class="mod_description" id="moddescription">Mod Description</p>
-            </div>
-            <div
-                id="affectUnitTypes"
-                style="float: right; display: grid; grid-template-columns: 200px 200px; font-size: 12px"></div>
-        </div>
-    </div>
-</template>
-
-<template id="item_card_template">
-    <div class="mod_card">
-        <div class="mod_image_holder">
-            <div class="spellStatsHighLighter">
-                <div style="display: flex; justify-content: space-between; width: 500px">
-                    <p class="mod_name" id="modname" style="padding-left: 0px">Grounding Harness</p>
-                </div>
-                <div style="display: flex; flex-direction: column; justify-content: space-between; width: 500px">
-                    <p class="spell_tier" style="font-size: 15px" id="spell_tier">Tier: I</p>
-                    <p class="spell_cost" style="font-size: 15px" id="modcost"></p>
-                    <p class="abilityLineSlot" style="padding-left: 10px; font-size: 15px" id="modupkeep"></p>
-                </div>
-            </div>
-            <div style="width: 150px; position: absolute; left: 428px; top: -39px">
-                <p style="font-size: 15px" id="originTome"></p>
-                <img
-                    id="originTomeIcon"
-                    src="/evolved/Icons/Interface/empty.png"
-                    height="130px"
-                    style="
-                        background-image: url(/evolved/Icons/Interface/ItemBG.png);
-                        background-size: 95px;
-                        background-repeat: no-repeat;
-                        background-position: center;
-                    " />
-            </div>
-            <div style="width: 100px; float: left; padding-top: 15px">
-                <img class="mod_image" id="modicon" src="/evolved/Icons/Interface/empty.png" />
-            </div>
-            <div style="position: relative; left: -98px; float: left">
-                <p class="mod_description" id="moddescription">Mod Description</p>
-            </div>
-            <div
-                id="affectUnitTypes"
-                style="float: right; display: grid; grid-template-columns: 200px 200px; font-size: 15px"></div>
         </div>
     </div>
 </template>
@@ -316,7 +237,7 @@
         <div class="tome_card">
             <div class="tome-stage">
                 <div class="tome-art"><img src="/evolved/Icons/Interface/Tome/lines.png" alt="" /><img class="tome-runes" src="/evolved/Icons/Interface/Runecircle.png" alt="" /></div>
-                <div class="tome-book"><img class="tome_image" id="tomeicon" src="/evolved/Icons/TomeIcons/.png" alt="" /></div>
+                <div class="tome-book"><img class="tome_image" id="tomeicon" src="/evolved/Icons/Interface/empty.png" alt="" /></div>
                 <p class="tome_name" id="tomename">Tome of Evocation</p>
                 <p class="tome-tier" id="tometier"></p>
                 <p class="tome-dlc" id="tomedlc"></p>

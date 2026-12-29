@@ -265,6 +265,7 @@ function SbStructureCard(skill) {
     const unlocks = jsonStructurePredictions?.units?.[String(structure.resid)];
     if (unlocks) card.append(WmUnitList("Unlocks", unlocks));
     if (loc.requirement_description) card.append(WmElement("div", "wm-part", '<div class="wm-label">Requires</div>' + WmMarkup(AsBulletList(loc.requirement_description))));
+    if (loc.boost_requirements) card.append(WmElement("div", "wm-part", '<div class="wm-label">Boost Requirements</div>' + WmMarkup(AsBulletList(loc.boost_requirements))));
     card.append(SbFoot({ sources: [] }, ["<b>Build Cost</b> " + loc.cost]));
     return card;
 }

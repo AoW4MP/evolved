@@ -499,11 +499,12 @@ function AddExtraData() {
     jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized, ...jsonLinkedAbilities];
 
     // the dump gives each affinity version of an Architect unit its abilities' default attack (the Surveyor's Magic Bolts
-    // as 10 Lightning); affinityattacks.py in aow4_diff_tools has the attack and name the game gives that affinity
+    // as 10 Lightning), name and text (Conjure Order Tesseract for all six); affinityattacks.py in aow4_diff_tools has
+    // the attack, name and text the game gives that affinity
     for (const abilities of [jsonUnitAbilities, jsonUnitAbilitiesLocalized]) {
         for (const ability of abilities) {
             const attack = jsonAffinityAttacks[ability.slug];
-            if (attack) Object.assign(ability, { damage: attack.damage, name: attack.name });
+            for (const key of ["name", "damage", "description"]) if (attack?.[key]) ability[key] = attack[key];
         }
     }
 

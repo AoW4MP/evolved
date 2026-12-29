@@ -1580,8 +1580,10 @@ Then `python checktooltips.py` there lists tooltip links that open the text they
 A new culture's emblem or a DLC's relic and landmark pictures have to be on the site before `citytree.py`, `spells.py`
 and `worldmap.py` run, as they look for them: run those three again after adding them.
 The dump gets the Architect units' attacks wrong: it writes each affinity version with the ability's default attack
-(the Surveyor's Magic Bolts as 10 Lightning), not the affinity's plugin the game uses (Spirit Bolts, 6 Spirit).
-`affinityattacks.py` writes the game's attacks and names to `Data/GEN/AffinityAttacks.json`, by ability slug, and
+(the Surveyor's Magic Bolts as 10 Lightning), not the affinity's plugin the game uses (Spirit Bolts, 6 Spirit). So it
+does the names and texts of the Architect's Conjure Nature Tesseract (Conjure Order Tesseract for all six) and the
+Cultivator's Cultivate Nature Affinity (Cultivate Affinity, giving Affinity Incarnate, not Nature Incarnate; 2026-12-29).
+`affinityattacks.py` writes the game's attacks, names and texts to `Data/GEN/AffinityAttacks.json`, by ability slug, and
 `AddExtraData` (`Data/src/dataloader.js`) puts them on the abilities.
 `after_update.bat` (the mod reports) can't do this: it runs before the patched game has made the new dump.
 

@@ -178,7 +178,9 @@ Town Hall I and the Throne, the two structures a city starts with, are on the si
 searchable. It's a real structure, but only one City (the Throne City) gets it. It should at least show up in Search."). The dump leaves both out; `citytree.py` writes
 them as the dump writes the others (`StructurePredictions.json`'s `starting`: name, picture, text with all the game's tooltip says, no cost) and `AddExtraData`
 puts them first in the structure lists, so every page has them: Search finds them ("Throne City" too, the Throne's owner), and the Throne stands in the City
-Tree's Fortifications, under the Palisade Walls (the maintainer: "Please move it to Fortifications"; it was the first building of the Wizard's Tower for a few hours). The City Tree draws both as any building
+Tree's Fortifications, under the Palisade Walls (the maintainer: "Please move it to Fortifications"; it was the first building of the Wizard's Tower for a few hours), linked to nothing: the
+buildings for the Throne City alone say so in their requirements, tomes' as well as the tower's ("There are other structures that state "Can only be built in the
+Throne City". For that reason I did not want the Throne to link as a prerequisite"). The City Tree draws both as any building
 (`StructureNode`); its own code for Town Hall I's income (`RootNode`) is gone, and both cards read as the game's tooltips do (the
 maintainer's screenshots): the walls' line about sieges and +10 Fortification Health on the Throne, then the income in the tooltip's order, then the text. A card without a cost has no "Build Cost:" line.
 

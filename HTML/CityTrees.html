@@ -252,7 +252,9 @@
                 tree.innerHTML = "";
                 // the roots, what a city starts with, are keyed by their resids as the buildings. Town Hall I heads the
                 // city; the Throne stands with the fortifications (the maintainer, 2026-12-29: "Please move it to
-                // Fortifications"), as it makes enemies besiege the city like the walls and gives Fortification Health
+                // Fortifications"), as it makes enemies besiege the city like the walls and gives Fortification Health. It
+                // is no building's prerequisite here: those for the Throne City alone, the tower's and some tomes', say "Can
+                // only be built in the Throne City" themselves (the maintainer: "I did not want the Throne to link")
                 const root = (section) => treeLinks.roots.find((r) => r.section === section)?.key;
                 if (root("throne")) visible.push({ resid: root("throne"), section: "fortification", line: "fortification", parents: [] });
                 tree.append(
@@ -293,8 +295,8 @@
                 }
                 members.forEach(columnOf);
                 if (section === "throne" && members.length) {
-                    // the tower has no Town Hall columns: a building that needs the Throne alone (Desecration
-                    // Chambers) joins the first building that needs a Town Hall too, and they start at the first column
+                    // the tower has no Town Hall columns: a building that needs nothing at all (Desecration
+                    // Chambers) joins the first building that does, and the section starts at the first column
                     const first = members.filter((s) => !primary.get(s.resid));
                     const starts = first.filter((s) => s.th).map((s) => column.get(s.resid));
                     if (starts.length) {

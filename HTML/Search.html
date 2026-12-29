@@ -54,6 +54,7 @@
           
             async function HandlePage() {
                 await LoadSearchBooks();
+                SearchDlcNames();
                 
                   const unitsToggle = document.getElementById("unitsCheck");
             const unitSubFilters = document.querySelectorAll("#unitSubFilters input[type='checkbox']");

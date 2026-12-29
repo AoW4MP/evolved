@@ -193,19 +193,6 @@ function transformString(inputString) {
     return transformedString;
 }
 
-function ShowAllDivsWithFilters(cardClassName, displaystyle = "table") {
-    let listOfDivs = HideAll(cardClassName);
-    let filter = document.getElementById("filterInput");
-
-    let filterText = filter.value.toUpperCase();
-
-    for (let j = 0; j < listOfDivs.length; j++) {
-        if (listOfDivs[j].innerText.toUpperCase().indexOf(filterText) != -1) {
-            listOfDivs[j].style.display = displaystyle;
-        }
-    }
-}
-
 async function SetLevelUpStuff() {
     let coll = document.getElementsByClassName("collapsibleLevelup");
     let content = document.getElementsByClassName("contentLevelup");
@@ -255,10 +242,6 @@ async function SetLevelUpStuff() {
         // no unit asked for: the full list is showing, so its ☰ is the one lit
         document.querySelector(".listViewButton")?.classList.add("w3-red");
     }
-}
-
-function escapeRegex(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function romanize(num) {

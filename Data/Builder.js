@@ -2170,8 +2170,10 @@ function addstatusResistanceSlot(a, holder, enchanted) {
 
     spa.innerHTML = "<p>" + '<span style="color: #deb887 ;text-transform: uppercase">Status Resistance</span></p>';
 
+    // the game's own text for it, and what this unit's comes to
     spa.innerHTML +=
-        'Reduces the chance that the unit will be affeted by negative status effects. <br><br>Current Chance Reduction :  <span style="color:white;">' +
+        AddTagIconsForStatusEffects(findBy(jsonAllFromPOLocalized, "id", "CONCEPT@STATUS_RESISTANCE").description) +
+        '<br><br>Current Chance Reduction :  <span style="color:white;">' +
         GetDamageReductionPercentage(a, undefined) +
         "</span> ";
 
@@ -2378,13 +2380,6 @@ async function showSpellFromList(list, divID) {
         showSpell(list[i], true, listOfNewDivs[i]);
     }
 }
-async function showSpellsWithArgument(argument, argumentType, overwritetext) {
-    let list = [];
-    list = findSpellsWithArgument(argument, argumentType);
-
-    SetCollapsibleButtonsAndDivs(overwritetext, list, "spell");
-}
-
 async function showSpellFromString(string, divID) {
     const found = jsonSpellBook.spells.filter((s) => s.key === string || s.id === string);
     if (found.length) return SbShowCards(found.map((s) => SbSpellCard(s)), divID);
@@ -2430,99 +2425,6 @@ function findEnchantmentsSpells() {
         }
     }
     return enchantmentList;
-}
-
-function findSpellsWithArgument(argumentaffinity, argumentType) {
-    let i,
-        output,
-        affinity,
-        textvalue,
-        j,
-        l,
-        k,
-        x,
-        result = "";
-
-    let finalCheckedList = [];
-    if (argumentaffinity === "") {
-        // the Empire Tree's Rites are spells in the game's data, but they belong to the Empire Tree, not the spell lists
-        const empireTreeIds = new Set(jsonEmpire.filter((entry) => entry.category.includes("Rite")).map((entry) => entry.id));
-        for (let j = 0; j < jsonSpells.length; j++) {
-            if (
-                jsonSpells[j].spellType.indexOf(argumentType) !== -1 &&
-                jsonSpells[j].id != "invalid" &&
-                !empireTreeIds.has(jsonSpells[j].id)
-            ) {
-                finalCheckedList.push(jsonSpells[j].id);
-            }
-        }
-    } else {
-        let listMod = [];
-        for (let i = 0; i < jsonTomes.length; i++) {
-            affinity = jsonTomes[i].affinities;
-
-            if (affinity != undefined) {
-                if (affinity.toUpperCase().indexOf(argumentaffinity.toUpperCase()) !== -1) {
-                    for (let k = 0; k < jsonTomes[i].skills.length; k++) {
-                        listMod.push(jsonTomes[i].skills[k].spell_slug);
-                    }
-                }
-            } else {
-                if (argumentaffinity === "General Research") {
-                    if (jsonTomes[i].name.toUpperCase().indexOf("General Research".toUpperCase()) !== -1) {
-                        for (let k = 0; k < jsonTomes[i].skills.length; k++) {
-                            listMod.push(jsonTomes[i].skills[k].spell_slug);
-                        }
-                    }
-                }
-
-                if (argumentaffinity === "Culture") {
-                    if (
-                        jsonTomes[i].name.toUpperCase().indexOf("Mystic".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Primal".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Feudal".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Barbarian".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Dark".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("High".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Industrious".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Reaver".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Oathsworn".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Architect".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Nomad".toUpperCase()) !== -1 ||
-                        jsonTomes[i].name.toUpperCase().indexOf("Mercantile".toUpperCase()) !== -1
-                    ) {
-                        for (let k = 0; k < jsonTomes[i].skills.length; k++) {
-                            listMod.push(jsonTomes[i].skills[k].spell_slug);
-                        }
-                    }
-                }
-            }
-        }
-
-        for (let j = 0; j < jsonSpells.length; j++) {
-            for (let x = 0; x < listMod.length; x++) {
-                if (listMod[x] === jsonSpells[j].id) {
-                    if (jsonSpells[j].spellType.toUpperCase().indexOf(argumentType.toUpperCase()) !== -1) {
-                        finalCheckedList.push(jsonSpells[j].id);
-                    }
-                }
-            }
-        }
-    }
-    // Remove duplicate objects from the array
-    const uniqueArray = removeDuplicatesFromArray(finalCheckedList);
-    return uniqueArray;
-}
-
-function removeDuplicatesFromArray(arr) {
-    let unique = {};
-    return arr.filter((item) => {
-        if (!unique[item]) {
-            unique[item] = true;
-            return true;
-        }
-        return false;
-    });
 }
 
 function ClearAffinityExtraTags(input) {
@@ -2698,36 +2600,23 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
     let hpvalue = unitEN.hp;
     hp.innerHTML = unitEN.hp;
 
-    const critText = findBy(jsonAllFromPOLocalized, "id", "CONCEPT@CRITICAL_HIT");
-
-    let critspan = document.createElement("span");
-    critspan.innerHTML =
-        '<span style="color:#d7c297;text-transform: uppercase;">Critical Hit Chance</span><br><span>' +
-        AddTagIconsForStatusEffects(critText.description) +
+    // its Combat Speed, with the game's text for it, where the card once had its Critical Hit Chance
+    const speedText = findBy(jsonAllFromPOLocalized, "id", "CONCEPT@COMBAT_SPEED");
+    const speedTooltip = unitCard.querySelector("div#crit_tt");
+    unitCard.querySelector("p#crit").innerHTML = unitEN.combat_speed;
+    const speedIcon = document.createElement("img");
+    speedIcon.setAttribute("src", "/evolved/Icons/Text/combat_speed.png");
+    speedIcon.className = "unit_stat_icon";
+    speedIcon.style.width = "25px";
+    speedTooltip.replaceChildren(speedIcon);
+    const speedSpan = document.createElement("span");
+    speedSpan.innerHTML =
+        '<span style="color:#d7c297;text-transform: uppercase;">' +
+        speedText.name +
+        "</span><br><span>" +
+        AddTagIconsForStatusEffects(speedText.description) +
         "</span>";
-    let critTooltip = unitCard.querySelector("div#crit_tt");
-
-    let crit = unitCard.querySelector("p#crit");
-    crit.innerHTML = "+" + 0 + "%";
-
-    if ("combat_speed" in unitEN) {
-        let critTooltip = unitCard.querySelector("div#crit_tt");
-        let crit = unitCard.querySelector("p#crit");
-        crit.innerHTML = unitEN.combat_speed;
-        const img = document.createElement("img");
-        img.setAttribute("src", "/evolved/Icons/Text/combat_speed.png");
-        img.className = "unit_stat_icon";
-        img.style.width = "25px";
-        critTooltip.innerHTML = "";
-        critTooltip.appendChild(img);
-
-        critspan.innerHTML =
-            '<span style="color:#d7c297;text-transform: uppercase;">Combat Speed</span><br><span>' +
-            "How many hexes in combat this unit can move" +
-            "</span>";
-    }
-
-    addTooltipListeners(critTooltip, critspan);
+    addTooltipListeners(speedTooltip, speedSpan);
 
     // its figures (members), from its formation in the game with the mod (aow4_diff_tools' unitextras.py), with
     // the game's Casualty concept, which tells what losing them does
@@ -3759,10 +3648,11 @@ function showTome(a, divOrigin) {
 
     modName.innerHTML += tomeLoc.name;
     // its own line under the tier, as in the game
-    const dlc = "DLC" in tomeEN && dlcMap[tomeEN.DLC.replaceAll(" ", "")];
+    const dlcKey = (tomeEN.DLC || "").replaceAll(" ", "");
+    const dlc = dlcMap[dlcKey];
     if (dlc)
         divOrigin.querySelector("#tomedlc").innerHTML =
-            '<img src="' + dlc.src + '" alt="" /><span>Age of Wonders 4: ' + dlc.text.replace(/^Part of the | DLC$/g, "") + "</span>";
+            '<img src="' + dlc.src + '" alt="" /><span>Age of Wonders 4: ' + DlcName(dlcKey) + "</span>";
 
     descriptionDiv = divOrigin.querySelector("#tomedescription");
     description = tomeLoc.gameplay_description;
@@ -4468,12 +4358,10 @@ function showStructure(a, showOrigin, divOrigin) {
     }
 
     imagelink.setAttribute("src", "/evolved/Icons/UpgradeIcons/" + structureLoc.icon + ".png");
-    if (a.indexOf("town_hall_iii_") != -1) {
-        description += "<br><br> Unlocks T3 Culture Units";
-    }
-    if (a.indexOf("town_hall_ii_") != -1) {
-        description += "<br><br> Unlocks T2 Culture Units";
-    }
+    // the units a city can recruit from this Town Hall on, by the tier they are of (StructurePredictions.json's town_halls,
+    // the game's "Recruitable in cities with Town Hall III"; was typed for II and III by the buildings' ids)
+    const recruits = jsonStructurePredictions.town_halls[String(structureEN.resid)];
+    if (recruits) description += "<br><br> Unlocks Tier " + recruits.map(romanize).join(" and ") + " Units";
 
     descriptionDiv.innerHTML = AddTagIconsForStatusEffects(description) + StructureHelp(structureLoc);
 
@@ -5240,7 +5128,7 @@ function AddDLCTag(dlcname) {
 
     if (dlcInfo) {
         imag.setAttribute("src", dlcInfo.src);
-        spa.innerHTML = dlcInfo.text;
+        spa.innerHTML = DlcText(dlcKey);
     }
     newDivForMount.appendChild(imag);
 

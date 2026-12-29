@@ -140,7 +140,6 @@ function SearchDlcButtons() {
     for (const key in dlcMap) {
         const button = document.createElement("button");
         button.className = "dlc-button";
-        button.title = dlcMap[key].text;
         button.id = key;
         // a tag the stylesheet draws as the DLC's icon
         button.append(document.createElement(key));
@@ -152,6 +151,10 @@ function SearchDlcButtons() {
     }
 }
 SearchDlcButtons();
+// their names, the game's, once its texts are in
+function SearchDlcNames() {
+    for (const button of document.querySelectorAll("#dlcButtonRow .dlc-button")) button.title = DlcText(button.id);
+}
 
 // the sections searched
 const unitsChecked = document.getElementById("unitsCheck");
@@ -166,8 +169,6 @@ const namesChecked = document.getElementById("namesCheck");
 const abilityNamesChecked = document.getElementById("abilityNamesCheck");
 const abilityDescriptionChecked = document.getElementById("abilityDescriptionCheck");
 const resistancesChecked = document.getElementById("resistancesCheck");
-
-const invalidUnitCheckList = ["fracture", "townsman"];
 
 function normalizeText(str) {
     return Sanitize(str || "").toUpperCase();
@@ -244,15 +245,12 @@ function searchData(keywords) {
     }, 2000);
 }
 
-// a unit no player meets: one nothing in the game fields, or the maintainer's unused warships (UnitExtras.json's unused,
-// aow4_diff_tools' unitextras.py: the Siege Trebuchet, the Siege Vehicle Ballista...), Fracture and the Townsman, or one
+// a unit no player meets: one nothing in the game fields, or one kept out by hand (UnitExtras.json's unused,
+// aow4_diff_tools' unitextras.py: the Siege Trebuchet, the Siege Vehicle Ballista...; by hand the maintainer's unused
+// warships, the Townsman and the Fracture, whose list was here until 2026-12-29), or one
 // with the "DEPRECATED UNIT!" passive (AbilityExtras.json's deprecated: the class base units, the old Naga units, Elya...)
 function depCheckResID(resid) {
     if ((jsonUnitExtras[resid] || {}).unused) return true;
-    let unitEN = findBy(jsonUnits, "resid", resid);
-    if (invalidUnitCheckList.includes(unitEN.id)) {
-        return true;
-    }
     let unit = findBy(jsonUnitsLocalized, "resid", resid);
     if (unit != undefined) {
         for (let l = 0; l < unit.primary_passives.length; l++) {

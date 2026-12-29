@@ -34,8 +34,7 @@
                 WmTabs(
                     dlcs.map((dlc) => {
                         const here = data.landmarks.filter((e) => e.dlc === dlc);
-                        const label = dlcMap[dlc].text.replace(/^Part of the | DLC$/g, "");
-                        return { id: dlc, label: '<img src="' + dlcMap[dlc].src + '" alt="" /> ' + label, count: here.length, panel: panelOf(here) };
+                        return { id: dlc, label: '<img src="' + dlcMap[dlc].src + '" alt="" /> ' + DlcName(dlc), count: here.length, panel: panelOf(here) };
                     })
                 );
                 WmTabsSearch("Search all landmarks");

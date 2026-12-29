@@ -68,64 +68,32 @@ function LinkWordsKey(words) {
     return words.replace(/<[^>]*>|\[\/?bullet[^\]]*\]|\s+/g, "").toLowerCase();
 }
 
+// each DLC's icon, in the order they came out; its key is what the dump's DLC fields hold
 const dlcMap = {
-    DRAGONLORDS: {
-        src: "/evolved/Icons/Text/DragonDawn.png",
-        text: "Part of the Dragon Dawn DLC"
-    },
-    EMPIRESANDASHES: {
-        src: "/evolved/Icons/Text/EmpiresAshes.png",
-        text: "Part of the Empires & Ashes DLC"
-    },
-    PRIMALFURY: {
-        src: "/evolved/Icons/Text/PrimalFury.png",
-        text: "Part of the Primal Fury DLC"
-    },
-    ELDRITCHREALMS: {
-        src: "/evolved/Icons/Text/EldritchRealms.png",
-        text: "Part of the Eldritch Realms DLC"
-    },
-    HERALDOFGLORY: {
-        src: "/evolved/Icons/Text/herald_of_glory.png",
-        text: "Part of the Herald of Glory DLC"
-    },
-    WAYSOFWAR: {
-        src: "/evolved/Icons/Text/waysofwar.png",
-        text: "Part of the Ways of War DLC"
-    },
-    GIANTKINGS: {
-        src: "/evolved/Icons/Text/GKLogo.png",
-        text: "Part of the Giant Kings DLC"
-    },
-    ARCHONPROPHECY: {
-        src: "/evolved/Icons/Text/ArchonProphecy.png",
-        text: "Part of the Archon Prophecy DLC"
-    },
-    COSMICWANDERER: {
-        src: "/evolved/Icons/Text/CosmicWanderer.png",
-        text: "Part of the Cosmic Wanderer DLC"
-    },
-    THRONESOFBLOOD: {
-        src: "/evolved/Icons/Text/ThronesOfBlood.png",
-        text: "Part of the Thrones of Blood DLC"
-    },
-    RISEFROMRUIN: {
-        src: "/evolved/Icons/Text/RiseFromRuin.png",
-        text: "Part of the Rise From Ruin DLC"
-    },
-    SECRETSOFTHEARCHMAGES: {
-        src: "/evolved/Icons/Text/SecretsOfTheArchmages.png",
-        text: "Part of the Secrets of the Archmages DLC"
-    },
-    WITCHOFTHEWAVES: {
-        src: "/evolved/Icons/Text/singer_of_storms.png",
-        text: "Part of the Singer of Storms DLC"
-    },
-    SILVERSEAS: {
-        src: "/evolved/Icons/Text/the_silver_seas.png",
-        text: "Part of the Silver Seas DLC"
-    }
+    DRAGONLORDS: { src: "/evolved/Icons/Text/DragonDawn.png" },
+    EMPIRESANDASHES: { src: "/evolved/Icons/Text/EmpiresAshes.png" },
+    PRIMALFURY: { src: "/evolved/Icons/Text/PrimalFury.png" },
+    ELDRITCHREALMS: { src: "/evolved/Icons/Text/EldritchRealms.png" },
+    HERALDOFGLORY: { src: "/evolved/Icons/Text/herald_of_glory.png" },
+    WAYSOFWAR: { src: "/evolved/Icons/Text/waysofwar.png" },
+    GIANTKINGS: { src: "/evolved/Icons/Text/GKLogo.png" },
+    ARCHONPROPHECY: { src: "/evolved/Icons/Text/ArchonProphecy.png" },
+    COSMICWANDERER: { src: "/evolved/Icons/Text/CosmicWanderer.png" },
+    THRONESOFBLOOD: { src: "/evolved/Icons/Text/ThronesOfBlood.png" },
+    RISEFROMRUIN: { src: "/evolved/Icons/Text/RiseFromRuin.png" },
+    SECRETSOFTHEARCHMAGES: { src: "/evolved/Icons/Text/SecretsOfTheArchmages.png" },
+    WITCHOFTHEWAVES: { src: "/evolved/Icons/Text/singer_of_storms.png" },
+    SILVERSEAS: { src: "/evolved/Icons/Text/the_silver_seas.png" }
 };
+// a DLC's name as the game has it (all.json's DLC@SILVERSEAS, "Age of Wonders 4: The Silver Seas"; typed here until
+// 2026-12-29, two of them wrong), without the game's own name, and the line under its icon
+function DlcName(key) {
+    return (findBy(jsonAllFromPOLocalized, "id", "DLC@" + key)?.displayname || "").replace(/^Age of Wonders 4:\s*/, "");
+}
+function DlcText(key) {
+    const name = DlcName(key);
+    return "Part of " + (name.startsWith("The ") ? "" : "the ") + name + " DLC";
+}
 
 async function GetAllData(selectedLang) {
     const basePathEN = `/evolved/Data/EN/`;

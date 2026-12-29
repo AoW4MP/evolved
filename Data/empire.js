@@ -24,8 +24,8 @@ function EmIcon(tag) {
 // ------------------------------------------------------------------------------------------------------------- Artifacts
 
 // the Artifacts page's tabs: a DLC's each, those with artifacts (a tab's id is ArtifactTab's, Builder.js), named by the
-// DLC but for the Secrets of the Archmages', whose artifacts the game calls secret scrolls
-const EM_ARTIFACT_LABELS = { GIANTKINGS: "Giant Kings", RISEFROMRUIN: "Rise from Ruin", SECRETSOFTHEARCHMAGES: "Secret Spells", SILVERSEAS: "Silver Seas" };
+// DLC (DlcName) but for the Secrets of the Archmages', whose artifacts the game calls secret scrolls
+const EM_ARTIFACT_LABELS = { SECRETSOFTHEARCHMAGES: "Secret Spells" };
 
 // the game's artifacts (Relics.json, aow4_diff_tools' artifacts.py)
 function EmArtifacts() {
@@ -86,7 +86,7 @@ function EmArtifactsPage() {
     const artifacts = EmArtifacts();
     const dlcs = [...new Set(artifacts.map((a) => a.dlc))];
     WmBoard(
-        dlcs.map((dlc) => [ArtifactTab({ DLC: dlc }), '<img class="em-tab-logo" src="' + dlcMap[dlc]?.src + '" alt="" /> ' + (EM_ARTIFACT_LABELS[dlc] || dlc)]),
+        dlcs.map((dlc) => [ArtifactTab({ DLC: dlc }), '<img class="em-tab-logo" src="' + dlcMap[dlc]?.src + '" alt="" /> ' + (EM_ARTIFACT_LABELS[dlc] || DlcName(dlc))]),
         artifacts,
         { tabsOf: (a) => [a.tab], makeCard: EmArtifactCard, sorts: [{ id: "name", label: "Name", order: (a, b) => a.name.localeCompare(b.name) }] }
     );
@@ -184,7 +184,7 @@ function EmDestinyEvent(t, card) {
     const when = "After the first " + jsonDestinyTraits.first_turns + " turns, when all of these hold:";
     part.append(WmElement("div", "em-needs", when + WmGameText(EmBullets(e.needs))));
     for (const other of e.also) {
-        const dlc = dlcMap[other.dlc]?.text.replace(/^Part of the | DLC$/g, "");
+        const dlc = other.dlc && DlcName(other.dlc);
         const where = (other.story_realm ? ", in a story realm" : "") + (dlc ? " of " + dlc : "");
         part.append(WmElement("div", "em-needs", "<quest></quest> Also by the event " + other.title + where));
     }

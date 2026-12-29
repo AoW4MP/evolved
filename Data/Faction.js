@@ -129,15 +129,15 @@ function SetRandomStart(overwriteParameter) {
                     currentCulture = randomEntry;
                     break;
                 case "FormTrait":
-                    // the 10 points, each pick from the traits that still fit; a set that can't reach 10 (9 points,
+                    // all the points, each pick from the traits that still fit; a set that can't reach them (9 points of 10,
                     // Sharp Eyes and a Flaw taken, the Adaptations blocked by a Primal culture or one taken) starts
                     // over: picking on from it never ended, and froze the page
-                    for (let tries = 0; tries == 0 || (getPoints() != 10 && tries < 100); tries++) {
+                    for (let tries = 0; tries == 0 || (getPoints() != jsonTraitExtras.form_points && tries < 100); tries++) {
                         currentFormTraitList = [];
-                        while (getPoints() < 10) {
+                        while (getPoints() < jsonTraitExtras.form_points) {
                             const fits = GetAllFormTraitsList().filter(
                                 (trait) =>
-                                    getPoints() + trait.point_cost < 11 &&
+                                    getPoints() + trait.point_cost <= jsonTraitExtras.form_points &&
                                     !isInArray(currentFormTraitList, trait) &&
                                     checkCompatibilityTraits(trait)
                             );
@@ -722,7 +722,7 @@ function SetupButtons(evt, type) {
                 originButtonNew.classList.toggle("selected");
             }
 
-            if (origin.point_cost + getPoints() > 10) {
+            if (origin.point_cost + getPoints() > jsonTraitExtras.form_points) {
                 originButtonNew.style.color = "grey";
             } else if (checkCompatibilityTraits(origin) == false) {
                 originButtonNew.style.color = "red";
@@ -991,7 +991,7 @@ function duplicateTags(inputString) {
 function SetButtonInfo(button, origin, type, inSelectionsList) {
     button.innerHTML = "";
 
-    if (type === "SubType" && !["Dragon Lord", "Giant King", "Elder Vampire"].includes(currentOrigin.name)) return;
+    if (type === "SubType" && !GetAllSubTypes().length) return;
 
     if (type === "SubCulture" && !HasParts(currentCulture)) return;
 
@@ -2217,7 +2217,7 @@ function updateSelectedOptions(origin) {
     if (origin != undefined) {
         toggleArrayEntry(currentFormTraitList, origin);
 
-        if (getPoints() > 10) {
+        if (getPoints() > jsonTraitExtras.form_points) {
             currentFormTraitList.pop();
         }
     }

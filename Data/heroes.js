@@ -659,11 +659,15 @@ function HbGovernors() {
 }
 
 // its levels' texts with the game's links alone where the site has the game's (WmCardText; since 2026-12-26, as the Item
-// Forge's); its opening line, which every governor's text in the game opens with, with none, as the game writes it
+// Forge's); its opening line, which every governor's text in the game opens with, with none, as the game writes it (read
+// from one of them, all.json's GOVERNANCE texts; typed here until 2026-12-29)
 function HbGovernorCard(g) {
+    HbGovernorCard.opening ??= jsonAllFromPOLocalized
+        .find((e) => /@GOVERNANCE@/.test(e.id) && /^While Governor.*?:</.test(e.description || ""))
+        .description.split("<")[0];
     const card = HbCard(g.name, "Governor", "/evolved/Icons/GovernanceIcons/" + g.icon + ".png", {
         variant: g.variant,
-        description: "While Governor, the governed city gains benefits based on the Renown level of this Hero:",
+        description: HbGovernorCard.opening,
         markup: WmGameText
     });
     const levels = WmElement("div", "hb-levels");

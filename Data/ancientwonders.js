@@ -43,6 +43,7 @@ const AncientWondersPage = (() => {
             holder.className = "aw-tier";
             holder.dataset.tier = tier;
             for (const w of here) holder.append(WonderCard(w));
+            LazyImages(holder);
             page.append(holder);
         }
         OpenTier(first, true);

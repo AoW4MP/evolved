@@ -12,9 +12,10 @@ html {
     src: url(/evolved/Style/HEADER.ttf);
 }
 
+/* the same font file as Header's, downloaded once (NUMBER.ttf was a copy of it) */
 @font-face {
     font-family: "Number";
-    src: url(/evolved/Style/NUMBER.ttf);
+    src: url(/evolved/Style/HEADER.ttf);
 }
 
 @font-face {
@@ -119,16 +120,6 @@ ul {
     top: -3px;
     vertical-align: middle;
     margin: 0 5px;
-}
-
-.textblock {
-    width: 300px;
-    height: auto;
-    border-width: 10px;
-    border-top-width: 0;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slice.png);
-    border-image-slice: 30 fill;
 }
 
 a {
@@ -833,11 +824,6 @@ p {
     background-size: 156px;
     background-repeat: no-repeat;
     background-position: center top -42px;
-}
-
-.unit_image {
-    float: left;
-    padding-bottom: 10px;
 }
 
 tab {
@@ -1713,21 +1699,6 @@ helpcolor {
     filter: brightness(150%);
 }
 
-.sortingButton {
-    padding: 8px 8px;
-    float: left;
-    font-family: "Regular", sans-serif;
-    color: #deb887;
-    border: none;
-    display: block;
-    outline: 0;
-    border-style: solid;
-    border-image: url(/evolved/Icons/9slicetooltip.png);
-    border-image-slice: 2 5 2 5 fill;
-    background-color: black;
-    border-image-repeat: stretch;
-}
-
 /* an ability's effects, notes, cooldown and tags (GetAbilityToolTip) at the game's size for the tooltip's width,
    15px, and an effect's name at the description's 16px, as the game's (the maintainer: "the tooltip text on the website
    is a bit small for extra effects, sub-text, and tags"; measured on the maintainer's screenshots of the game's
@@ -1894,24 +1865,6 @@ div:has(> #abilityMods > .ability-mods:last-child) + .ability-foot #abilityCoold
     padding: 4px;
     padding-top: 0;
     padding-bottom: 0;
-}
-
-.activeDown:after {
-    content: "▼";
-    font-size: 8px;
-    font-weight: bold;
-    float: right;
-    margin: 5px;
-    margin-right: 10px;
-}
-
-.activeUp:after {
-    content: "▲";
-    font-size: 8px;
-    font-weight: bold;
-    float: right;
-    margin: 5px;
-    margin-right: 10px;
 }
 
 popUpHeader2 {

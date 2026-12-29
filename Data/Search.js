@@ -105,6 +105,7 @@ function ShowFromBook(title, list, makeCard, grid) {
     } else {
         holder.append(...cards);
     }
+    LazyImages(holder);
 }
 
 // the switches, by their code in a search's address (?f=): one per section of the menu (Units, Tomes, Spells, World Map,
@@ -237,10 +238,8 @@ function searchData(keywords) {
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState({}, "", newUrl);
 
-    // extra tooltip after search is done
-    setTimeout(function () {
-        HandleExtraTooltips();
-    }, 2000);
+    // the links' tooltips, once the cards drawn after a wait of their own (structures', Empire Tree's) are in
+    setTimeout(HandleExtraTooltips);
 }
 
 // a unit no player meets: one nothing in the game fields, or one kept out by hand (UnitExtras.json's unused,
@@ -446,7 +445,7 @@ function searchAll(keyword) {
 
     if (list.length > 0) {
         SetCollapsibleButtonsAndDivs("Units", list, "unit");
-        SetButtonsAndDivs(list, "Units" + "-button", "searchUnit", undefined, undefined, undefined);
+        SetButtonsAndDivs(list, "Units" + "-button", "searchUnit");
     }
     if (tomesChecked.checked) ShowFromBook("Tomes", returnFromBook("tomes", fields[0]), SbTomeCard, true);
     if (spellsChecked.checked) {
@@ -488,6 +487,7 @@ function searchAll(keyword) {
 
     SetLevelUpStuff();
     SetCollapsibleStuff();
+    DrawCards(dataHolder.children);
 }
 
 function GetAllMatchingAbilities(fieldToSearch) {

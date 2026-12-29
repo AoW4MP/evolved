@@ -161,7 +161,7 @@ function HbItemPage(item) {
     return "/evolved/HTML/HeroEquipment.html#" + AnchorId("hi", HbItemName(item));
 }
 
-// an item's tier as a number (the site's deromanize counts from 0)
+// an item's tier as a number
 function HbTier(item) {
     return { I: 1, II: 2, III: 3, IV: 4, V: 5 }[item.tier_numerals] || 0;
 }
@@ -329,13 +329,28 @@ function HbOrList(names) {
 
 // a tag filter as the game reads it: "Contains inherited X" holds for X and the tags under it, "Contains X" for X alone
 function HbTagFilter(node, tags) {
-    const condition = HbPlain(node.condition);
-    if (condition.startsWith("All of")) return node.children.every((c) => HbTagFilter(c, tags));
-    if (condition.startsWith("One or More")) return node.children.some((c) => HbTagFilter(c, tags));
-    const m = condition.match(/^(Contains|Does not contain)( inherited)? (\S+)/);
-    if (!m) return true;
-    const has = tags.some((t) => t === m[3] || (m[2] && t.startsWith(m[3] + ".")));
-    return m[1] === "Contains" ? has : !has;
+    const { all, any, tag, under, not } = HbCondition(node.condition);
+    if (all) return node.children.every((c) => HbTagFilter(c, tags));
+    if (any) return node.children.some((c) => HbTagFilter(c, tags));
+    if (!tag) return true;
+    return tags.some((t) => t === tag || (under && t.startsWith(under))) !== not;
+}
+// a condition's words read once: a few hundred, asked of every infusion for every type (0.2s of the Abilities page's 0.9 and
+// of Search's, until 2026-12-29)
+const hbConditions = new Map();
+function HbCondition(words) {
+    if (!hbConditions.has(words)) {
+        const plain = HbPlain(words);
+        const m = plain.match(/^(Contains|Does not contain)( inherited)? (\S+)/);
+        hbConditions.set(words, {
+            all: plain.startsWith("All of"),
+            any: plain.startsWith("One or More"),
+            tag: m?.[3],
+            under: m?.[2] ? m[3] + "." : "",
+            not: m?.[1] === "Does not contain"
+        });
+    }
+    return hbConditions.get(words);
 }
 
 // whether the forge offers an upgrade on a type: the upgrade's filter must let the type's tags in, and the type's own filter

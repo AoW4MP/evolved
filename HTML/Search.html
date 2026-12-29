@@ -21,7 +21,6 @@
         <link rel="stylesheet" type="text/css" href="/evolved/Style/empire.css" />
         <link rel="stylesheet" type="text/css" href="/evolved/Style/abilities.css" />
         <link rel="shortcut icon" type="image/x-icon" href="/evolved/favicon.ico" />
-        <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
         <meta charset="UTF-8" />
         <style>
             .dlc-button {
@@ -157,8 +156,6 @@
                     </div>
                 </div>
 
-                <div id="searchOutputMod"></div>
-
                 <div id="searchOutput"></div>
             </div>
             <div id="buttonHolder" class="w3-bar w3-black"></div>
@@ -166,26 +163,9 @@
         </div>
 
         <script>
-            $(document).ready(function () {
-                $("#button").click(function () {
-                    searchData();
-                });
-                /* $('#buttonMod').click(function() {
-             searchDataMod();
-         });*/
-            });
-
-            $(function () {
-                $("#searchInput").keyup(function (event) {
-                    if (event.which === 13) {
-                        searchData();
-                    }
-                });
-                $("#searchInputMod").keyup(function (event) {
-                    if (event.which === 13) {
-                        searchDataMod();
-                    }
-                });
+            document.getElementById("button").addEventListener("click", () => searchData());
+            document.getElementById("searchInput").addEventListener("keyup", (event) => {
+                if (event.key === "Enter") searchData();
             });
         </script>
         

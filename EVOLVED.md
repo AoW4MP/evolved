@@ -402,22 +402,20 @@ it went live with the Silver Seas DLC on 2026-11-03), so there is no switch to u
 - `Data/Builder.js`: the `showBetaTooltip` lookup is removed.
 - `Data/src/settings.js`: `showBeta` is no longer saved and `SwitchToBeta()` is removed.
 - `Data/src/dataloader.js`: `CheckData` always calls `GetAllData("EN")`, even if a visitor's browser still has `showBeta` saved, and `GetAllData` has no `Data/BETA` path (2026-12-04).
+
 ### Loading
 
-Every page loads the site's scripts and all its data, then makes the data ready (`AddExtraData`) before drawing itself:
-on the local server about 0.6s of a page's 0.65s (2026-11-26, all 106 pages measured). What was made faster that day,
-each page's data and markup checked the same before and after:
+Every page loads the site's scripts and all its data, makes the data ready (`AddExtraData`), then draws itself. Two passes
+made that faster, each page's data and markup checked the same before and after. The first, 2026-11-26:
 
 - `Data/Init.js`: the seven scripts (`SITE_SCRIPTS`) are downloaded all at once with the header, as `Init.js` runs
   (`<link rel="preload">`), and run in their order once the header is in (`async = false`; `Builder.js` reads its
   settings boxes as it runs). They were asked for one after another, each when the one before had run, and never came
   from the browser's cache: `jQuery.getScript` gives each a new address every time (`?_=<time>`), about 0.46 MB on every
   page. Now they are cached as the rest of the site is (on GitHub Pages for 10 minutes, so a page may run the previous
-  scripts for up to 10 minutes after a push, as it may the previous data and styles). `requireAjax` is gone.
+  scripts for up to 10 minutes after a push, as it may the previous data and styles).
 - `Data/src/dataloader.js`: the data is asked for as soon as `dataloader.js` has run (`StartData`), not once the last
   script has; `CheckData` waits for it (`dataChecked` says it has run, as `jsonSiegeProjects` did).
-- `GetAllData` reads `all.json` (8.6 MB) and `concept_tooltips.json` once for the English and "localized" sets: both
-  are only read. The other files are still read twice, as `AddExtraData` changes the two sets apart.
 - `RestoreDumpLinks` makes its lookup of `all.json`'s linked texts once (its three calls read the same `all.json`) and
   relinks each text once (`relinkedBy`): the two sets of dumps hold the same texts, many more than once (Melee Strike
   312 times). `AddExtraData` went from about 0.25s to 0.13s.
@@ -429,11 +427,34 @@ each page's data and markup checked the same before and after:
   made small by `createImageBitmap`, not drawn on a canvas (0.1s of a page of cards). Both ways pick the same pictures,
   8 of the 3,152 the browser reads. The first time one of them shows, it is clipped a moment after it appears.
 
-Median of the 106 pages on the local server, first visit 0.64s to 0.47s, the next 0.51s to 0.35s; with 60ms per request
-(as online), the home page 2.29s to 1.24s and Feudal 2.26s to 1.29s. Left as they are: a page's own cards (Active
-Abilities, Passives, Hero Equipment and Skill List draw 0.3-0.5s of cards, every tab's, as their search works across
-tabs), the Builds List's wait for its store (1.5-2.4s, Google Apps Script), Google Analytics and jQuery (others'
-scripts), and `all.json`'s size.
+The second, 2026-12-29 (the maintainer: "Let's ensure everything loads correctly (and speedily). Make sure that nothing is
+slowed down by errors or bits of code that go nowhere."): all 119 addresses opened and their tabs clicked gave no script
+error, warning or missing file, before and after.
+
+- One data set. The "localized" names (`jsonUnitsLocalized`...) are the English ones themselves: the site has one language,
+  and the two sets, parsed and made ready apart, were equal on every page. A page showing texts in another language would
+  need `GetAllData` to read `textsLocal` again (it does when given another folder than EN).
+- A Units or Tomes page draws a card when it is opened (`DrawCard`; `SetButtonsAndDivs` gives each div its `drawCard`), not
+  its whole list to show one: Animals drew 88. ☰'s list and Search's units, all shown, are drawn a few at a time
+  (`DrawCards`), the first at once; the page used to stand still until the last (Search "heal" 1.5s). Code that looks for a
+  card in the page must open it first.
+- A link's tooltip works as soon as the page is drawn: `Init.js` calls `HandleExtraTooltips` after `CheckData`, `DrawCard`
+  for its card, Search after a search. It was two seconds later; `Init.js` still makes that pass, for what a page
+  draws after a wait of its own. `LazyTooltip` wires an element once a kind, so a second pass adds nothing.
+- Pictures load when they come near the screen (`LazyImages`, called in the same run of code as their src): Happenings,
+  Landmarks, Infestations, Ancient Wonders, Magic Materials, Realm Traits, the City Tree and Search asked for every tab's
+  at once (Happenings 32 MB, the City Tree 34 MB).
+- A data file that fails is asked for twice more (`fetchAgain`); if it still doesn't come, the page says so instead of
+  staying empty.
+- `all.json` is asked for with the scripts (`rel="preload"`), not once `dataloader.js` has run.
+- jQuery is gone (102 pages loaded it, some twice; only Search used it), as are the functions, cases and styles nothing
+  used and `Style/NUMBER.ttf`, a copy of `HEADER.ttf`.
+
+On the local server, until drawn: Animals 1.04s to 0.38s, Feudal 0.64s to 0.39s, Active Abilities 0.90s to 0.72s, the home
+page 0.35s to 0.33s. Left as they are: a page's own cards (Active Abilities, Passives, Hero Equipment and Skill List draw
+0.3-0.5s of cards, every tab's, as their search works across tabs), the Builds List's wait for its store (1.5-2.4s, Google
+Apps Script), Google Analytics (its id, G-CC3NE8PT7K, is upstream's: it counts visits in that site's account), `all.json`'s
+size (1.7 MB as sent) and the pictures' (tome icons are 512px, shown at 22-167px).
 
 ### City Tree
 

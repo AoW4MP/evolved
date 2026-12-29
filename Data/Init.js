@@ -24,6 +24,15 @@ for (const src of SITE_SCRIPTS) {
     link.href = src;
     document.head.append(link);
 }
+// and the texts, two thirds of what a first visit downloads (1.7 MB of 2.6), not only once dataloader.js has run
+{
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "fetch";
+    link.crossOrigin = "anonymous";
+    link.href = "/evolved/Data/EN/all.json";
+    document.head.append(link);
+}
 const headerHtml = fetch("/evolved/HTML/header.html").then((res) => res.text());
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -38,11 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (src.endsWith("/dataloader.js")) script.onload = () => StartData();
             if (src === SITE_SCRIPTS.at(-1)) {
                 script.onload = () => {
-                    CheckData();
-                    // wait for a while and then  HandleExtraTooltips();
-                    setTimeout(function () {
-                        HandleExtraTooltips();
-                    }, 2000);
+                    // the links' tooltips: once the page is drawn and shown, and again for what came after. Until
+                    // 2026-12-29 two seconds after the scripts, so a link had none till then
+                    CheckData().then(() => requestAnimationFrame(() => setTimeout(HandleExtraTooltips)));
+                    setTimeout(HandleExtraTooltips, 2000);
                 };
             }
             document.head.append(script);

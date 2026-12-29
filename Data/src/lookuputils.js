@@ -33,86 +33,6 @@ function findParentByNested(array, nestedKey, matchKey, matchValue) {
   return null;
 }
 
-let ascendingOrder = false;
-
-function sortDivs(sortType, savedOrder) {
-    let i = "";
-
-    // 2 - Detemine the selector
-    if (savedOrder != null) {
-        ascendingOrder = savedOrder;
-    } else {
-        ascendingOrder = !ascendingOrder;
-    }
-
-    let buttontargets = document.getElementsByClassName("sortingButton");
-
-    for (i in buttontargets) {
-        buttontargets[i].className = "sortingButton";
-    }
-    let currentbutton = document.getElementById(sortType + "-button");
-
-    if (ascendingOrder) {
-        currentbutton.className += " activeDown";
-    } else {
-        currentbutton.className += " activeUp";
-    }
-
-    // 3 - Choose the wanted order
-    const isNumeric = true;
-
-    // 4 - Select all elements
-    let container;
-    if (currentView === "") {
-        container = document.getElementById("dataHolder");
-    } else {
-        container = document.getElementById(currentView);
-    }
-
-    let element = [...container.querySelectorAll(".mod_card")];
-
-    let selector = (element) => element.querySelector(".mod_name").innerHTML;
-    if (sortType === "tier") {
-        selector = (element) => element.querySelector(".spell_tier").innerHTML;
-    } else if (sortType === "cost") {
-        selector = (element) => element.querySelector(".spell_cost").innerHTML;
-    }
-
-    // 5 - Find their parent
-    const parentElement = container;
-
-    // 6 - Sort the elements
-    const collator = new Intl.Collator(undefined, {
-        numeric: isNumeric,
-        sensitivity: "base"
-    });
-
-    element
-        .sort((elementA, elementB) => {
-            const [firstElement, secondElement] = ascendingOrder ? [elementA, elementB] : [elementB, elementA];
-
-            let textOfFirstElement = selector(firstElement);
-
-            let textOfSecondElement = selector(secondElement);
-
-            if (sortType === "tier") {
-                let fields = textOfFirstElement.split("Tier ");
-
-                textOfFirstElement = deromanize(fields[1]);
-                let fields2 = textOfSecondElement.split("Tier ");
-                textOfSecondElement = deromanize(fields2[1]);
-            }
-
-            return collator.compare(textOfFirstElement, textOfSecondElement);
-        })
-        .forEach((element) => parentElement.appendChild(element));
-
-    let currenturl = window.location.href.split("&")[0];
-
-    window.history.replaceState({}, "foo", currenturl + "&sort=" + sortType + ":" + ascendingOrder);
-    sorting = sortType + ":" + ascendingOrder;
-}
-
 async function SetCollapsibleStuff() {
     let coll = document.getElementsByClassName("collapsibleUnits");
 
@@ -183,21 +103,18 @@ function transformString(inputString) {
     return transformedString;
 }
 
-async function SetLevelUpStuff() {
-    let coll = document.getElementsByClassName("collapsibleLevelup");
-    let content = document.getElementsByClassName("contentLevelup");
-
-    for (let i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function () {
-
-            let content = this.nextElementSibling;
-            if (content.style.display === "block") {
-                content.style.display = "none";
-            } else {
-                content.style.display = "block";
-            }
+// the MEDALS and ENCHANT folds of the unit cards in root
+function WireFolds(root) {
+    for (const fold of root.querySelectorAll(".collapsibleLevelup")) {
+        fold.addEventListener("click", () => {
+            const content = fold.nextElementSibling;
+            content.style.display = content.style.display === "block" ? "none" : "block";
         });
     }
+}
+
+async function SetLevelUpStuff() {
+    WireFolds(document);
 
    searchParams = new URLSearchParams(window.location.search);
     let product = searchParams.get("type");
@@ -273,37 +190,6 @@ function romanize(num) {
         i = 3;
     while (i--) roman = (key[+digits.pop() + i * 10] || "") + roman;
     return Array(+digits.join("") + 1).join("M") + roman;
-}
-
-function deromanize(str) {
-    str = str.toUpperCase();
-    let validator = /^M*(?:D?C{0,3}|C[MD])(?:L?X{0,3}|X[CL])(?:V?I{0,3}|I[XV])$/;
-    let token = /[MDLV]|C[MD]?|X[CL]?|I[XV]?/g;
-    let key = {
-        M: 1000,
-        CM: 900,
-        D: 500,
-        CD: 400,
-        C: 100,
-        XC: 90,
-        L: 50,
-        XL: 40,
-        X: 10,
-        IX: 9,
-        V: 5,
-        IV: 4,
-        I: 1
-    };
-    let num = -1;
-    let m;
-
-    if (!(str && validator.test(str))) return false;
-
-    while ((m = token.exec(str)) !== null) {
-        num += key[m[0]];
-    }
-
-    return num;
 }
 
 // A unit set by its units' names, as all_spawnsets.json gives them (aow4_diff_tools/spawnsets.py): "Ice Spider

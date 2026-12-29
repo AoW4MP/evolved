@@ -15,7 +15,6 @@
         <link rel="shortcut icon" type="image/x-icon" href="/evolved/favicon.ico" />
         <link rel="stylesheet" type="text/css" href="/evolved/Style/style.css" />
         <meta charset="UTF-8" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/evolved/Data/Init.js"></script>
         <script>
             // Evolved's own city tree. The links between buildings come from Data/GEN/CityTreeLinks.json,
@@ -536,6 +535,8 @@
                 }
                 const img = document.createElement("img");
                 img.className = "structureNodeIcon";
+                // the tree runs far past the window: a picture loads as it comes near (20 of a tree's 31 MB were below)
+                img.loading = "lazy";
                 img.src = icon;
                 img.height = 67;
                 // badges and income icons are placed within the body, so a name on two lines moves them along

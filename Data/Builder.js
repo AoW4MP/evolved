@@ -1,5 +1,4 @@
 searchParams = new URLSearchParams(window.location.search);
-let sorting = searchParams.get("sort");
 let currentView = "";
 
 // general const
@@ -696,7 +695,12 @@ function StructureTooltip(structure) {
 // A link's tooltip, made when it is first opened: make() gives its HTML, or an element whose HTML it is (a tooltip is
 // shown by its HTML: TurnOnTooltip, OpenStackedTooltip). Until 2026-11-26 every link's was made at once, two seconds
 // after the page had loaded: 0.28s on Active Abilities, whose cards have hundreds
+// One of a kind a link: a page's own tabs, a card drawn later and the page as a whole (Init.js) all ask for theirs
+const tooltipKinds = new WeakMap();
 function LazyTooltip(el, make, type) {
+    const kinds = tooltipKinds.get(el) ?? new Set();
+    if (kinds.has(type)) return;
+    tooltipKinds.set(el, kinds.add(type));
     const span = document.createElement("span");
     let made = false;
     // before the tooltip's own listeners, which show it
@@ -1035,50 +1039,30 @@ function SetButtonsAndDivs(list, parent, cardType, otherParent, subcultureCheck)
                     ".png\" width='25px'\">" +
                     GetUnitTierAndName(splitIcon[0]);
                 AddTriangleForDLCUnits("Unit", splitIcon[0], btn);
-                showUnitFromString(splitIcon[0], splitIcon[0]);
+                div.drawCard = () => showUnitFromString(splitIcon[0], splitIcon[0]);
                 btn.setAttribute("onclick", "openDiv(event,'" + splitIcon[0] + "')");
                 break;
             case "unit":
+            case "searchUnit":
+                // opening one of Search's units leaves the search's address as it is (openDiv's search)
+                const search = cardType === "searchUnit" ? "true" : "";
                 if (subcultureCheck2 == undefined) {
-                    showUnitFromString(list[i], list[i]);
+                    div.drawCard = () => showUnitFromString(list[i], list[i]);
                     btn.innerHTML = GetUnitTierAndName(list[i]);
-                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "',)");
+                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "'," + search + ")");
                 } else {
-                    showUnitFromString(list[i], list[i] + subcultureCheck2, subcultureCheck2);
+                    // this unit's subculture: the loop's changes with each
+                    const subculture = subcultureCheck2;
+                    div.drawCard = () => showUnitFromString(list[i], list[i] + subculture, subculture);
                     btn.innerHTML = GetUnitTierAndName(list[i], subcultureCheck2);
-                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + subcultureCheck2 + "',)");
+                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + subcultureCheck2 + "'," + search + ")");
                 }
 
-                break;
-            case "subcultureUnit":
-                showUnitFromString(list[i], list[i]);
-                btn.innerHTML = GetUnitTierAndName(list[i]);
-                btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "',)");
                 break;
             case "tome":
-                showTomeFromList2(list[i], list[i]);
+                div.drawCard = () => showTomeFromList2(list[i], list[i]);
                 btn.innerHTML = GetTomeTierAndNameTome(list[i]);
                 btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "',)");
-                break;
-            case "searchUnit":
-                if (subcultureCheck2 != undefined) {
-                    //ignore if architect cause its not true subcultures
-
-                    showUnitFromString(list[i], list[i] + subcultureCheck2, subcultureCheck2);
-                    btn.innerHTML = GetUnitTierAndName(list[i], subcultureCheck2);
-                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + subcultureCheck2 + "',true)");
-                } else {
-                    showUnitFromString(list[i], list[i]);
-                    btn.innerHTML = GetUnitTierAndName(list[i]);
-                    btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "',true)");
-                }
-
-                break;
-            case "searchSpell":
-                showSpellFromString(list[i], list[i]);
-                btn.innerHTML = findBy(jsonSpells, "id", list[i]).name;
-                btn.setAttribute("onclick", "openDiv(event,'" + list[i] + "')");
-
                 break;
         }
 
@@ -1096,7 +1080,35 @@ function SetButtonsAndDivs(list, parent, cardType, otherParent, subcultureCheck)
 }
 
 // the lists with tier buttons: the Units and Tomes pages', and Search's units
-const TIER_LIST_TYPES = { unit: "units", unitTomeIcon: "units", subcultureUnit: "units", tome: "tomes", searchUnit: "units" };
+const TIER_LIST_TYPES = { unit: "units", unitTomeIcon: "units", tome: "tomes", searchUnit: "units" };
+
+// A Units or Tomes page's card, drawn when it is first opened, with the ones ☰ shows when it is: until 2026-12-29 a page drew
+// the cards of its whole list to show one (Animals 73, 0.6s of its 0.9). Search's units, all of them shown, are drawn as ☰'s
+async function DrawCard(div) {
+    const draw = div.drawCard;
+    if (!draw) return;
+    delete div.drawCard;
+    await draw();
+    WireFolds(div);
+    HandleExtraTooltips(div);
+}
+
+// The cards of a list, all shown, drawn from the top a few at a time (40ms of them, then the page's own turn: the first are
+// on the screen at once and it scrolls and clicks meanwhile). One that is hidden or gone by its turn, another card opened or
+// another search made, is left for when it is opened; those of a tier not shown come last
+async function DrawCards(divs) {
+    let turn = performance.now();
+    const left = [...divs].filter((div) => div.drawCard);
+    while (left.length) {
+        if (performance.now() - turn > 40) {
+            await new Promise((next) => setTimeout(next));
+            turn = performance.now();
+        }
+        const shown = left.findIndex((div) => !div.classList.contains("tier-hidden"));
+        const [div] = left.splice(Math.max(shown, 0), 1);
+        if (div.isConnected && div.style.display !== "none") await DrawCard(div);
+    }
+}
 
 function UnitTierOf(id, subculture) {
     const units = jsonUnits.filter((u) => u.id === id && depCheckResID(u.resid) != true);
@@ -1214,23 +1226,11 @@ function SetCollapsibleButtonsAndDivs(overwrite, list, cardType) {
     }
 
     switch (cardType) {
-        case "spell":
-            showSpellFromList(list, overwrite);
-            break;
-        case "searchSiege":
-            showSiegeProjects(list, overwrite);
-            break;
         case "searchEmpire":
             showEmpireTrees(list, overwrite);
             break;
         case "searchStruct":
             showStructures(list, overwrite);
-            break;
-        case "searchSpell":
-            showSpellFromList(list, overwrite);
-            break;
-        case "tome":
-            showTomeFromList2(list, overwrite);
             break;
 
         case "unit":
@@ -1276,10 +1276,10 @@ async function openDiv(evt, cityName, search) {
         // Get all direct children of the parent div
         let children = parentDiv.children;
 
-        // Loop through each child and set its display to "block"
-        for (let j = 0; j < children.length; j++) {
-            children[j].style.display = "block";
-        }
+        // each card shown, and drawn if it isn't yet: shown before the first wait, so that a card opened meanwhile (a link's,
+        // after its subculture's first) is the one left showing
+        for (const child of children) child.style.display = "block";
+        await DrawCards(children);
     } else {
         let currentEl = document.getElementById(cityName);
         if (currentEl != null) {
@@ -1294,13 +1294,7 @@ async function openDiv(evt, cityName, search) {
         if (search === undefined) {
             window.history.replaceState({}, "foo", currenturl + "?type=" + cityName + "&" + currentadditive);
         }
-
-        if (sorting != undefined) {
-            let splits = sorting.split(":");
-            setTimeout(function () {
-                sortDivs(splits[0], splits[1]);
-            }, 50);
-        }
+        if (currentEl != null) await DrawCard(currentEl);
     }
 }
 
@@ -2274,20 +2268,6 @@ function SetUpSpawnTable() {
     }
 }
 
-async function showSiegeProjects(list) {
-    if (list === undefined) {
-        let newDiv = await spawnSpellCards(jsonSiegeProjects, "dataHolder");
-        for (let i = 0; i < jsonSiegeProjects.length; i++) {
-            showSiegeProject(jsonSiegeProjects[i].name, true, newDiv[i]);
-        }
-    } else {
-        let newDivList = await spawnSpellCards(list, "Siege Projects");
-        for (let i = 0; i < list.length; i++) {
-            showSiegeProject(list[i], true, newDivList[i]);
-        }
-    }
-}
-
 async function showStructures(list) {
     let newDivs = await spawnSpellCards(list, "Structures");
     for (let i = 0; i < list.length; i++) {
@@ -2373,13 +2353,6 @@ async function spawnStructureCardSingle(list, divID) {
     return element;
 }
 
-async function showSpellFromList(list, divID) {
-    let listOfNewDivs = await spawnSpellCards(list, divID);
-
-    for (let i = 0; i < list.length; i++) {
-        showSpell(list[i], true, listOfNewDivs[i]);
-    }
-}
 async function showSpellFromString(string, divID) {
     const found = jsonSpellBook.spells.filter((s) => s.key === string || s.id === string);
     if (found.length) return SbShowCards(found.map((s) => SbSpellCard(s)), divID);
@@ -3275,7 +3248,17 @@ function showAffinitySymbols(tomes) {
 // game's text points elsewhere (gameLinkTargets) is none whatever its words: the Umbral Mistress's Surrender
 // "Disables Fury and Gratitude", her Fury ability. Without: what of the text says nothing of where the unit comes from
 function MentionsUnit(text, unit, without) {
-    if (!text) return false;
+    return !!text && UnitsMentioned(text, without).has(unit.id);
+}
+// the ids of the units a text links to, read once: a card asks it of every ability, spell, structure, skill and infusion
+// for its unit (2026-12-29, a page of Animals 0.2s of its 0.9). For a text less some words of it (without) apart
+const unitsMentioned = new Map();
+const unitsMentionedWithout = new Map();
+function UnitsMentioned(text, without) {
+    const known = without ? unitsMentionedWithout : unitsMentioned;
+    if (known.has(text)) return known.get(text);
+    const units = new Set();
+    known.set(text, units);
     const targets = gameLinkTargets.get(text);
     if (without) text = text.replace(without, "");
     for (const m of text.matchAll(ANY_LINK)) {
@@ -3284,9 +3267,10 @@ function MentionsUnit(text, unit, without) {
         const key = m[3] ?? target;
         const tag = key !== undefined ? (key.startsWith("GLOBAL.UNITS.") ? key.slice(13) : null) : m[1].match(/data-unit="([^"]*)"/)?.[1];
         const linked = tag ? UnitByTag(tag, words) : m[1] === "" && !target ? UnitByLinkWords(words) : null;
-        if (linked?.id === unit.id) return true;
+        if (linked) units.add(linked.id);
     }
-    return SummonedInWords(text).some((u) => u.id === unit.id);
+    for (const unit of SummonedInWords(text)) units.add(unit.id);
+    return units;
 }
 const ANY_LINK = /<hyperlink((?: data-[a-z]+="[^"]*")*)>([\s\S]*?)<\/hyperlink>|\[hyperlink,([^\]]*)\]([\s\S]*?)\[\/hyperlink\]/g;
 

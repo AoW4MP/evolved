@@ -26,17 +26,25 @@ function SpellIconSrc(spell) {
     return spell.icon ? "/evolved/Icons/SpellIcons/" + spell.icon + ".png" : "/evolved/Icons/SummonIcons/" + spell.id + ".png";
 }
 
-const extraAbilities = [];
-
-const extraSkills = [];
+// a file, asked for again when it doesn't arrive (after 0.4s, then 1.5s): without one of them no page can be drawn, and a
+// moment's break in a visitor's connection left it empty (2026-12-29)
+async function fetchAgain(filePath) {
+    for (const wait of [400, 1500, 0]) {
+        try {
+            const response = await fetch(filePath);
+            if (response.ok) return response;
+            if (!wait) throw new Error(`${filePath}: ${response.status}`);
+        } catch (error) {
+            if (!wait) throw error;
+        }
+        await new Promise((next) => setTimeout(next, wait));
+    }
+}
 
 function fetchJsonTexts(filePaths) {
     return Promise.all(
         filePaths.map((filePath) =>
-            fetch(filePath).then((response) => {
-                if (!response.ok) {
-                    throw new Error(`Network response was not ok: ${response.statusText}`);
-                }
+            fetchAgain(filePath).then((response) => {
                 // a mod's own resources have resids past what a JS number holds exactly, and nearby ones
                 // round to the same number (Bone Dragon Ritual and Bone Horror Ritual): keep those as text.
                 // And a quotation mark a text writes with a backslash is the mark alone: Crushing Anguish's "Morale of
@@ -152,21 +160,16 @@ async function GetAllData(selectedLang) {
     const filesToFetchLocal = fileNames.map((f) => basePathLocal + f);
 
     try {
-        // in English the localized files are the English ones: downloaded once, each read twice, as the two sets are
-        // changed apart (AddExtraData restores the links of each)
+        // in English the localized files are the English ones: one set, under both names. Until 2026-12-29 each was read
+        // twice and every step of AddExtraData taken twice; the two never differed, on any page
         const [dataGen, textsEN, textsLocal, templatesHtml] = await Promise.all([
             fetchJsonFiles(filesToFetchGeneric),
             fetchJsonTexts(filesToFetchEN),
             basePathLocal === basePathEN ? null : fetchJsonTexts(filesToFetchLocal),
-            fetch("/evolved/HTML/templates.html").then((res) => res.text())
+            fetchAgain("/evolved/HTML/templates.html").then((res) => res.text())
         ]);
         const dataEN = textsEN.map((text) => JSON.parse(text));
-        // what nothing changes, all.json and the concepts, read once where the two sets are the same files (English):
-        // all.json is 8.6 MB
-        const unchanged = new Set(["all.json", "concept_tooltips.json"]);
-        const dataLocal = textsLocal
-            ? textsLocal.map((text) => JSON.parse(text))
-            : textsEN.map((text, i) => (unchanged.has(fileNames[i]) ? dataEN[i] : JSON.parse(text)));
+        const dataLocal = textsLocal ? textsLocal.map((text) => JSON.parse(text)) : dataEN;
 
         const genericTargets = [
             "jsonUnitEnchantments",
@@ -229,6 +232,11 @@ async function GetAllData(selectedLang) {
         document.body.appendChild(templateContainer); // or attach to a hidden container
     } catch (error) {
         console.error("Error loading data or templates:", error.message);
+        const notice = document.createElement("p");
+        notice.className = "no-unit";
+        notice.textContent = "The site's data didn't arrive. Check your connection, then reload the page.";
+        document.body.appendChild(notice);
+        throw error;
     }
 }
 
@@ -409,17 +417,19 @@ function AddExtraData() {
     }
     // a description the dump lost words of is the game's (AbilityExtras.json's texts, aow4_diff_tools' abilities.py): Dire
     // Queen's "+25 Hit Points per defending Penguin at the start of combat" lacked its Penguin
-    for (const abilities of [jsonUnitAbilities, jsonUnitAbilitiesLocalized]) {
+    for (const abilities of new Set([jsonUnitAbilities, jsonUnitAbilitiesLocalized])) {
         for (const ability of abilities) ability.description = jsonAbilityExtras.texts[ability.slug] ?? ability.description;
     }
+    // one set of the data under both names (GetAllData, English): each step once, and the names stay one set
+    const oneSet = jsonUnits === jsonUnitsLocalized;
     RestoreDumpLinks(dumps.map((d) => window[d]), jsonAllFromPO);
-    RestoreDumpLinks(dumps.map((d) => window[d + "Localized"]), jsonAllFromPOLocalized);
+    if (!oneSet) RestoreDumpLinks(dumps.map((d) => window[d + "Localized"]), jsonAllFromPOLocalized);
     // the two structures the dump leaves out, Town Hall I and the Throne, as the dump writes the others
     // (StructurePredictions.json's starting, aow4_diff_tools' citytree.py; the maintainer, 2026-12-29: the Throne "isn't in
     // the City Tree actually, or searchable. It's a real structure"), first, so that Search shows the Throne before all that
     // only mentions it
     jsonStructureUpgrades = [...jsonStructurePredictions.starting, ...jsonStructureUpgrades];
-    jsonStructureUpgradesLocalized = [...jsonStructurePredictions.starting, ...jsonStructureUpgradesLocalized];
+    jsonStructureUpgradesLocalized = oneSet ? jsonStructureUpgrades : [...jsonStructurePredictions.starting, ...jsonStructureUpgradesLocalized];
     // the spell book's texts are the dump's
     RestoreDumpLinks([jsonSpellBook.spells, jsonSpellBook.siege], jsonAllFromPOLocalized);
 
@@ -428,19 +438,12 @@ function AddExtraData() {
     // Defense and +1 Resistance, which its ability leaves out; a Giant King's rune's Mana upkeep, by the rune's slot. And
     // a skill whose dump text has lost a number has the game's: Raise Undead's "revived with 60% of its total Hit Points"
     // (the dump: "with %"; the maintainer, 2026-12-26: "fix Raise Undead")
-    for (const skills of [jsonHeroSkills, jsonHeroSkillsLocalized]) {
+    for (const skills of new Set([jsonHeroSkills, jsonHeroSkillsLocalized])) {
         for (const skill of skills) {
             const text = jsonHeroSkillSources?.texts?.[skill.resid];
             if (text) skill.description = text;
         }
     }
-
-    // add extra data to the main data set
-    jsonHeroSkills = [...jsonHeroSkills, ...extraSkills];
-    jsonHeroSkillsLocalized = [...jsonHeroSkillsLocalized, ...extraSkills];
-
-    jsonUnitAbilities = [...jsonUnitAbilities, ...extraAbilities];
-    jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized, ...extraAbilities];
 
     // the abilities the game's texts link to that the dump leaves out (Paragon of Strife's Infernal Blaze), from
     // abilities.py in aow4_diff_tools. The dump's texts lose their links ("The Fire Bomb ability"), so one is linked
@@ -464,16 +467,16 @@ function AddExtraData() {
         }
     }
     for (const ability of jsonLinkedAbilities) ability.linkedOnly = unlinked.has(ability.name);
-    for (const ability of [...jsonUnitAbilities, ...jsonUnitAbilitiesLocalized]) {
+    for (const ability of new Set([...jsonUnitAbilities, ...jsonUnitAbilitiesLocalized])) {
         if (verbs.has(named1(ability)) && unlinked.has(named1(ability))) ability.linkedOnly = true;
     }
     jsonUnitAbilities = [...jsonUnitAbilities, ...jsonLinkedAbilities];
-    jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized, ...jsonLinkedAbilities];
+    jsonUnitAbilitiesLocalized = oneSet ? jsonUnitAbilities : [...jsonUnitAbilitiesLocalized, ...jsonLinkedAbilities];
 
     // the dump gives each affinity version of an Architect unit its abilities' default attack (the Surveyor's Magic Bolts
     // as 10 Lightning), name and text (Conjure Order Tesseract for all six); affinityattacks.py in aow4_diff_tools has
     // the attack, name and text the game gives that affinity
-    for (const abilities of [jsonUnitAbilities, jsonUnitAbilitiesLocalized]) {
+    for (const abilities of new Set([jsonUnitAbilities, jsonUnitAbilitiesLocalized])) {
         for (const ability of abilities) {
             const attack = jsonAffinityAttacks[ability.slug];
             for (const key of ["name", "damage", "description"]) if (attack?.[key]) ability[key] = attack[key];
@@ -484,7 +487,7 @@ function AddExtraData() {
     // aow4_diff_tools' unitextras.py): the Sealbearer's seals, which its sub-culture's plugin makes a Transference,
     // Resonance or Fire Seal
     const abilityIcons = Object.assign({}, ...Object.values(jsonUnitExtras).map((e) => e.ability_icons || {}));
-    for (const ability of [...jsonUnitAbilities, ...jsonUnitAbilitiesLocalized]) {
+    for (const ability of new Set([...jsonUnitAbilities, ...jsonUnitAbilitiesLocalized])) {
         if (ability.icon == undefined && ability.slug in abilityIcons) {
             ability.icon = abilityIcons[ability.slug];
         }
@@ -492,7 +495,7 @@ function AddExtraData() {
 
     // what a form or society trait can't go with, the game's (TraitExtras.json, aow4_diff_tools' factions.py): the dump
     // lists only what the trait names itself, not what names it, nor a culture, nor its own group (one mount at most)
-    for (const trait of [...jsonFactionCreation2, ...jsonFactionCreation2Localized]) {
+    for (const trait of new Set([...jsonFactionCreation2, ...jsonFactionCreation2Localized])) {
         const others = jsonTraitExtras.incompatible[trait.id];
         if (others) trait.incompatible_society_traits = others;
         else delete trait.incompatible_society_traits;
@@ -542,8 +545,8 @@ async function CheckData() {
         jsonUnitAbilitiesLocalized.forEach((a) => (abilityMap[a.slug] = a));
         jsonUnitAbilitiesLocalized.forEach((a) => (abilityNameMap[a.name] = a));
 
-        // maps
-        HandlePage();
+        // done once the page is drawn, for its links' tooltips (Init.js)
+        await HandlePage();
     }
 }
 

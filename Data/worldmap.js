@@ -18,6 +18,7 @@ function WmTabs(entries) {
         const tab = WmTab(e.id, e.label, e.count);
         tab.onclick = () => open(e.id);
         tabs.append(tab);
+        LazyImages(e.panel);
         page.append(e.panel);
     }
     const wanted = new URLSearchParams(location.search).get("type");

@@ -42,7 +42,9 @@ const MagicMaterialsPage = (() => {
             const tab = WmTab(set.key, '<img src="/evolved/Icons/WorldStructures/' + members[0].key + '.png" alt="" /> ' + set.category, members.length);
             tab.onclick = () => OpenSet(set.key);
             tabs.append(tab);
-            page.append(DrawSet(set, members));
+            const section = DrawSet(set, members);
+            LazyImages(section);
+            page.append(section);
         }
         OpenSet(sets.some((s) => s.key === wanted) ? wanted : sets[0].key, true);
         HandleExtraTooltips(page);

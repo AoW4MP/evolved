@@ -17,7 +17,6 @@
         <!-- the tabs (WmTab) and search bar (WmSearchBar) -->
         <link rel="stylesheet" type="text/css" href="/evolved/Style/worldmap.css" />
         <meta charset="UTF-8" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/evolved/Data/Init.js"></script>
         <script src="/evolved/Data/worldmap.js"></script>
         <script>
@@ -69,6 +68,7 @@
                         for (const t of traits.filter((t) => (t.subcategory || "") === sub)) cards.append(WmRealmTrait(t, data.exclusive_label));
                     }
                     section.append(cards);
+                    LazyImages(section);
                     page.append(section);
                 }
                 OpenCategory(first, true);

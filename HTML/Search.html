@@ -28,7 +28,15 @@
         .disabled-section {
   opacity: 0.5;
   pointer-events: none;
-}</style>
+}
+            /* a section's one card stands in the middle, as a unit's and a structure's do, as wide as a card of two: half the
+               grid less half its gap, where it has two columns (from 854px: spellbook.css's 420px twice and the gap) */
+            #dataHolder .sb-cards > :only-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: max(50% - 7px, min(100%, (854px - 100%) * 999));
+            }
+        </style>
 
         <script src="/evolved/Data/Init.js"></script>
         <script src="/evolved/Data/worldmap.js"></script>

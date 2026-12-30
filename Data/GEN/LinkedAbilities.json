@@ -814,7 +814,12 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Burning",
+    "description": "Inflicts 2 stacks of [hyperlink,GLOBAL.PROPERTIES.BURNING]Burning[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   }
+  ],
   "icon": "000003E300006BAC",
   "tags": [
    "FIRE_BOMB"
@@ -949,7 +954,12 @@
    }
   ],
   "notes": [],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Chilled",
+    "description": "Inflicts 2 stacks of [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   }
+  ],
   "icon": "000003E300004363",
   "tags": [
    "FRIGID_BELCH"
@@ -1051,7 +1061,16 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Chilled",
+    "description": "Inflict [hyperlink,GLOBAL.PROPERTIES.CHILLED]Chilled[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   },
+   {
+    "name": "Wet",
+    "description": "Inflicts [hyperlink,GLOBAL.PROPERTIES.WET]Wet[/hyperlink]"
+   }
+  ],
   "icon": "000004970000447B",
   "tags": [
    "ICE_NOVA"
@@ -1152,7 +1171,12 @@
     "note": "Can only be used once per battle."
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Diseased",
+    "description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.DISEASED]Diseased[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   }
+  ],
   "icon": "000003E300005787",
   "tags": [
    "MASS_PLAGUE"
@@ -1239,7 +1263,12 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Unblockable Damage",
+    "description": "Damage can not be reduced by <defense></defense> [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink] or <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink]."
+   }
+  ],
   "icon": "0000049700000A79",
   "tags": [
    "MIND_SHATTERING_GLIMPSE"
@@ -1635,7 +1664,12 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Electrified",
+    "description": "Inflicts [hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Electrified[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   }
+  ],
   "icon": "0000048D00000ECF",
   "tags": [
    "ASTRAL_ELDER_STORMCALL_ABILITY"
@@ -1716,7 +1750,16 @@
     "note": "Can only be used once per battle."
    }
   ],
-  "modifiers": [],
+  "modifiers": [
+   {
+    "name": "Decaying",
+    "description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.DECAYING]Decaying[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink]."
+   },
+   {
+    "name": "Stunned",
+    "description": "Base 90% chance of inflicting [hyperlink,GLOBAL.PROPERTIES.STUNNED]Stunned[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink]."
+   }
+  ],
   "icon": "0000048D00000D04",
   "tags": [
    "HS_MAGE_TEMPORAL_PLAGUE_ABILITY"

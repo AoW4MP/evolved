@@ -3,7 +3,8 @@
 // hero skills, equipment, infusions, ambitions and governors: the Heroes pages' things (Data/heroes.js), what no one can
 // get left out; and the artifacts, traits, prophecies, ruler types and cultures of the Empire pages (Data/empire.js). The
 // tomes are the dump's, with a card of their own (SbTomeCard); the realm traits and status effects their pages' (Realm
-// Traits: Data/worldmap.js, Status Effects: Data/abilities.js), only those a player meets
+// Traits: Data/worldmap.js, Status Effects: Data/abilities.js), only those a player meets. A passive is found with the units
+// and heroes' things that have it, but for the few only a culture's heroes have (AbCulturePassives)
 let searchBooks = null;
 
 async function LoadSearchBooks() {
@@ -40,7 +41,8 @@ async function LoadSearchBooks() {
         factionTraits: EmFactionThings(),
         tomes: withDlc(jsonTomesLocalized.filter((t) => t.id)),
         realmTraits: realm.traits.map((t) => ({ ...t, categoryEntry: realm.categories.find((c) => c.key === t.category), exclusiveLabel: realm.exclusive_label })),
-        statuses: AbStatuses()
+        statuses: AbStatuses(),
+        passives: AbCulturePassives()
     };
 }
 
@@ -82,7 +84,8 @@ const SEARCH_WORDS = {
     // card doesn't show ("burning" found the Tome of Exaltation by "the burning flame of your wrath")
     tomes: (e) => [e.name, SbTomeType(e), e.gameplay_description, (e.skills || []).map((s) => s.name)],
     realmTraits: (e) => [e.name, e.categoryEntry?.name, e.subcategory, e.complexity, e.description, e.exclusive],
-    statuses: (e) => [AbName(e), e.description, e.kinds.map((k) => k + " Status Effect")]
+    statuses: (e) => [AbName(e), e.description, e.kinds.map((k) => k + " Status Effect")],
+    passives: (e) => [AbName(e), e.description, e.given_by.map((s) => s.name)]
 };
 
 function returnFromBook(book, fieldToSearch) {
@@ -452,7 +455,10 @@ function searchAll(keyword) {
         ShowFromBook("Spells", returnFromBook("spells", fields[0]), SbSpellCard, true);
         ShowFromBook("Siege Projects", returnFromBook("siege", fields[0]), SbSiegeCard, true);
     }
-    if (abilitiesChecked.checked) ShowFromBook("Status Effects", returnFromBook("statuses", fields[0]), AbStatusCard, true);
+    if (abilitiesChecked.checked) {
+        ShowFromBook("Passives", returnFromBook("passives", fields[0]), AbPassiveCard, true);
+        ShowFromBook("Status Effects", returnFromBook("statuses", fields[0]), AbStatusCard, true);
+    }
     if (listStructures.length > 0) {
         SetCollapsibleButtonsAndDivs("Structures", listStructures, "searchStruct");
     }

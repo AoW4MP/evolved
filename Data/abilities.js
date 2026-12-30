@@ -5,7 +5,8 @@
 // what a player meets in the game: what a unit in play, a hero skill, item or infusion a player can get, or a unit's
 // medal has, or what the game gives otherwise, not what is only in its files (Data/GEN/AbilitiesInPlay.json,
 // aow4_diff_tools/inplay.py). Which are status effects, and what the game says of each (negative or positive, stacks,
-// counters, dispellable), is Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py). What an ability costs to use, the
+// counters, dispellable), is Data/GEN/StatusEffects.json (aow4_diff_tools/statuseffects.py), with those the dump leaves out,
+// what a halo gives the units beside it (its halos: Hideous Stench). What an ability costs to use, the
 // medal ranks and which passives are a unit's type or class is Data/GEN/AbilityExtras.json (abilities.py too), in the
 // game's words. Style/abilities.css, Data/worldmap.js, Data/spellbook.js and Data/heroes.js go with it.
 
@@ -64,7 +65,7 @@ function AbAll() {
 let abStatus = null;
 // the game's status effects, by slug: {kinds, stacks, counters, dispellable}
 function AbStatusInfo() {
-    abStatus ??= new Map(jsonStatusEffects.effects.map((e) => [e.slug, e]));
+    abStatus ??= new Map([...jsonStatusEffects.effects, ...jsonStatusEffects.halos].map((e) => [e.slug, e]));
     return abStatus;
 }
 
@@ -147,6 +148,7 @@ function AbUsers() {
     for (const [spell, upgrades] of Object.entries(jsonUnitEnchantments.enchantments)) {
         if (book.has(spell)) for (const up of upgrades) for (const a of up.abilities || []) get(a.slug).spells.add(spell);
     }
+    for (const p of jsonAbilityExtras.culture_passives) get(p.slug).named.push(...p.given_by);
     const byId = (list) => new Map(list.map((x) => [x.id, x]));
     const skills = byId(HbSkills(abSources, { all: true }));
     const items = byId(jsonHeroItemsLocalized);
@@ -377,6 +379,12 @@ function AbPassiveTabs(e, users) {
     return tabs;
 }
 
+// the passives a culture gives all its heroes and rulers that no unit has (AbilityExtras.json's culture_passives): Master
+// Summoner, Mystic Summoning's, which no text of the game tells of. No abilities of the site's, as the halos' statuses
+function AbCulturePassives() {
+    return jsonAbilityExtras.culture_passives.map((p) => ({ ...p, slugs: [p.slug], tabs: ["Heroes"], count: 0 }));
+}
+
 // the passives, each once (copies with the same name and text), that something in play has: not the status effects, a
 // unit's type or class, nor what only an old or disabled hero skill holds (the Dragon Lords' Auras, Cull the Weak), nor the bonuses of a spell the
 // dump has for such a skill (the Primal Communions: the enchantments' passives are on the Enchantments page)
@@ -391,7 +399,7 @@ function AbPassives() {
         e.tabs = AbPassiveTabs(e, users);
         e.count = users.units.size + users.medals.size;
     }
-    return list.filter((e) => e.tabs.length);
+    return [...list.filter((e) => e.tabs.length), ...AbCulturePassives()];
 }
 
 const AB_PASSIVE_TYPES = { Units: "Unit Passive", Heroes: "Hero Passive", Medals: "Champion Medal" };
@@ -406,11 +414,12 @@ function AbPassiveCard(e) {
 // ------------------------------------------------------------------------------------------------------------- Status
 
 // the status effects a player meets, each once (copies with the same name and text), with what the game says of the copies
-// in play: not those only the files have (the old affinity traits, a spell's status from before it changed: Earth Shatter)
+// in play: not those only the files have (the old affinity traits, a spell's status from before it changed: Earth Shatter).
+// The halos' are no abilities of the site's, so that a text's link by such a name still opens what has the halo
 function AbStatuses() {
     const status = AbStatusInfo();
     const list = AbOnce(
-        AbAll().filter((a) => status.has(a.slug)),
+        [...AbAll().filter((a) => status.has(a.slug)), ...jsonStatusEffects.halos],
         (a) => JSON.stringify([a.name, a.description])
     ).filter(AbGiven);
     for (const e of list) {

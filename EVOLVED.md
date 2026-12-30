@@ -232,6 +232,9 @@ with `zoom` where the window has room. No star shape as in the game: it was cons
 - **Cards that share a name must name different sources** (`AbUsers`, `given_by`, `AbSubcultures`, `kept_to`).
 - Status effects: positive or negative as the game's flag says, even where it looks wrong. Two are both. Cards don't list what
   inflicts a status, but for those that share a name.
+- The dump leaves out what a halo gives the units beside it (Hideous Stench: `StatusEffects.json`'s `halos`) and the passives only a
+  culture's heroes have (Master Summoner: `AbilityExtras.json`'s `culture_passives`). They are on these pages and in Search, but no
+  abilities of the site's: a link by their name opens what it did.
 - A unit's type and class aren't on Passives; the Units menu has them.
 
 ## Builds/Planners menu

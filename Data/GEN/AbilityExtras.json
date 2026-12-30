@@ -178,5 +178,31 @@
  ],
  "texts": {
   "00000493000015c1": "<bulletlist><bullet>The defending <hyperlink>Colossal Penguin</hyperlink> has +25 <hyperlink><hp></hp> Hit Points</hyperlink> per defending <hyperlink>Penguin</hyperlink> at the start of combat.</bullet><bullet>Whenever a defending <hyperlink>Penguin</hyperlink> dies, the defending Colossal Penguin loses 25 <hp></hp> Hit Points.</bullet></bulletlist>"
- }
+ },
+ "culture_passives": [
+  {
+   "name": "Ciphers of Dissonance",
+   "slug": "0000048D0000062C",
+   "description": "This unit's attacks inflict [hyperlink,GLOBAL.PROPERTIES.DISSONANCE]Dissonance[/hyperlink].",
+   "icon": "0000048D00000628",
+   "given_by": [
+    {
+     "kind": "Culture",
+     "name": "Mystic: Potential"
+    }
+   ]
+  },
+  {
+   "name": "Master Summoner",
+   "slug": "0000048D00000985",
+   "description": "Friendly [hyperlink,GLOBAL.PROPERTIES.MAGIC_ORIGIN]Magic Origins[/hyperlink] units in this Army and in combat gain: <bulletlist><bullet>-10% base [hyperlink,GLOBAL.UnitUpkeepConcept]Unit Upkeep[/hyperlink]</bullet></bulletlist>",
+   "icon": "0000048D0000097B",
+   "given_by": [
+    {
+     "kind": "Culture",
+     "name": "Mystic: Summoning"
+    }
+   ]
+  }
+ ]
 }

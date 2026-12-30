@@ -569,7 +569,7 @@ p {
     column-gap: 16px;
     align-items: start;
 }
-@media (min-width: 801px) {
+@media (min-width: 1166px) {
     .sidebarPage {
         grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
     }
@@ -694,8 +694,9 @@ p {
     flex-wrap: wrap;
     column-gap: 22px;
 }
-/* a phone: no column beside the cards for the sidebar, which comes above them */
-@media (max-width: 800px) {
+/* a phone, or a window too narrow for the sidebar beside a unit's card (274px and 876px, and the page's scroll bar): no
+   column for the sidebar, which comes above the cards. From 801px to there the page scrolled sideways */
+@media (max-width: 1165px) {
     .sidebarPage {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -714,7 +715,7 @@ p {
         width: 100%;
         max-height: 260px;
     }
-    /* a card wider than a phone scrolls by itself, not the page */
+    /* a card wider than the window scrolls by itself, not the page */
     .sidebarPage .city,
     #dataHolder {
         overflow-x: auto;

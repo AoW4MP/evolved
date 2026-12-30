@@ -62,7 +62,8 @@ page's own `HandlePage()` once the data is in. A page that needs more files load
 - Icons are cut from the game's art with `hudimages.py export`; its boxes catch neighbours' edges, so clear those.
 - On desktop the page body is at most 1600px wide (1620 with a sidebar) and centred; the sidebar is `--sidebar-width`, 250px (285
   was too wide). A page with one has `class="w3-container sidebarPage"`, a grid: title (`.textblocktitle`), controls (`.pageHead`),
-  cards (`#dataHolder`), sidebar (`#buttonHolder`). A phone is 800px and under: the ☰ menu, no sticky strip.
+  cards (`#dataHolder`), sidebar (`#buttonHolder`). In a window of 1165px and under the sidebar is above the cards, as a unit's card
+  (876px) doesn't fit beside it. A phone is 800px and under: the ☰ menu, no sticky strip.
 - Sizes were tuned with the maintainer: don't scale text or icons site-wide.
 
 ### Texts, links and icons
